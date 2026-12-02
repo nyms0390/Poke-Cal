@@ -4,20 +4,20 @@ import assert from "node:assert/strict";
 import { buildLimitlessUsage, mergeLimitlessUsage, TEAMMATE_LIMIT } from "../src/data/limitless-data.js";
 import { downloadLimitlessChampionsData } from "../scripts/sync-limitless-champions-usage.mjs";
 
-test("falls back to M-B usage when M-C has no tournaments", async () => {
+test("falls back to M-C usage when M-D has no tournaments", async () => {
   const requestedUrls = [];
   const { usage, teams } = await downloadLimitlessChampionsData({
     fetcher: async (url) => {
       requestedUrls.push(url);
       const parsed = new URL(url);
       if (parsed.pathname === "/api/tournaments") {
-        if (parsed.searchParams.get("format") !== "M-B") return [];
+        if (parsed.searchParams.get("format") !== "M-C") return [];
         return [
           {
             id: "mb-event",
             game: "VGC",
-            format: "M-B",
-            name: "M-B Event",
+            format: "M-C",
+            name: "M-C Event",
             date: "2026-08-01T00:00:00.000Z",
             players: 1,
           },
@@ -39,23 +39,23 @@ test("falls back to M-B usage when M-C has no tournaments", async () => {
     requestedUrls
       .filter((url) => new URL(url).pathname === "/api/tournaments")
       .map((url) => new URL(url).searchParams.get("format")),
-    ["M-C", "M-B", "M-A"],
+    ["M-D", "M-C", "M-B", "M-A"],
   );
-  assert.equal(teams.format, "M-B");
+  assert.equal(teams.format, "M-C");
   assert.equal(usage.tournamentCount, 1);
   assert.equal(usage.pokemon[0].id, "raichu");
 });
 
 test("archives beyond ten by default while retaining configurable limits and the usage sample", async () => {
   const tournaments = Array.from({ length: 12 }, (_, index) => ({
-    id: `event-${index}`, format: "M-C", date: `2026-09-${String(20 - index).padStart(2, "0")}`,
+    id: `event-${index}`, format: "M-D", date: `2026-09-${String(20 - index).padStart(2, "0")}`,
   }));
   const requestedLimits = [];
   const fetcher = async (url) => {
     const parsed = new URL(url);
     if (parsed.pathname === "/api/tournaments") {
       requestedLimits.push(parsed.searchParams.get("limit"));
-      return parsed.searchParams.get("format") === "M-C" ? tournaments : [];
+      return parsed.searchParams.get("format") === "M-D" ? tournaments : [];
     }
     if (parsed.pathname.endsWith("/standings")) return [{
       player: "winner", placing: 1, decklist: [{ id: "raichu", name: "Raichu" }],
@@ -70,11 +70,11 @@ test("archives beyond ten by default while retaining configurable limits and the
   const limited = await downloadLimitlessChampionsData({ fetcher, apiDelayMs: 0, archiveLimit: 3 });
   assert.equal(limited.teams.tournaments.length, 3);
   assert.equal(limited.usage.tournamentCount, 12);
-  assert.deepEqual(requestedLimits, ["50", "50", "50", "50", "50", "50"]);
+  assert.deepEqual(requestedLimits, Array(8).fill("50"));
 });
 
 test("aggregates Limitless standings into usage rates", () => {
-  const tournaments = [{ id: "event-1", game: "VGC", format: "M-B" }];
+  const tournaments = [{ id: "event-1", game: "VGC", format: "M-C" }];
   const standings = new Map([
     [
       "event-1",
@@ -152,7 +152,7 @@ test("aggregates Limitless standings into usage rates", () => {
 });
 
 test("counts each Pokémon's teammates as a share of its Limitless teams", () => {
-  const tournaments = [{ id: "event-1", game: "VGC", format: "M-B" }];
+  const tournaments = [{ id: "event-1", game: "VGC", format: "M-C" }];
   const team = (...ids) => ({ decklist: ids.map((id) => ({ id, name: id[0].toUpperCase() + id.slice(1) })) });
   const standings = new Map([
     ["event-1", [team("raichu", "sneasler", "incineroar"), team("raichu", "incineroar"), team("sneasler", "raichu"), { decklist: [] }]],
@@ -178,7 +178,7 @@ test("counts each Pokémon's teammates as a share of its Limitless teams", () =>
 });
 
 test("keeps only each Pokémon's most common Limitless teammates", () => {
-  const tournaments = [{ id: "event-1", game: "VGC", format: "M-B" }];
+  const tournaments = [{ id: "event-1", game: "VGC", format: "M-C" }];
   const others = Array.from({ length: 14 }, (_, index) => `mon${String(index).padStart(2, "0")}`);
   // mon00 shares two teams with Raichu; every other Pokémon shares one.
   const decklist = (ids) => ({ decklist: ids.map((id) => ({ id, name: id })) });
@@ -235,7 +235,7 @@ test("canonicalizes Limitless teammates against the Pokémon catalog", () => {
 
 test("keeps correlated nature, ability, and item Limitless Speed profiles", () => {
   const usage = buildLimitlessUsage(
-    [{ id: "event-1", game: "VGC", format: "M-B" }],
+    [{ id: "event-1", game: "VGC", format: "M-C" }],
     new Map([[
       "event-1",
       [{ decklist: [
@@ -340,7 +340,7 @@ test("canonicalizes and filters nested Limitless Speed profile catalogs", () => 
 });
 
 test("derives form-specific Mega usage from matching legal stones", () => {
-  const tournaments = [{ id: "event-1", game: "VGC", format: "M-B" }];
+  const tournaments = [{ id: "event-1", game: "VGC", format: "M-C" }];
   const standings = new Map([
     [
       "event-1",
@@ -721,7 +721,7 @@ function regulationFetcher(eventsByFormat, requestedUrls = []) {
     if (!tournament) throw new Error(`Unexpected URL: ${url}`);
     if (parsed.pathname.endsWith("/standings")) return [{
       player: "winner", placing: 1,
-      decklist: [{ id: tournament.format === "M-C" ? "raichu" : "pikachu", name: tournament.format === "M-C" ? "Raichu" : "Pikachu" }],
+      decklist: [{ id: tournament.format === "M-D" ? "raichu" : "pikachu", name: tournament.format === "M-D" ? "Raichu" : "Pikachu" }],
     }];
     if (parsed.pathname.endsWith("/details")) return { phases: [{ phase: 1, type: "SINGLE_BRACKET" }] };
     if (parsed.pathname.endsWith("/pairings")) return [{ phase: 1, player1: "winner" }];
@@ -738,15 +738,15 @@ function regulationEvents(format, count = 3) {
 
 test("archives all Champions regulations with independent limits and current-only usage", async () => {
   const requestedUrls = [];
-  const events = Object.fromEntries(["M-C", "M-B", "M-A"].map((format) => [format, regulationEvents(format)]));
+  const events = Object.fromEntries(["M-D", "M-C", "M-B", "M-A"].map((format) => [format, regulationEvents(format)]));
   // A query response may contain unrelated rows; these must not leak into either output.
-  events["M-C"].push({ id: "sv-event", game: "VGC", format: "I", date: "2026-10-01" });
+  events["M-D"].push({ id: "sv-event", game: "VGC", format: "I", date: "2026-10-01" });
   const { usage, teams } = await downloadLimitlessChampionsData({
     fetcher: regulationFetcher(events, requestedUrls), apiDelayMs: 0, archiveLimit: 2,
   });
-  assert.equal(teams.format, "M-C");
-  assert.equal(teams.tournaments.length, 6);
-  for (const format of ["M-C", "M-B", "M-A"]) {
+  assert.equal(teams.format, "M-D");
+  assert.equal(teams.tournaments.length, 8);
+  for (const format of ["M-D", "M-C", "M-B", "M-A"]) {
     assert.deepEqual(teams.tournaments.filter((event) => event.format === format).map(({ id }) => id), [
       `${format}-2`, `${format}-1`,
     ]);
@@ -755,20 +755,20 @@ test("archives all Champions regulations with independent limits and current-onl
   assert.equal(usage.teamCount, 3);
   assert.deepEqual(usage.pokemon.map(({ id }) => id), ["raichu"]);
   const queries = requestedUrls.filter((url) => new URL(url).pathname === "/api/tournaments");
-  assert.deepEqual(queries.map((url) => new URL(url).searchParams.get("format")), ["M-C", "M-B", "M-A"]);
+  assert.deepEqual(queries.map((url) => new URL(url).searchParams.get("format")), ["M-D", "M-C", "M-B", "M-A"]);
   assert.ok(queries.every((url) => new URL(url).searchParams.get("limit") === "50"));
   assert.equal(new Set(requestedUrls).size, requestedUrls.length, "each resource is downloaded once");
   assert.equal(requestedUrls.some((url) => url.includes("sv-event")), false);
 });
 
-test("fallback reuses M-B resources and archives M-A without mixing usage", async () => {
+test("fallback reuses M-C resources and archives M-B without mixing usage", async () => {
   const requestedUrls = [];
   const { usage, teams } = await downloadLimitlessChampionsData({
-    fetcher: regulationFetcher({ "M-B": regulationEvents("M-B", 1), "M-A": regulationEvents("M-A", 1) }, requestedUrls),
+    fetcher: regulationFetcher({ "M-C": regulationEvents("M-C", 1), "M-B": regulationEvents("M-B", 1) }, requestedUrls),
     apiDelayMs: 0,
   });
-  assert.equal(teams.format, "M-B");
-  assert.deepEqual(new Set(teams.tournaments.map(({ format }) => format)), new Set(["M-B", "M-A"]));
+  assert.equal(teams.format, "M-C");
+  assert.deepEqual(new Set(teams.tournaments.map(({ format }) => format)), new Set(["M-C", "M-B"]));
   assert.equal(usage.tournamentCount, 1);
   assert.equal(usage.teamCount, 1);
   assert.equal(new Set(requestedUrls).size, requestedUrls.length);
@@ -777,13 +777,13 @@ test("fallback reuses M-B resources and archives M-A without mixing usage", asyn
 test("an explicit earlier regulation archives only it and its predecessors", async () => {
   const requestedUrls = [];
   const { teams, usage } = await downloadLimitlessChampionsData({
-    format: "M-B", apiDelayMs: 0,
-    fetcher: regulationFetcher({ "M-B": regulationEvents("M-B", 1), "M-A": regulationEvents("M-A", 1) }, requestedUrls),
+    format: "M-C", apiDelayMs: 0,
+    fetcher: regulationFetcher({ "M-C": regulationEvents("M-C", 1), "M-B": regulationEvents("M-B", 1) }, requestedUrls),
   });
-  assert.equal(teams.format, "M-B");
+  assert.equal(teams.format, "M-C");
   assert.equal(usage.tournamentCount, 1);
   assert.deepEqual(requestedUrls.filter((url) => new URL(url).pathname === "/api/tournaments")
-    .map((url) => new URL(url).searchParams.get("format")), ["M-B", "M-A"]);
+    .map((url) => new URL(url).searchParams.get("format")), ["M-C", "M-B", "M-A"]);
 });
 
 test("explicit non-Champions overrides preserve single-format downloads", async () => {
@@ -801,7 +801,7 @@ test("explicit non-Champions overrides preserve single-format downloads", async 
 
 test("bounds each regulation query to its requested sample and archive cap", async () => {
   const requestedUrls = [];
-  const events = Object.fromEntries(["M-C", "M-B", "M-A"].map((format) => [format,
+  const events = Object.fromEntries(["M-D", "M-C", "M-B", "M-A"].map((format) => [format,
     Array.from({ length: 52 }, (_, index) => ({
       id: `${format}-${index}`, game: "VGC", format,
       date: new Date(Date.UTC(2026, 8, 1 + index)).toISOString(),
@@ -811,8 +811,8 @@ test("bounds each regulation query to its requested sample and archive cap", asy
     fetcher: regulationFetcher(events, requestedUrls), apiDelayMs: 0,
   });
   assert.equal(usage.tournamentCount, 50);
-  assert.equal(teams.tournaments.length, 150);
-  for (const format of ["M-C", "M-B", "M-A"]) {
+  assert.equal(teams.tournaments.length, 200);
+  for (const format of ["M-D", "M-C", "M-B", "M-A"]) {
     const tournaments = teams.tournaments.filter((event) => event.format === format);
     assert.equal(tournaments.length, 50);
     assert.equal(tournaments[0].id, `${format}-51`);
@@ -826,10 +826,10 @@ test("an explicit game override retains the existing fallback without Champions 
   const requestedUrls = [];
   const { usage, teams } = await downloadLimitlessChampionsData({
     game: "OTHER", apiDelayMs: 0,
-    fetcher: regulationFetcher({ "M-B": regulationEvents("M-B", 1) }, requestedUrls),
+    fetcher: regulationFetcher({ "M-C": regulationEvents("M-C", 1) }, requestedUrls),
   });
   assert.equal(usage.tournamentCount, 1);
-  assert.equal(teams.format, "M-B");
+  assert.equal(teams.format, "M-C");
   assert.deepEqual(requestedUrls.filter((url) => new URL(url).pathname === "/api/tournaments")
-    .map((url) => new URL(url).searchParams.get("format")), ["M-C", "M-B"]);
+    .map((url) => new URL(url).searchParams.get("format")), ["M-D", "M-C"]);
 });
