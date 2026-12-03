@@ -37,7 +37,11 @@
       "暴雪王進化石"
     ],
     "champions": {
-      "legal": true
+      "legal": true,
+      "source": "Limitless",
+      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
+      "usageCount": 5,
+      "usagePercent": 0.04421257405606155
     }
   },
   {
@@ -58,11 +62,7 @@
       "阿勃梭魯進化石"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.009851246182642104
+      "legal": true
     }
   },
   {
@@ -86,8 +86,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 35,
-      "usagePercent": 0.34479361639247363
+      "usageCount": 30,
+      "usagePercent": 0.2652754443363693
     }
   },
   {
@@ -169,9 +169,12 @@
     "aliases": [
       "膽怯球"
     ],
-    "isNonstandard": "Past",
     "champions": {
-      "legal": false
+      "legal": true,
+      "source": "Limitless",
+      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
+      "usageCount": 1,
+      "usagePercent": 0.008842514811212308
     }
   },
   {
@@ -195,8 +198,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 34,
-      "usagePercent": 0.33494237020983153
+      "usageCount": 36,
+      "usagePercent": 0.31833053320364313
     }
   },
   {
@@ -220,8 +223,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 3,
-      "usagePercent": 0.02955373854792631
+      "usageCount": 10,
+      "usagePercent": 0.0884251481121231
     }
   },
   {
@@ -269,8 +272,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 4,
-      "usagePercent": 0.039404984730568415
+      "usageCount": 6,
+      "usagePercent": 0.05305508886727386
     }
   },
   {
@@ -294,8 +297,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 11,
-      "usagePercent": 0.10836370800906316
+      "usageCount": 7,
+      "usagePercent": 0.061897603678486166
     }
   },
   {
@@ -337,8 +340,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 5,
-      "usagePercent": 0.04925623091321052
+      "usageCount": 7,
+      "usagePercent": 0.061897603678486166
     }
   },
   {
@@ -362,8 +365,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.009851246182642104
+      "usageCount": 6,
+      "usagePercent": 0.05305508886727386
     }
   },
   {
@@ -437,9 +440,12 @@
     "aliases": [
       "突擊背心"
     ],
-    "isNonstandard": "Past",
     "champions": {
-      "legal": false
+      "legal": true,
+      "source": "Limitless",
+      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
+      "usageCount": 76,
+      "usagePercent": 0.6720311256521355
     }
   },
   {
@@ -464,7 +470,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 3,
-      "usagePercent": 0.02955373854792631
+      "usagePercent": 0.02652754443363693
     }
   },
   {
@@ -504,8 +510,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 4,
-      "usagePercent": 0.039404984730568415
+      "usageCount": 2,
+      "usagePercent": 0.017685029622424617
     }
   },
   {
@@ -530,7 +536,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
-      "usagePercent": 0.009851246182642104
+      "usagePercent": 0.008842514811212308
     }
   },
   {
@@ -551,11 +557,7 @@
       "龜足巨鎧進化石"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.019702492365284208
+      "legal": true
     }
   },
   {
@@ -579,8 +581,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 33,
-      "usagePercent": 0.3250911240271894
+      "usageCount": 30,
+      "usagePercent": 0.2652754443363693
     }
   },
   {
@@ -620,8 +622,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 8,
-      "usagePercent": 0.07880996946113683
+      "usageCount": 1,
+      "usagePercent": 0.008842514811212308
     }
   },
   {
@@ -756,7 +758,11 @@
       "大根莖"
     ],
     "champions": {
-      "legal": true
+      "legal": true,
+      "source": "Limitless",
+      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
+      "usageCount": 1,
+      "usagePercent": 0.008842514811212308
     }
   },
   {
@@ -773,7 +779,11 @@
       "緊綁束帶"
     ],
     "champions": {
-      "legal": true
+      "legal": true,
+      "source": "Limitless",
+      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
+      "usageCount": 5,
+      "usagePercent": 0.04421257405606155
     }
   },
   {
@@ -832,7 +842,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 4,
-      "usagePercent": 0.039404984730568415
+      "usagePercent": 0.035370059244849233
     }
   },
   {
@@ -856,8 +866,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 65,
-      "usagePercent": 0.6403310018717367
+      "usageCount": 53,
+      "usagePercent": 0.46865328499425235
     }
   },
   {
@@ -916,8 +926,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 29,
-      "usagePercent": 0.285686139296621
+      "usageCount": 34,
+      "usagePercent": 0.3006455035812185
     }
   },
   {
@@ -941,8 +951,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 33,
-      "usagePercent": 0.3250911240271894
+      "usageCount": 34,
+      "usagePercent": 0.3006455035812185
     }
   },
   {
@@ -1062,8 +1072,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 11,
-      "usagePercent": 0.10836370800906316
+      "usageCount": 17,
+      "usagePercent": 0.15032275179060925
     }
   },
   {
@@ -1183,8 +1193,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 84,
-      "usagePercent": 0.8275046793419368
+      "usageCount": 91,
+      "usagePercent": 0.8046688478203201
     }
   },
   {
@@ -1229,8 +1239,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 8,
-      "usagePercent": 0.07880996946113683
+      "usageCount": 9,
+      "usagePercent": 0.07958263330091078
     }
   },
   {
@@ -1254,8 +1264,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 75,
-      "usagePercent": 0.7388434636981578
+      "usageCount": 89,
+      "usagePercent": 0.7869838181978955
     }
   },
   {
@@ -1279,8 +1289,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 17,
-      "usagePercent": 0.16747118510491577
+      "usageCount": 14,
+      "usagePercent": 0.12379520735697233
     }
   },
   {
@@ -1304,8 +1314,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 314,
-      "usagePercent": 3.0932913013496206
+      "usageCount": 326,
+      "usagePercent": 2.8826598284552127
     }
   },
   {
@@ -1327,8 +1337,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 9,
-      "usagePercent": 0.08866121564377895
+      "usageCount": 20,
+      "usagePercent": 0.1768502962242462
     }
   },
   {
@@ -1387,8 +1397,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 5,
-      "usagePercent": 0.04925623091321052
+      "usageCount": 12,
+      "usagePercent": 0.10611017773454771
     }
   },
   {
@@ -1467,7 +1477,11 @@
       "風鈴鈴進化石"
     ],
     "champions": {
-      "legal": true
+      "legal": true,
+      "source": "Limitless",
+      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
+      "usageCount": 1,
+      "usagePercent": 0.008842514811212308
     }
   },
   {
@@ -1503,9 +1517,12 @@
     "aliases": [
       "講究頭帶"
     ],
-    "isNonstandard": "Past",
     "champions": {
-      "legal": false
+      "legal": true,
+      "source": "Limitless",
+      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
+      "usageCount": 10,
+      "usagePercent": 0.0884251481121231
     }
   },
   {
@@ -1526,8 +1543,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 413,
-      "usagePercent": 4.068564673431188
+      "usageCount": 465,
+      "usagePercent": 4.111769387213723
     }
   },
   {
@@ -1545,9 +1562,12 @@
     "aliases": [
       "講究眼鏡"
     ],
-    "isNonstandard": "Past",
     "champions": {
-      "legal": false
+      "legal": true,
+      "source": "Limitless",
+      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
+      "usageCount": 21,
+      "usagePercent": 0.18569281103545848
     }
   },
   {
@@ -1569,8 +1589,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 251,
-      "usagePercent": 2.472662791843168
+      "usageCount": 288,
+      "usagePercent": 2.546644265629145
     }
   },
   {
@@ -1629,7 +1649,11 @@
       "皮可西進化石"
     ],
     "champions": {
-      "legal": true
+      "legal": true,
+      "source": "Limitless",
+      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
+      "usageCount": 11,
+      "usagePercent": 0.0972676629233354
     }
   },
   {
@@ -1669,8 +1693,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 8,
-      "usagePercent": 0.07880996946113683
+      "usageCount": 19,
+      "usagePercent": 0.16800778141303388
     }
   },
   {
@@ -1692,8 +1716,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 128,
-      "usagePercent": 1.2609595113781893
+      "usageCount": 124,
+      "usagePercent": 1.0964718365903263
     }
   },
   {
@@ -1798,8 +1822,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.009851246182642104
+      "usageCount": 4,
+      "usagePercent": 0.035370059244849233
     }
   },
   {
@@ -1877,8 +1901,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 81,
-      "usagePercent": 0.7979509407940104
+      "usageCount": 46,
+      "usagePercent": 0.40675568131576617
     }
   },
   {
@@ -2062,8 +2086,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 91,
-      "usagePercent": 0.8964634026204316
+      "usageCount": 112,
+      "usagePercent": 0.9903616588557786
     }
   },
   {
@@ -2200,7 +2224,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 3,
-      "usagePercent": 0.02955373854792631
+      "usagePercent": 0.02652754443363693
     }
   },
   {
@@ -2227,8 +2251,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 6,
-      "usagePercent": 0.05910747709585262
+      "usageCount": 15,
+      "usagePercent": 0.13263772216818465
     }
   },
   {
@@ -2312,8 +2336,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 61,
-      "usagePercent": 0.6009260171411683
+      "usageCount": 72,
+      "usagePercent": 0.6366610664072863
     }
   },
   {
@@ -2354,8 +2378,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 12,
-      "usagePercent": 0.11821495419170525
+      "usageCount": 15,
+      "usagePercent": 0.13263772216818465
     }
   },
   {
@@ -2508,8 +2532,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 13,
-      "usagePercent": 0.12806620037434735
+      "usageCount": 3,
+      "usagePercent": 0.02652754443363693
     }
   },
   {
@@ -2549,8 +2573,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 54,
-      "usagePercent": 0.5319672938626736
+      "usageCount": 24,
+      "usagePercent": 0.21222035546909543
     }
   },
   {
@@ -2652,8 +2676,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 73,
-      "usagePercent": 0.7191409713328736
+      "usageCount": 45,
+      "usagePercent": 0.3979131665045539
     }
   },
   {
@@ -2695,7 +2719,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
-      "usagePercent": 0.009851246182642104
+      "usagePercent": 0.008842514811212308
     }
   },
   {
@@ -2762,8 +2786,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.009851246182642104
+      "usageCount": 12,
+      "usagePercent": 0.10611017773454771
     }
   },
   {
@@ -2783,8 +2807,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 36,
-      "usagePercent": 0.3546448625751158
+      "usageCount": 29,
+      "usagePercent": 0.25643292952515695
     }
   },
   {
@@ -2822,8 +2846,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 140,
-      "usagePercent": 1.3791744655698945
+      "usageCount": 169,
+      "usagePercent": 1.4943850030948802
     }
   },
   {
@@ -2880,11 +2904,7 @@
       "列陣兵進化石"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.009851246182642104
+      "legal": true
     }
   },
   {
@@ -2924,8 +2944,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.009851246182642104
+      "usageCount": 3,
+      "usagePercent": 0.02652754443363693
     }
   },
   {
@@ -3119,9 +3139,8 @@
     "aliases": [
       "火焰寶珠"
     ],
-    "isNonstandard": "Past",
     "champions": {
-      "legal": false
+      "legal": true
     }
   },
   {
@@ -3181,8 +3200,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 253,
-      "usagePercent": 2.4923652842084523
+      "usageCount": 265,
+      "usagePercent": 2.3432664249712616
     }
   },
   {
@@ -3278,11 +3297,7 @@
       "氣勢頭帶"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.019702492365284208
+      "legal": true
     }
   },
   {
@@ -3307,8 +3322,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1170,
-      "usagePercent": 11.525958033691262
+      "usageCount": 1243,
+      "usagePercent": 10.9912459103369
     }
   },
   {
@@ -3420,8 +3435,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 132,
-      "usagePercent": 1.3003644961087577
+      "usageCount": 188,
+      "usagePercent": 1.6623927845079143
     }
   },
   {
@@ -3500,8 +3515,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 3,
-      "usagePercent": 0.02955373854792631
+      "usageCount": 4,
+      "usagePercent": 0.035370059244849233
     }
   },
   {
@@ -3545,8 +3560,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 17,
-      "usagePercent": 0.16747118510491577
+      "usageCount": 13,
+      "usagePercent": 0.11495269254576002
     }
   },
   {
@@ -3570,8 +3585,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 117,
-      "usagePercent": 1.1525958033691264
+      "usageCount": 134,
+      "usagePercent": 1.1848969847024493
     }
   },
   {
@@ -3595,8 +3610,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 70,
-      "usagePercent": 0.6895872327849473
+      "usageCount": 119,
+      "usagePercent": 1.0522592625342648
     }
   },
   {
@@ -3620,8 +3635,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 95,
-      "usagePercent": 0.9358683873509999
+      "usageCount": 121,
+      "usagePercent": 1.0699442921566893
     }
   },
   {
@@ -3702,7 +3717,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 2,
-      "usagePercent": 0.019702492365284208
+      "usagePercent": 0.017685029622424617
     }
   },
   {
@@ -3726,8 +3741,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 53,
-      "usagePercent": 0.5221160476800315
+      "usageCount": 51,
+      "usagePercent": 0.4509682553718277
     }
   },
   {
@@ -3790,8 +3805,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 135,
-      "usagePercent": 1.329918234656684
+      "usageCount": 111,
+      "usagePercent": 0.9815191440445663
     }
   },
   {
@@ -3815,8 +3830,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 8,
-      "usagePercent": 0.07880996946113683
+      "usageCount": 1,
+      "usagePercent": 0.008842514811212308
     }
   },
   {
@@ -3896,8 +3911,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 163,
-      "usagePercent": 1.605753127770663
+      "usageCount": 177,
+      "usagePercent": 1.5651251215845787
     }
   },
   {
@@ -3921,7 +3936,8 @@
     "name": "Greninjite",
     "spritenum": 560,
     "megaStone": {
-      "Greninja": "Greninja-Mega"
+      "Greninja": "Greninja-Mega",
+      "Greninja-Bond": "Greninja-Mega"
     },
     "itemUser": [
       "Greninja"
@@ -3938,7 +3954,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 8,
-      "usagePercent": 0.07880996946113683
+      "usagePercent": 0.07074011848969847
     }
   },
   {
@@ -4102,8 +4118,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 8,
-      "usagePercent": 0.07880996946113683
+      "usageCount": 16,
+      "usagePercent": 0.14148023697939693
     }
   },
   {
@@ -4125,8 +4141,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 5,
-      "usagePercent": 0.04925623091321052
+      "usageCount": 7,
+      "usagePercent": 0.061897603678486166
     }
   },
   {
@@ -4150,8 +4166,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.019702492365284208
+      "usageCount": 1,
+      "usagePercent": 0.008842514811212308
     }
   },
   {
@@ -4175,8 +4191,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 12,
-      "usagePercent": 0.11821495419170525
+      "usageCount": 6,
+      "usagePercent": 0.05305508886727386
     }
   },
   {
@@ -4247,13 +4263,17 @@
     ],
     "num": 2567,
     "gen": 9,
-    "isNonstandard": "Future",
+    "isNonstandard": null,
     "shortDesc": "If held by a Heatran, this item allows it to Mega Evolve in battle.",
     "aliases": [
       "席多藍恩進化石"
     ],
     "champions": {
-      "legal": false
+      "legal": true,
+      "source": "Limitless",
+      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
+      "usageCount": 9,
+      "usagePercent": 0.07958263330091078
     }
   },
   {
@@ -4329,8 +4349,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 4,
-      "usagePercent": 0.039404984730568415
+      "usageCount": 6,
+      "usagePercent": 0.05305508886727386
     }
   },
   {
@@ -4375,8 +4395,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.009851246182642104
+      "usageCount": 3,
+      "usagePercent": 0.02652754443363693
     }
   },
   {
@@ -4598,7 +4618,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
-      "usagePercent": 0.009851246182642104
+      "usagePercent": 0.008842514811212308
     }
   },
   {
@@ -4678,8 +4698,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 8,
-      "usagePercent": 0.07880996946113683
+      "usageCount": 11,
+      "usagePercent": 0.0972676629233354
     }
   },
   {
@@ -4701,8 +4721,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 18,
-      "usagePercent": 0.1773224312875579
+      "usageCount": 24,
+      "usagePercent": 0.21222035546909543
     }
   },
   {
@@ -4724,8 +4744,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.019702492365284208
+      "usageCount": 4,
+      "usagePercent": 0.035370059244849233
     }
   },
   {
@@ -4789,8 +4809,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 3,
-      "usagePercent": 0.02955373854792631
+      "usageCount": 7,
+      "usagePercent": 0.061897603678486166
     }
   },
   {
@@ -4863,13 +4883,17 @@
     ],
     "num": 684,
     "gen": 6,
-    "isNonstandard": "Past",
+    "isNonstandard": null,
     "shortDesc": "If held by a Latias, this item allows it to Mega Evolve in battle.",
     "aliases": [
       "拉帝亞斯進化石"
     ],
     "champions": {
-      "legal": false
+      "legal": true,
+      "source": "Limitless",
+      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
+      "usageCount": 4,
+      "usagePercent": 0.035370059244849233
     }
   },
   {
@@ -4884,13 +4908,17 @@
     ],
     "num": 685,
     "gen": 6,
-    "isNonstandard": "Past",
+    "isNonstandard": null,
     "shortDesc": "If held by a Latios, this item allows it to Mega Evolve in battle.",
     "aliases": [
       "拉帝歐斯進化石"
     ],
     "champions": {
-      "legal": false
+      "legal": true,
+      "source": "Limitless",
+      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
+      "usageCount": 2,
+      "usagePercent": 0.017685029622424617
     }
   },
   {
@@ -4957,8 +4985,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 4,
-      "usagePercent": 0.039404984730568415
+      "usageCount": 2,
+      "usagePercent": 0.017685029622424617
     },
     "aliases": [
       "大蔥"
@@ -4984,8 +5012,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 651,
-      "usagePercent": 6.413161264900009
+      "usageCount": 698,
+      "usagePercent": 6.1720753382261915
     }
   },
   {
@@ -5020,7 +5048,11 @@
       "蘋野果"
     ],
     "champions": {
-      "legal": true
+      "legal": true,
+      "source": "Limitless",
+      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
+      "usageCount": 1,
+      "usagePercent": 0.008842514811212308
     }
   },
   {
@@ -5077,8 +5109,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1110,
-      "usagePercent": 10.934883262732736
+      "usageCount": 1220,
+      "usagePercent": 10.787868069679018
     }
   },
   {
@@ -5125,8 +5157,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.009851246182642104
+      "usageCount": 2,
+      "usagePercent": 0.017685029622424617
     }
   },
   {
@@ -5149,8 +5181,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 100,
-      "usagePercent": 0.9851246182642104
+      "usageCount": 105,
+      "usagePercent": 0.9284640551772925
     }
   },
   {
@@ -5193,8 +5225,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 7,
-      "usagePercent": 0.06895872327849473
+      "usageCount": 3,
+      "usagePercent": 0.02652754443363693
     }
   },
   {
@@ -5252,8 +5284,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.009851246182642104
+      "usageCount": 5,
+      "usagePercent": 0.04421257405606155
     }
   },
   {
@@ -5277,8 +5309,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 23,
-      "usagePercent": 0.22657866220076842
+      "usageCount": 26,
+      "usagePercent": 0.22990538509152003
     }
   },
   {
@@ -5325,8 +5357,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 4,
-      "usagePercent": 0.039404984730568415
+      "usageCount": 7,
+      "usagePercent": 0.061897603678486166
     }
   },
   {
@@ -5544,8 +5576,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 3,
-      "usagePercent": 0.02955373854792631
+      "usageCount": 5,
+      "usagePercent": 0.04421257405606155
     }
   },
   {
@@ -5628,8 +5660,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 4,
-      "usagePercent": 0.039404984730568415
+      "usageCount": 5,
+      "usagePercent": 0.04421257405606155
     }
   },
   {
@@ -5671,8 +5703,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 3,
-      "usagePercent": 0.02955373854792631
+      "usageCount": 5,
+      "usagePercent": 0.04421257405606155
     }
   },
   {
@@ -5768,8 +5800,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 24,
-      "usagePercent": 0.2364299083834105
+      "usageCount": 20,
+      "usagePercent": 0.1768502962242462
     }
   },
   {
@@ -5811,8 +5843,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 5,
-      "usagePercent": 0.04925623091321052
+      "usageCount": 1,
+      "usagePercent": 0.008842514811212308
     }
   },
   {
@@ -5837,7 +5869,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 20,
-      "usagePercent": 0.19702492365284208
+      "usagePercent": 0.1768502962242462
     }
   },
   {
@@ -5860,8 +5892,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 21,
-      "usagePercent": 0.2068761698354842
+      "usageCount": 20,
+      "usagePercent": 0.1768502962242462
     }
   },
   {
@@ -5888,7 +5920,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 8,
-      "usagePercent": 0.07880996946113683
+      "usagePercent": 0.07074011848969847
     }
   },
   {
@@ -5912,8 +5944,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 44,
-      "usagePercent": 0.4334548320362526
+      "usageCount": 50,
+      "usagePercent": 0.44212574056061543
     }
   },
   {
@@ -5954,8 +5986,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 5,
-      "usagePercent": 0.04925623091321052
+      "usageCount": 2,
+      "usagePercent": 0.017685029622424617
     }
   },
   {
@@ -6003,11 +6035,7 @@
       "節拍器"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.009851246182642104
+      "legal": true
     }
   },
   {
@@ -6193,8 +6221,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 401,
-      "usagePercent": 3.9503497192394836
+      "usageCount": 384,
+      "usagePercent": 3.395525687505527
     }
   },
   {
@@ -6213,9 +6241,8 @@
     "aliases": [
       "模仿香草"
     ],
-    "isNonstandard": "Past",
     "champions": {
-      "legal": false
+      "legal": true
     }
   },
   {
@@ -6292,8 +6319,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 5,
-      "usagePercent": 0.04925623091321052
+      "usageCount": 1,
+      "usagePercent": 0.008842514811212308
     }
   },
   {
@@ -6338,8 +6365,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 80,
-      "usagePercent": 0.7880996946113683
+      "usageCount": 131,
+      "usagePercent": 1.1583694402688125
     }
   },
   {
@@ -6416,8 +6443,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 13,
-      "usagePercent": 0.12806620037434735
+      "usageCount": 12,
+      "usagePercent": 0.10611017773454771
     }
   },
   {
@@ -6456,7 +6483,11 @@
       "一般寶石"
     ],
     "champions": {
-      "legal": true
+      "legal": true,
+      "source": "Limitless",
+      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
+      "usageCount": 3,
+      "usagePercent": 0.02652754443363693
     }
   },
   {
@@ -6493,8 +6524,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 84,
-      "usagePercent": 0.8275046793419368
+      "usageCount": 156,
+      "usagePercent": 1.3794323105491202
     }
   },
   {
@@ -6550,7 +6581,11 @@
       "橙橙果"
     ],
     "champions": {
-      "legal": true
+      "legal": true,
+      "source": "Limitless",
+      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
+      "usageCount": 8,
+      "usagePercent": 0.07074011848969847
     }
   },
   {
@@ -6627,8 +6662,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 17,
-      "usagePercent": 0.16747118510491577
+      "usageCount": 22,
+      "usagePercent": 0.1945353258466708
     }
   },
   {
@@ -6743,8 +6778,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.009851246182642104
+      "usageCount": 6,
+      "usagePercent": 0.05305508886727386
     }
   },
   {
@@ -7349,8 +7384,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 142,
-      "usagePercent": 1.398876957935179
+      "usageCount": 189,
+      "usagePercent": 1.6712352993191266
     }
   },
   {
@@ -7411,8 +7446,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 11,
-      "usagePercent": 0.10836370800906316
+      "usageCount": 21,
+      "usagePercent": 0.18569281103545848
     }
   },
   {
@@ -7474,8 +7509,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 5,
-      "usagePercent": 0.04925623091321052
+      "usageCount": 11,
+      "usagePercent": 0.0972676629233354
     }
   },
   {
@@ -7541,8 +7576,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 89,
-      "usagePercent": 0.8767609102551474
+      "usageCount": 63,
+      "usagePercent": 0.5570784331063754
     }
   },
   {
@@ -7566,8 +7601,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 346,
-      "usagePercent": 3.408531179194168
+      "usageCount": 335,
+      "usagePercent": 2.9622424617561234
     }
   },
   {
@@ -7704,8 +7739,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.009851246182642104
+      "usageCount": 2,
+      "usagePercent": 0.017685029622424617
     }
   },
   {
@@ -7781,8 +7816,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 8,
-      "usagePercent": 0.07880996946113683
+      "usageCount": 24,
+      "usagePercent": 0.21222035546909543
     }
   },
   {
@@ -7898,8 +7933,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 207,
-      "usagePercent": 2.039207959806916
+      "usageCount": 255,
+      "usagePercent": 2.254841276859139
     }
   },
   {
@@ -7977,8 +8012,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 7,
-      "usagePercent": 0.06895872327849473
+      "usageCount": 17,
+      "usagePercent": 0.15032275179060925
     },
     "aliases": [
       "洛玫果"
@@ -8061,8 +8096,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.019702492365284208
+      "usageCount": 5,
+      "usagePercent": 0.04421257405606155
     }
   },
   {
@@ -8177,8 +8212,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 273,
-      "usagePercent": 2.6893902078612943
+      "usageCount": 290,
+      "usagePercent": 2.5643292952515697
     }
   },
   {
@@ -8202,8 +8237,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 21,
-      "usagePercent": 0.2068761698354842
+      "usageCount": 18,
+      "usagePercent": 0.15916526660182156
     }
   },
   {
@@ -8227,8 +8262,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 4,
-      "usagePercent": 0.039404984730568415
+      "usageCount": 5,
+      "usagePercent": 0.04421257405606155
     }
   },
   {
@@ -8249,7 +8284,11 @@
       "蜈蚣王進化石"
     ],
     "champions": {
-      "legal": true
+      "legal": true,
+      "source": "Limitless",
+      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
+      "usageCount": 3,
+      "usagePercent": 0.02652754443363693
     }
   },
   {
@@ -8269,8 +8308,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 19,
-      "usagePercent": 0.18717367747019997
+      "usageCount": 5,
+      "usagePercent": 0.04421257405606155
     }
   },
   {
@@ -8294,8 +8333,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 26,
-      "usagePercent": 0.2561324007486947
+      "usageCount": 30,
+      "usagePercent": 0.2652754443363693
     }
   },
   {
@@ -8319,8 +8358,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 6,
-      "usagePercent": 0.05910747709585262
+      "usageCount": 8,
+      "usagePercent": 0.07074011848969847
     }
   },
   {
@@ -8366,8 +8405,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 9,
-      "usagePercent": 0.08866121564377895
+      "usageCount": 4,
+      "usagePercent": 0.035370059244849233
     }
   },
   {
@@ -8392,7 +8431,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
-      "usagePercent": 0.009851246182642104
+      "usagePercent": 0.008842514811212308
     }
   },
   {
@@ -8434,7 +8473,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 2,
-      "usagePercent": 0.019702492365284208
+      "usagePercent": 0.017685029622424617
     }
   },
   {
@@ -8495,8 +8534,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 5,
-      "usagePercent": 0.04925623091321052
+      "usageCount": 23,
+      "usagePercent": 0.20337784065788309
     }
   },
   {
@@ -8520,8 +8559,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 8,
-      "usagePercent": 0.07880996946113683
+      "usageCount": 7,
+      "usagePercent": 0.061897603678486166
     }
   },
   {
@@ -8542,7 +8581,11 @@
       "銀粉"
     ],
     "champions": {
-      "legal": true
+      "legal": true,
+      "source": "Limitless",
+      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
+      "usageCount": 1,
+      "usagePercent": 0.008842514811212308
     }
   },
   {
@@ -8567,8 +8610,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 936,
-      "usagePercent": 9.220766426953011
+      "usageCount": 1031,
+      "usagePercent": 9.11663277035989
     }
   },
   {
@@ -8592,8 +8635,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 6,
-      "usagePercent": 0.05910747709585262
+      "usageCount": 8,
+      "usagePercent": 0.07074011848969847
     }
   },
   {
@@ -8651,8 +8694,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 13,
-      "usagePercent": 0.12806620037434735
+      "usageCount": 8,
+      "usagePercent": 0.07074011848969847
     },
     "aliases": [
       "呆殼獸進化石"
@@ -8672,11 +8715,7 @@
       "沙沙岩石"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.009851246182642104
+      "legal": true
     }
   },
   {
@@ -8739,8 +8778,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 7,
-      "usagePercent": 0.06895872327849473
+      "usageCount": 3,
+      "usagePercent": 0.02652754443363693
     }
   },
   {
@@ -8810,8 +8849,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 4,
-      "usagePercent": 0.039404984730568415
+      "usageCount": 6,
+      "usagePercent": 0.05305508886727386
     }
   },
   {
@@ -8926,8 +8965,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 217,
-      "usagePercent": 2.1377204216333365
+      "usageCount": 254,
+      "usagePercent": 2.2459987620479267
     }
   },
   {
@@ -8971,8 +9010,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 5,
-      "usagePercent": 0.04925623091321052
+      "usageCount": 10,
+      "usagePercent": 0.0884251481121231
     }
   },
   {
@@ -9052,8 +9091,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.019702492365284208
+      "usageCount": 3,
+      "usagePercent": 0.02652754443363693
     }
   },
   {
@@ -9192,8 +9231,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 52,
-      "usagePercent": 0.5122648014973894
+      "usageCount": 100,
+      "usagePercent": 0.8842514811212309
     }
   },
   {
@@ -9327,13 +9366,17 @@
     ],
     "num": 2649,
     "gen": 9,
-    "isNonstandard": "Future",
+    "isNonstandard": null,
     "shortDesc": "If held by a Tatsugiri, this item allows it to Mega Evolve in battle.",
     "aliases": [
       "米立龍進化石"
     ],
     "champions": {
-      "legal": false
+      "legal": true,
+      "source": "Limitless",
+      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
+      "usageCount": 13,
+      "usagePercent": 0.11495269254576002
     }
   },
   {
@@ -9353,8 +9396,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 4,
-      "usagePercent": 0.039404984730568415
+      "usageCount": 1,
+      "usagePercent": 0.008842514811212308
     }
   },
   {
@@ -9457,9 +9500,12 @@
     "aliases": [
       "劇毒寶珠"
     ],
-    "isNonstandard": "Past",
     "champions": {
-      "legal": false
+      "legal": true,
+      "source": "Limitless",
+      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
+      "usageCount": 3,
+      "usagePercent": 0.02652754443363693
     }
   },
   {
@@ -11298,7 +11344,11 @@
       "彎曲的湯匙"
     ],
     "champions": {
-      "legal": true
+      "legal": true,
+      "source": "Limitless",
+      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
+      "usageCount": 5,
+      "usagePercent": 0.04421257405606155
     }
   },
   {
@@ -11322,8 +11372,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 132,
-      "usagePercent": 1.3003644961087577
+      "usageCount": 173,
+      "usagePercent": 1.5297550623397294
     }
   },
   {
@@ -11441,8 +11491,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 22,
-      "usagePercent": 0.2167274160181263
+      "usageCount": 31,
+      "usagePercent": 0.2741179591475816
     }
   },
   {
@@ -11466,8 +11516,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 3,
-      "usagePercent": 0.02955373854792631
+      "usageCount": 2,
+      "usagePercent": 0.017685029622424617
     }
   },
   {
@@ -11641,9 +11691,12 @@
     "aliases": [
       "弱點保險"
     ],
-    "isNonstandard": "Past",
     "champions": {
-      "legal": false
+      "legal": true,
+      "source": "Limitless",
+      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
+      "usageCount": 3,
+      "usagePercent": 0.02652754443363693
     }
   },
   {
@@ -11728,8 +11781,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 407,
-      "usagePercent": 4.009457196335337
+      "usageCount": 400,
+      "usagePercent": 3.5370059244849235
     }
   },
   {
@@ -11751,7 +11804,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 23,
-      "usagePercent": 0.22657866220076842
+      "usagePercent": 0.20337784065788309
     }
   },
   {
@@ -11795,7 +11848,11 @@
       "博識眼鏡"
     ],
     "champions": {
-      "legal": true
+      "legal": true,
+      "source": "Limitless",
+      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
+      "usageCount": 2,
+      "usagePercent": 0.017685029622424617
     }
   },
   {
@@ -11814,11 +11871,7 @@
       "番荔果"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.009851246182642104
+      "legal": true
     }
   },
   {
@@ -11875,7 +11928,11 @@
       "對焦鏡"
     ],
     "champions": {
-      "legal": true
+      "legal": true,
+      "source": "Limitless",
+      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
+      "usageCount": 2,
+      "usagePercent": 0.017685029622424617
     }
   },
   {
