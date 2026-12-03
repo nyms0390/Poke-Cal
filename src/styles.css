@@ -2377,14 +2377,7 @@ button:disabled {
   opacity: 0.55;
 }
 
-/* ---------- Battle: speed + assumptions ---------- */
-
-/* Full-width checkbox row under the Speed modifier and readout (shown only for Unburden). */
-.speed-row .unburden-control {
-  display: inline-flex;
-  grid-column: 1 / -1;
-  justify-self: start;
-}
+/* ---------- Battle: speed + battle state ---------- */
 
 .speed-row output {
   display: flex;
@@ -2398,27 +2391,140 @@ button:disabled {
   font-weight: 600;
 }
 
-.assumption-panel {
+/* Battle state: active effects as removable chips, "+ Add" opens a .set-menu popover. */
+.battle-effects {
+  display: grid;
+  gap: 8px;
   padding-top: 12px;
   border-top: 1px solid var(--line);
 }
 
-.assumption-panel summary {
+.battle-effects-head {
   display: flex;
   align-items: center;
-  min-height: 40px;
-  color: var(--muted);
-  font-size: var(--text-sm);
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.battle-effects-head h3 {
+  margin: 0;
+  font-size: var(--type-subsection-title);
+}
+
+.battle-effects-add {
+  min-height: var(--control-height);
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--accent-dark);
   font-weight: 600;
   cursor: pointer;
 }
 
-.assumption-panel summary:hover {
+.battle-effects-add:hover,
+.battle-effects-add[aria-expanded="true"] {
+  background: var(--surface-tint);
+}
+
+.battle-effects-add:disabled {
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.battle-effects-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.battle-effects-list:empty {
+  display: none;
+}
+
+.battle-effect-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 2px 2px 2px 12px;
+  border: 1px solid var(--accent-ring);
+  border-radius: 999px;
+  background: var(--surface-tint);
+  color: var(--accent-dark);
+  font-size: var(--type-supporting);
+  font-weight: 500;
+}
+
+.battle-effect-chip > span {
+  white-space: nowrap;
+}
+
+.battle-effects .battle-effect-chip select {
+  flex: none;
+  width: auto;
+  min-width: 0;
+  min-height: 30px;
+  padding: 2px 28px 2px 8px;
+  font-size: var(--type-supporting);
+}
+
+.battle-effect-remove {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-size: var(--type-subsection-title);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.battle-effect-remove:hover,
+.battle-effect-remove:focus-visible {
+  background: var(--surface);
   color: var(--ink);
 }
 
-.assumption-panel[open] summary {
-  margin-bottom: 12px;
+.battle-effects-search {
+  margin: 4px 4px 6px;
+}
+
+.battle-effects-options {
+  display: grid;
+}
+
+.battle-effect-option {
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.battle-effect-option > span {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.battle-effect-option small {
+  flex: 0 1 auto;
+  max-width: 55%;
+  color: var(--muted);
+  font-size: var(--type-caption);
+  text-align: right;
+}
+
+.battle-effects-empty {
+  margin: 0;
+  padding: 8px 10px;
+  color: var(--muted);
+  font-size: var(--type-supporting);
+}
+
+.battle-set-effects:empty {
+  display: none;
 }
 
 /* ---------- Battle: results ---------- */
@@ -4138,7 +4244,7 @@ details.builder-analysis-move > .builder-spread-grid {
   .language-switch,
   .common-build-calculator,
   .teams-source-link,
-  .assumption-panel summary,
+  .battle-effects-add,
   .inline-toggle {
     min-height: 44px;
   }

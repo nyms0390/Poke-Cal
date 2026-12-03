@@ -191,6 +191,22 @@ const FIXED_SCENARIOS = {
     // Future Sight is calculated as an ordinary 120 BP Psychic move.
     { format: "singles", attacker: { species: "Hatterene", nature: "Modest", sp: { spa: 32 } }, defender: { species: "Garchomp" }, move: "Future Sight" },
   ],
+  "Flash Fire and Charge": [
+    // Activated Flash Fire: ×1.5 Attack or Sp. Atk for Fire moves only.
+    { format: "singles", attacker: { species: "Ceruledge", ability: "Flash Fire", flashFireActive: true, nature: "Adamant", sp: { atk: 32 } }, defender: { species: "Garchomp" }, move: "Bitter Blade" },
+    { attacker: { species: "Chandelure", ability: "Flash Fire", flashFireActive: true, nature: "Modest", sp: { spa: 32 } }, defender: { species: "Incineroar" }, move: "Heat Wave" },
+    { format: "singles", attacker: { species: "Ceruledge", ability: "Flash Fire", flashFireActive: true }, defender: { species: "Garchomp" }, move: "Shadow Claw" },
+    // Charge: ×2 base power for Electric moves only, stacking with terrain and STAB.
+    { format: "singles", attacker: { species: "Bellibolt", ability: "Electromorphosis", charged: true, nature: "Modest", sp: { spa: 32 } }, defender: { species: "Dragonite" }, move: "Thunderbolt" },
+    { format: "singles", terrain: "Electric Terrain", attacker: { species: "Bellibolt", ability: "Electromorphosis", charged: true }, defender: { species: "Incineroar" }, move: "Discharge" },
+    { format: "singles", attacker: { species: "Bellibolt", ability: "Electromorphosis", charged: true }, defender: { species: "Incineroar" }, move: "Muddy Water" },
+  ],
+  "Metronome item": [
+    // Each use in a row adds 819/4096 to the final damage, capped at ×2.
+    { format: "singles", attacker: { species: "Garchomp", item: "Metronome", nature: "Jolly", sp: { atk: 32 } }, defender: { species: "Incineroar" }, move: "Earthquake", metronomeUses: 2 },
+    { format: "singles", attacker: { species: "Garchomp", item: "Metronome", nature: "Jolly", sp: { atk: 32 } }, defender: { species: "Incineroar" }, move: "Earthquake", metronomeUses: 4 },
+    { attacker: { species: "Hatterene", item: "Metronome", nature: "Modest", sp: { spa: 32 } }, defender: { species: "Garchomp" }, move: "Dazzling Gleam", metronomeUses: 6 },
+  ],
 };
 
 function smogonPokemon(side) {
@@ -204,6 +220,7 @@ function smogonPokemon(side) {
     ability: side.ability || "No Ability",
     boosts: side.stages ?? {},
     status: STATUS[side.status] ?? "",
+    ...(side.flashFireActive ? { abilityOn: true } : {}),
     overrides: { baseStats: species.baseStats, types: species.types },
   });
 }
@@ -213,14 +230,17 @@ function referenceRolls(scenario) {
     gameType: (scenario.format ?? "doubles") === "doubles" ? "Doubles" : "Singles",
     weather: WEATHER[scenario.weather],
     terrain: TERRAIN[scenario.terrain],
-    attackerSide: { isHelpingHand: Boolean(scenario.attackerSide?.helpingHand) },
+    attackerSide: { isHelpingHand: Boolean(scenario.attackerSide?.helpingHand), isCharge: Boolean(scenario.attacker.charged) },
     defenderSide: {
       isReflect: Boolean(scenario.defenderSide?.reflect),
       isLightScreen: Boolean(scenario.defenderSide?.lightScreen),
       isFriendGuard: Boolean(scenario.defenderSide?.friendGuard),
     },
   });
-  const move = new smogon.Move(gen, moveByName(scenario.move).name, { isCrit: Boolean(scenario.crit) });
+  const move = new smogon.Move(gen, moveByName(scenario.move).name, {
+    isCrit: Boolean(scenario.crit),
+    ...(scenario.metronomeUses ? { timesUsedWithMetronome: scenario.metronomeUses - 1 } : {}),
+  });
   const result = smogon.calculate(gen, smogonPokemon(scenario.attacker), smogonPokemon(scenario.defender), move, field);
   let damage = result.damage;
   if (Array.isArray(damage) && Array.isArray(damage[0])) damage = damage[0].map((_, index) => damage.reduce((sum, hit) => sum + hit[index], 0));
@@ -239,6 +259,8 @@ function caseSide(side) {
       ability: side.ability ? { id: id(side.ability), name: side.ability } : null,
       item: side.item ? { id: id(side.item), name: side.item } : null,
       status: side.status ?? "",
+      ...(side.flashFireActive ? { flashFireActive: true } : {}),
+      ...(side.charged ? { charged: true } : {}),
     },
   };
 }
@@ -287,6 +309,7 @@ for (const [group, scenarios] of Object.entries(FIXED_SCENARIOS)) {
       attacker: caseSide(scenario.attacker),
       defender: caseSide(scenario.defender),
       move: caseMove(scenario.move),
+      ...(scenario.metronomeUses ? { moveOptions: { metronomeUses: scenario.metronomeUses } } : {}),
       rolls: referenceRolls(scenario),
     });
   }

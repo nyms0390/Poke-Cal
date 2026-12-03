@@ -4,6 +4,7 @@ import { createField } from "../engine/field.js";
 import { normalizeId } from "../identifiers.js";
 import { parseUsageSpread } from "../data/usage-defaults.js";
 import { activeSetsEqual } from "../data/active-set.js";
+import { BATTLE_EFFECTS, effectStateForCalc, setEffect } from "./battle-effects.js";
 
 export const TEAM_SIZE = 6;
 const TYPE_CHANGE_ABILITIES = new Set(["libero", "protean"]);
@@ -155,6 +156,14 @@ export function createSideState(pokemon, usageDefaults) {
     faintedAllyCount: 0,
     boosterEnergy: false,
     iceFaceIntact: true,
+    disguiseIntact: true,
+    slowStartActive: true,
+    charged: false,
+    flashFireActive: false,
+    glaiveRush: false,
+    electrified: false,
+    smackedDown: false,
+    typeEffects: [],
     itemConsumed: false,
     speedMultiplier: 1,
     typeChangeUsed: false,
@@ -176,12 +185,10 @@ export function applyControl(state, { kind, stat, index, key, value, maxHp, effe
     }
     case "nature":
       return { ...state, nature: value };
-    case "ability": {
-      const itemConsumed = isUnburdenAbility(value) && Boolean(state.itemConsumed);
-      return isTypeChangeAbility(value)
-        ? { ...state, ability: value, itemConsumed }
-        : { ...state, ability: value, itemConsumed, typeChangeUsed: false, typeChangeType: "" };
-    }
+    case "ability":
+      return clearUnavailableAbilityEffects({ ...state, ability: value });
+    case "effect":
+      return setEffect(state, key, Boolean(value), { types: state.pokemon?.types, typeChangeTypes: effectiveTypes });
     case "item":
       return { ...state, item: value };
     case "speedMultiplier":
@@ -300,6 +307,14 @@ export function sideStateForCalc(state) {
   return { ...state, item: null };
 }
 
+// An ability-specific effect (Flash Fire activated, Unburden's used item, ...) ends when the side
+// no longer has that ability.
+function clearUnavailableAbilityEffects(state) {
+  return BATTLE_EFFECTS
+    .filter((effect) => effect.group === "ability" && effect.isActive(state) && !effect.available(state))
+    .reduce((next, effect) => effect.deactivate(next), state);
+}
+
 export function isTypeChangeAbility(ability) {
   return TYPE_CHANGE_ABILITIES.has(normalizeId(ability?.id ?? ability?.name));
 }
@@ -361,11 +376,11 @@ export function buildCalcInput(damageState, fieldInputs = {}) {
   const defenderBoosts = pickFields(defenderPanel, BOOST_FIELD_KEYS);
   const defenderScreens = pickFields(defenderPanel, SCREEN_FIELD_KEYS);
   const attackerState = {
-    ...sideStateForCalc(damageState.attacker),
+    ...effectStateForCalc(sideStateForCalc(damageState.attacker), damageState.defender),
     tailwind: Boolean(attackerPanel?.tailwind),
   };
   const defenderState = {
-    ...sideStateForCalc(damageState.defender),
+    ...effectStateForCalc(sideStateForCalc(damageState.defender), damageState.attacker),
     tailwind: Boolean(defenderPanel?.tailwind),
   };
 

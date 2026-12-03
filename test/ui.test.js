@@ -26,13 +26,17 @@ import { createDeferredUpdater, createLiveUpdater } from "../src/ui/live-update.
 import { expandedMoveIndexAfterClick, mostEffectiveMoveIndex } from "../src/ui/battle-results.js";
 import { getLocale, setLocale, tFor } from "../src/i18n.js";
 
-test("battle status selectors include the Soaked condition", () => {
+test("battle keeps Soak in the Battle state list, not the Status menu", () => {
   const html = readFileSync(new URL("../battle.html", import.meta.url), "utf8");
   for (const side of ["attacker", "defender"]) {
     const select = html.match(new RegExp(`<select id="${side}-status">[\\s\\S]*?<\\/select>`))?.[0] ?? "";
     assert.ok(select, `${side} status selector exists`);
-    assert.match(select, /<option value="soak">Soaked<\/option>/);
+    assert.doesNotMatch(select, /value="soak"/);
+    for (const id of ["effects-add", "effects-list", "effects-menu", "effects-search", "effects-options", "effects-preview"]) {
+      assert.match(html, new RegExp(`id="${side}-${id}"`), `${side}-${id}`);
+    }
   }
+  assert.doesNotMatch(html, /assumption-panel/);
 });
 
 test("builder exposes user and global threat status controls without per-threat editing", () => {

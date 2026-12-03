@@ -146,6 +146,14 @@ export const ITEM_MODIFIERS = {
     ctx.attackerPerspective && ctx.typeMultiplier > 1
       ? { kind: "damage", value: 1.2, order: 50, label: "Expert Belt" }
       : null,
+  // Metronome: each use of the same move in a row adds 819/4096 to the final damage, up to
+  // ×2 from the sixth use (moveOptions.metronomeUses counts this use, 1 = first).
+  metronome: (ctx) => {
+    const uses = Math.max(1, Math.min(6, Math.trunc(Number(ctx.moveOptions?.metronomeUses ?? 1)) || 1));
+    if (!ctx.attackerPerspective || uses < 2) return null;
+    const value4096 = Math.min(8192, 4096 + 819 * (uses - 1));
+    return { kind: "damage", value: value4096 / 4096, value4096, order: 60, label: `Metronome (use ${uses} in a row)` };
+  },
   muscleband: (ctx) =>
     ctx.attackerPerspective && ctx.isPhysical ? { kind: "power", value: 1.1, value4096: 4505, label: "Muscle Band" } : null,
   wiseglasses: (ctx) =>
@@ -218,6 +226,12 @@ export const ABILITY_MODIFIERS = {
   toxicboost: (ctx) =>
     ctx.attackerPerspective && ["poison", "toxic"].includes(ctx.attackerState.status) && ctx.isPhysical
       ? { kind: "power", value: 2, label: "Toxic Boost" }
+      : null,
+  // Flash Fire's boost starts once a Fire move hits the holder (state.flashFireActive), then
+  // multiplies its Attack or Sp. Atk by 1.5 for Fire moves (Showdown onModifyAtk/SpA).
+  flashfire: (ctx) =>
+    ctx.attackerPerspective && ctx.attackerState.flashFireActive && ctx.moveType === "Fire"
+      ? { kind: "attack", value: 1.5, label: ctx.attackerState.ability.name }
       : null,
   blaze: (ctx) => lowHpTypeBoostModifier(ctx, "Fire", "Blaze"),
   torrent: (ctx) => lowHpTypeBoostModifier(ctx, "Water", "Torrent"),
@@ -537,8 +551,17 @@ function knockOffModifier(ctx) {
   return { kind: "power", value: 1.5, label: "Knock Off (target holds an item)" };
 }
 
+// Charge (from the move, Electromorphosis or Wind Power) is a volatile, not an ability effect:
+// it doubles the next Electric move's base power (Showdown onBasePower) even under Neutralizing
+// Gas. The state flag `charged` stands for "the Charge effect is still waiting".
+function chargedModifier(ctx) {
+  if (!ctx.attackerState.charged || ctx.moveType !== "Electric") return null;
+  return { kind: "power", value: 2, label: "Charge" };
+}
+
 const GENERIC_ATTACKER_MODIFIERS = [
   knockOffModifier,
+  chargedModifier,
   weatherModifier,
   plateModifier,
   superEffectiveMoveModifier,
@@ -549,7 +572,13 @@ const GENERIC_ATTACKER_MODIFIERS = [
   attackerSideConditionModifiers,
 ];
 
-const GENERIC_DEFENDER_MODIFIERS = [defenderSideConditionModifiers];
+// Glaive Rush leaves its user taking double damage until its next turn (Showdown volatile
+// onSourceModifyDamage ×2); `glaiveRush` is set on the side that used it.
+function glaiveRushModifier(ctx) {
+  return ctx.defenderState.glaiveRush ? { kind: "damage", value: 2, order: 45, label: "Glaive Rush" } : null;
+}
+
+const GENERIC_DEFENDER_MODIFIERS = [defenderSideConditionModifiers, glaiveRushModifier];
 
 function toList(result) {
   if (!result) return [];

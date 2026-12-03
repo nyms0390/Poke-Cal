@@ -12,6 +12,8 @@ import {
 import { NATURES } from "../engine/natures.js";
 import { calculateStat } from "../engine/stats.js";
 import { impliedField, impliedStageDefaults } from "../engine/modifiers.js";
+import { mountBattleEffects } from "./battle-effects-ui.js";
+import { effectiveSideTypes } from "./battle-effects.js";
 import { moveConditionDescriptors, moveConditionValue, moveOptionsForSlot } from "./move-conditions.js";
 import { formatSetPaste, parseSetPaste } from "../data/set-paste.js";
 import {
@@ -56,7 +58,6 @@ import {
   createTeamsState,
   incomingSetUpdatesMember,
   isTypeChangeAbility,
-  isUnburdenAbility,
   normalizeTypeChangeState,
   planIncomingTeamSlot,
   sideStateForCalc,
@@ -139,28 +140,13 @@ const elements = {
   defenderMaxHp: document.querySelector("#defender-max-hp"),
   attackerHpPercent: document.querySelector("#attacker-hp-percent"),
   defenderHpPercent: document.querySelector("#defender-hp-percent"),
-  attackerTypeChangeUsed: document.querySelector("#attacker-type-change-used"),
-  defenderTypeChangeUsed: document.querySelector("#defender-type-change-used"),
-  attackerTypeChangeUsedLabel: document.querySelector("#attacker-type-change-used-label"),
-  defenderTypeChangeUsedLabel: document.querySelector("#defender-type-change-used-label"),
-  attackerTypeChangeType: document.querySelector("#attacker-type-change-type"),
-  defenderTypeChangeType: document.querySelector("#defender-type-change-type"),
-  attackerTypeChangeTypeLabel: document.querySelector("#attacker-type-change-type-label"),
-  defenderTypeChangeTypeLabel: document.querySelector("#defender-type-change-type-label"),
   attackerSpeedReadout: document.querySelector("#attacker-speed-readout"),
   defenderSpeedReadout: document.querySelector("#defender-speed-readout"),
-  attackerItemConsumed: document.querySelector("#attacker-item-consumed"),
-  attackerItemConsumedLabel: document.querySelector("#attacker-item-consumed-label"),
-  defenderItemConsumed: document.querySelector("#defender-item-consumed"),
-  defenderItemConsumedLabel: document.querySelector("#defender-item-consumed-label"),
   trickRoom: document.querySelector("#trick-room"),
   trickRoomToggle: document.querySelector("#trick-room-toggle"),
   swapSides: document.querySelector("#swap-sides"),
   ambientField: document.querySelector("#battle-ambient-field"),
   fieldSideInputs: document.querySelectorAll('input[data-kind="field-side"]'),
-  assumptionInputs: document.querySelectorAll(
-    'input[data-kind="ally-plus-minus"], input[data-kind="switched-in"], input[data-kind="fainted-allies"], input[data-kind="booster-energy"], input[data-kind="ice-face-intact"], input[data-kind="item-consumed"], input[data-kind="type-change-used"], select[data-kind="type-change-type"], select[data-kind="rivalry"]',
-  ),
   setPaste: document.querySelector("#set-paste"),
   setPasteStatus: document.querySelector("#set-paste-status"),
   setPasteWarnings: document.querySelector("#set-paste-warnings"),
@@ -188,6 +174,7 @@ const setPreviews = Object.fromEntries(["attacker", "defender"].map((side) => [s
   item: document.querySelector(`#${side}-item-preview`),
   speed: document.querySelector(`#${side}-speed-preview`),
   moves: document.querySelector(`#${side}-moves-preview`),
+  effects: document.querySelector(`#${side}-effects-preview`),
   mobile: document.querySelector(`#${side}-mobile-preview`),
 }]));
 
@@ -423,8 +410,31 @@ for (const control of [
   control.addEventListener("input", handleFieldControl);
 }
 
-for (const control of elements.assumptionInputs) {
-  control.addEventListener("input", handleDamageControl);
+const effectLists = Object.fromEntries(["attacker", "defender"].map((side) => [side, mountBattleEffects({
+  side,
+  elements: {
+    add: document.querySelector(`#${side}-effects-add`),
+    list: document.querySelector(`#${side}-effects-list`),
+    menu: document.querySelector(`#${side}-effects-menu`),
+    search: document.querySelector(`#${side}-effects-search`),
+    options: document.querySelector(`#${side}-effects-options`),
+  },
+  getState: () => damageState[side],
+  getContext: () => ({ types: damageState[side]?.pokemon?.types, typeChangeTypes: typeChangeMoveTypes(side) }),
+  moveLookup: { get: (id) => moveLookup.get(id) },
+  onControl: handleEffectControl,
+})]));
+
+// Battle state chips and the Add menu report applyControl-shaped controls here.
+function handleEffectControl(control) {
+  const state = damageState[control.side];
+  if (!state) return;
+  writeActiveTeamState(control.side, applyControl(state, { ...control, effectiveTypes: typeChangeMoveTypes(control.side) }));
+  if (control.key === "typeChangeUsed" || control.kind === "typeChangeType") normalizeTypeChangeForSide(control.side);
+  // Reflect Type and Smack Down read the other side too.
+  syncAssumptionInputs("attacker");
+  syncAssumptionInputs("defender");
+  renderDamage();
 }
 
 elements.swapSides.addEventListener("click", swapSides);
@@ -809,7 +819,7 @@ function syncSideInputs(side) {
   elements[`${side}Nature`].value = state.nature;
   syncSpreadSelect(side);
   elements[`${side}SpeedMultiplier`].value = String(state.speedMultiplier);
-  elements[`${side}Status`].value = state.soaked ? "soak" : state.status;
+  elements[`${side}Status`].value = state.status;
   syncCurrentHpInputs(side);
   for (const input of elements[`${side}StatEditor`].querySelectorAll('input[data-kind="sp"]')) {
     input.value = state.sp[input.dataset.stat] ?? 0;
@@ -1075,33 +1085,6 @@ function controlFromTarget(target) {
     const { side, index } = target.dataset;
     return { kind: "crit", side, index: Number(index), value: target.getAttribute("aria-pressed") === "true" };
   }
-  if (target.dataset.kind === "ally-plus-minus") {
-    return { kind: "allyPlusMinus", side: target.dataset.side, value: target.checked };
-  }
-  if (target.dataset.kind === "rivalry") {
-    return { kind: "rivalry", side: target.dataset.side, value: target.value };
-  }
-  if (target.dataset.kind === "switched-in") {
-    return { kind: "switchedIn", side: target.dataset.side, value: target.checked };
-  }
-  if (target.dataset.kind === "fainted-allies") {
-    return { kind: "faintedAllyCount", side: target.dataset.side, value: target.value };
-  }
-  if (target.dataset.kind === "booster-energy") {
-    return { kind: "boosterEnergy", side: target.dataset.side, value: target.checked };
-  }
-  if (target.dataset.kind === "ice-face-intact") {
-    return { kind: "iceFaceIntact", side: target.dataset.side, value: target.checked };
-  }
-  if (target.dataset.kind === "item-consumed") {
-    return { kind: "itemConsumed", side: target.dataset.side, value: target.checked };
-  }
-  if (target.dataset.kind === "type-change-used") {
-    return { kind: "typeChangeUsed", side: target.dataset.side, value: target.checked };
-  }
-  if (target.dataset.kind === "type-change-type") {
-    return { kind: "typeChangeType", side: target.dataset.side, value: target.value };
-  }
   return null;
 }
 
@@ -1351,41 +1334,7 @@ function syncCurrentHpInputs(side) {
 }
 
 function syncAssumptionInputs(side) {
-  const state = damageState[side];
-  const abilityActive = isTypeChangeAbility(state?.ability);
-  const effectiveTypes = typeChangeMoveTypes(side);
-  const used = elements[`${side}TypeChangeUsed`];
-  const usedLabel = elements[`${side}TypeChangeUsedLabel`];
-  const currentLabel = elements[`${side}TypeChangeTypeLabel`];
-  const current = elements[`${side}TypeChangeType`];
-  if (used && usedLabel && currentLabel && current) {
-    used.closest("label").hidden = !abilityActive;
-    current.closest("label").hidden = !abilityActive || !state.typeChangeUsed;
-    const abilityName = localizedName(state.ability);
-    usedLabel.textContent = t("battle.typeChangeAlreadyActivated", { ability: abilityName });
-    currentLabel.textContent = t("battle.typeChangeCurrentType", { ability: abilityName });
-    current.replaceChildren(...effectiveTypes.map((type) => optionElement(type, localizedTerm("type", type))));
-    current.value = state.typeChangeType;
-  }
-  const itemConsumed = elements[`${side}ItemConsumed`];
-  if (itemConsumed) {
-    const unburden = isUnburdenAbility(state?.ability);
-    itemConsumed.closest("label").hidden = !unburden;
-    itemConsumed.checked = unburden && Boolean(state.itemConsumed);
-    if (unburden) {
-      elements[`${side}ItemConsumedLabel`].textContent = t("battle.itemConsumed", { ability: localizedName(state.ability) });
-    }
-  }
-  for (const input of elements.assumptionInputs) {
-    if (input.dataset.side !== side) continue;
-    if (input.dataset.kind === "ally-plus-minus") input.checked = Boolean(state.allyPlusMinus);
-    if (input.dataset.kind === "switched-in") input.checked = Boolean(state.switchedIn);
-    if (input.dataset.kind === "rivalry") input.value = state.rivalry ?? "off";
-    if (input.dataset.kind === "fainted-allies") input.value = String(state.faintedAllyCount ?? 0);
-    if (input.dataset.kind === "booster-energy") input.checked = Boolean(state.boosterEnergy);
-    if (input.dataset.kind === "ice-face-intact") input.checked = state.iceFaceIntact !== false;
-    if (input.dataset.kind === "type-change-used") input.checked = Boolean(state.typeChangeUsed);
-  }
+  effectLists[side]?.render();
 }
 
 function normalizeTypeChangeForSide(side) {
@@ -1649,12 +1598,15 @@ function renderSetPreview(side) {
   if (!state?.pokemon) {
     preview.types.replaceChildren();
     preview.moves.replaceChildren();
+    preview.effects.replaceChildren();
     for (const key of ["nature", "spread", "ability", "item", "speed"]) preview[key].textContent = "—";
     preview.mobile.textContent = "";
     return;
   }
 
-  preview.types.replaceChildren(...state.pokemon.types.map(typeBadge));
+  const otherSide = side === "attacker" ? "defender" : "attacker";
+  const currentTypes = effectiveSideTypes(state, effectiveSideTypes(damageState[otherSide]) ?? damageState[otherSide]?.pokemon?.types ?? []);
+  preview.types.replaceChildren(...(currentTypes ?? state.pokemon.types).map(typeBadge));
   preview.nature.replaceChildren(natureLabel(state.nature));
   preview.spread.textContent = `${SP_STATS.map((stat) => state.sp[stat] ?? 0).join("/")} SP`;
   if (state.ability) preview.ability.replaceChildren(abilityTerm(state.ability));
@@ -1670,6 +1622,12 @@ function renderSetPreview(side) {
   preview.speed.textContent = String(speed);
   preview.mobile.textContent = t("battle.mobileSetPreview", { speed, count: selectedMoves.length });
   preview.moves.replaceChildren(...selectedMoves.map(({ move }) => moveChip(move)));
+  preview.effects.replaceChildren(...(effectLists[side]?.summaries() ?? []).map((text) => {
+    const chip = document.createElement("span");
+    chip.className = "battle-field-chip";
+    chip.textContent = text;
+    return chip;
+  }));
 }
 
 function renderSheetSummaries() {

@@ -12,7 +12,6 @@
   "font-size-raw-step | .ability-heading span, .item-heading span | font-size: var(--text-sm)",
   "font-size-raw-step | .ability-heading strong, .item-heading strong | font-size: var(--text-lg)",
   "font-size-raw-step | .alias | font-size: var(--text-md)",
-  "font-size-raw-step | .assumption-panel summary | font-size: var(--text-sm)",
   "font-size-raw-step | .base-stat span | font-size: var(--text-xs)",
   "font-size-raw-step | .base-stat strong | font-size: var(--text-xl)",
   "font-size-raw-step | .base-stat-total span | font-size: var(--text-xs)",

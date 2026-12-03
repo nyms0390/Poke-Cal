@@ -26,6 +26,7 @@ function runCase(entry) {
       defenderSide: { ...defaults.defenderSide, ...entry.defenderSide },
     }),
     critical: entry.critical,
+    moveOptions: entry.moveOptions,
   });
 }
 

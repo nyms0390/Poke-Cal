@@ -98,3 +98,13 @@ test("the 1 target toggle reaches the engine only for spread moves", () => {
   const replaced = applyControl(state, { kind: "move", index: 0, value: "earthquake" });
   assert.deepEqual(moveOptionsForSlot(replaced, 0, earthquake), {});
 });
+
+test("a Metronome holder gets a use-in-a-row count on its damaging moves", () => {
+  const tackle = { id: "tackle", name: "Tackle", type: "Normal", category: "Physical", basePower: 40, target: "normal", flags: {} };
+  const protect = { id: "protect", name: "Protect", type: "Normal", category: "Status", basePower: 0, target: "self", flags: {} };
+  const holder = { item: { id: "metronome", name: "Metronome" }, moveOptionsBySlot: [{ metronomeUses: "3" }, {}, {}, {}] };
+  assert.equal(moveConditionDescriptors(tackle, {}).some(({ key }) => key === "metronomeUses"), false);
+  assert.equal(moveConditionDescriptors(protect, holder).some(({ key }) => key === "metronomeUses"), false);
+  assert.ok(moveConditionDescriptors(tackle, holder).some(({ key }) => key === "metronomeUses"));
+  assert.deepEqual(moveOptionsForSlot(holder, 0, tackle), { metronomeUses: 3 });
+});
