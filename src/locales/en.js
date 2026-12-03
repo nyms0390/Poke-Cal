@@ -226,6 +226,8 @@ export const EN_MESSAGES = {
   "battle.effect.doubleshock.hint": "Loses Electric",
   "battle.effect.roost": ({ move }) => `Used ${move}`,
   "battle.effect.roost.hint": "Loses Flying this turn",
+  "battle.effect.commanded": "Tatsugiri commanding",
+  "battle.effect.commanded.hint": "All stats +2 (editable); spread moves hit only it",
   "battle.effect.switchedIn": "Switched in this turn",
   "battle.effect.switchedIn.hint": "For Stakeout",
   "battle.itemConsumed": ({ ability }) => `Item used up (${ability} active)`,

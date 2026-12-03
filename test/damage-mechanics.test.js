@@ -571,3 +571,21 @@ test("Metronome counts this use in a row and notes it", () => {
   assert.ok(third.maxDamage > plain.maxDamage);
   assert.equal(third.notes.includes("Metronome (use 3 in a row)"), true);
 });
+
+test("a commanded Dondozo takes spread moves as the only target", () => {
+  const indeedee = { id: "indeedee", name: "Indeedee", types: ["Psychic", "Normal"], baseStats: { hp: 60, atk: 65, def: 55, spa: 105, spd: 95, spe: 95 } };
+  const dondozo = { id: "dondozo", name: "Dondozo", types: ["Water"], baseStats: { hp: 150, atk: 100, def: 115, spa: 65, spd: 65, spe: 35 } };
+  const hyperVoice = { id: "hypervoice", name: "Hyper Voice", type: "Normal", category: "Special", basePower: 90, target: "allAdjacentFoes", flags: { sound: 1 } };
+  const attackerState = { nature: "Hardy", sp: {}, stages: {}, ability: null, item: null };
+  const plain = { nature: "Hardy", sp: {}, stages: {}, ability: null, item: null };
+  const calc = (defenderState, moveOptions = {}) => calculateDamage({
+    attacker: indeedee, defender: dondozo, move: hyperVoice, attackerState, defenderState, field: createField({}), moveOptions,
+  });
+  const spread = calc(plain);
+  const commanded = calc({ ...plain, commanded: true });
+  const singleTarget = calc(plain, { singleTarget: true });
+  assert.equal(spread.notes.includes("Doubles spread move"), true);
+  assert.equal(commanded.notes.includes("Doubles spread move"), false);
+  assert.equal(commanded.notes.includes("Commander: only target"), true);
+  assert.deepEqual(commanded.rolls, singleTarget.rolls);
+});

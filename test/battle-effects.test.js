@@ -67,3 +67,16 @@ test("effectStateForCalc hands the engine typesOverride, grounding and plain fla
   assert.equal("typesOverride" in plain, false);
   assert.equal("grounded" in plain, false);
 });
+
+test("Commander is offered to Dondozo and adds an editable +2 to every stat", () => {
+  assert.equal(ids(addableEffects(mon("Garchomp", ["Dragon", "Ground"]))).includes("commanded"), false);
+  const dondozo = mon("Dondozo", ["Water"], { stages: { atk: -1, def: 0, spa: 0, spd: 0, spe: 5 } });
+  assert.ok(ids(addableEffects(dondozo)).includes("commanded"));
+  const commanded = setEffect(dondozo, "commanded", true);
+  assert.equal(commanded.commanded, true);
+  assert.deepEqual(commanded.stages, { atk: 1, def: 2, spa: 2, spd: 2, spe: 6 });
+  assert.equal(effectStateForCalc(commanded, mon("Indeedee", ["Psychic"])).commanded, true);
+  const removed = setEffect({ ...commanded, stages: { ...commanded.stages, atk: 0 } }, "commanded", false);
+  assert.equal(removed.commanded, false);
+  assert.deepEqual(removed.stages, { atk: -2, def: 0, spa: 0, spd: 0, spe: 4 });
+});

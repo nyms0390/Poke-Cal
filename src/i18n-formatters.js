@@ -169,6 +169,7 @@ export const DAMAGE_NOTE_ZH = Object.freeze({
   "Immune": "免疫",
   "Fixed damage": "固定傷害",
   "Doubles spread move": "雙打範圍招式",
+  "Commander: only target": "發號施令：唯一目標",
   "Pledge combo STAB": "誓約組合的屬性一致加成",
   "Ice Face intact (first hit negated)": "結凍頭完好（抵銷第一次攻擊）",
   "Cloud Nine/Air Lock suppresses weather": "無關天氣/氣閘屏蔽天氣",
