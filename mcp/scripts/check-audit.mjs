@@ -4,13 +4,7 @@ import { execFileSync } from "node:child_process";
 
 // Each entry needs a reason it cannot reach the deployed Worker. Remove it once a fixed version
 // exists (`npm audit` then shows "fix available" for it) and the update has landed.
-const IGNORED = new Map([
-  [
-    "GHSA-fc5q-39xc-vjpf",
-    "picomatch ReDoS: no patched release. Only agents -> @rolldown/plugin-babel (a Vite build plugin) " +
-      "pulls it in, and it is not in the wrangler bundle, so the Worker never runs it.",
-  ],
-]);
+const IGNORED = new Map([]);
 const FAILING = new Set(["high", "critical"]);
 
 function runAudit() {
