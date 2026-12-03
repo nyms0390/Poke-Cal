@@ -201,6 +201,12 @@ const FIXED_SCENARIOS = {
     { format: "singles", terrain: "Electric Terrain", attacker: { species: "Bellibolt", ability: "Electromorphosis", charged: true }, defender: { species: "Incineroar" }, move: "Discharge" },
     { format: "singles", attacker: { species: "Bellibolt", ability: "Electromorphosis", charged: true }, defender: { species: "Incineroar" }, move: "Muddy Water" },
   ],
+  "Metronome item": [
+    // Each use in a row adds 819/4096 to the final damage, capped at ×2.
+    { format: "singles", attacker: { species: "Garchomp", item: "Metronome", nature: "Jolly", sp: { atk: 32 } }, defender: { species: "Incineroar" }, move: "Earthquake", metronomeUses: 2 },
+    { format: "singles", attacker: { species: "Garchomp", item: "Metronome", nature: "Jolly", sp: { atk: 32 } }, defender: { species: "Incineroar" }, move: "Earthquake", metronomeUses: 4 },
+    { attacker: { species: "Hatterene", item: "Metronome", nature: "Modest", sp: { spa: 32 } }, defender: { species: "Garchomp" }, move: "Dazzling Gleam", metronomeUses: 6 },
+  ],
 };
 
 function smogonPokemon(side) {
@@ -231,7 +237,10 @@ function referenceRolls(scenario) {
       isFriendGuard: Boolean(scenario.defenderSide?.friendGuard),
     },
   });
-  const move = new smogon.Move(gen, moveByName(scenario.move).name, { isCrit: Boolean(scenario.crit) });
+  const move = new smogon.Move(gen, moveByName(scenario.move).name, {
+    isCrit: Boolean(scenario.crit),
+    ...(scenario.metronomeUses ? { timesUsedWithMetronome: scenario.metronomeUses - 1 } : {}),
+  });
   const result = smogon.calculate(gen, smogonPokemon(scenario.attacker), smogonPokemon(scenario.defender), move, field);
   let damage = result.damage;
   if (Array.isArray(damage) && Array.isArray(damage[0])) damage = damage[0].map((_, index) => damage.reduce((sum, hit) => sum + hit[index], 0));
@@ -300,6 +309,7 @@ for (const [group, scenarios] of Object.entries(FIXED_SCENARIOS)) {
       attacker: caseSide(scenario.attacker),
       defender: caseSide(scenario.defender),
       move: caseMove(scenario.move),
+      ...(scenario.metronomeUses ? { moveOptions: { metronomeUses: scenario.metronomeUses } } : {}),
       rolls: referenceRolls(scenario),
     });
   }

@@ -146,6 +146,14 @@ export const ITEM_MODIFIERS = {
     ctx.attackerPerspective && ctx.typeMultiplier > 1
       ? { kind: "damage", value: 1.2, order: 50, label: "Expert Belt" }
       : null,
+  // Metronome: each use of the same move in a row adds 819/4096 to the final damage, up to
+  // ×2 from the sixth use (moveOptions.metronomeUses counts this use, 1 = first).
+  metronome: (ctx) => {
+    const uses = Math.max(1, Math.min(6, Math.trunc(Number(ctx.moveOptions?.metronomeUses ?? 1)) || 1));
+    if (!ctx.attackerPerspective || uses < 2) return null;
+    const value4096 = Math.min(8192, 4096 + 819 * (uses - 1));
+    return { kind: "damage", value: value4096 / 4096, value4096, order: 60, label: `Metronome (use ${uses} in a row)` };
+  },
   muscleband: (ctx) =>
     ctx.attackerPerspective && ctx.isPhysical ? { kind: "power", value: 1.1, value4096: 4505, label: "Muscle Band" } : null,
   wiseglasses: (ctx) =>
@@ -564,7 +572,13 @@ const GENERIC_ATTACKER_MODIFIERS = [
   attackerSideConditionModifiers,
 ];
 
-const GENERIC_DEFENDER_MODIFIERS = [defenderSideConditionModifiers];
+// Glaive Rush leaves its user taking double damage until its next turn (Showdown volatile
+// onSourceModifyDamage ×2); `glaiveRush` is set on the side that used it.
+function glaiveRushModifier(ctx) {
+  return ctx.defenderState.glaiveRush ? { kind: "damage", value: 2, order: 45, label: "Glaive Rush" } : null;
+}
+
+const GENERIC_DEFENDER_MODIFIERS = [defenderSideConditionModifiers, glaiveRushModifier];
 
 function toList(result) {
   if (!result) return [];

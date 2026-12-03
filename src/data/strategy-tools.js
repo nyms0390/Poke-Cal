@@ -134,19 +134,22 @@ export function calculateDamageMatchup(context, options = {}) {
     flashFireActive: parseBooleanOption(options.attackerFlashFire, "attackerFlashFire"),
     charged: parseBooleanOption(options.attackerCharged, "attackerCharged"),
   };
-  const defenderState = sideState(context, options.defender, {
-    set: options.defenderSet,
-    spread: options.defenderSpread,
-    ability: options.defenderAbility,
-    item: options.defenderItem,
-    teraType: options.defenderTeraType,
-    currentHpFraction: options.defenderHpFraction,
-    status: options.defenderStatus,
-    stages: {
-      def: options.defenderDefStage,
-      spd: options.defenderSpdStage,
-    },
-  });
+  const defenderState = {
+    ...sideState(context, options.defender, {
+      set: options.defenderSet,
+      spread: options.defenderSpread,
+      ability: options.defenderAbility,
+      item: options.defenderItem,
+      teraType: options.defenderTeraType,
+      currentHpFraction: options.defenderHpFraction,
+      status: options.defenderStatus,
+      stages: {
+        def: options.defenderDefStage,
+        spd: options.defenderSpdStage,
+      },
+    }),
+    glaiveRush: parseBooleanOption(options.defenderGlaiveRush, "defenderGlaiveRush"),
+  };
   const move = resolveMove(context, options.move);
   const defender = options.targetType
     ? { ...defenderState.pokemon, types: [options.targetType] }

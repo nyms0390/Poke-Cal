@@ -179,6 +179,10 @@ function calculateDamageUnchecked({
   defenderState = defenderState ?? {};
   const stanceChange = stanceChangeAttacker(attacker, attackerState);
   attacker = stanceChange.attacker;
+  // Type-changing moves (Soak, Magic Powder, Forest's Curse, Trick-or-Treat, Reflect Type,
+  // Burn Up, Double Shock, Roost) leave a side with `typesOverride`, its full current types.
+  attacker = withTypesOverride(attacker, attackerState);
+  defender = withTypesOverride(defender, defenderState);
   field = createField(field ?? {});
   moveOptions = moveOptions ?? {};
   const neutralizingGasActive = hasAnyAbility(attackerState, ["neutralizinggas"]) ||
@@ -1042,9 +1046,17 @@ function baseDamageForPower(power, attack, defense) {
 }
 
 function effectiveMoveType(ctx) {
+  // Electrify makes the target's next move Electric after every other type change (Showdown
+  // onModifyType priority -2).
+  if (ctx.attackerState?.electrified) return "Electric";
   return abilityTypeConversion(ctx)?.to ??
     moveEffect(normalizeId(ctx.move.id ?? ctx.move.name)).moveType?.(ctx) ??
     ctx.move.type;
+}
+
+function withTypesOverride(pokemon, state) {
+  const types = Array.isArray(state?.typesOverride) ? state.typesOverride.filter(Boolean) : [];
+  return types.length ? { ...pokemon, types: [...new Set(types)] } : pokemon;
 }
 
 /** Resolve all ordinary move/item/weather/terrain conversions before Libero/Protean. */

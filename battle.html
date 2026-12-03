@@ -78,6 +78,7 @@
                   <div id="attacker-moves-preview" class="set-move-list"></div>
                 </div>
               </div>
+              <div id="attacker-effects-preview" class="battle-field-chips battle-set-effects"></div>
             <section id="attacker-editor" class="damage-side" aria-label="Attacker">
               <div class="panel-heading sheet-hidden">
                 <span>Attacker</span>
@@ -141,7 +142,6 @@
                     <option value="paralysis">Paralyzed</option>
                     <option value="sleep">Asleep</option>
                     <option value="freeze">Frozen</option>
-                    <option value="soak">Soaked</option>
                   </select>
                 </label>
               </div>
@@ -163,43 +163,18 @@
                   </select>
                 </label>
                 <output id="attacker-speed-readout" aria-label="Attacker final Speed">Speed —</output>
-                <label class="inline-toggle unburden-control" hidden>
-                  <input id="attacker-item-consumed" type="checkbox" data-kind="item-consumed" data-side="attacker" />
-                  <span id="attacker-item-consumed-label">Item used up (Unburden active)</span>
-                </label>
               </div>
-              <details class="assumption-panel">
-                <summary>Assumptions</summary>
-                <div class="inline-toggles">
-                  <label class="inline-toggle"><input type="checkbox" data-kind="ally-plus-minus" data-side="attacker" /> Ally has Plus/Minus</label>
-                  <label class="inline-toggle"><input type="checkbox" data-kind="switched-in" data-side="attacker" /> Switched in this turn</label>
-                  <label class="inline-toggle"><input type="checkbox" data-kind="booster-energy" data-side="attacker" /> Booster Energy active</label>
-                  <label class="inline-toggle"><input type="checkbox" data-kind="ice-face-intact" data-side="attacker" checked /> Ice Face intact</label>
-                  <label class="inline-toggle"><input type="checkbox" data-kind="charged" data-side="attacker" /> Charged (next Electric move ×2)</label>
-                  <label class="inline-toggle flash-fire-control" hidden>
-                    <input id="attacker-flash-fire-active" type="checkbox" data-kind="flash-fire-active" data-side="attacker" />
-                    <span id="attacker-flash-fire-active-label">Flash Fire activated</span>
-                  </label>
-                  <label class="inline-toggle">Rivalry
-                    <select data-kind="rivalry" data-side="attacker">
-                      <option value="off">Off</option>
-                      <option value="same">Same gender</option>
-                      <option value="opposite">Opposite gender</option>
-                    </select>
-                  </label>
-                  <label class="inline-toggle">Fainted allies
-                    <input type="number" min="0" max="5" step="1" value="0" data-kind="fainted-allies" data-side="attacker" />
-                  </label>
-                  <label class="inline-toggle type-change-control" hidden>
-                    <input id="attacker-type-change-used" type="checkbox" data-kind="type-change-used" data-side="attacker" />
-                    <span id="attacker-type-change-used-label">Already activated</span>
-                  </label>
-                  <label class="inline-toggle type-change-control" hidden>
-                    <span id="attacker-type-change-type-label">Current type</span>
-                    <select id="attacker-type-change-type" data-kind="type-change-type" data-side="attacker"></select>
-                  </label>
+              <section class="battle-effects" aria-labelledby="attacker-effects-title">
+                <div class="battle-effects-head">
+                  <h3 id="attacker-effects-title" data-i18n="battle.effects">Battle state</h3>
+                  <button id="attacker-effects-add" class="battle-effects-add" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="attacker-effects-menu" data-i18n="battle.effectsAdd">+ Add</button>
                 </div>
-              </details>
+                <div id="attacker-effects-list" class="battle-effects-list"></div>
+                <div id="attacker-effects-menu" class="set-menu battle-effects-menu" popover="auto" aria-labelledby="attacker-effects-title">
+                  <input id="attacker-effects-search" class="battle-effects-search" type="search" autocomplete="off" data-i18n-placeholder="battle.effectsSearch" placeholder="Search effects" aria-label="Search effects" data-i18n-aria-label="battle.effectsSearch" />
+                  <div id="attacker-effects-options" class="battle-effects-options"></div>
+                </div>
+              </section>
             </section>
             </article>
             <article class="battle-set-card" aria-labelledby="battle-defender-title">
@@ -220,6 +195,7 @@
                   <div id="defender-moves-preview" class="set-move-list"></div>
                 </div>
               </div>
+              <div id="defender-effects-preview" class="battle-field-chips battle-set-effects"></div>
             <section id="defender-editor" class="damage-side" aria-label="Defender">
               <div class="panel-heading sheet-hidden">
                 <span>Defender</span>
@@ -283,7 +259,6 @@
                     <option value="paralysis">Paralyzed</option>
                     <option value="sleep">Asleep</option>
                     <option value="freeze">Frozen</option>
-                    <option value="soak">Soaked</option>
                   </select>
                 </label>
               </div>
@@ -305,43 +280,18 @@
                   </select>
                 </label>
                 <output id="defender-speed-readout" aria-label="Defender final Speed">Speed —</output>
-                <label class="inline-toggle unburden-control" hidden>
-                  <input id="defender-item-consumed" type="checkbox" data-kind="item-consumed" data-side="defender" />
-                  <span id="defender-item-consumed-label">Item used up (Unburden active)</span>
-                </label>
               </div>
-              <details class="assumption-panel">
-                <summary>Assumptions</summary>
-                <div class="inline-toggles">
-                  <label class="inline-toggle"><input type="checkbox" data-kind="ally-plus-minus" data-side="defender" /> Ally has Plus/Minus</label>
-                  <label class="inline-toggle"><input type="checkbox" data-kind="switched-in" data-side="defender" /> Switched in this turn</label>
-                  <label class="inline-toggle"><input type="checkbox" data-kind="booster-energy" data-side="defender" /> Booster Energy active</label>
-                  <label class="inline-toggle"><input type="checkbox" data-kind="ice-face-intact" data-side="defender" checked /> Ice Face intact</label>
-                  <label class="inline-toggle"><input type="checkbox" data-kind="charged" data-side="defender" /> Charged (next Electric move ×2)</label>
-                  <label class="inline-toggle flash-fire-control" hidden>
-                    <input id="defender-flash-fire-active" type="checkbox" data-kind="flash-fire-active" data-side="defender" />
-                    <span id="defender-flash-fire-active-label">Flash Fire activated</span>
-                  </label>
-                  <label class="inline-toggle">Rivalry
-                    <select data-kind="rivalry" data-side="defender">
-                      <option value="off">Off</option>
-                      <option value="same">Same gender</option>
-                      <option value="opposite">Opposite gender</option>
-                    </select>
-                  </label>
-                  <label class="inline-toggle">Fainted allies
-                    <input type="number" min="0" max="5" step="1" value="0" data-kind="fainted-allies" data-side="defender" />
-                  </label>
-                  <label class="inline-toggle type-change-control" hidden>
-                    <input id="defender-type-change-used" type="checkbox" data-kind="type-change-used" data-side="defender" />
-                    <span id="defender-type-change-used-label">Already activated</span>
-                  </label>
-                  <label class="inline-toggle" hidden>
-                    <span id="defender-type-change-type-label">Current type</span>
-                    <select id="defender-type-change-type" data-kind="type-change-type" data-side="defender"></select>
-                  </label>
+              <section class="battle-effects" aria-labelledby="defender-effects-title">
+                <div class="battle-effects-head">
+                  <h3 id="defender-effects-title" data-i18n="battle.effects">Battle state</h3>
+                  <button id="defender-effects-add" class="battle-effects-add" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="defender-effects-menu" data-i18n="battle.effectsAdd">+ Add</button>
                 </div>
-              </details>
+                <div id="defender-effects-list" class="battle-effects-list"></div>
+                <div id="defender-effects-menu" class="set-menu battle-effects-menu" popover="auto" aria-labelledby="defender-effects-title">
+                  <input id="defender-effects-search" class="battle-effects-search" type="search" autocomplete="off" data-i18n-placeholder="battle.effectsSearch" placeholder="Search effects" aria-label="Search effects" data-i18n-aria-label="battle.effectsSearch" />
+                  <div id="defender-effects-options" class="battle-effects-options"></div>
+                </div>
+              </section>
             </section>
             </article>
           </div>

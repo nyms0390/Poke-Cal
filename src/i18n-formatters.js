@@ -188,6 +188,7 @@ export const DAMAGE_NOTE_ZH = Object.freeze({
   "Friend Guard": "友情防守",
   "Helping Hand": "幫助",
   "Charge": "充電",
+  "Glaive Rush": "巨劍突擊",
   "Assumes maximum friendship (102 BP)": "假設親密度最高（威力 102）",
   "Assumes minimum friendship (102 BP)": "假設親密度最低（威力 102）",
   "Assumes 5+ PP remaining (40 BP)": "假設剩餘 5 以上 PP（威力 40）",
@@ -209,6 +210,11 @@ export const DAMAGE_NOTE_ZH = Object.freeze({
 export function formatDamageNote(note, locale = "en", { move, entities = [] } = {}) {
   if (locale !== "zh-TW") return note;
   if (Object.hasOwn(DAMAGE_NOTE_ZH, note)) return DAMAGE_NOTE_ZH[note];
+  const metronome = /^Metronome \(use (\d+) in a row\)$/.exec(note);
+  if (metronome) {
+    const item = entities.find((entity) => entity?.name === "Metronome") ?? { name: "Metronome", aliases: ["節拍器"] };
+    return `${localizedName(item, locale)}（連續第 ${metronome[1]} 次使用）`;
+  }
   const stockpile = /^Assumes (\d+) Stockpile uses$/.exec(note);
   if (stockpile) return `假設已使用蓄力 ${stockpile[1]} 次`;
   const changedType = /^(.+) changed type to (.+)$/.exec(note);

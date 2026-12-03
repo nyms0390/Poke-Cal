@@ -61,6 +61,10 @@ export function moveConditionDescriptors(move, attackerState = {}) {
       return { value, label: value };
     })],
   });
+  if (normalizeId(attackerState?.item?.id ?? attackerState?.item?.name) === "metronome" && move.category !== "Status") {
+    controls.push({ key: "metronomeUses", labelKey: "battle.condition.metronomeUses",
+      choices: [auto, ...[2, 3, 4, 5, 6].map((count) => ({ value: String(count), label: String(count) }))] });
+  }
   if (id === "ficklebeam") controls.push({ key: "allOut", labelKey: "battle.condition.fickleBeam",
     choices: [auto, { value: "yes", labelKey: "battle.condition.allOut" }, { value: "no", labelKey: "battle.condition.normal" }] });
   return controls;

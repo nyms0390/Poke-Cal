@@ -24,7 +24,7 @@ function normalizeActiveSet(value) {
   const moveOptionsBySlot = Array.isArray(value?.moveOptionsBySlot)
     ? Array.from({ length: MOVE_SLOTS }, (_, index) => Object.fromEntries(
       Object.entries(value.moveOptionsBySlot[index] ?? {}).filter(([key, option]) =>
-        ["hitCount", "targetMoved", "conditionOverride", "faintedAllyCount", "hitsReceived", "stockpileCount", "beatUpPartyCount", "allOut"].includes(key) &&
+        ["hitCount", "targetMoved", "conditionOverride", "faintedAllyCount", "hitsReceived", "stockpileCount", "beatUpPartyCount", "allOut", "metronomeUses"].includes(key) &&
           (typeof option === "string" || typeof option === "number" || typeof option === "boolean"))
         .map(([key, option]) => [key, String(option)]),
     )) : undefined;

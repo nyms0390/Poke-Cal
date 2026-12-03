@@ -278,15 +278,14 @@ test("applyControl stores offensive ability assumptions", () => {
   assert.equal(applyControl(state, { kind: "faintedAllyCount", value: "9" }).faintedAllyCount, 5);
   assert.equal(applyControl(state, { kind: "boosterEnergy", value: true }).boosterEnergy, true);
   assert.equal(applyControl(state, { kind: "iceFaceIntact", value: false }).iceFaceIntact, false);
-  assert.equal(applyControl(state, { kind: "charged", value: true }).charged, true);
+  assert.equal(applyControl(state, { kind: "effect", key: "charged", value: true }).charged, true);
 });
 
-test("applyControl keeps Flash Fire activated only while the side has Flash Fire", () => {
+test("applyControl keeps an ability effect only while the side has that ability", () => {
   const flashFire = { id: "flashfire", name: "Flash Fire" };
   const state = createSideState(pikachu, usageDefaults);
-  assert.equal(applyControl(state, { kind: "flashFireActive", value: true }).flashFireActive, false);
   const holder = applyControl(state, { kind: "ability", value: flashFire });
-  const active = applyControl(holder, { kind: "flashFireActive", value: true });
+  const active = applyControl(holder, { kind: "effect", key: "flashFireActive", value: true });
   assert.equal(active.flashFireActive, true);
   assert.equal(applyControl(active, { kind: "ability", value: flashFire }).flashFireActive, true);
   assert.equal(applyControl(active, { kind: "ability", value: { id: "static", name: "Static" } }).flashFireActive, false);

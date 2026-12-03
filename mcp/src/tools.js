@@ -129,12 +129,16 @@ const damageSchema = z.object({
   defenderDefStage: stage(), defenderSpdStage: stage(),
   attackerFlashFire: z.boolean().optional().describe("The attacker's Flash Fire is activated: its Fire moves use 1.5x Attack or Sp. Atk."),
   attackerCharged: z.boolean().optional().describe("The attacker is charged (Charge, Electromorphosis, Wind Power): its Electric move has 2x power."),
+  defenderGlaiveRush: z.boolean().optional().describe("The defender used Glaive Rush last turn and takes 2x damage."),
   format: z.enum(["singles", "doubles"]).optional(), weather, terrain,
   gravity: z.boolean().optional(), helpingHand: z.boolean().optional(), powerSpot: z.boolean().optional(), battery: z.boolean().optional(),
   steelySpirit: z.boolean().optional(), attackerFlowerGift: z.boolean().optional(), defenderFlowerGift: z.boolean().optional(),
   attackerTailwind: z.boolean().optional(), defenderTailwind: z.boolean().optional(), reflect: z.boolean().optional(),
   lightScreen: z.boolean().optional(), auroraVeil: z.boolean().optional(), friendGuard: z.boolean().optional(), critical: z.boolean().optional(),
-  moveOptions: z.object({ singleTarget: z.boolean().optional(), hitCount: z.number().int().min(1).max(10).optional() }).optional(),
+  moveOptions: z.object({
+    singleTarget: z.boolean().optional(), hitCount: z.number().int().min(1).max(10).optional(),
+    metronomeUses: z.number().int().min(1).max(6).optional().describe("With a Metronome held: this use of the move in a row (1 = first)."),
+  }).optional(),
 });
 
 const fieldFlags = {

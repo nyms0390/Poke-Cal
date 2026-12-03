@@ -90,7 +90,7 @@ test("checkSurvival gives a YES/ROLL/NO verdict that matches the damage range", 
   assert.match(low.summary, /^NO — Slowmon is always KO'd/);
 });
 
-test("calculateDamageMatchup passes the attacker's Charge and Flash Fire flags to the engine", () => {
+test("calculateDamageMatchup passes Charge, Flash Fire and Glaive Rush flags to the engine", () => {
   const base = { attacker: "Swiftmon", defender: "Slowmon", move: "Spark", format: "singles" };
   const plain = calculateDamageMatchup(context, base);
   const charged = calculateDamageMatchup(context, { ...base, attackerCharged: true });
@@ -100,4 +100,6 @@ test("calculateDamageMatchup passes the attacker's Charge and Flash Fire flags t
   assert.equal(charged.notes.includes("Charge"), true);
   assert.equal(calculateDamageMatchup(context, { ...base, attackerFlashFire: "yes" }).attackerState.flashFireActive, true);
   assert.throws(() => calculateDamageMatchup(context, { ...base, attackerCharged: "maybe" }), /attackerCharged must be true or false/);
+  const exposed = calculateDamageMatchup(context, { ...base, defenderGlaiveRush: true });
+  assert.deepEqual(exposed.rolls, plain.rolls.map((damage) => damage * 2));
 });

@@ -525,3 +525,49 @@ test("Charge doubles Electric power for any holder, even under Neutralizing Gas"
   assert.deepEqual(gas.rolls, on.rolls);
   assert.deepEqual(calc({ ...base, charged: true }, dragonClaw).rolls, calc(base, dragonClaw).rolls);
 });
+
+test("typesOverride replaces a side's types for STAB, effectiveness and grounding", () => {
+  // Forest's Curse adds Grass to Garchomp, so Ice goes from 4x to 8x; Soak drops Arcanine's Fire STAB.
+  const iceBeam = { id: "icebeam", name: "Ice Beam", type: "Ice", category: "Special", basePower: 90, target: "normal", flags: {} };
+  const plain = calculateDamage({ attacker: arcanine, defender: garchomp, move: iceBeam, attackerState: bulky(), defenderState: bulky(), field: singles });
+  const cursed = calculateDamage({ attacker: arcanine, defender: garchomp, move: iceBeam, attackerState: bulky(), defenderState: bulky({ typesOverride: ["Dragon", "Ground", "Grass"] }), field: singles });
+  assert.equal(plain.typeMultiplier, 4);
+  assert.equal(cursed.typeMultiplier, 8);
+
+  const stab = calculateDamage({ attacker: arcanine, defender: kingambit, move: fireFang, attackerState: bulky(), defenderState: bulky(), field: singles });
+  const soaked = calculateDamage({ attacker: arcanine, defender: kingambit, move: fireFang, attackerState: bulky({ typesOverride: ["Water"] }), defenderState: bulky(), field: singles });
+  assert.ok(soaked.maxDamage < stab.maxDamage);
+
+  // Roost on Corviknight: no longer Flying, so Earthquake lands.
+  const roosted = calculateDamage({ attacker: garchomp, defender: corviknight, move: earthquake, attackerState: jollyGarchomp, defenderState: bulky({ typesOverride: ["Steel"] }), field: singles });
+  assert.equal(roosted.typeMultiplier, 2);
+  assert.ok(roosted.maxDamage > 0);
+  // Burn Up on a pure Fire type leaves it typeless: neutral to Water.
+  const surf = { id: "surf", name: "Surf", type: "Water", category: "Special", basePower: 90, target: "allAdjacent", flags: {} };
+  const burntOut = calculateDamage({ attacker: garchomp, defender: arcanine, move: surf, attackerState: jollyGarchomp, defenderState: bulky({ typesOverride: ["Typeless"] }), field: singles });
+  assert.equal(burntOut.typeMultiplier, 1);
+});
+
+test("Electrify makes the next move Electric", () => {
+  const electrified = calculateDamage({ attacker: garchomp, defender: corviknight, move: dragonClaw, attackerState: { ...jollyGarchomp, electrified: true }, defenderState: bulky(), field: singles });
+  assert.equal(electrified.typeMultiplier, 2);
+  const intoGround = calculateDamage({ attacker: arcanine, defender: garchomp, move: fireFang, attackerState: { ...bulky(), electrified: true }, defenderState: bulky(), field: singles });
+  assert.equal(intoGround.maxDamage, 0);
+});
+
+test("Glaive Rush doubles the damage its user takes", () => {
+  const plain = calculateDamage({ attacker: garchomp, defender: kingambit, move: earthquake, attackerState: jollyGarchomp, defenderState: bulky(), field: singles });
+  const exposed = calculateDamage({ attacker: garchomp, defender: kingambit, move: earthquake, attackerState: jollyGarchomp, defenderState: bulky({ glaiveRush: true }), field: singles });
+  assert.deepEqual(exposed.rolls, plain.rolls.map((damage) => damage * 2));
+  assert.equal(exposed.notes.includes("Glaive Rush"), true);
+});
+
+test("Metronome counts this use in a row and notes it", () => {
+  const metronome = { item: { id: "metronome", name: "Metronome" } };
+  const first = calculateDamage({ attacker: garchomp, defender: kingambit, move: dragonClaw, attackerState: { ...jollyGarchomp, ...metronome }, defenderState: bulky(), field: singles });
+  const third = calculateDamage({ attacker: garchomp, defender: kingambit, move: dragonClaw, attackerState: { ...jollyGarchomp, ...metronome }, defenderState: bulky(), field: singles, moveOptions: { metronomeUses: 3 } });
+  const plain = calculateDamage({ attacker: garchomp, defender: kingambit, move: dragonClaw, attackerState: jollyGarchomp, defenderState: bulky(), field: singles });
+  assert.deepEqual(first.rolls, plain.rolls);
+  assert.ok(third.maxDamage > plain.maxDamage);
+  assert.equal(third.notes.includes("Metronome (use 3 in a row)"), true);
+});
