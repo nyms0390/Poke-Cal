@@ -191,6 +191,16 @@ const FIXED_SCENARIOS = {
     // Future Sight is calculated as an ordinary 120 BP Psychic move.
     { format: "singles", attacker: { species: "Hatterene", nature: "Modest", sp: { spa: 32 } }, defender: { species: "Garchomp" }, move: "Future Sight" },
   ],
+  "Flash Fire and Charge": [
+    // Activated Flash Fire: ×1.5 Attack or Sp. Atk for Fire moves only.
+    { format: "singles", attacker: { species: "Ceruledge", ability: "Flash Fire", flashFireActive: true, nature: "Adamant", sp: { atk: 32 } }, defender: { species: "Garchomp" }, move: "Bitter Blade" },
+    { attacker: { species: "Chandelure", ability: "Flash Fire", flashFireActive: true, nature: "Modest", sp: { spa: 32 } }, defender: { species: "Incineroar" }, move: "Heat Wave" },
+    { format: "singles", attacker: { species: "Ceruledge", ability: "Flash Fire", flashFireActive: true }, defender: { species: "Garchomp" }, move: "Shadow Claw" },
+    // Charge: ×2 base power for Electric moves only, stacking with terrain and STAB.
+    { format: "singles", attacker: { species: "Bellibolt", ability: "Electromorphosis", charged: true, nature: "Modest", sp: { spa: 32 } }, defender: { species: "Dragonite" }, move: "Thunderbolt" },
+    { format: "singles", terrain: "Electric Terrain", attacker: { species: "Bellibolt", ability: "Electromorphosis", charged: true }, defender: { species: "Incineroar" }, move: "Discharge" },
+    { format: "singles", attacker: { species: "Bellibolt", ability: "Electromorphosis", charged: true }, defender: { species: "Incineroar" }, move: "Muddy Water" },
+  ],
 };
 
 function smogonPokemon(side) {
@@ -204,6 +214,7 @@ function smogonPokemon(side) {
     ability: side.ability || "No Ability",
     boosts: side.stages ?? {},
     status: STATUS[side.status] ?? "",
+    ...(side.flashFireActive ? { abilityOn: true } : {}),
     overrides: { baseStats: species.baseStats, types: species.types },
   });
 }
@@ -213,7 +224,7 @@ function referenceRolls(scenario) {
     gameType: (scenario.format ?? "doubles") === "doubles" ? "Doubles" : "Singles",
     weather: WEATHER[scenario.weather],
     terrain: TERRAIN[scenario.terrain],
-    attackerSide: { isHelpingHand: Boolean(scenario.attackerSide?.helpingHand) },
+    attackerSide: { isHelpingHand: Boolean(scenario.attackerSide?.helpingHand), isCharge: Boolean(scenario.attacker.charged) },
     defenderSide: {
       isReflect: Boolean(scenario.defenderSide?.reflect),
       isLightScreen: Boolean(scenario.defenderSide?.lightScreen),
@@ -239,6 +250,8 @@ function caseSide(side) {
       ability: side.ability ? { id: id(side.ability), name: side.ability } : null,
       item: side.item ? { id: id(side.item), name: side.item } : null,
       status: side.status ?? "",
+      ...(side.flashFireActive ? { flashFireActive: true } : {}),
+      ...(side.charged ? { charged: true } : {}),
     },
   };
 }

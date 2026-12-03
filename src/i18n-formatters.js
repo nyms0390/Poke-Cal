@@ -187,6 +187,7 @@ export const DAMAGE_NOTE_ZH = Object.freeze({
   "Aurora Veil": "極光幕",
   "Friend Guard": "友情防守",
   "Helping Hand": "幫助",
+  "Charge": "充電",
   "Assumes maximum friendship (102 BP)": "假設親密度最高（威力 102）",
   "Assumes minimum friendship (102 BP)": "假設親密度最低（威力 102）",
   "Assumes 5+ PP remaining (40 BP)": "假設剩餘 5 以上 PP（威力 40）",

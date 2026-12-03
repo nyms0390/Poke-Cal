@@ -117,19 +117,23 @@ export function compareSpeed(context, options = {}) {
 }
 
 export function calculateDamageMatchup(context, options = {}) {
-  const attackerState = sideState(context, options.attacker, {
-    set: options.attackerSet,
-    spread: options.attackerSpread,
-    ability: options.attackerAbility,
-    item: options.attackerItem,
-    teraType: options.attackerTeraType,
-    currentHpFraction: options.attackerHpFraction,
-    status: options.attackerStatus,
-    stages: {
-      atk: options.attackerAtkStage,
-      spa: options.attackerSpaStage,
-    },
-  });
+  const attackerState = {
+    ...sideState(context, options.attacker, {
+      set: options.attackerSet,
+      spread: options.attackerSpread,
+      ability: options.attackerAbility,
+      item: options.attackerItem,
+      teraType: options.attackerTeraType,
+      currentHpFraction: options.attackerHpFraction,
+      status: options.attackerStatus,
+      stages: {
+        atk: options.attackerAtkStage,
+        spa: options.attackerSpaStage,
+      },
+    }),
+    flashFireActive: parseBooleanOption(options.attackerFlashFire, "attackerFlashFire"),
+    charged: parseBooleanOption(options.attackerCharged, "attackerCharged"),
+  };
   const defenderState = sideState(context, options.defender, {
     set: options.defenderSet,
     spread: options.defenderSpread,

@@ -219,6 +219,12 @@ export const ABILITY_MODIFIERS = {
     ctx.attackerPerspective && ["poison", "toxic"].includes(ctx.attackerState.status) && ctx.isPhysical
       ? { kind: "power", value: 2, label: "Toxic Boost" }
       : null,
+  // Flash Fire's boost starts once a Fire move hits the holder (state.flashFireActive), then
+  // multiplies its Attack or Sp. Atk by 1.5 for Fire moves (Showdown onModifyAtk/SpA).
+  flashfire: (ctx) =>
+    ctx.attackerPerspective && ctx.attackerState.flashFireActive && ctx.moveType === "Fire"
+      ? { kind: "attack", value: 1.5, label: ctx.attackerState.ability.name }
+      : null,
   blaze: (ctx) => lowHpTypeBoostModifier(ctx, "Fire", "Blaze"),
   torrent: (ctx) => lowHpTypeBoostModifier(ctx, "Water", "Torrent"),
   overgrow: (ctx) => lowHpTypeBoostModifier(ctx, "Grass", "Overgrow"),
@@ -537,8 +543,17 @@ function knockOffModifier(ctx) {
   return { kind: "power", value: 1.5, label: "Knock Off (target holds an item)" };
 }
 
+// Charge (from the move, Electromorphosis or Wind Power) is a volatile, not an ability effect:
+// it doubles the next Electric move's base power (Showdown onBasePower) even under Neutralizing
+// Gas. The state flag `charged` stands for "the Charge effect is still waiting".
+function chargedModifier(ctx) {
+  if (!ctx.attackerState.charged || ctx.moveType !== "Electric") return null;
+  return { kind: "power", value: 2, label: "Charge" };
+}
+
 const GENERIC_ATTACKER_MODIFIERS = [
   knockOffModifier,
+  chargedModifier,
   weatherModifier,
   plateModifier,
   superEffectiveMoveModifier,

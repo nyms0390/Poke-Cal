@@ -155,6 +155,8 @@ export function createSideState(pokemon, usageDefaults) {
     faintedAllyCount: 0,
     boosterEnergy: false,
     iceFaceIntact: true,
+    charged: false,
+    flashFireActive: false,
     itemConsumed: false,
     speedMultiplier: 1,
     typeChangeUsed: false,
@@ -178,9 +180,10 @@ export function applyControl(state, { kind, stat, index, key, value, maxHp, effe
       return { ...state, nature: value };
     case "ability": {
       const itemConsumed = isUnburdenAbility(value) && Boolean(state.itemConsumed);
+      const flashFireActive = isFlashFireAbility(value) && Boolean(state.flashFireActive);
       return isTypeChangeAbility(value)
-        ? { ...state, ability: value, itemConsumed }
-        : { ...state, ability: value, itemConsumed, typeChangeUsed: false, typeChangeType: "" };
+        ? { ...state, ability: value, itemConsumed, flashFireActive }
+        : { ...state, ability: value, itemConsumed, flashFireActive, typeChangeUsed: false, typeChangeType: "" };
     }
     case "item":
       return { ...state, item: value };
@@ -204,6 +207,10 @@ export function applyControl(state, { kind, stat, index, key, value, maxHp, effe
       return { ...state, boosterEnergy: Boolean(value) };
     case "iceFaceIntact":
       return { ...state, iceFaceIntact: Boolean(value) };
+    case "charged":
+      return { ...state, charged: Boolean(value) };
+    case "flashFireActive":
+      return { ...state, flashFireActive: isFlashFireAbility(state.ability) && Boolean(value) };
     case "itemConsumed":
       return { ...state, itemConsumed: isUnburdenAbility(state.ability) && Boolean(value) };
     case "typeChangeUsed":
@@ -298,6 +305,10 @@ export function isUnburdenAbility(ability) {
 export function sideStateForCalc(state) {
   if (!state?.itemConsumed || !isUnburdenAbility(state.ability)) return state;
   return { ...state, item: null };
+}
+
+export function isFlashFireAbility(ability) {
+  return normalizeId(ability?.id ?? ability?.name) === "flashfire";
 }
 
 export function isTypeChangeAbility(ability) {

@@ -489,3 +489,39 @@ test("Dazzling, Queenly Majesty and Armor Tail block priority moves unless Mold 
     assert.ok(moldBreaker.maxDamage > 0, name);
   }
 });
+
+test("activated Flash Fire boosts only Fire moves and needs the ability", () => {
+  const flashFire = { id: "flashfire", name: "Flash Fire" };
+  const base = { nature: "Adamant", sp: { atk: 32 }, stages: {}, ability: flashFire, item: null };
+  const calc = (attackerState, move = fireFang, defenderState = bulky()) =>
+    calculateDamage({ attacker: arcanine, defender: garchomp, move, attackerState, defenderState, field: singles });
+  const off = calc(base);
+  const on = calc({ ...base, flashFireActive: true });
+  const otherAbility = calc({ ...base, ability: { id: "intimidate", name: "Intimidate" }, flashFireActive: true });
+  const gas = calc({ ...base, flashFireActive: true }, fireFang, bulky({ ability: { id: "neutralizinggas", name: "Neutralizing Gas" } }));
+  const nonFire = calc({ ...base, flashFireActive: true }, dragonClaw);
+
+  assert.ok(on.maxDamage > off.maxDamage);
+  assert.equal(on.notes.includes("Flash Fire"), true);
+  assert.equal(off.notes.includes("Flash Fire"), false);
+  assert.deepEqual(otherAbility.rolls, off.rolls);
+  assert.deepEqual(gas.rolls, off.rolls);
+  assert.deepEqual(nonFire.rolls, calc(base, dragonClaw).rolls);
+});
+
+test("Charge doubles Electric power for any holder, even under Neutralizing Gas", () => {
+  const thunderbolt = { id: "thunderbolt", name: "Thunderbolt", type: "Electric", category: "Special", basePower: 90, target: "normal", flags: {} };
+  const base = { nature: "Modest", sp: { spa: 32 }, stages: {}, ability: null, item: null };
+  const calc = (attackerState, move = thunderbolt, defenderState = bulky()) =>
+    calculateDamage({ attacker: arcanine, defender: dragonite, move, attackerState, defenderState, field: singles });
+  const off = calc(base);
+  const on = calc({ ...base, charged: true });
+  const doubledPower = calc(base, { ...thunderbolt, basePower: 180 });
+  const gas = calc({ ...base, charged: true }, thunderbolt, bulky({ ability: { id: "neutralizinggas", name: "Neutralizing Gas" } }));
+
+  assert.deepEqual(on.rolls, doubledPower.rolls);
+  assert.equal(on.notes.includes("Charge"), true);
+  assert.equal(off.notes.includes("Charge"), false);
+  assert.deepEqual(gas.rolls, on.rolls);
+  assert.deepEqual(calc({ ...base, charged: true }, dragonClaw).rolls, calc(base, dragonClaw).rolls);
+});

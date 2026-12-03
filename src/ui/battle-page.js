@@ -55,6 +55,7 @@ import {
   createSideState,
   createTeamsState,
   incomingSetUpdatesMember,
+  isFlashFireAbility,
   isTypeChangeAbility,
   isUnburdenAbility,
   normalizeTypeChangeState,
@@ -149,6 +150,10 @@ const elements = {
   defenderTypeChangeTypeLabel: document.querySelector("#defender-type-change-type-label"),
   attackerSpeedReadout: document.querySelector("#attacker-speed-readout"),
   defenderSpeedReadout: document.querySelector("#defender-speed-readout"),
+  attackerFlashFireActive: document.querySelector("#attacker-flash-fire-active"),
+  attackerFlashFireActiveLabel: document.querySelector("#attacker-flash-fire-active-label"),
+  defenderFlashFireActive: document.querySelector("#defender-flash-fire-active"),
+  defenderFlashFireActiveLabel: document.querySelector("#defender-flash-fire-active-label"),
   attackerItemConsumed: document.querySelector("#attacker-item-consumed"),
   attackerItemConsumedLabel: document.querySelector("#attacker-item-consumed-label"),
   defenderItemConsumed: document.querySelector("#defender-item-consumed"),
@@ -159,7 +164,7 @@ const elements = {
   ambientField: document.querySelector("#battle-ambient-field"),
   fieldSideInputs: document.querySelectorAll('input[data-kind="field-side"]'),
   assumptionInputs: document.querySelectorAll(
-    'input[data-kind="ally-plus-minus"], input[data-kind="switched-in"], input[data-kind="fainted-allies"], input[data-kind="booster-energy"], input[data-kind="ice-face-intact"], input[data-kind="item-consumed"], input[data-kind="type-change-used"], select[data-kind="type-change-type"], select[data-kind="rivalry"]',
+    'input[data-kind="ally-plus-minus"], input[data-kind="switched-in"], input[data-kind="fainted-allies"], input[data-kind="booster-energy"], input[data-kind="ice-face-intact"], input[data-kind="charged"], input[data-kind="flash-fire-active"], input[data-kind="item-consumed"], input[data-kind="type-change-used"], select[data-kind="type-change-type"], select[data-kind="rivalry"]',
   ),
   setPaste: document.querySelector("#set-paste"),
   setPasteStatus: document.querySelector("#set-paste-status"),
@@ -1090,6 +1095,12 @@ function controlFromTarget(target) {
   if (target.dataset.kind === "booster-energy") {
     return { kind: "boosterEnergy", side: target.dataset.side, value: target.checked };
   }
+  if (target.dataset.kind === "charged") {
+    return { kind: "charged", side: target.dataset.side, value: target.checked };
+  }
+  if (target.dataset.kind === "flash-fire-active") {
+    return { kind: "flashFireActive", side: target.dataset.side, value: target.checked };
+  }
   if (target.dataset.kind === "ice-face-intact") {
     return { kind: "iceFaceIntact", side: target.dataset.side, value: target.checked };
   }
@@ -1367,6 +1378,15 @@ function syncAssumptionInputs(side) {
     current.replaceChildren(...effectiveTypes.map((type) => optionElement(type, localizedTerm("type", type))));
     current.value = state.typeChangeType;
   }
+  const flashFire = elements[`${side}FlashFireActive`];
+  if (flashFire) {
+    const holder = isFlashFireAbility(state?.ability);
+    flashFire.closest("label").hidden = !holder;
+    flashFire.checked = holder && Boolean(state.flashFireActive);
+    if (holder) {
+      elements[`${side}FlashFireActiveLabel`].textContent = t("battle.flashFireActive", { ability: localizedName(state.ability) });
+    }
+  }
   const itemConsumed = elements[`${side}ItemConsumed`];
   if (itemConsumed) {
     const unburden = isUnburdenAbility(state?.ability);
@@ -1384,6 +1404,7 @@ function syncAssumptionInputs(side) {
     if (input.dataset.kind === "fainted-allies") input.value = String(state.faintedAllyCount ?? 0);
     if (input.dataset.kind === "booster-energy") input.checked = Boolean(state.boosterEnergy);
     if (input.dataset.kind === "ice-face-intact") input.checked = state.iceFaceIntact !== false;
+    if (input.dataset.kind === "charged") input.checked = Boolean(state.charged);
     if (input.dataset.kind === "type-change-used") input.checked = Boolean(state.typeChangeUsed);
   }
 }

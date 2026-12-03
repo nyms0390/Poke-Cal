@@ -95,6 +95,8 @@ test("createSideState builds the canonical side-state shape with neutral battle-
   assert.equal(state.faintedAllyCount, 0);
   assert.equal(state.boosterEnergy, false);
   assert.equal(state.iceFaceIntact, true);
+  assert.equal(state.charged, false);
+  assert.equal(state.flashFireActive, false);
   assert.equal(state.speedMultiplier, 1);
   assert.equal(state.typeChangeUsed, false);
   assert.equal(state.typeChangeType, "");
@@ -276,6 +278,18 @@ test("applyControl stores offensive ability assumptions", () => {
   assert.equal(applyControl(state, { kind: "faintedAllyCount", value: "9" }).faintedAllyCount, 5);
   assert.equal(applyControl(state, { kind: "boosterEnergy", value: true }).boosterEnergy, true);
   assert.equal(applyControl(state, { kind: "iceFaceIntact", value: false }).iceFaceIntact, false);
+  assert.equal(applyControl(state, { kind: "charged", value: true }).charged, true);
+});
+
+test("applyControl keeps Flash Fire activated only while the side has Flash Fire", () => {
+  const flashFire = { id: "flashfire", name: "Flash Fire" };
+  const state = createSideState(pikachu, usageDefaults);
+  assert.equal(applyControl(state, { kind: "flashFireActive", value: true }).flashFireActive, false);
+  const holder = applyControl(state, { kind: "ability", value: flashFire });
+  const active = applyControl(holder, { kind: "flashFireActive", value: true });
+  assert.equal(active.flashFireActive, true);
+  assert.equal(applyControl(active, { kind: "ability", value: flashFire }).flashFireActive, true);
+  assert.equal(applyControl(active, { kind: "ability", value: { id: "static", name: "Static" } }).flashFireActive, false);
 });
 
 test("applyControl returns the same state for an unknown kind", () => {

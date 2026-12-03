@@ -127,6 +127,8 @@ const damageSchema = z.object({
   attackerStatus: status, defenderStatus: status,
   attackerAtkStage: stage(), attackerSpaStage: stage(),
   defenderDefStage: stage(), defenderSpdStage: stage(),
+  attackerFlashFire: z.boolean().optional().describe("The attacker's Flash Fire is activated: its Fire moves use 1.5x Attack or Sp. Atk."),
+  attackerCharged: z.boolean().optional().describe("The attacker is charged (Charge, Electromorphosis, Wind Power): its Electric move has 2x power."),
   format: z.enum(["singles", "doubles"]).optional(), weather, terrain,
   gravity: z.boolean().optional(), helpingHand: z.boolean().optional(), powerSpot: z.boolean().optional(), battery: z.boolean().optional(),
   steelySpirit: z.boolean().optional(), attackerFlowerGift: z.boolean().optional(), defenderFlowerGift: z.boolean().optional(),
