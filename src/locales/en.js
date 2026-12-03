@@ -148,7 +148,7 @@ export const EN_MESSAGES = {
   "battle.condition.targetMinimized": "Target minimized",
   "battle.condition.faintedAllies": "Allies fainted",
   "battle.condition.hitsReceived": "Times hit",
-  "battle.condition.metronomeUses": "Use in a row",
+  "battle.condition.metronomeUses": "Times in a row",
   "battle.condition.stockpile": "Stockpile uses",
   "battle.condition.eligibleAllies": "Eligible hits (estimate)",
   "battle.condition.fickleBeam": "Fickle Beam",

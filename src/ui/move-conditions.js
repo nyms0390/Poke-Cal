@@ -63,7 +63,8 @@ export function moveConditionDescriptors(move, attackerState = {}) {
   });
   if (normalizeId(attackerState?.item?.id ?? attackerState?.item?.name) === "metronome" && move.category !== "Status") {
     controls.push({ key: "metronomeUses", labelKey: "battle.condition.metronomeUses",
-      choices: [auto, ...[2, 3, 4, 5, 6].map((count) => ({ value: String(count), label: String(count) }))] });
+      // The first use is the default, shown as 1 rather than "Auto".
+      choices: [{ value: "auto", label: "1" }, ...[2, 3, 4, 5, 6].map((count) => ({ value: String(count), label: String(count) }))] });
   }
   if (id === "ficklebeam") controls.push({ key: "allOut", labelKey: "battle.condition.fickleBeam",
     choices: [auto, { value: "yes", labelKey: "battle.condition.allOut" }, { value: "no", labelKey: "battle.condition.normal" }] });

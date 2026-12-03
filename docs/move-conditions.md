@@ -17,7 +17,7 @@ Every move below is Champions-legal in this catalog. The move IDs are included s
 | Fainted allies | `lastrespects` | Auto or 0–5: 50 + 50 per fainted ally, up to 300 BP for an ordinary six-member team. Auto uses the existing side's fainted-allies field. Repeated faint events after revival can exceed this ordinary-team range and are outside the selector. |
 | Hits received during the battle | `ragefist` | Auto or 0–6: 50 + 50 per counted hit, capped at 350 BP. A counted hit need not remove HP. |
 | Stockpile layers | `spitup` | Auto or 0–3. Zero layers makes the move fail; 1/2/3 layers give 100/200/300 BP. Auto retains the previous three-layer assumption. |
-| Use of this move in a row (Metronome held) | any damaging move | Auto (first use) or 2–6. The item adds 819/4096 to the final damage per earlier use in a row, up to ×2 from the sixth use. |
+| Times in a row (Metronome held) | any damaging move | 1 (first use, the default) to 6. The item adds 819/4096 to the final damage per earlier use in a row, up to ×2 from the sixth use. |
 | Eligible party members | `beatup` | Auto or 1–6 hits. The user and each non-fainted, status-free ally contribute. **This is an estimate:** the engine uses the user's species base Attack for every hit; exact damage requires each eligible member's species and base Attack. |
 | Fickle Beam outcome | `ficklebeam` | Auto, normal 80 BP, or all-out 160 BP. Auto uses the normal outcome; Showdown gives the doubled outcome a 30% chance. |
 | Target already took damage this turn | `assurance` | Auto/Yes/No; Yes doubles base power. Moving later by itself does not satisfy this condition. |

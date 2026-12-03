@@ -151,7 +151,7 @@ export const ZH_TW_MESSAGES = {
   "battle.condition.targetMinimized": "目標已變小",
   "battle.condition.faintedAllies": "已倒下的隊友",
   "battle.condition.hitsReceived": "受攻擊次數",
-  "battle.condition.metronomeUses": "連續使用第幾次",
+  "battle.condition.metronomeUses": "連續使用次數",
   "battle.condition.stockpile": "蓄力次數",
   "battle.condition.eligibleAllies": "有效攻擊次數（估算）",
   "battle.condition.fickleBeam": "隨機光",
