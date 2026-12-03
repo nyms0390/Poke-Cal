@@ -85,8 +85,27 @@ export const BATTLE_EFFECTS = [
     ...flag("smackedDown"),
   },
   ...Object.keys(TYPE_EFFECTS).map(typeEffect),
+  // Commander: a Tatsugiri ally inside Dondozo raises all its stats by 2 on entry and leaves it the
+  // only target, so spread moves aimed at it skip the 0.75x reduction. The +2 is added to the
+  // current stages and stays editable (Intimidate still lowers Attack afterwards).
+  {
+    id: "commanded", group: "battle", labelKey: "battle.effect.commanded",
+    available: (state) => state?.commanded || normalizeId(state?.pokemon?.id ?? state?.pokemon?.name) === "dondozo",
+    isActive: (state) => Boolean(state?.commanded),
+    activate: (state) => ({ ...state, commanded: true, stages: shiftStages(state?.stages, COMMANDER_BOOST) }),
+    deactivate: (state) => ({ ...state, commanded: false, stages: shiftStages(state?.stages, -COMMANDER_BOOST) }),
+  },
   { id: "switchedIn", group: "battle", labelKey: "battle.effect.switchedIn", available: () => true, ...flag("switchedIn") },
 ];
+
+const COMMANDER_BOOST = 2;
+const COMMANDER_STATS = ["atk", "def", "spa", "spd", "spe"];
+
+function shiftStages(stages = {}, amount) {
+  const next = { ...stages };
+  for (const stat of COMMANDER_STATS) next[stat] = Math.max(-6, Math.min(6, Number(stages?.[stat] ?? 0) + amount));
+  return next;
+}
 
 const EFFECTS_BY_ID = new Map(BATTLE_EFFECTS.map((effect) => [effect.id, effect]));
 

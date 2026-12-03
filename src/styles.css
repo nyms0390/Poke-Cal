@@ -3390,7 +3390,14 @@ button:disabled {
   box-shadow: 0 0 0 1px var(--accent-ring) inset;
 }
 
-.builder-form-link .builder-pokemon-label.compact {
+.builder-form-link .builder-threat-variant {
+  color: var(--muted);
+  font-size: var(--type-caption);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.builder-pokemon-label.compact {
   min-width: 0;
   width: 100%;
 }

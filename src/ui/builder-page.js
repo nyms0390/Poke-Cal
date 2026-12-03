@@ -36,7 +36,7 @@ import {
 import { megaFamilyId } from "../data/pokemon.js";
 import { createThreatPreferencesStore } from "../data/threat-preferences.js";
 import { SPREAD_GROUP_STATS } from "../data/spread-groups.js";
-import { mergeThreatLists, threatForPokemon, threatList } from "../data/threats.js";
+import { mergeThreatLists, threatForPokemon, threatKey as builderThreatKey, threatList, withCommanderVariants } from "../data/threats.js";
 import { championsDefaultsForPokemon } from "../data/usage-defaults.js";
 import { STAT_KEYS } from "../engine/constants.js";
 import { createField } from "../engine/field.js";
@@ -425,9 +425,11 @@ function removeCustomThreat(id) {
     const threatId = normalizeId(id);
     customThreats = customThreats.filter(({ pokemon }) =>
       normalizeId(pokemon.id) !== threatId);
-    threatOverrides.delete(threatId);
-    deletePanelKeysForPokemon(expandedCards, threatId);
-    deletePanelKeysForPokemon(openAnalysisPanels, threatId);
+    for (const key of [threatId, `${threatId}-commanded`]) {
+      threatOverrides.delete(key);
+      deletePanelKeysForPokemon(expandedCards, key);
+      deletePanelKeysForPokemon(openAnalysisPanels, key);
+    }
   });
 }
 
@@ -581,8 +583,8 @@ function selectedThreats() {
     items: catalogs.items,
     moveLookup: catalogs.moveLookup,
   });
-  const threats = mergeThreatLists(popularThreats, customThreats).map((threat) =>
-    threatOverrides.get(normalizeId(threat.pokemon.id)) ?? threat);
+  const threats = withCommanderVariants(mergeThreatLists(popularThreats, customThreats)).map((threat) =>
+    threatOverrides.get(builderThreatKey(threat)) ?? threat);
   return applyGlobalThreatStatus(threats, state.threatStatus);
 }
 
@@ -962,7 +964,7 @@ function threatFamilies(threats) {
 
 function bulkThreatCards(forms) {
   return forms.map(({ threat, matchups: formMatchups, relatedForms, respread }) => {
-    const threatId = normalizeId(threat.pokemon.id);
+    const threatId = builderThreatKey(threat);
     const cardKey = `bulk:${threatId}`;
     return analysisCard({
       threat,
@@ -1014,7 +1016,7 @@ function bulkRespread(respread) {
 }
 
 function bulkPanelKey({ scenario }) {
-  return `bulk:${normalizeId(scenario.threat.pokemon.id)}:${normalizeId(scenario.move.id)}`;
+  return `bulk:${builderThreatKey(scenario.threat)}:${normalizeId(scenario.move.id)}`;
 }
 
 function coverageSection(forms, status, analysis, renderCards) {
@@ -1237,7 +1239,7 @@ function breakThreatResult(inputs, threat, threatKey) {
 
 function breakThreatCards(forms) {
   return forms.map(({ threat, analyses, relatedForms }) => {
-    const threatId = normalizeId(threat.pokemon.id);
+    const threatId = builderThreatKey(threat);
     const cardKey = `break:${threatId}`;
     return analysisCard({
       threat,
@@ -1308,7 +1310,7 @@ function analysisCard({ threat, renderMovePanels, lead = null, relatedForms, ana
   const expanded = expandedCards.has(cardKey);
   const card = document.createElement("article");
   card.className = "builder-analysis-card";
-  card.id = analysisCardId(analysis, threat.pokemon);
+  card.id = analysisCardId(analysis, threat);
   card.tabIndex = -1;
   card.dataset.analysisCardKey = cardKey;
   card.classList.toggle("build-open", expanded);
@@ -1323,7 +1325,7 @@ function analysisCard({ threat, renderMovePanels, lead = null, relatedForms, ana
     textSpan(t("builder.editBuild"), "builder-analysis-edit"),
   );
   heading.append(
-    pokemonLabel(threat.pokemon),
+    threatLabel(threat),
     meta,
   );
   const editor = expanded ? threatBuildEditor(threat, cardKey) : null;
@@ -1360,14 +1362,14 @@ function analysisFormLinks(forms, analysis, activeThreat) {
     name: localizedName(forms[0].threat.pokemon),
   }));
   links.append(...forms.map(({ threat, coverage }) => {
-    const formId = normalizeId(threat.pokemon.id);
-    const selected = formId === normalizeId(activeThreat.pokemon.id);
-    const targetId = analysisCardId(analysis, threat.pokemon);
+    const formId = builderThreatKey(threat);
+    const selected = formId === builderThreatKey(activeThreat);
+    const targetId = analysisCardId(analysis, threat);
     const link = document.createElement("a");
     link.className = "builder-form-link";
     link.href = `#${targetId}`;
     if (selected) link.setAttribute("aria-current", "true");
-    link.append(pokemonLabel(threat.pokemon, { compact: true }));
+    link.append(threatLabel(threat, { compact: true }));
     if (coverage) {
       link.append(textSpan(
         t(`builder.coverage.${coverage.status}`),
@@ -1382,8 +1384,8 @@ function analysisFormLinks(forms, analysis, activeThreat) {
   return links;
 }
 
-function analysisCardId(analysis, pokemon) {
-  return `builder-${analysis}-form-${normalizeId(pokemon.id)}`;
+function analysisCardId(analysis, threat) {
+  return `builder-${analysis}-form-${builderThreatKey(threat)}`;
 }
 
 function jumpToAnalysisCard(event, targetId) {
@@ -1515,8 +1517,7 @@ function threatSelect(labelText, options, selectedValue, onChange, lookup = null
 
 function commitThreatBuild(threat, { cardKey, focusKey }) {
   updatePage(() => {
-    const threatId = normalizeId(threat.pokemon.id);
-    threatOverrides.set(threatId, threat);
+    threatOverrides.set(builderThreatKey(threat), threat);
     expandedCards.add(cardKey);
   }, { focusKey });
 }
@@ -1671,6 +1672,13 @@ function pokemonLabel(pokemon, { compact = false } = {}) {
   const name = document.createElement("span");
   name.textContent = localizedName(pokemon);
   label.append(name);
+  return label;
+}
+
+// A threat's name, with a "Commanded" tag on the Commander variant.
+function threatLabel(threat, options = {}) {
+  const label = pokemonLabel(threat.pokemon, options);
+  if (threat.commanded) label.append(textSpan(t("builder.commanded"), "builder-threat-variant"));
   return label;
 }
 

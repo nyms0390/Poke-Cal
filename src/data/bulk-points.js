@@ -408,7 +408,7 @@ function threatState(threat, move) {
 }
 
 /**
- * Battle state for an opposing threat at full HP with no stages. `group` is the Smogon spread
+ * Battle state for an opposing threat at full HP with no stages (+2 in each when commanded). `group` is the Smogon spread
  * group picked for the move (its nature and SP win); without one, `fallbackSp` fills the SP
  * the calculation reads (offense for Bulk points, bulk for Break points) and the rest stay 0.
  */
@@ -417,7 +417,11 @@ export function threatSideState(threat, group, fallbackSp = {}) {
     pokemon: threat.pokemon,
     nature: group?.nature ?? threat.nature ?? "Hardy",
     sp: group ? { ...group.sp } : { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0, ...fallbackSp },
-    stages: { atk: 0, def: 0, spa: 0, spd: 0, spe: 0 },
+    // Commander: a commanded Dondozo enters with +2 in every stat and is the only target.
+    stages: threat.commanded
+      ? { atk: 2, def: 2, spa: 2, spd: 2, spe: 2 }
+      : { atk: 0, def: 0, spa: 0, spd: 0, spe: 0 },
+    commanded: Boolean(threat.commanded),
     ability: threat.ability ?? null,
     item: threat.item ?? null,
     teraType: threat.teraType ?? "",

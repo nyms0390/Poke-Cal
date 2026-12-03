@@ -308,6 +308,10 @@ test("entryStageChanges covers Intimidate reactions and Intrepid Sword", () => {
   // Mirror Armor sends the drop back: the holder keeps its Attack and the Intimidate user loses one.
   assert.deepEqual(entryStageChanges("mirrorarmor", "intimidate"), {});
   assert.deepEqual(entryStageChanges("intimidate", "mirrorarmor"), { atk: -1 });
+  assert.deepEqual(entryStageChanges("specialorder", "pressure"), { spa: 1 });
+  assert.deepEqual(entryStageChanges("download", "pressure", { def: 100, spd: 120 }), { atk: 1 });
+  assert.deepEqual(entryStageChanges("download", "pressure", { def: 120, spd: 120 }), { spa: 1 });
+  assert.deepEqual(entryStageChanges("download", "pressure"), {});
   const noEntry = matchup({ ours: rillaboom(), theirs: incineroar(), entryStages: false });
   assert.equal(noEntry.ours.state.stages.atk, 0);
 });

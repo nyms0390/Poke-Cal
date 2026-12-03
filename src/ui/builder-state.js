@@ -242,7 +242,7 @@ export function breakAnalysisContextSignature(user, field) {
 // Only the threat fields each analysis feeds into calculateDamage: bulk uses the first two
 // moves and offensive SP; break uses the defensive SP preset and none of the threat's moves.
 export function threatAnalysisSignature(threat, analysis) {
-  const { pokemon, nature, ability, item, teraType, status, soaked, moves, spPresets, usageSpreads } = threat ?? {};
+  const { pokemon, nature, ability, item, teraType, status, soaked, commanded, moves, spPresets, usageSpreads } = threat ?? {};
   const groupNames = (keys) => keys.map((key) => usageSpreads?.[key]?.spreadName ?? "");
   return analysisSignature({
     pokemon,
@@ -252,6 +252,7 @@ export function threatAnalysisSignature(threat, analysis) {
     teraType,
     status,
     soaked,
+    commanded: Boolean(commanded),
     ...(analysis === "bulk"
       ? { moves: (moves ?? []).slice(0, 2), offense: spPresets?.offense, groups: groupNames(["atk", "spa", "def"]) }
       : { bulk: spPresets?.bulk, groups: groupNames(["def", "spd"]) }),
