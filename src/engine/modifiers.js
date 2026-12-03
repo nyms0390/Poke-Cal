@@ -118,12 +118,34 @@ export function impliedField(ability) {
   return IMPLIED_FIELDS[abilityId] ?? {};
 }
 
-export function impliedStageDefaults({ ownAbility, opposingAbility, stages = {} } = {}) {
-  if ((stages.atk ?? 0) !== 0) return {};
-  let atk = 0;
-  if (normalizeId(ownAbility?.id ?? ownAbility?.name ?? ownAbility) === "intrepidsword") atk += 1;
-  if (normalizeId(opposingAbility?.id ?? opposingAbility?.name ?? opposingAbility) === "intimidate") atk -= 1;
-  return atk === 0 ? {} : { atk };
+// Showdown: Download raises Sp. Atk when the foe's Defense (with stages, before item and
+// ability modifiers) is at least its Sp. Def, otherwise Attack. Returns null without both stats.
+export function downloadBoostStat(opposingDefenses) {
+  const def = Number(opposingDefenses?.def);
+  const spd = Number(opposingDefenses?.spd);
+  if (!Number.isFinite(def) || !Number.isFinite(spd)) return null;
+  return def >= spd ? "spa" : "atk";
+}
+
+// Stage changes the switch-in abilities cause: Intrepid Sword, Intimidate, Download and the
+// Champions-only Special Order (Mega Tatsugiri, +1 Sp. Atk). Each stat is a default only while
+// its stage is still 0, so a stage the user set wins.
+export function impliedStageDefaults({ ownAbility, opposingAbility, stages = {}, opposingDefenses } = {}) {
+  const own = normalizeId(ownAbility?.id ?? ownAbility?.name ?? ownAbility);
+  const opposing = normalizeId(opposingAbility?.id ?? opposingAbility?.name ?? opposingAbility);
+  const changes = { atk: 0, spa: 0 };
+  if (own === "intrepidsword") changes.atk += 1;
+  if (opposing === "intimidate") changes.atk -= 1;
+  if (own === "specialorder") changes.spa += 1;
+  if (own === "download") {
+    const stat = downloadBoostStat(opposingDefenses);
+    if (stat) changes[stat] += 1;
+  }
+  const implied = {};
+  for (const [stat, value] of Object.entries(changes)) {
+    if (value !== 0 && (stages[stat] ?? 0) === 0) implied[stat] = value;
+  }
+  return implied;
 }
 
 export const ITEM_MODIFIERS = {

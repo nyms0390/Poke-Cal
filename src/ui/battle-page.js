@@ -911,6 +911,9 @@ function applyAbilityImpliedStages() {
       ownAbility: state.ability,
       opposingAbility: opposingState.ability,
       stages: state.stages,
+      opposingDefenses: opposingState.pokemon
+        ? { def: finalStat(opposingState, "def"), spd: finalStat(opposingState, "spd") }
+        : null,
     });
     if (Object.keys(implied).length > 0) {
       writeActiveTeamState(

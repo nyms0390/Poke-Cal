@@ -1927,6 +1927,15 @@ test("maps switch-in abilities to user-overridable stage defaults", () => {
     opposingAbility: "Intimidate",
     stages: { ...neutralStages, atk: 2 },
   }), {});
+  assert.deepEqual(impliedStageDefaults({ ownAbility: "Special Order", stages: neutralStages }), { spa: 1 });
+  assert.deepEqual(impliedStageDefaults({ ownAbility: "Special Order", stages: { ...neutralStages, spa: -1 } }), {});
+  assert.deepEqual(impliedStageDefaults({
+    ownAbility: "Download", stages: neutralStages, opposingDefenses: { def: 90, spd: 130 },
+  }), { atk: 1 });
+  assert.deepEqual(impliedStageDefaults({
+    ownAbility: "Download", opposingAbility: "Intimidate", stages: neutralStages, opposingDefenses: { def: 130, spd: 90 },
+  }), { atk: -1, spa: 1 });
+  assert.deepEqual(impliedStageDefaults({ ownAbility: "Download", stages: neutralStages }), {});
 });
 
 test("applies weather and terrain ability boosts only in their active fields", () => {

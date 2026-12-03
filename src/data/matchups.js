@@ -3,9 +3,10 @@ import { isGuaranteedCritical } from "../engine/critical.js";
 import { calculateDamage } from "../engine/damage.js";
 import { createField } from "../engine/field.js";
 import { convolveDistributions, koChance } from "../engine/ko-chance.js";
-import { impliedField } from "../engine/modifiers.js";
+import { downloadBoostStat, impliedField } from "../engine/modifiers.js";
 import { moveEffect } from "../engine/move-effects.js";
 import { NATURES } from "../engine/natures.js";
+import { calculateStat, normalizeSp } from "../engine/stats.js";
 import { normalizeId } from "../identifiers.js";
 import { parseUsageSpread, topUsageEntry } from "./usage-defaults.js";
 
@@ -144,14 +145,21 @@ export function matchupField({ field = {}, ours, theirs, abilityField = true } =
  * Stage changes the two abilities cause on entry: Intimidate (blocked by Clear Body and
  * similar; Guard Dog raises Attack instead; Contrary turns the drop into a raise and Simple
  * doubles it; Mirror Armor sends it back to the Intimidate user; Defiant and Competitive react
- * to the drop) and Intrepid Sword. Returned as additions to each side's own stages.
+ * to the drop), Intrepid Sword, Special Order (Champions: +1 Sp. Atk) and Download (+1 Sp. Atk
+ * or Attack from `opposingDefenses`, the foe's { def, spd }). Returned as additions to each
+ * side's own stages.
  */
-export function entryStageChanges(ownAbility, opposingAbility) {
+export function entryStageChanges(ownAbility, opposingAbility, opposingDefenses = null) {
   const own = normalizeId(ownAbility?.id ?? ownAbility?.name ?? ownAbility);
   const opposing = normalizeId(opposingAbility?.id ?? opposingAbility?.name ?? opposingAbility);
   const changes = {};
   const add = (stat, value) => { changes[stat] = (changes[stat] ?? 0) + value; };
   if (own === "intrepidsword") add("atk", 1);
+  if (own === "specialorder") add("spa", 1);
+  if (own === "download") {
+    const stat = downloadBoostStat(opposingDefenses);
+    if (stat) add(stat, 1);
+  }
   if (opposing === "intimidate") {
     if (own === "guarddog" || own === "contrary") add("atk", 1);
     else if (own === "simple") add("atk", -2);
@@ -181,8 +189,8 @@ export function entryStageChanges(ownAbility, opposingAbility) {
 export function matchup({ ours, theirs, field = {}, abilityField = true, entryStages = true } = {}) {
   if (!ours?.pokemon || !theirs?.pokemon) throw new TypeError("matchup needs both sets with a pokemon.");
   const sharedField = matchupField({ field, ours, theirs, abilityField });
-  const ourState = engineState(ours, entryStages ? entryStageChanges(ours.ability, theirs.ability) : {});
-  const theirState = engineState(theirs, entryStages ? entryStageChanges(theirs.ability, ours.ability) : {});
+  const ourState = engineState(ours, entryStages ? entryStageChanges(ours.ability, theirs.ability, setDefenses(theirs)) : {});
+  const theirState = engineState(theirs, entryStages ? entryStageChanges(theirs.ability, ours.ability, setDefenses(ours)) : {});
   const ourAttackField = directionalField(sharedField, ours.side, theirs.side);
   const theirAttackField = directionalField(sharedField, theirs.side, ours.side);
 
@@ -369,6 +377,15 @@ function firstAbility(pokemon, abilityLookup) {
   const name = pokemon?.abilities?.[0];
   if (!name) return null;
   return abilityLookup?.get(normalizeId(name)) ?? { id: normalizeId(name), name };
+}
+
+// Download reads the foe's Defense and Sp. Def with its stages, before entry abilities resolve.
+function setDefenses(set) {
+  const state = engineState(set);
+  const stat = (key) => calculateStat({
+    base: state.pokemon.baseStats[key], stat: key, sp: normalizeSp(state.sp[key]), nature: state.nature, stage: state.stages[key],
+  });
+  return { def: stat("def"), spd: stat("spd") };
 }
 
 function engineState(set, stageChanges = {}) {
