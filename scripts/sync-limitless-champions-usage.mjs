@@ -19,9 +19,9 @@ import {
 
 const outputDirectory = new URL("../public/", import.meta.url);
 const DEFAULT_GAME = "VGC";
-const DEFAULT_FORMAT = "M-C";
-const DEFAULT_FALLBACK_FORMAT = "M-B";
-const CHAMPIONS_FORMATS = ["M-C", "M-B", "M-A"];
+const DEFAULT_FORMAT = "M-D";
+const DEFAULT_FALLBACK_FORMAT = "M-C";
+const CHAMPIONS_FORMATS = ["M-D", "M-C", "M-B", "M-A"];
 const DEFAULT_LIMIT = 50;
 const DEFAULT_ARCHIVE_LIMIT = 50;
 const API_DELAY_MS = 1250;

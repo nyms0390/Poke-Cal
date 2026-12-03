@@ -214,9 +214,10 @@ export const ABILITY_MODIFIERS = {
     ctx.attackerPerspective && ctx.attackerState.status === "burn" && ctx.attackStat === "spa"
       ? { kind: "attack", value: 1.5, label: "Flare Boost" }
       : null,
+  // Champions mod (Reg M-D, 2026-12-02): poisoned physical moves get 2x base power (base game: 1.5x).
   toxicboost: (ctx) =>
-    ctx.attackerPerspective && ["poison", "toxic"].includes(ctx.attackerState.status) && ctx.attackStat === "atk"
-      ? { kind: "attack", value: 1.5, label: "Toxic Boost" }
+    ctx.attackerPerspective && ["poison", "toxic"].includes(ctx.attackerState.status) && ctx.isPhysical
+      ? { kind: "power", value: 2, label: "Toxic Boost" }
       : null,
   blaze: (ctx) => lowHpTypeBoostModifier(ctx, "Fire", "Blaze"),
   torrent: (ctx) => lowHpTypeBoostModifier(ctx, "Water", "Torrent"),

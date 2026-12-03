@@ -10,14 +10,16 @@ const SP_KEY_MAP = { hp: "hp", at: "atk", df: "def", sa: "spa", sd: "spd", sp: "
 const SP_KEYS = ["hp", "atk", "def", "spa", "spd", "spe"];
 
 // The NCP setdex is a hand-maintained JS assignment (`var SETDEX_GEN10 = {...};`) with
-// trailing commas and full-line `//` comments, so it is not strict JSON. Strip the
-// comment lines, the assignment wrapper, and trailing commas, then JSON.parse — no
-// eval, browser-safe. (Set values are Pokémon/move/item names, which never contain
-// `//`, so line-anchored comment stripping is safe.)
+// trailing commas, full-line `//` comments and the odd single-quoted string, so it is not
+// strict JSON. Strip the comment lines, rewrite single-quoted strings as JSON strings, drop
+// the assignment wrapper and trailing commas, then JSON.parse — no eval, browser-safe.
+// (Set values are Pokémon/move/item names, which never contain `//`, so line-anchored
+// comment stripping is safe.)
 export function parseNcpSetdex(jsText) {
-  const body = String(jsText ?? "")
+  const withoutComments = String(jsText ?? "")
     .replace(/^﻿/, "")
-    .replace(/^\s*\/\/[^\n]*$/gm, "")
+    .replace(/^\s*\/\/[^\n]*$/gm, "");
+  const body = singleQuotedToJson(withoutComments)
     .replace(/^\s*var\s+\w+\s*=\s*/, "")
     .replace(/;?\s*$/, "")
     .replace(/,(\s*[}\]])/g, "$1");
@@ -26,6 +28,38 @@ export function parseNcpSetdex(jsText) {
     throw new Error("NCP setdex did not parse to an object of Pokémon sets.");
   }
   return setdex;
+}
+
+// JS allows single-quoted strings (NCP uses them for set names that contain double quotes,
+// e.g. 'The "Hit me! Hit me!" Mega'); rewrite each as a JSON string, leaving double-quoted
+// strings untouched.
+function singleQuotedToJson(text) {
+  let out = "";
+  for (let index = 0; index < text.length; index += 1) {
+    const char = text[index];
+    if (char === '"') {
+      const end = stringEnd(text, index, '"');
+      out += text.slice(index, end + 1);
+      index = end;
+    } else if (char === "'") {
+      const end = stringEnd(text, index, "'");
+      const raw = text.slice(index + 1, end).replace(/\\(['\\])/g, "$1");
+      out += JSON.stringify(raw);
+      index = end;
+    } else {
+      out += char;
+    }
+  }
+  return out;
+}
+
+function stringEnd(text, start, quote) {
+  for (let index = start + 1; index < text.length; index += 1) {
+    if (text[index] === "\\") index += 1;
+    else if (text[index] === quote) return index;
+    else if (text[index] === "\n") break;
+  }
+  throw new Error(`Unterminated ${quote} string in NCP setdex at position ${start}.`);
 }
 
 export function buildNcpSets(setdex, { dataUrl = NCP_SETDEX_URL } = {}) {

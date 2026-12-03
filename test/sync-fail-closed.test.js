@@ -76,7 +76,7 @@ test("NCP sync still writes when the fresh setdex is healthy", async () => {
   });
 });
 
-test("Limitless sync refuses an empty tournament list (after the M-B fallback) and writes nothing", async () => {
+test("Limitless sync refuses an empty tournament list (after the M-C fallback) and writes nothing", async () => {
   await withCommittedCatalogs(async ({ directory, snapshot }) => {
     const before = await snapshot();
     const formats = [];
@@ -91,7 +91,7 @@ test("Limitless sync refuses an empty tournament list (after the M-B fallback) a
       }),
       /Limitless usage and team archive failed validation[\s\S]*legalPokemonWithUsage: 0[\s\S]*teamTournaments: 0/,
     );
-    assert.deepEqual(formats, ["M-C", "M-B", "M-A"]);
+    assert.deepEqual(formats, ["M-D", "M-C", "M-B", "M-A"]);
     assert.deepEqual(await snapshot(), before);
   });
 });
@@ -200,7 +200,7 @@ test("Limitless earlier-regulation download failure leaves all catalogs untouche
         if (parsed.pathname === "/api/tournaments") {
           const format = parsed.searchParams.get("format");
           formats.push(format);
-          if (format === "M-A") throw new Error("M-A unavailable");
+          if (format === "M-B") throw new Error("M-B unavailable");
           return [{ id: format, game: "VGC", format, date: "2026-09-01" }];
         }
         if (parsed.pathname.endsWith("/standings")) return [{
@@ -210,8 +210,8 @@ test("Limitless earlier-regulation download failure leaves all catalogs untouche
         if (parsed.pathname.endsWith("/pairings")) return [{ phase: 1, player1: "winner" }];
         throw new Error(`Unexpected URL: ${url}`);
       },
-    }), /M-A unavailable/);
-    assert.deepEqual(formats, ["M-C", "M-B", "M-A"]);
+    }), /M-B unavailable/);
+    assert.deepEqual(formats, ["M-D", "M-C", "M-B"]);
     assert.deepEqual(await snapshot(), before);
   });
 });

@@ -1462,6 +1462,17 @@ test("applies P2-06 offensive ability multipliers from local Showdown data", () 
     assert.equal(boosted.maxDamage > baseline.maxDamage, true, `${label} increases damage`);
   }
 
+  // Champions mod (Reg M-D): Toxic Boost doubles physical base power, and leaves special moves alone.
+  const toxicState = { ...neutralState, ability: { id: "toxicboost", name: "Toxic Boost" }, status: "poison" };
+  const toxicBoost = calculateDamage({ attacker, defender, move: physical, attackerState: toxicState, defenderState: neutralState });
+  const doubledPower = calculateDamage({
+    attacker, defender, move: { ...physical, basePower: 80 }, attackerState: { ...neutralState, status: "poison" }, defenderState: neutralState,
+  });
+  assert.deepEqual(toxicBoost.rolls, doubledPower.rolls);
+  const toxicSpecial = calculateDamage({ attacker, defender, move: special, attackerState: toxicState, defenderState: neutralState });
+  const plainSpecial = calculateDamage({ attacker, defender, move: special, attackerState: { ...neutralState, status: "poison" }, defenderState: neutralState });
+  assert.deepEqual(toxicSpecial.rolls, plainSpecial.rolls);
+
   const supremeOverlord = calculateDamage({
     attacker,
     defender,
