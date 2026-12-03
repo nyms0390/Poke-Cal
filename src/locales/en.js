@@ -243,6 +243,7 @@ export const EN_MESSAGES = {
   "builder.finalStats": "Final stats",
   "builder.noAbility": "No ability",
   "builder.noItem": "No item",
+  "builder.commanded": "Commanded",
   "builder.remove": ({ name }) => `Remove ${name}`,
   "builder.bulkCount": ({ spreads, matchups }) => `${spreads} spreads · ${matchups} analyzed moves`,
   "builder.breakCount": ({ pokemon, moves }) => `${pokemon} Pokémon · ${moves} moves`,

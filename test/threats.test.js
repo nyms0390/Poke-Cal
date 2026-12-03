@@ -257,3 +257,18 @@ function pokemonFixture({ id, name, usagePercent, nature }) {
     },
   };
 }
+
+test("Dondozo threats get a Commanded variant with its own key and +2 stages", async () => {
+  const { threatKey, withCommanderVariants, mergeThreatLists } = await import("../src/data/threats.js");
+  const { threatSideState } = await import("../src/data/bulk-points.js");
+  const dondozo = { pokemon: { id: "dondozo", name: "Dondozo" }, nature: "Impish" };
+  const garchomp = { pokemon: { id: "garchomp", name: "Garchomp" } };
+  const threats = withCommanderVariants([garchomp, dondozo]);
+  assert.deepEqual(threats.map(threatKey), ["garchomp", "dondozo", "dondozo-commanded"]);
+  assert.equal(mergeThreatLists(threats, [{ ...dondozo }]).length, 3);
+  assert.equal(withCommanderVariants(threats).length, 3);
+  const state = threatSideState(threats[2], null);
+  assert.equal(state.commanded, true);
+  assert.deepEqual(state.stages, { atk: 2, def: 2, spa: 2, spd: 2, spe: 2 });
+  assert.deepEqual(threatSideState(threats[1], null).stages, { atk: 0, def: 0, spa: 0, spd: 0, spe: 0 });
+});

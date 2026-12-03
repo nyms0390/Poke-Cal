@@ -246,6 +246,7 @@ export const ZH_TW_MESSAGES = {
   "builder.finalStats": "最終能力",
   "builder.noAbility": "無特性",
   "builder.noItem": "無道具",
+  "builder.commanded": "發號施令",
   "builder.remove": ({ name }) => `移除${name}`,
   "builder.bulkCount": ({ spreads, matchups }) => `${spreads} 組分配 · ${matchups} 個已分析招式`,
   "builder.breakCount": ({ pokemon, moves }) => `${pokemon} 隻寶可夢 · ${moves} 個招式`,

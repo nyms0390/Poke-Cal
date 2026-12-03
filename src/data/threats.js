@@ -47,12 +47,38 @@ export function threatList(
 
 export function mergeThreatLists(popularThreats = [], customThreats = []) {
   const seen = new Set();
-  return [...popularThreats, ...customThreats].filter(({ pokemon }) => {
-    const id = normalizeId(pokemon?.id ?? pokemon?.name);
+  return [...popularThreats, ...customThreats].filter((threat) => {
+    const id = threatKey(threat);
     if (!id || seen.has(id)) return false;
     seen.add(id);
     return true;
   });
+}
+
+/**
+ * A threat's identity in Builder: the Pokémon id, plus `-commanded` for the Commander variant
+ * (same Pokémon, so it needs its own key for overrides, cards and form links).
+ */
+export function threatKey(threat) {
+  const id = normalizeId(threat?.pokemon?.id ?? threat?.pokemon?.name);
+  if (!id) return "";
+  return threat?.commanded ? `${id}-commanded` : id;
+}
+
+// Pokémon a Tatsugiri can command (Commander): each gets a second Builder threat right after it.
+const COMMANDER_HOSTS = new Set(["dondozo"]);
+
+/**
+ * Adds a "Commanded" variant after every Dondozo threat: a Tatsugiri inside raises all its stats
+ * by 2 and leaves it the only target, so spread moves into it skip the doubles reduction.
+ */
+export function withCommanderVariants(threats = []) {
+  const expanded = threats.flatMap((threat) => (
+    !threat?.commanded && COMMANDER_HOSTS.has(normalizeId(threat?.pokemon?.id ?? threat?.pokemon?.name))
+      ? [threat, { ...threat, commanded: true }]
+      : [threat]
+  ));
+  return mergeThreatLists(expanded);
 }
 
 function formAbility(pokemon, abilityLookup) {
