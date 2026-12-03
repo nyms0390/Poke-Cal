@@ -81,6 +81,19 @@ test("parses the setdex JS assignment despite comments and trailing commas", () 
   assert.throws(() => parseNcpSetdex("var X = [1, 2];"));
 });
 
+test("parses single-quoted set names that contain double quotes", () => {
+  const setdex = parseNcpSetdex(`var SETDEX_GEN10 = {
+    // Victreebel's Mega set
+    "Victreebel": {
+        'The "Hit me! Hit me!" Mega': { "item": "Victreebelite", "moves": ["Sludge Bomb",], },
+        'It\\'s escaped': { "item": "Leftovers", },
+    },
+};`);
+  assert.deepEqual(Object.keys(setdex.Victreebel), ['The "Hit me! Hit me!" Mega', "It's escaped"]);
+  assert.equal(setdex.Victreebel['The "Hit me! Hit me!" Mega'].item, "Victreebelite");
+  assert.throws(() => parseNcpSetdex(`var X = { 'open: 1 };`), /Unterminated/);
+});
+
 test("builds NCP set entries, converting sps keys and dropping invalid sets", () => {
   const ncp = buildNcpSets(parseNcpSetdex(setdexJs));
 
