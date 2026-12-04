@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 
 import { calculateDamage, survivalChance, unsupportedMoveReason } from "../src/engine/damage.js";
 import { createField, isGrounded } from "../src/engine/field.js";
+import { ITEM_MODIFIERS } from "../src/engine/modifiers.js";
 
 const garchomp = { id: "garchomp", name: "Garchomp", types: ["Dragon", "Ground"], baseStats: { hp: 108, atk: 130, def: 95, spa: 80, spd: 85, spe: 102 } };
 const dragonite = { id: "dragonite", name: "Dragonite", types: ["Dragon", "Flying"], baseStats: { hp: 91, atk: 134, def: 95, spa: 100, spd: 100, spe: 80 } };
@@ -570,6 +571,10 @@ test("Metronome counts this use in a row and notes it", () => {
   assert.deepEqual(first.rolls, plain.rolls);
   assert.ok(third.maxDamage > plain.maxDamage);
   assert.equal(third.notes.includes("Metronome (use 3 in a row)"), true);
+
+  // Showdown's table: exactly 8192/4096 from the sixth use on (not 4096 + 5 × 819 = 8191).
+  const metronomeValue = (uses) => ITEM_MODIFIERS.metronome({ attackerPerspective: true, moveOptions: { metronomeUses: uses } }).value4096;
+  assert.deepEqual([2, 3, 4, 5, 6, 9].map(metronomeValue), [4915, 5734, 6553, 7372, 8192, 8192]);
 });
 
 test("a commanded Dondozo takes spread moves as the only target", () => {

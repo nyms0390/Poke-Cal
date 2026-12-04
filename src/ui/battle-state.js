@@ -1,6 +1,7 @@
 // Pure battle-page state helpers — no DOM. battle-page.js does DOM reads, calls these, then
 // writes the result back to the DOM. See docs/ROADMAP.md "Side state (per Pokémon)" for the shape.
 import { createField } from "../engine/field.js";
+import { downloadBoostStat } from "../engine/modifiers.js";
 import { normalizeId } from "../identifiers.js";
 import { parseUsageSpread } from "../data/usage-defaults.js";
 import { activeSetsEqual } from "../data/active-set.js";
@@ -194,33 +195,15 @@ export function applyControl(state, { kind, stat, index, key, value, maxHp, effe
     case "speedMultiplier":
       return { ...state, speedMultiplier: Number(value) };
     case "status":
-      return value === "soak"
-        ? { ...state, status: "", soaked: true }
-        : { ...state, status: value, soaked: false };
+      return { ...state, status: value, soaked: false };
     case "currentHpFraction":
       return { ...state, currentHpFraction: clampCurrentHpFraction(value, maxHp) };
-    case "allyPlusMinus":
-      return { ...state, allyPlusMinus: Boolean(value) };
     case "rivalry":
       return { ...state, rivalry: ["same", "opposite"].includes(value) ? value : "off" };
-    case "switchedIn":
-      return { ...state, switchedIn: Boolean(value) };
     case "faintedAllyCount":
       return { ...state, faintedAllyCount: clampInteger(value, 0, 5) };
-    case "boosterEnergy":
-      return { ...state, boosterEnergy: Boolean(value) };
-    case "iceFaceIntact":
-      return { ...state, iceFaceIntact: Boolean(value) };
-    case "itemConsumed":
-      return { ...state, itemConsumed: isUnburdenAbility(state.ability) && Boolean(value) };
-    case "typeChangeUsed":
-      return value
-        ? { ...state, typeChangeUsed: true }
-        : { ...state, typeChangeUsed: false, typeChangeType: "" };
     case "typeChangeType":
       return state.typeChangeUsed ? { ...state, typeChangeType: String(value ?? "") } : state;
-    case "normalizeTypeChange":
-      return normalizeTypeChangeState(state, value?.effectiveTypes ?? effectiveTypes);
     case "sp":
       return { ...state, sp: { ...state.sp, [stat]: clampInteger(value, 0, 32) } };
     case "stage":
@@ -400,4 +383,28 @@ export function buildCalcInput(damageState, fieldInputs = {}) {
       ...(attackerScreens ? { defenderSide: attackerScreens } : {}),
     }),
   };
+}
+
+/**
+ * Keeps Download's +1 on the stat it should raise for the current foe: Sp. Atk when the foe's
+ * Defense (with stages) is at least its Sp. Def, otherwise Attack. The boost it applied is kept
+ * in `downloadBoost` ({ stat, applied }, less than 1 at the +6 cap), so a new foe moves it
+ * instead of stacking a second one, and losing Download takes it back.
+ */
+export function reconcileDownloadBoost(state, opposingDefenses) {
+  if (!state) return state;
+  const wanted = normalizeId(state.ability?.id ?? state.ability?.name) === "download"
+    ? downloadBoostStat(opposingDefenses)
+    : null;
+  const previous = state.downloadBoost ?? null;
+  if ((previous?.stat ?? null) === wanted) return state;
+  const stages = { ...state.stages };
+  if (previous) stages[previous.stat] = clampInteger(Number(stages[previous.stat] ?? 0) - Number(previous.applied ?? 0), -6, 6);
+  let downloadBoost = null;
+  if (wanted) {
+    const before = Number(stages[wanted] ?? 0);
+    stages[wanted] = clampInteger(before + 1, -6, 6);
+    downloadBoost = { stat: wanted, applied: stages[wanted] - before };
+  }
+  return { ...state, stages, downloadBoost };
 }

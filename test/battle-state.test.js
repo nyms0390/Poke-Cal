@@ -9,6 +9,8 @@ import {
   createSideState,
   createTeamsState,
   incomingSetUpdatesMember,
+  normalizeTypeChangeState,
+  reconcileDownloadBoost,
   planIncomingTeamSlot,
   setTeamSlot,
   spreadMatchesState,
@@ -106,7 +108,7 @@ test("createSideState builds the canonical side-state shape with neutral battle-
 
 test("applyControl normalizes the one-time Libero/Protean type-change controls", () => {
   const state = createSideState(pikachu, usageDefaults);
-  const activated = applyControl(state, { kind: "typeChangeUsed", value: true });
+  const activated = applyControl(state, { kind: "effect", key: "typeChangeUsed", value: true });
   const selected = applyControl(activated, { kind: "typeChangeType", value: "Fighting" });
   assert.equal(selected.typeChangeUsed, true);
   assert.equal(selected.typeChangeType, "Fighting");
@@ -120,27 +122,18 @@ test("applyControl normalizes the one-time Libero/Protean type-change controls",
 
 test("normalizeTypeChangeState chooses a selected move type when activation has no current type", () => {
   const state = createSideState(pikachu, usageDefaults);
-  const selected = applyControl(state, { kind: "typeChangeUsed", value: true });
-  const normalized = applyControl(selected, {
-    kind: "normalizeTypeChange",
-    effectiveTypes: ["Electric", "Water"],
-  });
+  const selected = applyControl(state, { kind: "effect", key: "typeChangeUsed", value: true });
+  const normalized = normalizeTypeChangeState(selected, ["Electric", "Water"]);
   assert.equal(normalized.typeChangeUsed, true);
   assert.equal(normalized.typeChangeType, "Electric");
-  const unusable = applyControl(selected, {
-    kind: "normalizeTypeChange",
-    effectiveTypes: [],
-  });
+  const unusable = normalizeTypeChangeState(selected, []);
   assert.equal(unusable.typeChangeUsed, false);
   assert.equal(unusable.typeChangeType, "");
 });
 
 test("applyControl resets a current type when it is no longer represented", () => {
   const state = createSideState(pikachu, usageDefaults);
-  const selected = applyControl({ ...state, typeChangeUsed: true, typeChangeType: "Fighting" }, {
-    kind: "normalizeTypeChange",
-    effectiveTypes: ["Electric", "Water"],
-  });
+  const selected = normalizeTypeChangeState({ ...state, typeChangeUsed: true, typeChangeType: "Fighting" }, ["Electric", "Water"]);
   assert.equal(selected.typeChangeUsed, false);
   assert.equal(selected.typeChangeType, "");
 });
@@ -251,15 +244,15 @@ test("applyControl updates nature, speed multiplier, and status", () => {
   assert.equal(applyControl(state, { kind: "status", value: "burn" }).status, "burn");
 });
 
-test("applyControl stores Soaked separately from major status", () => {
+test("Soak is a battle state effect, separate from major status", () => {
   const state = createSideState(pikachu, usageDefaults);
-  const soaked = applyControl(state, { kind: "status", value: "soak" });
-  assert.equal(soaked.status, "");
-  assert.equal(soaked.soaked, true);
-
+  const soaked = applyControl(state, { kind: "effect", key: "soak", value: true });
+  assert.deepEqual(soaked.typeEffects, ["soak"]);
   const major = applyControl(soaked, { kind: "status", value: "burn" });
   assert.equal(major.status, "burn");
-  assert.equal(major.soaked, false);
+  assert.deepEqual(major.typeEffects, ["soak"]);
+  // The old Status menu value no longer soaks.
+  assert.equal(applyControl(state, { kind: "status", value: "soak" }).soaked, false);
 });
 
 test("applyControl clamps current HP as a fraction of the supplied maximum", () => {
@@ -271,13 +264,13 @@ test("applyControl clamps current HP as a fraction of the supplied maximum", () 
 
 test("applyControl stores offensive ability assumptions", () => {
   const state = createSideState(pikachu, usageDefaults);
-  assert.equal(applyControl(state, { kind: "allyPlusMinus", value: true }).allyPlusMinus, true);
+  assert.equal(applyControl(state, { kind: "effect", key: "allyPlusMinus", value: true }).allyPlusMinus, true);
   assert.equal(applyControl(state, { kind: "rivalry", value: "same" }).rivalry, "same");
   assert.equal(applyControl(state, { kind: "rivalry", value: "unknown" }).rivalry, "off");
-  assert.equal(applyControl(state, { kind: "switchedIn", value: true }).switchedIn, true);
+  assert.equal(applyControl(state, { kind: "effect", key: "switchedIn", value: true }).switchedIn, true);
   assert.equal(applyControl(state, { kind: "faintedAllyCount", value: "9" }).faintedAllyCount, 5);
-  assert.equal(applyControl(state, { kind: "boosterEnergy", value: true }).boosterEnergy, true);
-  assert.equal(applyControl(state, { kind: "iceFaceIntact", value: false }).iceFaceIntact, false);
+  assert.equal(applyControl(state, { kind: "effect", key: "boosterEnergy", value: true }).boosterEnergy, true);
+  assert.equal(applyControl(state, { kind: "effect", key: "iceFaceBroken", value: true }).iceFaceIntact, false);
   assert.equal(applyControl(state, { kind: "effect", key: "charged", value: true }).charged, true);
 });
 
@@ -519,7 +512,7 @@ test("Unburden's item-used-up control doubles Speed in move order and drops the 
 
   const before = orderFor(attacker);
   assert.equal(before.firstSide, "defender");
-  const consumed = applyControl(attacker, { kind: "itemConsumed", value: true });
+  const consumed = applyControl(attacker, { kind: "effect", key: "itemConsumed", value: true });
   assert.equal(consumed.itemConsumed, true);
   const after = orderFor(consumed);
   assert.equal(after.attackerSpeed, before.attackerSpeed * 2);
@@ -529,6 +522,30 @@ test("Unburden's item-used-up control doubles Speed in move order and drops the 
 
   const otherAbility = applyControl(consumed, { kind: "ability", value: { id: "limber", name: "Limber" } });
   assert.equal(otherAbility.itemConsumed, false, "leaving Unburden clears the flag");
-  assert.equal(applyControl(otherAbility, { kind: "itemConsumed", value: true }).itemConsumed, false);
+  // Without Unburden a stray item-used-up flag changes nothing in the calc.
+  const strayFlag = applyControl(otherAbility, { kind: "effect", key: "itemConsumed", value: true });
+  assert.equal(orderFor(strayFlag).attackerSpeed, before.attackerSpeed);
   assert.equal(applyControl(consumed, { kind: "ability", value: unburden }).itemConsumed, true);
+});
+
+test("Download's +1 moves with the foe instead of stacking, and leaves with the ability", () => {
+  const download = { id: "download", name: "Download" };
+  const base = { ...createSideState(pikachu, usageDefaults), ability: download };
+  const bulkyDef = { def: 130, spd: 90 };
+  const bulkySpd = { def: 90, spd: 130 };
+  const first = reconcileDownloadBoost(base, bulkyDef);
+  assert.equal(first.stages.spa, 1);
+  assert.equal(first.stages.atk, 0);
+  assert.equal(reconcileDownloadBoost(first, bulkyDef), first, "same foe: nothing changes");
+  const moved = reconcileDownloadBoost(first, bulkySpd);
+  assert.equal(moved.stages.spa, 0);
+  assert.equal(moved.stages.atk, 1);
+  const lost = reconcileDownloadBoost({ ...moved, ability: { id: "analytic", name: "Analytic" } }, bulkySpd);
+  assert.equal(lost.stages.atk, 0);
+  assert.equal(lost.downloadBoost, null);
+  // At the +6 cap nothing is applied, so moving it takes nothing back.
+  const capped = reconcileDownloadBoost({ ...base, stages: { ...base.stages, spa: 6 } }, bulkyDef);
+  assert.deepEqual(capped.downloadBoost, { stat: "spa", applied: 0 });
+  assert.equal(reconcileDownloadBoost(capped, bulkySpd).stages.spa, 6);
+  assert.equal(reconcileDownloadBoost(base, null), base, "no foe yet: no boost");
 });

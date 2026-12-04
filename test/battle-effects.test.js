@@ -78,5 +78,9 @@ test("Commander is offered to Dondozo and adds an editable +2 to every stat", ()
   assert.equal(effectStateForCalc(commanded, mon("Indeedee", ["Psychic"])).commanded, true);
   const removed = setEffect({ ...commanded, stages: { ...commanded.stages, atk: 0 } }, "commanded", false);
   assert.equal(removed.commanded, false);
-  assert.deepEqual(removed.stages, { atk: -2, def: 0, spa: 0, spd: 0, spe: 4 });
+  assert.deepEqual(removed.stages, { atk: -2, def: 0, spa: 0, spd: 0, spe: 5 });
+  assert.equal("commandedStages" in removed, false);
+  // At the +6 cap, removing undoes only what adding applied.
+  const capped = mon("Dondozo", ["Water"], { stages: { atk: 5, def: 6, spa: 0, spd: 0, spe: 0 } });
+  assert.deepEqual(setEffect(setEffect(capped, "commanded", true), "commanded", false).stages, capped.stages);
 });

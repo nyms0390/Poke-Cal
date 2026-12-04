@@ -85,15 +85,26 @@ export const BATTLE_EFFECTS = [
     ...flag("smackedDown"),
   },
   ...Object.keys(TYPE_EFFECTS).map(typeEffect),
-  // Commander: a Tatsugiri ally inside Dondozo raises all its stats by 2 on entry and leaves it the
-  // only target, so spread moves aimed at it skip the 0.75x reduction. The +2 is added to the
-  // current stages and stays editable (Intimidate still lowers Attack afterwards).
+  // Commander: a Tatsugiri ally inside Dondozo raises all its stats by 2 on entry. The +2 is added
+  // to the current stages and stays editable (Intimidate still lowers Attack afterwards); the
+  // change actually applied (less at the +6 cap) is kept in `commandedStages` so removing the
+  // effect undoes exactly that. Dondozo is then the only target, so spread moves aimed at it skip
+  // the 0.75x reduction (owner, per the in-game update notes; see docs/DECISIONS.md).
   {
     id: "commanded", group: "battle", labelKey: "battle.effect.commanded",
     available: (state) => state?.commanded || normalizeId(state?.pokemon?.id ?? state?.pokemon?.name) === "dondozo",
     isActive: (state) => Boolean(state?.commanded),
-    activate: (state) => ({ ...state, commanded: true, stages: shiftStages(state?.stages, COMMANDER_BOOST) }),
-    deactivate: (state) => ({ ...state, commanded: false, stages: shiftStages(state?.stages, -COMMANDER_BOOST) }),
+    activate: (state) => {
+      const { stages, applied } = shiftStages(state?.stages, COMMANDER_BOOST);
+      return { ...state, commanded: true, stages, commandedStages: applied };
+    },
+    deactivate: (state) => {
+      const applied = state?.commandedStages ?? Object.fromEntries(COMMANDER_STATS.map((stat) => [stat, COMMANDER_BOOST]));
+      const stages = { ...state?.stages };
+      for (const stat of COMMANDER_STATS) stages[stat] = clampStage(Number(stages[stat] ?? 0) - Number(applied[stat] ?? 0));
+      const { commandedStages: _applied, ...rest } = state ?? {};
+      return { ...rest, commanded: false, stages };
+    },
   },
   { id: "switchedIn", group: "battle", labelKey: "battle.effect.switchedIn", available: () => true, ...flag("switchedIn") },
 ];
@@ -101,10 +112,20 @@ export const BATTLE_EFFECTS = [
 const COMMANDER_BOOST = 2;
 const COMMANDER_STATS = ["atk", "def", "spa", "spd", "spe"];
 
+function clampStage(value) {
+  return Math.max(-6, Math.min(6, value));
+}
+
+// Adds `amount` to each Commander stat; `applied` is the change that fit under the ±6 cap.
 function shiftStages(stages = {}, amount) {
   const next = { ...stages };
-  for (const stat of COMMANDER_STATS) next[stat] = Math.max(-6, Math.min(6, Number(stages?.[stat] ?? 0) + amount));
-  return next;
+  const applied = {};
+  for (const stat of COMMANDER_STATS) {
+    const before = Number(stages?.[stat] ?? 0);
+    next[stat] = clampStage(before + amount);
+    applied[stat] = next[stat] - before;
+  }
+  return { stages: next, applied };
 }
 
 const EFFECTS_BY_ID = new Map(BATTLE_EFFECTS.map((effect) => [effect.id, effect]));
