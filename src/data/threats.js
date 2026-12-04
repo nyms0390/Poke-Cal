@@ -70,7 +70,7 @@ const COMMANDER_HOSTS = new Set(["dondozo"]);
 
 /**
  * Adds a "Commanded" variant after every Dondozo threat: a Tatsugiri inside raises all its stats
- * by 2. Spread moves into it keep the doubles reduction (the Tatsugiri still counts as a target).
+ * by 2 and leaves it the only target, so spread moves into it skip the doubles reduction.
  */
 export function withCommanderVariants(threats = []) {
   const expanded = threats.flatMap((threat) => (

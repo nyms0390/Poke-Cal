@@ -577,18 +577,20 @@ test("Metronome counts this use in a row and notes it", () => {
   assert.deepEqual([2, 3, 4, 5, 6, 9].map(metronomeValue), [4915, 5734, 6553, 7372, 8192, 8192]);
 });
 
-test("a commanded Dondozo still takes the doubles spread reduction", () => {
-  // Showdown counts the commanding Tatsugiri as a target (adjacentFoes) before the
-  // invulnerability step, so a spread move into Dondozo keeps the 0.75x modifier.
+test("a commanded Dondozo takes spread moves as the only target", () => {
   const indeedee = { id: "indeedee", name: "Indeedee", types: ["Psychic", "Normal"], baseStats: { hp: 60, atk: 65, def: 55, spa: 105, spd: 95, spe: 95 } };
   const dondozo = { id: "dondozo", name: "Dondozo", types: ["Water"], baseStats: { hp: 150, atk: 100, def: 115, spa: 65, spd: 65, spe: 35 } };
   const hyperVoice = { id: "hypervoice", name: "Hyper Voice", type: "Normal", category: "Special", basePower: 90, target: "allAdjacentFoes", flags: { sound: 1 } };
   const attackerState = { nature: "Hardy", sp: {}, stages: {}, ability: null, item: null };
   const plain = { nature: "Hardy", sp: {}, stages: {}, ability: null, item: null };
-  const calc = (defenderState) => calculateDamage({
-    attacker: indeedee, defender: dondozo, move: hyperVoice, attackerState, defenderState, field: createField({}),
+  const calc = (defenderState, moveOptions = {}) => calculateDamage({
+    attacker: indeedee, defender: dondozo, move: hyperVoice, attackerState, defenderState, field: createField({}), moveOptions,
   });
+  const spread = calc(plain);
   const commanded = calc({ ...plain, commanded: true });
-  assert.equal(commanded.notes.includes("Doubles spread move"), true);
-  assert.deepEqual(commanded.rolls, calc(plain).rolls);
+  const singleTarget = calc(plain, { singleTarget: true });
+  assert.equal(spread.notes.includes("Doubles spread move"), true);
+  assert.equal(commanded.notes.includes("Doubles spread move"), false);
+  assert.equal(commanded.notes.includes("Commander: only target"), true);
+  assert.deepEqual(commanded.rolls, singleTarget.rolls);
 });

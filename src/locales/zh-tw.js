@@ -228,7 +228,7 @@ export const ZH_TW_MESSAGES = {
   "battle.effect.roost": ({ move }) => `已使用${move}`,
   "battle.effect.roost.hint": "本回合失去飛行屬性",
   "battle.effect.commanded": "米立龍發號施令中",
-  "battle.effect.commanded.hint": "全能力 +2（可調整）",
+  "battle.effect.commanded.hint": "全能力 +2（可調整）；範圍招式只命中它",
   "battle.effect.switchedIn": "本回合剛上場",
   "battle.effect.switchedIn.hint": "用於監視",
   "battle.smogonSpreadGroup": "Smogon 天梯 SP 分配",

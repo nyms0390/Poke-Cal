@@ -417,11 +417,11 @@ export function threatSideState(threat, group, fallbackSp = {}) {
     pokemon: threat.pokemon,
     nature: group?.nature ?? threat.nature ?? "Hardy",
     sp: group ? { ...group.sp } : { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0, ...fallbackSp },
-    // Commander: a commanded Dondozo has +2 in every stat. Spread moves into it still take the
-    // 0.75x reduction, since the commanding Tatsugiri counts as a target (Showdown).
+    // Commander: a commanded Dondozo enters with +2 in every stat and is the only target.
     stages: threat.commanded
       ? { atk: 2, def: 2, spa: 2, spd: 2, spe: 2 }
       : { atk: 0, def: 0, spa: 0, spd: 0, spe: 0 },
+    commanded: Boolean(threat.commanded),
     ability: threat.ability ?? null,
     item: threat.item ?? null,
     teraType: threat.teraType ?? "",

@@ -88,8 +88,8 @@ export const BATTLE_EFFECTS = [
   // Commander: a Tatsugiri ally inside Dondozo raises all its stats by 2 on entry. The +2 is added
   // to the current stages and stays editable (Intimidate still lowers Attack afterwards); the
   // change actually applied (less at the +6 cap) is kept in `commandedStages` so removing the
-  // effect undoes exactly that. Spread moves still take the 0.75x reduction (Showdown counts the
-  // commanding Tatsugiri as a target).
+  // effect undoes exactly that. Dondozo is then the only target, so spread moves aimed at it skip
+  // the 0.75x reduction (owner, per the in-game update notes; see docs/DECISIONS.md).
   {
     id: "commanded", group: "battle", labelKey: "battle.effect.commanded",
     available: (state) => state?.commanded || normalizeId(state?.pokemon?.id ?? state?.pokemon?.name) === "dondozo",
