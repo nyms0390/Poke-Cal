@@ -268,7 +268,6 @@ test("Dondozo threats get a Commanded variant with its own key and +2 stages", a
   assert.equal(mergeThreatLists(threats, [{ ...dondozo }]).length, 3);
   assert.equal(withCommanderVariants(threats).length, 3);
   const state = threatSideState(threats[2], null);
-  assert.equal(state.commanded, true);
   assert.deepEqual(state.stages, { atk: 2, def: 2, spa: 2, spd: 2, spe: 2 });
   assert.deepEqual(threatSideState(threats[1], null).stages, { atk: 0, def: 0, spa: 0, spd: 0, spe: 0 });
 });

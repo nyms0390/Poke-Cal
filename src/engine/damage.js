@@ -470,9 +470,7 @@ function calculateDamageUnchecked({
   ctx.hitCountRange = hitCounts;
   const moveTarget = moveEffect(moveId).target?.(ctx) ?? move.target;
   const spreadHit =
-    battleFormat === "doubles" && SPREAD_MOVE_TARGETS.has(moveTarget) && !moveOptions.singleTarget
-    // A Dondozo with a commanding Tatsugiri inside is the only target a spread move can hit.
-    && !defenderState?.commanded;
+    battleFormat === "doubles" && SPREAD_MOVE_TARGETS.has(moveTarget) && !moveOptions.singleTarget;
   const hasExplicitHitCount = moveOptions.hitCount !== null && moveOptions.hitCount !== undefined;
   const selectedHitCount = Number(moveOptions.hitCount);
   const modifiers = collectModifiers({
@@ -535,9 +533,6 @@ function calculateDamageUnchecked({
     finalModifiers.push({ kind: "damage", value: sourceDamageMultiplier, order: 5 });
   }
   if (spreadHit) notes.push("Doubles spread move");
-  else if (battleFormat === "doubles" && SPREAD_MOVE_TARGETS.has(moveTarget) && defenderState?.commanded) {
-    notes.push("Commander: only target");
-  }
   if (!successiveHits && hitPowers.length === 1 &&
     (hitCounts.min > 1 || hitCounts.max > 1 || (hasExplicitHitCount && ctx.hitCountRange.max > 1))) {
     notes.push(hitCounts.min === hitCounts.max

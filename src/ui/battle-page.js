@@ -60,6 +60,7 @@ import {
   isTypeChangeAbility,
   normalizeTypeChangeState,
   planIncomingTeamSlot,
+  reconcileDownloadBoost,
   sideStateForCalc,
   spreadSelectionForState,
   swapTeamsState,
@@ -882,6 +883,12 @@ function handleDamageControl(event) {
         event.target.value = damageState[control.side][key][control.stat];
         if (control.kind === "sp") syncSpreadSelect(control.side);
       }
+      // The foe's Defense and Sp. Def decide Download's stat, so re-check it after any edit.
+      if (["sp", "stage", "nature", "spread"].includes(control.kind) && reconcileDownloadBoosts()) {
+        persistTeams();
+        syncSideInputs("attacker");
+        syncSideInputs("defender");
+      }
     }
   }
   renderDamage();
@@ -911,9 +918,6 @@ function applyAbilityImpliedStages() {
       ownAbility: state.ability,
       opposingAbility: opposingState.ability,
       stages: state.stages,
-      opposingDefenses: opposingState.pokemon
-        ? { def: finalStat(opposingState, "def"), spd: finalStat(opposingState, "spd") }
-        : null,
     });
     if (Object.keys(implied).length > 0) {
       writeActiveTeamState(
@@ -924,7 +928,28 @@ function applyAbilityImpliedStages() {
       changed = true;
     }
   }
+  if (reconcileDownloadBoosts()) changed = true;
   if (changed) persistTeams();
+}
+
+// Moves Download's +1 to the stat the current foe calls for (see reconcileDownloadBoost).
+// Returns whether a side changed; the caller persists.
+function reconcileDownloadBoosts() {
+  let changed = false;
+  for (const side of ["attacker", "defender"]) {
+    const state = damageState[side];
+    const opposingState = damageState[side === "attacker" ? "defender" : "attacker"];
+    if (!state) continue;
+    const defenses = opposingState?.pokemon
+      ? { def: finalStat(opposingState, "def"), spd: finalStat(opposingState, "spd") }
+      : null;
+    const next = reconcileDownloadBoost(state, defenses);
+    if (next !== state) {
+      writeActiveTeamState(side, next, { persist: false });
+      changed = true;
+    }
+  }
+  return changed;
 }
 
 function syncFieldInputs() {

@@ -127,26 +127,26 @@ export function downloadBoostStat(opposingDefenses) {
   return def >= spd ? "spa" : "atk";
 }
 
-// Stage changes the switch-in abilities cause: Intrepid Sword, Intimidate, Download and the
-// Champions-only Special Order (Mega Tatsugiri, +1 Sp. Atk). Each stat is a default only while
-// its stage is still 0, so a stage the user set wins.
-export function impliedStageDefaults({ ownAbility, opposingAbility, stages = {}, opposingDefenses } = {}) {
+// Stage changes the switch-in abilities cause: Intrepid Sword, Intimidate and the Champions-only
+// Special Order (Mega Tatsugiri, +1 Sp. Atk). Each stat is a default only while its stage is
+// still 0, so a stage the user set wins. Download depends on the foe and moves with it, so Battle
+// tracks it separately (reconcileDownloadBoost in src/ui/battle-state.js).
+export function impliedStageDefaults({ ownAbility, opposingAbility, stages = {} } = {}) {
   const own = normalizeId(ownAbility?.id ?? ownAbility?.name ?? ownAbility);
   const opposing = normalizeId(opposingAbility?.id ?? opposingAbility?.name ?? opposingAbility);
   const changes = { atk: 0, spa: 0 };
   if (own === "intrepidsword") changes.atk += 1;
   if (opposing === "intimidate") changes.atk -= 1;
   if (own === "specialorder") changes.spa += 1;
-  if (own === "download") {
-    const stat = downloadBoostStat(opposingDefenses);
-    if (stat) changes[stat] += 1;
-  }
   const implied = {};
   for (const [stat, value] of Object.entries(changes)) {
     if (value !== 0 && (stages[stat] ?? 0) === 0) implied[stat] = value;
   }
   return implied;
 }
+
+// Showdown's Metronome table: ×2 is exactly 8192 at the sixth use, not 4096 + 5 × 819.
+const METRONOME_MODIFIERS = [4096, 4915, 5734, 6553, 7372, 8192];
 
 export const ITEM_MODIFIERS = {
   assaultvest: (ctx) =>
@@ -173,7 +173,7 @@ export const ITEM_MODIFIERS = {
   metronome: (ctx) => {
     const uses = Math.max(1, Math.min(6, Math.trunc(Number(ctx.moveOptions?.metronomeUses ?? 1)) || 1));
     if (!ctx.attackerPerspective || uses < 2) return null;
-    const value4096 = Math.min(8192, 4096 + 819 * (uses - 1));
+    const value4096 = METRONOME_MODIFIERS[uses - 1];
     return { kind: "damage", value: value4096 / 4096, value4096, order: 60, label: `Metronome (use ${uses} in a row)` };
   },
   muscleband: (ctx) =>
