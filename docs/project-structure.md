@@ -85,6 +85,7 @@ PokéCal/
 │   ├── lib/showdown-pin.mjs                # Read/validate/write the Showdown commit pin
 │   ├── showdown-pin.json                  # Pinned smogon/pokemon-showdown commit used by sync-data
 │   ├── bump-showdown-pin.mjs              # Move the pin to the latest Showdown master (npm run bump-showdown)
+│   ├── showdown-pin-diff.mjs              # Plain-English Champions change summary for a pin bump PR
 │   ├── sync-pokemon-data.mjs              # Regenerate public/*.json from Showdown (+ Champions mod) + PokeAPI
 │   ├── sync-limitless-champions-usage.mjs # Overlay usage and build the team archive
 │   ├── sync-champions-spreads.mjs         # Overlay Smogon ladder SP spreads
@@ -96,7 +97,7 @@ PokéCal/
 ├── test/                      # Node built-in test runner suites (node --test)
 ├── .github/workflows/pages.yml # Tests, deploys _site/ to GitHub Pages and mcp/ to Cloudflare
 ├── .github/workflows/update-data.yml # Weekly sync (read-only job) + commit/deploy job
-├── .github/workflows/bump-showdown.yml # Weekly "Bump Showdown pin" pull request
+├── .github/workflows/bump-showdown.yml # Weekly self-merging "Bump Showdown pin" pull request
 ├── .github/workflows/audit.yml # npm audit gate for mcp/ (dependency changes + weekly)
 ├── .github/dependabot.yml      # Weekly updates for the SHA-pinned GitHub Actions and mcp/ npm deps
 └── docs/                       # DECISIONS.md (owner decisions), ui-quality-workflow.md, ROADMAP.md (historical July 2026 plan), move-conditions.md

@@ -110,4 +110,13 @@ test("the pull-request body links the upstream comparison and explains the effec
   const body = pullRequestBody({ repo: "smogon/pokemon-showdown", from: OLD, to: NEW });
   assert.ok(body.includes(compareUrl("smogon/pokemon-showdown", OLD, NEW)));
   assert.match(body, /next weekly data sync/);
+  assert.match(body, /merges this PR itself once the `Tests` check passes/);
+  assert.match(body, /summary could not be built/);
+});
+
+test("the pull-request body includes the change summary when there is one", () => {
+  const summary = "### What changes for Champions\n\n- **Newly legal moves (1):** Rock Slide";
+  const body = pullRequestBody({ repo: "smogon/pokemon-showdown", from: OLD, to: NEW, summary });
+  assert.ok(body.includes(summary));
+  assert.doesNotMatch(body, /summary could not be built/);
 });
