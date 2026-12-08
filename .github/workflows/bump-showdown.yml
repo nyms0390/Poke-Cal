@@ -2,10 +2,8 @@ name: Bump Showdown Pin
 
 on:
   schedule:
-    # Thursdays 06:00 UTC, mid-week before update-data.yml (Mondays 06:00 UTC). That sync keeps
-    # using the pinned commit; this only proposes moving the pin, so Showdown catalog changes land
-    # after review, and a bump merged before Monday reaches that Monday's sync instead of waiting
-    # a further week.
+    # Thursdays 06:00 UTC, mid-week before update-data.yml (Mondays 06:00 UTC), so a bump merged
+    # here reaches that Monday's sync. The sync keeps using the pinned commit until this merges.
     - cron: "0 6 * * 4"
   workflow_dispatch:
 
@@ -16,12 +14,93 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # Runs only first-party code (scripts/bump-showdown-pin.mjs resolves the latest master SHA with
-  # git ls-remote; no upstream data is downloaded or evaluated) and keeps a single open pull
-  # request on a fixed branch up to date.
-  bump:
+  # First-party code only: scripts/bump-showdown-pin.mjs resolves the latest master SHA with
+  # git ls-remote. Nothing is written to the repository here.
+  resolve:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      changed: ${{ steps.bump.outputs.changed }}
+      old: ${{ steps.bump.outputs.old }}
+      new: ${{ steps.bump.outputs.new }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+
+      - name: Resolve the latest Showdown master commit
+        id: bump
+        run: node scripts/bump-showdown-pin.mjs
+
+  # Builds the plain-English change summary for the PR body. It downloads and evaluates upstream
+  # Showdown data (in the permission-restricted child process, as the weekly sync does), so like
+  # update-data.yml's sync job it has read-only contents, no persisted credentials, and the token
+  # only in the step that calls the GitHub API. If it fails, the PR says the summary is missing.
+  summarize:
+    needs: resolve
+    if: needs.resolve.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    env:
+      REPO: smogon/pokemon-showdown
+      OLD_SHA: ${{ needs.resolve.outputs.old }}
+      NEW_SHA: ${{ needs.resolve.outputs.new }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+
+      # Changed files and commit titles under data/mods/champions/ (optional extras).
+      - name: Fetch upstream comparison
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$REPO/compare/$OLD_SHA...$NEW_SHA" > "$RUNNER_TEMP/compare.json"
+          gh api "repos/$REPO/commits?sha=$NEW_SHA&path=data/mods/champions&per_page=100" > "$RUNNER_TEMP/commits.json"
+
+      - name: Summarize Champions changes
+        run: >-
+          node scripts/showdown-pin-diff.mjs --repo "$REPO" --from "$OLD_SHA" --to "$NEW_SHA"
+          --compare "$RUNNER_TEMP/compare.json" --commits "$RUNNER_TEMP/commits.json"
+          --out "$RUNNER_TEMP/summary.md"
+
+      - name: Upload summary
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: showdown-pin-summary
+          path: ${{ runner.temp }}/summary.md
+          if-no-files-found: error
+          retention-days: 3
+
+  # First-party code only: pins the exact SHA `resolve` found, keeps a single open PR on a fixed
+  # branch, dispatches CI on it (GITHUB_TOKEN pushes don't trigger workflows), waits for the
+  # `Tests` check and squash-merges the PR itself (docs/DECISIONS.md "Workflow"). If CI fails, the
+  # job fails and the PR stays open for review. The pin alone changes no catalog or site file, so
+  # nothing is deployed; the next Update Data run syncs from the new pin.
+  publish:
+    needs: [resolve, summarize]
+    if: always() && needs.resolve.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
     permissions:
       contents: write
       pull-requests: write
@@ -37,18 +116,31 @@ jobs:
           ref: main
 
       - name: Set up Node.js
+        if: needs.resolve.outputs.changed == 'true'
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
 
-      - name: Resolve the latest Showdown master commit
-        id: bump
-        run: node scripts/bump-showdown-pin.mjs --body-file "$RUNNER_TEMP/pr-body.md"
+      - name: Download summary
+        if: needs.resolve.outputs.changed == 'true' && needs.summarize.result == 'success'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: showdown-pin-summary
+          path: ${{ runner.temp }}/summary
 
-      - name: Open or update the pull request
-        if: steps.bump.outputs.changed == 'true'
+      - name: Pin the resolved commit
+        if: needs.resolve.outputs.changed == 'true'
         env:
-          NEW_SHA: ${{ steps.bump.outputs.new }}
+          NEW_SHA: ${{ needs.resolve.outputs.new }}
+        run: >-
+          node scripts/bump-showdown-pin.mjs --commit "$NEW_SHA"
+          --summary-file "$RUNNER_TEMP/summary/summary.md" --body-file "$RUNNER_TEMP/pr-body.md"
+
+      - name: Commit to the pin branch and open or update its pull request
+        id: commit
+        if: needs.resolve.outputs.changed == 'true'
+        env:
+          NEW_SHA: ${{ needs.resolve.outputs.new }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -56,6 +148,7 @@ jobs:
           git add scripts/showdown-pin.json
           git commit -m "data: bump Showdown pin to ${NEW_SHA:0:12}"
           git push --force origin "$BRANCH"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           number=$(gh pr list --head "$BRANCH" --base main --state open --json number --jq '.[0].number // empty')
           if [ -n "$number" ]; then
             gh pr edit "$number" --title "$TITLE" --body-file "$RUNNER_TEMP/pr-body.md"
@@ -63,12 +156,36 @@ jobs:
           else
             gh pr create --base main --head "$BRANCH" --title "$TITLE" --body-file "$RUNNER_TEMP/pr-body.md"
           fi
-          # GITHUB_TOKEN pushes don't trigger workflows, so run the required Tests check (ci.yml)
-          # on the branch explicitly; the PR still waits for the owner to merge it.
+
+      - name: Run CI on the pin branch and wait for it
+        if: needs.resolve.outputs.changed == 'true'
+        env:
+          SHA: ${{ steps.commit.outputs.sha }}
+        run: |
           gh workflow run ci.yml --ref "$BRANCH"
+          run_id=""
+          for attempt in $(seq 1 30); do
+            run_id=$(gh run list --workflow ci.yml --event workflow_dispatch --commit "$SHA" --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+            [ -n "$run_id" ] && break
+            sleep 10
+          done
+          if [ -z "$run_id" ]; then
+            echo "CI run for $SHA did not start." >&2
+            exit 1
+          fi
+          gh run watch "$run_id" --exit-status --interval 30
+
+      - name: Merge the pin pull request
+        if: needs.resolve.outputs.changed == 'true'
+        env:
+          SHA: ${{ steps.commit.outputs.sha }}
+          NEW_SHA: ${{ needs.resolve.outputs.new }}
+        run: >-
+          gh pr merge "$BRANCH" --squash --delete-branch --match-head-commit "$SHA"
+          --subject "data: bump Showdown pin to ${NEW_SHA:0:12}"
 
       - name: Close a superseded pull request
-        if: steps.bump.outputs.changed == 'false'
+        if: needs.resolve.outputs.changed == 'false'
         run: |
           number=$(gh pr list --head "$BRANCH" --base main --state open --json number --jq '.[0].number // empty')
           if [ -n "$number" ]; then

@@ -1,34 +1,86 @@
 name: Dependabot auto-merge
 
-# Turns on GitHub auto-merge for Dependabot's GitHub Actions updates when every bump in the PR is
-# a patch or minor version, so it merges by itself once the required `Tests` check passes.
-# Major bumps and the mcp/ npm updates stay manual: mcp/ is the public Worker that deploys on
-# merge, and a merge made through GITHUB_TOKEN does not trigger the deploy workflow.
+# Merges Dependabot PRs by themselves when every bump in the PR is a patch or minor version
+# (docs/DECISIONS.md "Workflow"). Major bumps, and minor bumps of a 0.x npm package (which semver
+# treats as breaking), stay for review.
+# - GitHub Actions updates: turns on GitHub auto-merge, so the PR merges once `Tests` passes.
+# - mcp/ npm updates: waits for `Tests`, merges, then dispatches pages.yml, because mcp/ is the
+#   public Worker that deploys on merge and a merge made with GITHUB_TOKEN triggers no workflows.
 on: pull_request
 
 permissions: {}
+
+# A rebase or newer Dependabot push supersedes the earlier run for the same PR.
+concurrency:
+  group: dependabot-auto-merge-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 jobs:
   auto-merge:
     if: github.event.pull_request.user.login == 'dependabot[bot]' && github.repository == 'nyms0390/Poke-Cal'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 40
     permissions:
       contents: write
       pull-requests: write
+      actions: write
+      checks: read
+    env:
+      PR_URL: ${{ github.event.pull_request.html_url }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      GH_TOKEN: ${{ github.token }}
     steps:
       - name: Read Dependabot metadata
         id: metadata
         uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
 
       # update-type is the largest bump in a grouped PR; it is empty when Dependabot can't tell,
-      # which leaves the PR for review.
-      - name: Enable auto-merge for patch and minor Actions updates
-        if: >-
-          steps.metadata.outputs.package-ecosystem == 'github_actions' &&
-          (steps.metadata.outputs.update-type == 'version-update:semver-patch' ||
-           steps.metadata.outputs.update-type == 'version-update:semver-minor')
+      # which leaves the PR for review. For npm, any 0.x package moving its minor version also
+      # leaves it for review.
+      - name: Decide
+        id: decide
         env:
-          PR_URL: ${{ github.event.pull_request.html_url }}
-          GH_TOKEN: ${{ github.token }}
+          ECOSYSTEM: ${{ steps.metadata.outputs.package-ecosystem }}
+          UPDATE_TYPE: ${{ steps.metadata.outputs.update-type }}
+          DIRECTORY: ${{ steps.metadata.outputs.directory }}
+          UPDATES: ${{ steps.metadata.outputs.updated-dependencies-json }}
+        run: |
+          mode=manual
+          case "$UPDATE_TYPE" in
+            version-update:semver-patch|version-update:semver-minor) minor_or_patch=true ;;
+            *) minor_or_patch=false ;;
+          esac
+          if [ "$minor_or_patch" = true ] && [ "$ECOSYSTEM" = github_actions ]; then
+            mode=actions
+          elif [ "$minor_or_patch" = true ] && [ "$ECOSYSTEM" = npm_and_yarn ] && [ "$DIRECTORY" = /mcp ]; then
+            zero_minor=$(jq '[.[] | select(.updateType == "version-update:semver-minor" and ((.prevVersion // "") | startswith("0.")))] | length' <<< "${UPDATES:-[]}")
+            if [ "$zero_minor" = 0 ]; then mode=mcp; fi
+          fi
+          echo "Ecosystem $ECOSYSTEM ($DIRECTORY), largest bump ${UPDATE_TYPE:-unknown}: $mode"
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+
+      - name: Enable auto-merge for patch and minor Actions updates
+        if: steps.decide.outputs.mode == 'actions'
         run: gh pr merge --auto --squash "$PR_URL"
+
+      # The pull_request event already runs ci.yml for Dependabot PRs; wait for its Tests check.
+      - name: Wait for the Tests check
+        if: steps.decide.outputs.mode == 'mcp'
+        run: |
+          run_id=""
+          for attempt in $(seq 1 30); do
+            run_id=$(gh run list --workflow ci.yml --event pull_request --commit "$HEAD_SHA" --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+            [ -n "$run_id" ] && break
+            sleep 10
+          done
+          if [ -z "$run_id" ]; then
+            echo "CI run for $HEAD_SHA did not start." >&2
+            exit 1
+          fi
+          gh run watch "$run_id" --exit-status --interval 30
+
+      - name: Merge the mcp/ update and deploy
+        if: steps.decide.outputs.mode == 'mcp'
+        run: |
+          gh pr merge "$PR_URL" --squash --match-head-commit "$HEAD_SHA"
+          gh workflow run pages.yml --ref main

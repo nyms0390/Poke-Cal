@@ -16,7 +16,8 @@ updates:
     commit-message:
       prefix: ci
 
-  # mcp/ is a public Worker that auto-deploys on merge to main, so updates come as reviewable PRs.
+  # mcp/ is a public Worker that deploys on merge to main. dependabot-auto-merge.yml merges patch and
+  # minor groups once Tests pass and dispatches the deploy; majors (and 0.x minors) stay for review.
   # One group: `agents` pins an exact `@modelcontextprotocol/server` peer, so they must move together.
   - package-ecosystem: npm
     directory: /mcp
