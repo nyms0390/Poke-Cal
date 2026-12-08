@@ -19,6 +19,20 @@ export const SUPPORTED_SPEED_ABILITIES = new Map([
   ["slushrush", "Slush Rush"],
   ["surgesurfer", "Surge Surfer"],
   ["unburden", "Unburden"],
+  ["weakarmor", "Weak Armor"],
+  ["speedboost", "Speed Boost"],
+  ["motordrive", "Motor Drive"],
+  ["rattled", "Rattled"],
+]);
+// Abilities that raise Speed stages instead of multiplying Speed. "Active" means one trigger:
+// Weak Armor after one physical hit (+2 since Gen 7), Speed Boost after one turn, Motor Drive
+// after one Electric hit, Rattled after one Bug/Dark/Ghost hit or Intimidate. The boost adds to
+// the side's Speed stage, capped at +6.
+export const SPEED_STAGE_ABILITIES = new Map([
+  ["weakarmor", 2],
+  ["speedboost", 1],
+  ["motordrive", 1],
+  ["rattled", 1],
 ]);
 export const SPEED_ITEM_IDS = ["choicescarf", "ironball"];
 const WEATHER_SPEED_ABILITIES = new Set(["swiftswim", "chlorophyll"]);
@@ -89,7 +103,7 @@ export function speedTiers(user, opponents, options = {}) {
     "user",
     true,
     false,
-    userMods.stage,
+    userResult.stage,
     userResult.modifiedSpeed,
     userResult.effectiveOrder,
     { source: "user", exact: true, nature: user.nature, sp: user.spe },
@@ -180,11 +194,12 @@ function calculatedSpeed(pokemon, { sp = 0, nature = "Hardy", mods, trickRoom })
   // Booster Energy) still reach the engine.
   const heldItemId = normalizeEntityId(mods.item);
   const itemId = speedItemId || (SPEED_ITEM_IDS.includes(heldItemId) ? "" : heldItemId);
+  const stage = activeSpeedStage(mods);
   const speed = finalSpeedInField({
     pokemon,
     sp: { spe: clampInteger(sp, 0, 32) },
     nature: nature in NATURES ? nature : "Hardy",
-    stages: { spe: mods.stage ?? 0 },
+    stages: { spe: stage },
     ability: mods.ability ? entity(mods.ability) : null,
     item: itemId ? { id: itemId, name: mods.item?.name ?? itemId } : null,
     tailwind: Boolean(mods.tailwind),
@@ -193,7 +208,15 @@ function calculatedSpeed(pokemon, { sp = 0, nature = "Hardy", mods, trickRoom })
     abilityActive: forced,
     itemConsumed: forced && abilityId === "unburden",
   });
-  return { modifiedSpeed: speed, effectiveOrder: trickRoom ? 10000 - speed : speed };
+  return { modifiedSpeed: speed, effectiveOrder: trickRoom ? 10000 - speed : speed, stage };
+}
+
+// The Speed stage a side ends up at: the chosen stage plus an active stage-raising ability.
+function activeSpeedStage(mods) {
+  const stage = Number(mods.stage ?? 0) || 0;
+  if (!mods.abilityActive) return stage;
+  const boost = SPEED_STAGE_ABILITIES.get(normalizeEntityId(mods.ability)) ?? 0;
+  return clampInteger(stage + boost, -6, 6);
 }
 
 function speedEntry(
@@ -248,7 +271,7 @@ function opponentSpeedEntry(pokemon, row, opponentMods, trickRoom) {
     row.key,
     false,
     row.likely,
-    opponentMods.stage,
+    result.stage,
     result.modifiedSpeed,
     result.effectiveOrder,
     {
@@ -267,6 +290,7 @@ function opponentSpeedEntry(pokemon, row, opponentMods, trickRoom) {
       choiceScarf: row.choiceScarf,
       abilityActive: row.abilityActive,
       itemConsumed: row.itemConsumed,
+      stageBoost: row.abilityActive ? SPEED_STAGE_ABILITIES.get(abilityId) ?? 0 : 0,
       supportedAbility: SUPPORTED_SPEED_ABILITIES.has(abilityId),
       choiceScarfItem: itemId === "choicescarf",
     },

@@ -6,6 +6,7 @@ import {
   speedItemIdForSet,
   speedTiers,
   SPEED_ITEM_IDS,
+  SPEED_STAGE_ABILITIES,
   SUPPORTED_SPEED_ABILITIES,
 } from "../data/speed-line.js";
 import { createThreatPreferencesStore } from "../data/threat-preferences.js";
@@ -345,8 +346,11 @@ function render() {
   renderSpeedStatRow(battle);
   const abilityId = normalizeId(user.ability?.id ?? user.ability?.name);
   const supportsActiveAbility = SUPPORTED_SPEED_ABILITIES.has(abilityId);
+  const stageBoost = SPEED_STAGE_ABILITIES.get(abilityId);
   elements.userAbilityActiveLabel.textContent = supportsActiveAbility
-    ? t("speed.abilityActive", { ability: localizedName(user.ability) })
+    ? stageBoost
+      ? t("speed.abilityActiveStage", { ability: localizedName(user.ability), stage: stageBoost })
+      : t("speed.abilityActive", { ability: localizedName(user.ability) })
     : t("speed.abilityActiveUnsupported");
   elements.userAbilityActive.disabled = !battle || !supportsActiveAbility;
   if (!supportsActiveAbility || !battle) {
@@ -506,7 +510,7 @@ function renderSpeedRow(row, breakpoint) {
       ? t("speed.sourceNcp")
       : t("speed.sourceLimitlessProfile");
     const activeLabel = entry.abilityActive
-      ? ` · ${t("speed.active")}${entry.itemConsumed ? ` · ${t("speed.itemConsumed")}` : ""}`
+      ? ` · ${t("speed.active")}${entry.itemConsumed ? ` · ${t("speed.itemConsumed")}` : ""}${entry.stageBoost ? ` · ${t("speed.stageBoost", { stage: entry.stageBoost })}` : ""}`
       : "";
     const usageLabel = Number.isFinite(entry.usagePercent)
       ? ` · ${t("speed.jointUsage", {

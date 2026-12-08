@@ -628,6 +628,40 @@ test("applies Iron Ball to exact/profile rows and stacks it with an active abili
   assert.equal(active.presetKey, "limitless");
 });
 
+test("active Speed-stage abilities add their boost to the Speed stage, capped at +6", () => {
+  const options = { mode: "battle", presetFilter: [], includeActiveSpeedAbilities: true };
+  const limitlessEntries = (opponent, extra = {}) =>
+    speedTiers(user, [opponent], { ...options, ...extra })
+      .flatMap(({ speed, entries: rowEntries }) => rowEntries.map((entry) => ({ ...entry, speed })))
+      .filter(({ source }) => source === "Limitless");
+
+  const weakArmor = limitlessEntries(profileOpponent("weak", "Weak", "Weak Armor", "Sitrus Berry"));
+  assert.deepEqual(weakArmor.map(({ speed, abilityActive, stageBoost }) => [speed, abilityActive, stageBoost]), [
+    [334, true, 2],
+    [167, false, 0],
+  ]);
+  for (const [ability, boosted] of [["Speed Boost", 250], ["Motor Drive", 250], ["Rattled", 250]]) {
+    const entries = limitlessEntries(profileOpponent("stage", "Stage", ability, "Sitrus Berry"));
+    assert.equal(entries.find(({ abilityActive }) => abilityActive).speed, boosted, ability);
+  }
+
+  const capped = limitlessEntries(
+    profileOpponent("weak", "Weak", "Weak Armor", "Sitrus Berry"),
+    { opponentMods: { stage: 5 } },
+  );
+  assert.equal(capped.find(({ abilityActive }) => abilityActive).speed, 668);
+
+  const userRow = (mods) => speedTiers(
+    { ...user, ability: { id: "speedboost", name: "Speed Boost" } },
+    [],
+    { mode: "battle", userMods: mods },
+  )[0];
+  assert.equal(userRow({ abilityActive: true }).speed, 180);
+  assert.equal(userRow({ abilityActive: true }).stage, 1);
+  assert.equal(userRow({ abilityActive: false }).speed, 120);
+  assert.equal(userRow({ abilityActive: true, stage: 6 }).speed, 480);
+});
+
 test("only rain and sun abilities are suppressed by Utility Umbrella", () => {
   const rain = profileOpponent("rain", "Rain", "Swift Swim", "Utility Umbrella");
   const sun = profileOpponent("sun", "Sun", "Chlorophyll", "Utility Umbrella");
