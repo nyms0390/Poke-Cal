@@ -149,6 +149,7 @@ const elements = {
   trickRoom: document.querySelector("#trick-room"),
   trickRoomToggle: document.querySelector("#trick-room-toggle"),
   swapSides: document.querySelector("#swap-sides"),
+  fieldReset: document.querySelector("#field-reset"),
   shareLink: document.querySelector("#battle-share-link"),
   shareStatus: document.querySelector("#battle-share-status"),
   shareUrl: document.querySelector("#battle-share-url"),
@@ -508,6 +509,7 @@ function handleEffectControl(control) {
 }
 
 elements.swapSides.addEventListener("click", swapSides);
+elements.fieldReset.addEventListener("click", resetField);
 elements.shareLink.addEventListener("click", copyShareLink);
 attachShareLinkField(elements.shareUrl);
 elements.teamSelect.addEventListener("input", () => {
@@ -1023,6 +1025,14 @@ function reconcileDownloadBoosts() {
   return changed;
 }
 
+// Field conditions only (weather, terrain, Gravity, Trick Room, both side panels); stat stages
+// and Battle state belong to each side and stay.
+function resetField() {
+  fieldState = fieldFromShare(null);
+  syncFieldInputs();
+  renderDamage();
+}
+
 function syncFieldInputs() {
   ambientFieldControls.sync(fieldState);
   elements.trickRoom.checked = fieldState.trickRoom;
@@ -1282,6 +1292,7 @@ function renderDamage() {
   // The calc changed, so a link copied before no longer matches it.
   hideShareLink(elements.shareUrl);
   persistField();
+  elements.fieldReset.disabled = Object.keys(fieldShare(fieldState)).length === 0;
   const attacker = damageState.attacker;
   const defender = damageState.defender;
   if (!attacker?.pokemon || !defender?.pokemon) {

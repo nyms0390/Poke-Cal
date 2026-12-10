@@ -703,6 +703,7 @@ export const ZH_TW_MESSAGES = {
   "battle.shareReplaced": ({ names }) => `隊伍已滿，已取代${names}。`,
   "battle.shareMissing": "分享連結中的寶可夢不在這個計算機的名單內。",
   "battle.swapSides": "交換雙方",
+  "battle.resetField": "重設場地",
   "battle.viewsLabel": "對戰計算檢視",
   "battle.view1v1": "1v1",
   "battle.view2v2": "2v2",
