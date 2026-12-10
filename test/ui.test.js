@@ -1644,3 +1644,13 @@ test("Battle's Reset all button clears the field and every member's conditions",
   assert.match(source, /function resetAll\(\) \{\n  fieldState = fieldFromShare\(null\);\n  teams = resetTeamsConditions\(teams\);\n  persistTeams\(\);/);
   assert.match(source, /renderDamage\(\);\n  showFadingStatus\(t\("battle\.resetAllDone"\)\);\n\}/);
 });
+
+test("My teams' Save team stays off until the paste has a recognized Pokémon", () => {
+  const source = readFileSync(new URL("../src/ui/my-teams-page.js", import.meta.url), "utf8");
+  assert.match(source, /elements\.save\.disabled = recognized === 0;/);
+  assert.match(source, /function saveDialog\(\) \{\n  if \(elements\.save\.disabled\) return;/);
+  for (const locale of ["en", "zh-tw"]) {
+    const text = readFileSync(new URL(`../src/locales/${locale}.js`, import.meta.url), "utf8");
+    assert.match(text, /"myTeams\.parseNone":/);
+  }
+});

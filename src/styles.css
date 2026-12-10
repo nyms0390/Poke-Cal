@@ -5194,6 +5194,12 @@ textarea:focus-visible {
   border-bottom: 1px solid var(--line);
 }
 
+/* The title block takes the free width so the share link field (below the status) can widen. */
+.battle-page-head > div:first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
 .battle-page-head h1 {
   margin: 0 0 2px;
   font-size: var(--type-page-title);
@@ -5224,6 +5230,32 @@ textarea:focus-visible {
   .battle-share-status {
     transition: none;
   }
+}
+
+/* Share links: the read-only field that shows the copied link (src/ui/share-link-field.js). */
+.share-link-field {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  min-height: var(--control-height);
+  margin-top: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  outline: none;
+  background: var(--surface-soft);
+  color: var(--muted);
+  font-size: var(--type-supporting);
+}
+
+.share-link-field:focus-visible {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-ring);
+  color: var(--ink);
+}
+
+.share-link-field[hidden] {
+  display: none;
 }
 
 .battle-page-head .battle-page-actions button {
