@@ -2,8 +2,7 @@ import {
   formatMoveAccuracy,
   formatMovePower,
   formatUsagePercent,
-  entryShortText,
-  moveEffect,
+  localizedEffectText,
   resolvePokemonAbilities,
   resolveChampionsPokemonMoves,
   sortMoves,
@@ -632,8 +631,9 @@ function renderAbilities(abilities) {
       heading.append(usage);
 
       const description = document.createElement("p");
-      description.textContent = entryShortText(ability) || "—";
-      description.lang = "en";
+      const effect = localizedEffectText(ability, getLocale());
+      description.textContent = effect.text || "—";
+      description.lang = effect.lang;
 
       card.append(heading, description);
       return card;
@@ -666,8 +666,9 @@ function renderItems(items) {
       heading.append(name, usage);
 
       const description = document.createElement("p");
-      description.textContent = entryShortText(item) || "—";
-      description.lang = "en";
+      const effect = localizedEffectText(item, getLocale());
+      description.textContent = effect.text || "—";
+      description.lang = effect.lang;
 
       card.append(heading, description);
       return card;
@@ -720,9 +721,8 @@ function renderMoveRow(move) {
     textCell(formatMovePower(move.basePower), "numeric-cell", t("label.power")),
     textCell(formatMoveAccuracy(move.accuracy), "numeric-cell", t("label.accuracy")),
     textCell(String(move.pp ?? "—"), "numeric-cell", "PP"),
-    textCell(moveEffect(move), "effect-cell", t("label.effect")),
+    effectCell(move),
   );
-  if (getLocale() === "zh-TW") row.querySelector(".effect-cell").lang = "en";
   return row;
 }
 
@@ -732,3 +732,11 @@ function localizedCatalogValue(value, lookup) {
   return localizedName(entry ?? { name: value });
 }
 
+
+// The move's effect text in the page language (localizedEffectText), marked with its language.
+function effectCell(move) {
+  const { text, lang } = localizedEffectText(move, getLocale());
+  const cell = textCell(text || "—", "effect-cell", t("label.effect"));
+  if (lang !== document.documentElement.lang) cell.lang = lang;
+  return cell;
+}

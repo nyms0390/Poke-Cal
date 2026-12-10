@@ -22,7 +22,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "absorb",
@@ -66,7 +67,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "吸取對手的養分進行攻擊。可以回復給予對手傷害的一半ＨＰ。"
   },
   {
     "id": "accelerock",
@@ -97,7 +99,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 7,
       "usagePercent": 0.01636469900642899
-    }
+    },
+    "zhTwDesc": "迅速撞向對手進行攻擊。必定能夠發動先制攻擊。"
   },
   {
     "id": "acid",
@@ -141,7 +144,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "將強酸潑向對手進行攻擊。有時會降低對手的特防。"
   },
   {
     "id": "acidarmor",
@@ -176,7 +180,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 2,
       "usagePercent": 0.004675628287551139
-    }
+    },
+    "zhTwDesc": "藉由細胞的變化讓身體液化，大幅提高自己的防禦。"
   },
   {
     "id": "aciddownpour",
@@ -199,7 +204,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "acidspray",
@@ -236,7 +242,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 2,
       "usagePercent": 0.004675628287551139
-    }
+    },
+    "zhTwDesc": "噴出能溶化對手的液體進行攻擊。可大幅降低對手的特防。"
   },
   {
     "id": "acrobatics",
@@ -267,7 +274,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 60,
       "usagePercent": 0.1402688486265342
-    }
+    },
+    "zhTwDesc": "輕巧地攻擊對手。自己沒有攜帶道具時，能給予對手較大的傷害。"
   },
   {
     "id": "acupressure",
@@ -297,7 +305,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "利用點穴激發身體的活力，大幅提高某一項能力。"
   },
   {
     "id": "aerialace",
@@ -329,7 +338,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 7,
       "usagePercent": 0.01636469900642899
-    }
+    },
+    "zhTwDesc": "以敏捷的動作戲弄對手後進行切斬。攻擊必定會命中。"
   },
   {
     "id": "aeroblast",
@@ -359,7 +369,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "向對手發射空氣旋渦進行攻擊。容易擊中要害。"
   },
   {
     "id": "afteryou",
@@ -394,7 +405,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 4,
       "usagePercent": 0.009351256575102279
-    }
+    },
+    "zhTwDesc": "支援對手，讓對手緊接在自己之後行動。"
   },
   {
     "id": "agility",
@@ -425,7 +437,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "放鬆身體，讓自己變得輕盈以進行高速移動。可大幅提高自己的速度。"
   },
   {
     "id": "aircutter",
@@ -454,7 +467,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "用鋒利的風刃斬切對手進行攻擊。容易擊中要害。"
   },
   {
     "id": "airslash",
@@ -490,7 +504,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 16,
       "usagePercent": 0.037405026300409115
-    }
+    },
+    "zhTwDesc": "用連天空也能劈開的空氣之刃進行攻擊。有時會使對手畏縮。"
   },
   {
     "id": "alloutpummeling",
@@ -513,7 +528,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "alluringvoice",
@@ -547,7 +563,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 8,
       "usagePercent": 0.018702513150204558
-    }
+    },
+    "zhTwDesc": "用天使般的歌聲攻擊對手。讓此回合內能力提高的寶可夢陷入混亂狀態。"
   },
   {
     "id": "allyswitch",
@@ -592,7 +609,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 12,
       "usagePercent": 0.02805376972530684
-    }
+    },
+    "zhTwDesc": "用神奇的力量瞬間移動，讓自己和同伴的所在位置互換。連續使用時容易失敗。"
   },
   {
     "id": "amnesia",
@@ -631,7 +649,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.0023378141437755697
-    }
+    },
+    "zhTwDesc": "將頭腦清空，藉由在一瞬間遺忘某些事大幅提高自己的特防。"
   },
   {
     "id": "anchorshot",
@@ -665,7 +684,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "將錨纏住對手進行攻擊。使對手無法逃走。"
   },
   {
     "id": "ancientpower",
@@ -707,7 +727,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 170,
       "usagePercent": 0.39742840444184685
-    }
+    },
+    "zhTwDesc": "用原始之力進行攻擊。有時會提高自己的所有能力。"
   },
   {
     "id": "appleacid",
@@ -737,7 +758,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "使用從酸蘋果提煉出的酸性液體進行攻擊。可降低對手的特防。"
   },
   {
     "id": "aquacutter",
@@ -769,7 +791,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 2,
       "usagePercent": 0.004675628287551139
-    }
+    },
+    "zhTwDesc": "噴射出經過加壓的水，如刀刃似地劈開對手。容易擊中要害。"
   },
   {
     "id": "aquajet",
@@ -800,7 +823,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 347,
       "usagePercent": 0.8112215078901227
-    }
+    },
+    "zhTwDesc": "以迅雷不及掩耳之勢撲向對手。必定能夠發動先制攻擊。"
   },
   {
     "id": "aquaring",
@@ -840,7 +864,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.0023378141437755697
-    }
+    },
+    "zhTwDesc": "在自己的身邊套上水流環。每回合會回復自己的ＨＰ。"
   },
   {
     "id": "aquastep",
@@ -880,7 +905,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 2,
       "usagePercent": 0.004675628287551139
-    }
+    },
+    "zhTwDesc": "以盈盈欲滴的輕巧步伐戲弄對手，給予傷害。會提高自己的速度。"
   },
   {
     "id": "aquatail",
@@ -906,7 +932,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "如驚濤駭浪般地甩動大尾巴攻擊對手。"
   },
   {
     "id": "armthrust",
@@ -947,7 +974,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用張開的雙手猛推對手進行攻擊。連續攻擊２～５次。"
   },
   {
     "id": "armorcannon",
@@ -981,7 +1009,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 64,
       "usagePercent": 0.14962010520163646
-    }
+    },
+    "zhTwDesc": "將自身的鎧甲做成熊熊燃燒的砲彈擊發進行攻擊。自己的防禦和特防會降低。"
   },
   {
     "id": "aromatherapy",
@@ -1015,7 +1044,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "aromaticmist",
@@ -1052,7 +1082,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.0023378141437755697
-    }
+    },
+    "zhTwDesc": "利用神奇的芳香，提高我方寶可夢的特防。"
   },
   {
     "id": "assist",
@@ -1101,7 +1132,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "assurance",
@@ -1135,7 +1167,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 5,
       "usagePercent": 0.01168907071887785
-    }
+    },
+    "zhTwDesc": "如果此回合內對手已受到傷害，招式威力會變成２倍。"
   },
   {
     "id": "astonish",
@@ -1170,7 +1203,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用巨大的聲響等突然驚嚇對手進行攻擊。有時會讓對手畏縮。"
   },
   {
     "id": "astralbarrage",
@@ -1195,7 +1229,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "向對手釋出大量的小靈體進行攻擊。"
   },
   {
     "id": "attackorder",
@@ -1223,7 +1258,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "呼喚手下，向對手發動攻擊。容易擊中要害。"
   },
   {
     "id": "attract",
@@ -1271,7 +1307,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "♂誘惑♀而♀誘惑♂，讓對手著迷。對手將難以使用招式。"
   },
   {
     "id": "aurasphere",
@@ -1303,7 +1340,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 108,
       "usagePercent": 0.25248392752776155
-    }
+    },
+    "zhTwDesc": "將來自體內深處的波導之力擊向對手。攻擊必定會命中。"
   },
   {
     "id": "aurawheel",
@@ -1335,7 +1373,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "用儲存在頰囊中的能量進行攻擊，並提高自己的速度。招式屬性會隨著莫魯貝可的樣子而改變。"
   },
   {
     "id": "aurorabeam",
@@ -1372,7 +1411,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "向對手發射七彩光束進行攻擊。有時會降低對手的攻擊。"
   },
   {
     "id": "auroraveil",
@@ -1418,7 +1458,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 249,
       "usagePercent": 0.5821157218001168
-    }
+    },
+    "zhTwDesc": "在５回合內減弱物理和特殊的傷害。只有下雪時才能使出。"
   },
   {
     "id": "autotomize",
@@ -1451,7 +1492,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "削去身體上多餘的部分。以大幅提高自己的速度，同時體重也會變輕。"
   },
   {
     "id": "avalanche",
@@ -1485,7 +1527,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.0023378141437755697
-    }
+    },
+    "zhTwDesc": "如果受到對手的招式攻擊，給予該對手的招式威力就會變成２倍。"
   },
   {
     "id": "axekick",
@@ -1517,7 +1560,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "劈下踢起的腳跟攻擊對手。有時會使對手混亂。沒命中對手時自己會受到傷害。"
   },
   {
     "id": "babydolleyes",
@@ -1557,7 +1601,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 3,
       "usagePercent": 0.00701344243132671
-    }
+    },
+    "zhTwDesc": "用圓圓的眼睛凝視對手，降低對手的攻擊。必定能夠發動先制攻擊。"
   },
   {
     "id": "baddybad",
@@ -1586,7 +1631,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "banefulbunker",
@@ -1632,7 +1678,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 35,
       "usagePercent": 0.08182349503214494
-    }
+    },
+    "zhTwDesc": "防住對手攻擊的同時，讓碰觸到自己的對手中毒。"
   },
   {
     "id": "barbbarrage",
@@ -1665,7 +1712,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 5,
       "usagePercent": 0.01168907071887785
-    }
+    },
+    "zhTwDesc": "用無數的毒針進行攻擊。有時還會讓對手陷入中毒狀態。攻擊處於中毒狀態的對手時，威力會變成２倍。"
   },
   {
     "id": "barrage",
@@ -1706,7 +1754,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "barrier",
@@ -1738,7 +1787,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "batonpass",
@@ -1789,7 +1839,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 6,
       "usagePercent": 0.01402688486265342
-    }
+    },
+    "zhTwDesc": "與後備寶可夢進行替換。替換上場的寶可夢，將承接目前寶可夢的能力變化。"
   },
   {
     "id": "beakblast",
@@ -1823,7 +1874,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "先加熱鳥嘴後再進行攻擊。若對手在加熱時觸碰的話，就會灼傷。"
   },
   {
     "id": "beatup",
@@ -1864,7 +1916,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 29,
       "usagePercent": 0.06779661016949153
-    }
+    },
+    "zhTwDesc": "讓我方所有寶可夢進行攻擊。同行的寶可夢越多，招式的攻擊次數越多。"
   },
   {
     "id": "behemothbash",
@@ -1894,7 +1947,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "變身為巨大的盾撞向對手。當對手極巨化時，傷害會變為２倍。"
   },
   {
     "id": "behemothblade",
@@ -1925,7 +1979,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "變身為巨大的劍斬向對手。當對手極巨化時，傷害會變為２倍。"
   },
   {
     "id": "belch",
@@ -1993,7 +2048,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 11,
       "usagePercent": 0.02571595558153127
-    }
+    },
+    "zhTwDesc": "將現有的ＨＰ減去最大ＨＰ的一半，讓自己的攻擊提高至最大值。"
   },
   {
     "id": "bestow",
@@ -2034,7 +2090,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "bide",
@@ -2086,7 +2143,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "bind",
@@ -2136,7 +2194,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "使用長長的身體或藤蔓等，在４～５回合內綁緊對手進行攻擊。"
   },
   {
     "id": "bite",
@@ -2172,7 +2231,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "用尖銳的牙齒咬住對手進行攻擊。有時會使對手畏縮。"
   },
   {
     "id": "bitterblade",
@@ -2208,7 +2268,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 10,
       "usagePercent": 0.0233781414377557
-    }
+    },
+    "zhTwDesc": "將對這個世界的牽掛注入劍尖進行劈斬。可以回復給予對手傷害的一半ＨＰ。"
   },
   {
     "id": "bittermalice",
@@ -2243,7 +2304,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 4,
       "usagePercent": 0.009351256575102279
-    }
+    },
+    "zhTwDesc": "用令人毛骨悚然的怨念進行攻擊，降低對手的攻擊。"
   },
   {
     "id": "blackholeeclipse",
@@ -2266,7 +2328,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "blastburn",
@@ -2300,7 +2363,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 2,
       "usagePercent": 0.004675628287551139
-    }
+    },
+    "zhTwDesc": "用爆炸的火焰燒盡對手進行攻擊。下一回合自己將無法動彈。"
   },
   {
     "id": "blazekick",
@@ -2336,7 +2400,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 2,
       "usagePercent": 0.004675628287551139
-    }
+    },
+    "zhTwDesc": "有時會讓受到攻擊的對手陷入灼傷狀態。且容易擊中要害。"
   },
   {
     "id": "blazingtorque",
@@ -2405,7 +2470,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用足以讓身心都止不住顫抖的冰冷狂風進行攻擊。有時會降低對手的速度。"
   },
   {
     "id": "blizzard",
@@ -2451,7 +2517,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 313,
       "usagePercent": 0.7317358270017534
-    }
+    },
+    "zhTwDesc": "將猛烈的暴風雪吹向對手進行攻擊。有時會讓對手陷入冰凍狀態。"
   },
   {
     "id": "block",
@@ -2494,7 +2561,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "張開雙手進行阻擋，封住對手的退路，讓對手無法逃走。"
   },
   {
     "id": "bloodmoon",
@@ -2520,7 +2588,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "從鮮血般赤紅的滿月發射出渾身的氣勢。這個招式無法連續２次使用。"
   },
   {
     "id": "bloomdoom",
@@ -2543,7 +2612,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "blueflare",
@@ -2574,7 +2644,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用美麗而激烈的青焰燃燒對手進行攻擊。有時會讓對手陷入灼傷狀態。"
   },
   {
     "id": "bodypress",
@@ -2604,7 +2675,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 77,
       "usagePercent": 0.18001168907071888
-    }
+    },
+    "zhTwDesc": "用身體撞向對手進行攻擊。自己的防禦越高，給予對手的傷害越大。"
   },
   {
     "id": "bodyslam",
@@ -2644,7 +2716,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 12,
       "usagePercent": 0.02805376972530684
-    }
+    },
+    "zhTwDesc": "用整個身體壓住對手進行攻擊。有時會讓對手陷入麻痺狀態。"
   },
   {
     "id": "boltbeak",
@@ -2671,7 +2744,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用帶有電流的鳥嘴刺向對手。若在對手之前進行攻擊，招式的威力會變成２倍。"
   },
   {
     "id": "boltstrike",
@@ -2703,7 +2777,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用強大的電流圍繞身體，猛撞對手進行攻擊。有時會讓對手陷入麻痺狀態。"
   },
   {
     "id": "boneclub",
@@ -2734,7 +2809,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "bonerush",
@@ -2779,7 +2855,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "用堅硬的骨頭毆打對手進行攻擊。連續攻擊２～５次。"
   },
   {
     "id": "bonemerang",
@@ -2819,7 +2896,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "向對手投擲手中的骨頭，來回連續２次給予傷害。"
   },
   {
     "id": "boomburst",
@@ -2851,7 +2929,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 2,
       "usagePercent": 0.004675628287551139
-    }
+    },
+    "zhTwDesc": "利用震耳欲聾的爆炸聲所產生的破壞力，攻擊自己周圍所有的寶可夢。"
   },
   {
     "id": "bounce",
@@ -2905,7 +2984,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.0023378141437755697
-    }
+    },
+    "zhTwDesc": "彈跳到高空中，在下一回合攻擊對手。有時會讓對手陷入麻痺狀態。"
   },
   {
     "id": "bouncybubble",
@@ -2936,7 +3016,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "branchpoke",
@@ -2962,7 +3043,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用尖銳的樹枝刺向對手進行攻擊。"
   },
   {
     "id": "bravebird",
@@ -3002,7 +3084,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 253,
       "usagePercent": 0.5914669783752191
-    }
+    },
+    "zhTwDesc": "收起翅膀，低空飛行突擊對手。自己也會受到不小的傷害。"
   },
   {
     "id": "breakingswipe",
@@ -3037,7 +3120,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 12,
       "usagePercent": 0.02805376972530684
-    }
+    },
+    "zhTwDesc": "激烈地甩動強韌的尾巴攻擊對手，降低對手的攻擊。"
   },
   {
     "id": "breakneckblitz",
@@ -3060,7 +3144,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "brickbreak",
@@ -3102,7 +3187,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 13,
       "usagePercent": 0.030391583869082407
-    }
+    },
+    "zhTwDesc": "猛烈地揮下手刀攻擊對手。還可以破壞光牆和反射壁等。"
   },
   {
     "id": "brine",
@@ -3129,7 +3215,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "當對手負傷，ＨＰ剩一半左右時，招式威力會變成２倍。"
   },
   {
     "id": "brutalswing",
@@ -3156,7 +3243,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "用自己的身體狂舞揮打，給予對手傷害。"
   },
   {
     "id": "bubble",
@@ -3196,7 +3284,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "bubblebeam",
@@ -3233,7 +3322,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "向對手猛烈地噴射泡沫進行攻擊。有時會降低對手的速度。"
   },
   {
     "id": "bugbite",
@@ -3268,7 +3358,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 5,
       "usagePercent": 0.01168907071887785
-    }
+    },
+    "zhTwDesc": "叮咬對手進行攻擊。可以吃下對手攜帶的樹果，並獲得樹果的效果。"
   },
   {
     "id": "bugbuzz",
@@ -3306,7 +3397,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 23,
       "usagePercent": 0.05376972530683811
-    }
+    },
+    "zhTwDesc": "利用振動產生出的音波進行攻擊。有時會降低對手的特防。"
   },
   {
     "id": "bulkup",
@@ -3344,7 +3436,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 54,
       "usagePercent": 0.12624196376388078
-    }
+    },
+    "zhTwDesc": "將力量集中於體內，增厚肌肉，提高自己的攻擊和防禦。"
   },
   {
     "id": "bulldoze",
@@ -3381,7 +3474,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 3,
       "usagePercent": 0.00701344243132671
-    }
+    },
+    "zhTwDesc": "用力踩踏地面，攻擊自己周圍所有的寶可夢。可降低對手的速度。"
   },
   {
     "id": "bulletpunch",
@@ -3413,7 +3507,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 20,
       "usagePercent": 0.0467562828755114
-    }
+    },
+    "zhTwDesc": "向對手連續揮出如子彈般快速且堅硬的拳頭。必定能夠發動先制攻擊。"
   },
   {
     "id": "bulletseed",
@@ -3463,7 +3558,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 5,
       "usagePercent": 0.01168907071887785
-    }
+    },
+    "zhTwDesc": "向對手猛烈地發射種子進行攻擊。連續攻擊２～５次。"
   },
   {
     "id": "burnup",
@@ -3500,7 +3596,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 2,
       "usagePercent": 0.004675628287551139
-    }
+    },
+    "zhTwDesc": "燃盡全身的火焰，給予對手巨大的傷害。自己的火屬性將會消失。"
   },
   {
     "id": "burningbulwark",
@@ -3532,7 +3629,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用超高溫的體毛防住對手攻擊，同時讓碰觸到自己的對手灼傷。"
   },
   {
     "id": "burningjealousy",
@@ -3565,7 +3663,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 6,
       "usagePercent": 0.01402688486265342
-    }
+    },
+    "zhTwDesc": "用嫉妒的能量攻擊對手。讓此回合內能力提高的寶可夢陷入灼傷狀態。"
   },
   {
     "id": "buzzybuzz",
@@ -3595,7 +3694,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "calmmind",
@@ -3631,7 +3731,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 408,
       "usagePercent": 0.9538281706604325
-    }
+    },
+    "zhTwDesc": "屏氣凝神，提高自己的特攻和特防。"
   },
   {
     "id": "camouflage",
@@ -3676,7 +3777,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "captivate",
@@ -3712,7 +3814,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "catastropika",
@@ -3737,7 +3840,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "ceaselessedge",
@@ -3769,7 +3873,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.0023378141437755697
-    }
+    },
+    "zhTwDesc": "用貝殼之劍進行攻擊。碎裂開的貝殼碎片會變成撒菱散落在對手腳下。"
   },
   {
     "id": "celebrate",
@@ -3807,7 +3912,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "寶可夢會為了非常開心的你而慶祝。"
   },
   {
     "id": "charge",
@@ -3853,7 +3959,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "變成充電狀態，提高下次使出的電屬性的招式威力。也會提高自己的特防。"
   },
   {
     "id": "chargebeam",
@@ -3891,7 +3998,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 5,
       "usagePercent": 0.01168907071887785
-    }
+    },
+    "zhTwDesc": "向對手發射電擊光束。有時會因電流蓄積，提高自己的特攻。"
   },
   {
     "id": "charm",
@@ -3931,7 +4039,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 47,
       "usagePercent": 0.1098772647574518
-    }
+    },
+    "zhTwDesc": "用撒嬌的眼神誘使對手疏忽大意，大幅降低對手的攻擊。"
   },
   {
     "id": "chatter",
@@ -3977,7 +4086,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用非常煩人且喋喋不休的音波攻擊對手。使對手混亂。"
   },
   {
     "id": "chillingwater",
@@ -4012,7 +4122,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 4,
       "usagePercent": 0.009351256575102279
-    }
+    },
+    "zhTwDesc": "潑灑冰冷到足以讓對手失去活力的水進行攻擊。可降低對手的攻擊。"
   },
   {
     "id": "chillyreception",
@@ -4044,7 +4155,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.0023378141437755697
-    }
+    },
+    "zhTwDesc": "留下使場面凍結的笑話後，和後備寶可夢進行替換。在５回合內會下雪。"
   },
   {
     "id": "chipaway",
@@ -4074,7 +4186,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "chloroblast",
@@ -4101,7 +4214,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "將自身的葉綠素凝聚起來後放出去進行攻擊。自己也會受到傷害。"
   },
   {
     "id": "circlethrow",
@@ -4135,7 +4249,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.0023378141437755697
-    }
+    },
+    "zhTwDesc": "摔飛對手，強制讓後備寶可夢上場。對手為野生寶可夢時，戰鬥將直接結束。"
   },
   {
     "id": "clamp",
@@ -4186,7 +4301,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "clangingscales",
@@ -4223,7 +4339,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 33,
       "usagePercent": 0.07714786674459381
-    }
+    },
+    "zhTwDesc": "摩擦全身鱗片，發出響亮的聲音並進行攻擊。攻擊後自己的防禦會降低。"
   },
   {
     "id": "clangoroussoul",
@@ -4259,7 +4376,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 20,
       "usagePercent": 0.0467562828755114
-    }
+    },
+    "zhTwDesc": "消耗一些自己的ＨＰ，提高自己的所有能力。"
   },
   {
     "id": "clangoroussoulblaze",
@@ -4296,7 +4414,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "clearsmog",
@@ -4325,7 +4444,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 3,
       "usagePercent": 0.00701344243132671
-    }
+    },
+    "zhTwDesc": "向對手投擲特殊的泥塊進行攻擊。能讓對手的能力變化回復到初始狀態。"
   },
   {
     "id": "closecombat",
@@ -4362,7 +4482,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1022,
       "usagePercent": 2.3892460549386327
-    }
+    },
+    "zhTwDesc": "反守為攻，近身突擊對手。自己的防禦和特防會降低。"
   },
   {
     "id": "coaching",
@@ -4395,7 +4516,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 66,
       "usagePercent": 0.15429573348918763
-    }
+    },
+    "zhTwDesc": "透過適切的指導，提高我方全體的攻擊和防禦。"
   },
   {
     "id": "coil",
@@ -4432,7 +4554,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 80,
       "usagePercent": 0.1870251315020456
-    }
+    },
+    "zhTwDesc": "盤蜷身體集中精神。可提高自己的攻擊、防禦和命中率。"
   },
   {
     "id": "collisioncourse",
@@ -4459,7 +4582,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "一邊變形，一邊氣勢洶洶地落下，引發古代的大爆炸。打到弱點時威力會更為增加。"
   },
   {
     "id": "combattorque",
@@ -4540,7 +4664,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "comeuppance",
@@ -4567,7 +4692,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "將發動攻擊前最後受到的招式傷害放大，向對手進行報復。"
   },
   {
     "id": "confide",
@@ -4604,7 +4730,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "向對手低聲密語，使對手失去集中力，降低對手的特攻。"
   },
   {
     "id": "confuseray",
@@ -4641,7 +4768,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.0023378141437755697
-    }
+    },
+    "zhTwDesc": "讓對手看奇怪的光線擾亂對手。使對手混亂。"
   },
   {
     "id": "confusion",
@@ -4672,7 +4800,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "向對手發送微弱的念力進行攻擊。有時會使對手混亂。"
   },
   {
     "id": "constrict",
@@ -4710,7 +4839,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "continentalcrush",
@@ -4733,7 +4863,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "conversion",
@@ -4782,7 +4913,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "將自己的屬性轉換成與已學會的招式中第１個招式相同的屬性。"
   },
   {
     "id": "conversion2",
@@ -4821,7 +4953,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "改變屬性，讓自己能夠抵抗對手最近一次使出的招式。"
   },
   {
     "id": "copycat",
@@ -4871,7 +5004,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "模仿對手最近一次使用的招式，若對手沒有成功出招則會失敗。"
   },
   {
     "id": "coreenforcer",
@@ -4907,7 +5041,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "如果攻擊的對手在該回合已經結束行動，對手的特性就會被消除。"
   },
   {
     "id": "corkscrewcrash",
@@ -4930,7 +5065,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "corrosivegas",
@@ -4963,7 +5099,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "用強烈的酸性氣體包圍周圍所有的寶可夢，並將攜帶的道具融化掉。"
   },
   {
     "id": "cosmicpower",
@@ -5001,7 +5138,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 4,
       "usagePercent": 0.009351256575102279
-    }
+    },
+    "zhTwDesc": "吸取來自宇宙的神秘力量，提高自己的防禦和特防。"
   },
   {
     "id": "cottonguard",
@@ -5036,7 +5174,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 3,
       "usagePercent": 0.00701344243132671
-    }
+    },
+    "zhTwDesc": "用軟綿綿的絨毛保護自己的身體。極大幅提高自己的防禦。"
   },
   {
     "id": "cottonspore",
@@ -5070,7 +5209,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "將棉花般柔軟的孢子纏繞對手，大幅降低對手的速度。"
   },
   {
     "id": "counter",
@@ -5122,7 +5262,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "將來自對手的物理攻擊傷害加倍後，返還給該對手。"
   },
   {
     "id": "courtchange",
@@ -5151,7 +5292,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 2,
       "usagePercent": 0.004675628287551139
-    }
+    },
+    "zhTwDesc": "用神奇的力量與對手交換場地效果。"
   },
   {
     "id": "covet",
@@ -5231,7 +5373,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.0023378141437755697
-    }
+    },
+    "zhTwDesc": "用巨大的鉗子敲打對手進行攻擊。容易擊中要害。"
   },
   {
     "id": "craftyshield",
@@ -5266,7 +5409,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "使用神奇的力量防禦住攻擊我方的變化招式。但無法防禦住攻擊招式的攻擊。"
   },
   {
     "id": "crosschop",
@@ -5294,7 +5438,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "用左右手刀劈打對手進行攻擊。容易擊中要害。"
   },
   {
     "id": "crosspoison",
@@ -5331,7 +5476,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.0023378141437755697
-    }
+    },
+    "zhTwDesc": "用毒刃劈開對手。有時會讓對手陷入中毒狀態，也容易擊中要害。"
   },
   {
     "id": "crunch",
@@ -5373,7 +5519,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 18,
       "usagePercent": 0.04208065458796026
-    }
+    },
+    "zhTwDesc": "用尖銳的牙齒咬碎對手進行攻擊。有時會降低對手的防禦。"
   },
   {
     "id": "crushclaw",
@@ -5407,7 +5554,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "用堅硬的銳爪撕裂對手進行攻擊。有時會降低對手的防禦。"
   },
   {
     "id": "crushgrip",
@@ -5447,7 +5595,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 4,
       "usagePercent": 0.009351256575102279
-    }
+    },
+    "zhTwDesc": "用驚人的力量捏碎對手。對手現有的ＨＰ越多，招式的威力越大。"
   },
   {
     "id": "curse",
@@ -5490,7 +5639,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.0023378141437755697
-    }
+    },
+    "zhTwDesc": "使用詛咒時，幽靈屬性的寶可夢和其他屬性的寶可夢，會獲得不同的招式效果。"
   },
   {
     "id": "cut",
@@ -5518,7 +5668,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用鐮刀或爪子等斬切對手進行攻擊。是寶可錶的秘傳招式之一。"
   },
   {
     "id": "darkpulse",
@@ -5554,7 +5705,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 67,
       "usagePercent": 0.1566335476329632
-    }
+    },
+    "zhTwDesc": "從身體散發出充滿惡意的恐怖氣場。有時會使對手畏縮。"
   },
   {
     "id": "darkvoid",
@@ -5593,7 +5745,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "將對手強制拉進黑暗的世界，讓對手陷入睡眠狀態。"
   },
   {
     "id": "darkestlariat",
@@ -5626,7 +5779,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 187,
       "usagePercent": 0.4371712448860316
-    }
+    },
+    "zhTwDesc": "旋轉雙臂並打向對手。可不顧對手的能力變化給予傷害。"
   },
   {
     "id": "dazzlinggleam",
@@ -5656,7 +5810,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 287,
       "usagePercent": 0.6709526592635885
-    }
+    },
+    "zhTwDesc": "發出強烈的閃光，給予對手傷害。"
   },
   {
     "id": "decorate",
@@ -5687,7 +5842,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 6,
       "usagePercent": 0.01402688486265342
-    }
+    },
+    "zhTwDesc": "透過裝飾，大幅提高對手的攻擊和特攻。"
   },
   {
     "id": "defendorder",
@@ -5722,7 +5878,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "呼喚手下，覆蓋住自己的身體。可提高自己的防禦和特防。"
   },
   {
     "id": "defensecurl",
@@ -5766,7 +5923,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "將身體蜷縮成圓形，提高自己的防禦。"
   },
   {
     "id": "defog",
@@ -5810,7 +5968,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "用強風吹開對手的反射壁或光牆等。也會降低對手的閃避率。"
   },
   {
     "id": "destinybond",
@@ -5856,7 +6015,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 5,
       "usagePercent": 0.01168907071887785
-    }
+    },
+    "zhTwDesc": "使出招式後，當受到對手攻擊，陷入瀕死時，對手也會一同陷入瀕死。連續使用時會失敗。"
   },
   {
     "id": "detect",
@@ -5913,7 +6073,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 211,
       "usagePercent": 0.49327878433664524
-    }
+    },
+    "zhTwDesc": "完全防住對手的所有攻擊。連續使用時容易失敗。"
   },
   {
     "id": "devastatingdrake",
@@ -5936,7 +6097,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "diamondstorm",
@@ -5973,7 +6135,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "吹起鑽石風暴給予對手傷害。有時會大幅提高自己的防禦。"
   },
   {
     "id": "dig",
@@ -6021,7 +6184,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "使用後的第１回合潛入地底，並於第２回合攻擊對手。"
   },
   {
     "id": "direclaw",
@@ -6121,7 +6285,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 29,
       "usagePercent": 0.06779661016949153
-    }
+    },
+    "zhTwDesc": "阻止對手出招，最近一次使用的招式在４回合內無法使用。"
   },
   {
     "id": "disarmingvoice",
@@ -6150,7 +6315,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "發出迷人的叫聲，給予對手精神上的傷害。攻擊必定會命中。"
   },
   {
     "id": "discharge",
@@ -6184,7 +6350,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 22,
       "usagePercent": 0.05143191116306254
-    }
+    },
+    "zhTwDesc": "用耀眼的電流攻擊自己周圍所有的寶可夢。有時會讓對手陷入麻痺狀態。"
   },
   {
     "id": "dive",
@@ -6227,7 +6394,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "使用後的第１回合潛入水中，並於第２回合浮上來進行攻擊。"
   },
   {
     "id": "dizzypunch",
@@ -6264,7 +6432,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "doodle",
@@ -6289,7 +6458,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.0023378141437755697
-    }
+    },
+    "zhTwDesc": "掌握對手的本質，予以描繪，使自己和同伴的特性變得和對手相同。"
   },
   {
     "id": "doomdesire",
@@ -6320,7 +6490,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "使用招式的２回合後，向對手發射無數道光束進行攻擊。"
   },
   {
     "id": "doublehit",
@@ -6357,7 +6528,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "用尾巴等向對手進行攻擊。連續２次給予傷害。"
   },
   {
     "id": "doubleironbash",
@@ -6396,7 +6568,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "以胸口的螺帽為軸心旋轉，連續２次揮動手臂痛擊對手。有時會使對手畏縮。"
   },
   {
     "id": "doublekick",
@@ -6437,7 +6610,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用２隻腳踢飛對手進行攻擊。連續２次給予傷害。"
   },
   {
     "id": "doubleshock",
@@ -6470,7 +6644,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 14,
       "usagePercent": 0.03272939801285798
-    }
+    },
+    "zhTwDesc": "施放全身的所有電力給予對手巨大的傷害。自己的電屬性將會消失。"
   },
   {
     "id": "doubleslap",
@@ -6511,7 +6686,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "doubleteam",
@@ -6546,7 +6722,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.0023378141437755697
-    }
+    },
+    "zhTwDesc": "利用快速移動製造出分身擾亂對手，提高自己的閃避率。"
   },
   {
     "id": "doubleedge",
@@ -6592,7 +6769,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 25,
       "usagePercent": 0.058445353594389245
-    }
+    },
+    "zhTwDesc": "捨身衝撞對手進行攻擊。自己也會受到不小的傷害。"
   },
   {
     "id": "dracometeor",
@@ -6627,7 +6805,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 585,
       "usagePercent": 1.3676212741087084
-    }
+    },
+    "zhTwDesc": "讓隕石從空中落下以攻擊對手。使用後因為反作用力，自己的特攻會大幅降低。"
   },
   {
     "id": "dragonascent",
@@ -6662,7 +6841,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "從天空中急速下降攻擊對手。自己的防禦和特防會降低。"
   },
   {
     "id": "dragonbreath",
@@ -6693,7 +6873,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "將強烈的氣息吹向對手進行攻擊。有時會讓對手陷入麻痺狀態。"
   },
   {
     "id": "dragoncheer",
@@ -6726,7 +6907,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 2,
       "usagePercent": 0.004675628287551139
-    }
+    },
+    "zhTwDesc": "以龍之鼓舞提高士氣。我方的招式會變得容易擊中要害。對龍屬性的鼓舞效果更強。"
   },
   {
     "id": "dragonclaw",
@@ -6757,7 +6939,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 285,
       "usagePercent": 0.6662770309760374
-    }
+    },
+    "zhTwDesc": "用尖銳的巨爪撕裂對手進行攻擊。"
   },
   {
     "id": "dragondance",
@@ -6794,7 +6977,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 121,
       "usagePercent": 0.2828755113968439
-    }
+    },
+    "zhTwDesc": "激烈地跳起神秘又強而有力的舞蹈。提高自己的攻擊和速度。"
   },
   {
     "id": "dragondarts",
@@ -6829,7 +7013,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 3,
       "usagePercent": 0.00701344243132671
-    }
+    },
+    "zhTwDesc": "讓多龍梅西亞進行２次攻擊。當對手場上有２隻寶可夢時，則向牠們各進行１次攻擊。"
   },
   {
     "id": "dragonenergy",
@@ -6857,7 +7042,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 128,
       "usagePercent": 0.2992402104032729
-    }
+    },
+    "zhTwDesc": "將生命力化為力量攻擊對手。自己的ＨＰ越少，招式的威力越小。"
   },
   {
     "id": "dragonhammer",
@@ -6884,7 +7070,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "像錘子般地使用身體向對手發動襲擊，給予傷害。"
   },
   {
     "id": "dragonpulse",
@@ -6915,7 +7102,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 384,
       "usagePercent": 0.8977206312098189
-    }
+    },
+    "zhTwDesc": "從張大的口中發射衝擊波攻擊對手。"
   },
   {
     "id": "dragonrage",
@@ -6942,7 +7130,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "dragonrush",
@@ -6981,7 +7170,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.0023378141437755697
-    }
+    },
+    "zhTwDesc": "釋放出駭人的殺氣，威嚇並撞擊對手。有時會使對手畏縮。"
   },
   {
     "id": "dragontail",
@@ -7015,7 +7205,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 9,
       "usagePercent": 0.02104032729398013
-    }
+    },
+    "zhTwDesc": "彈飛對手，強制讓後備寶可夢上場。對手為野生寶可夢時，戰鬥將直接結束。"
   },
   {
     "id": "drainpunch",
@@ -7055,7 +7246,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 65,
       "usagePercent": 0.15195791934541203
-    }
+    },
+    "zhTwDesc": "從拳頭吸取對手的力量。可以回復給予對手傷害的一半ＨＰ。"
   },
   {
     "id": "drainingkiss",
@@ -7091,7 +7283,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 97,
       "usagePercent": 0.22676797194623025
-    }
+    },
+    "zhTwDesc": "親吻對手來吸取對手的ＨＰ。可以回復給予對手傷害的一半以上的ＨＰ。"
   },
   {
     "id": "dreameater",
@@ -7132,7 +7325,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "吃掉熟睡中對手的夢進行攻擊。可以回復給予對手傷害的一半ＨＰ。"
   },
   {
     "id": "drillpeck",
@@ -7159,7 +7353,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "一邊旋轉，一邊將尖喙刺進對手進行攻擊。"
   },
   {
     "id": "drillrun",
@@ -7191,7 +7386,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 23,
       "usagePercent": 0.05376972530683811
-    }
+    },
+    "zhTwDesc": "像鑽頭一樣旋轉身體，猛烈地撞擊對手。容易擊中要害。"
   },
   {
     "id": "drumbeating",
@@ -7225,7 +7421,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 12,
       "usagePercent": 0.02805376972530684
-    }
+    },
+    "zhTwDesc": "用打鼓來控制鼓的根部進行攻擊，進而降低對手的速度。"
   },
   {
     "id": "dualchop",
@@ -7257,7 +7454,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用身體的堅硬部分攻擊對手。連續２次給予傷害。"
   },
   {
     "id": "dualwingbeat",
@@ -7291,7 +7489,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 55,
       "usagePercent": 0.12857977790765635
-    }
+    },
+    "zhTwDesc": "用翅膀撞向對手進行攻擊。連續２次給予傷害。"
   },
   {
     "id": "dynamaxcannon",
@@ -7323,7 +7522,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "從核心發射凝聚在體內的能量進行攻擊。"
   },
   {
     "id": "dynamicpunch",
@@ -7355,7 +7555,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "使出渾身力量出拳進行攻擊。必定會使對手混亂。"
   },
   {
     "id": "earthpower",
@@ -7392,7 +7593,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 780,
       "usagePercent": 1.8234950321449443
-    }
+    },
+    "zhTwDesc": "向對手腳下釋放出大地之力。有時會降低對手的特防。"
   },
   {
     "id": "earthquake",
@@ -7434,7 +7636,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 281,
       "usagePercent": 0.6569257744009351
-    }
+    },
+    "zhTwDesc": "用地震的衝擊，攻擊自己周圍所有的寶可夢。"
   },
   {
     "id": "echoedvoice",
@@ -7466,7 +7669,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用回聲攻擊對手。每回合有寶可夢持續使用回聲時，招式的威力會提高。"
   },
   {
     "id": "eerieimpulse",
@@ -7501,7 +7705,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "從身體發出怪異電波影響對手，大幅降低對手的特攻。"
   },
   {
     "id": "eeriespell",
@@ -7532,7 +7737,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "用強大的精神力量攻擊。讓對手最近一次使用的招式減少３ＰＰ。"
   },
   {
     "id": "eggbomb",
@@ -7559,7 +7765,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "electricterrain",
@@ -7600,7 +7807,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "在５回合內將腳下變成電氣場地。地面上的寶可夢將不會陷入睡眠狀態。電屬性招式的威力會提高。"
   },
   {
     "id": "electrify",
@@ -7643,7 +7851,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.0023378141437755697
-    }
+    },
+    "zhTwDesc": "如果在對手使用招式前輸電，該回合對手的招式會變成電屬性。"
   },
   {
     "id": "electroball",
@@ -7683,7 +7892,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 4,
       "usagePercent": 0.009351256575102279
-    }
+    },
+    "zhTwDesc": "用電球攻擊對手。速度比對手快越多，威力越大。"
   },
   {
     "id": "electrodrift",
@@ -7710,7 +7920,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "一邊變形，一邊以超高速度奔馳，未知的電流將貫穿對手。打到弱點時威力會更為增加。"
   },
   {
     "id": "electroshot",
@@ -7742,7 +7953,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 190,
       "usagePercent": 0.44418468731735833
-    }
+    },
+    "zhTwDesc": "使用後的第１回合會收集電力來提高特攻，並於第２回合發射出高壓電。天氣為下雨時可立即發射。"
   },
   {
     "id": "electroweb",
@@ -7778,7 +7990,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 128,
       "usagePercent": 0.2992402104032729
-    }
+    },
+    "zhTwDesc": "用電網捉住對手進行攻擊。可降低對手的速度。"
   },
   {
     "id": "embargo",
@@ -7818,7 +8031,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "ember",
@@ -7849,7 +8063,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "向對手發射小火焰進行攻擊。有時會讓對手陷入灼傷狀態。"
   },
   {
     "id": "encore",
@@ -7913,7 +8128,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 336,
       "usagePercent": 0.7855055523085914
-    }
+    },
+    "zhTwDesc": "要求對手再來一次，讓對手連續３次使出最近一次使用的招式。"
   },
   {
     "id": "endeavor",
@@ -7951,7 +8167,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 4,
       "usagePercent": 0.009351256575102279
-    }
+    },
+    "zhTwDesc": "給予傷害，使對手的ＨＰ變得和自己的ＨＰ一樣。"
   },
   {
     "id": "endure",
@@ -8012,7 +8229,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 9,
       "usagePercent": 0.02104032729398013
-    }
+    },
+    "zhTwDesc": "即使受到再強烈的攻擊，也一定會剩下１ＨＰ。連續使用時容易失敗。"
   },
   {
     "id": "energyball",
@@ -8049,7 +8267,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 44,
       "usagePercent": 0.10286382232612508
-    }
+    },
+    "zhTwDesc": "發射從大自然匯聚而來的生命力量。有時會降低對手的特防。"
   },
   {
     "id": "entrainment",
@@ -8098,7 +8317,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 5,
       "usagePercent": 0.01168907071887785
-    }
+    },
+    "zhTwDesc": "用神奇的節奏跳舞。讓對手模仿自己的動作，變成和自己一樣的特性。"
   },
   {
     "id": "eruption",
@@ -8128,7 +8348,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 69,
       "usagePercent": 0.16130917592051433
-    }
+    },
+    "zhTwDesc": "爆發怒火攻擊對手。自己的ＨＰ越少，招式的威力越小。"
   },
   {
     "id": "esperwing",
@@ -8163,7 +8384,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用經過氣場強化的翅膀撕裂對手。容易擊中要害。自己的速度會提高。"
   },
   {
     "id": "eternabeam",
@@ -8192,7 +8414,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無極汰那變回本來樣子時的最強攻擊。下一回合自己將無法動彈。"
   },
   {
     "id": "expandingforce",
@@ -8221,7 +8444,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 297,
       "usagePercent": 0.6943308007013442
-    }
+    },
+    "zhTwDesc": "用精神力量攻擊對手。在精神場地時，威力會提高，能給予所有對手傷害。"
   },
   {
     "id": "explosion",
@@ -8266,7 +8490,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.0023378141437755697
-    }
+    },
+    "zhTwDesc": "引起大爆炸，攻擊自己周圍所有的寶可夢。使用後自己會陷入瀕死。"
   },
   {
     "id": "extrasensory",
@@ -8303,7 +8528,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 5,
       "usagePercent": 0.01168907071887785
-    }
+    },
+    "zhTwDesc": "發送看不見的神奇力量進行攻擊。有時會使對手畏縮。"
   },
   {
     "id": "extremeevoboost",
@@ -8334,7 +8560,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "extremespeed",
@@ -8368,7 +8595,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 138,
       "usagePercent": 0.32261835184102866
-    }
+    },
+    "zhTwDesc": "以迅雷不及掩耳之勢猛撞向對手進行攻擊。必定能夠發動先制攻擊。"
   },
   {
     "id": "facade",
@@ -8402,7 +8630,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 15,
       "usagePercent": 0.03506721215663355
-    }
+    },
+    "zhTwDesc": "當自己陷入中毒、麻痺、灼傷等狀態時，向對手使用此招式，威力會變成２倍。"
   },
   {
     "id": "fairylock",
@@ -8441,7 +8670,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "封鎖對戰場地，下一回合所有的寶可夢都無法逃走。"
   },
   {
     "id": "fairywind",
@@ -8468,7 +8698,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "刮起妖精之風，吹向對手進行攻擊。"
   },
   {
     "id": "fakeout",
@@ -8544,7 +8775,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 18,
       "usagePercent": 0.04208065458796026
-    }
+    },
+    "zhTwDesc": "裝哭掉眼淚。讓對手不知所措，大幅降低對手的特防。"
   },
   {
     "id": "falsesurrender",
@@ -8569,7 +8801,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "假裝低頭道歉，用凌亂的頭髮刺向對手。攻擊必定會命中。"
   },
   {
     "id": "falseswipe",
@@ -8598,7 +8831,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "手下留情地攻擊對手，一定會讓對手剩下１ＨＰ。"
   },
   {
     "id": "featherdance",
@@ -8639,7 +8873,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 6,
       "usagePercent": 0.01402688486265342
-    }
+    },
+    "zhTwDesc": "撒出羽毛，纏住對手的身體。大幅降低對手的攻擊。"
   },
   {
     "id": "feint",
@@ -8681,7 +8916,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 42,
       "usagePercent": 0.09818819403857393
-    }
+    },
+    "zhTwDesc": "能夠攻擊使用了守住或看穿的對手。並解除對手的防守效果。"
   },
   {
     "id": "feintattack",
@@ -8708,7 +8944,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "fellstinger",
@@ -8739,7 +8976,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "使用此招式打倒對手時，自己的攻擊會極大幅提高。"
   },
   {
     "id": "ficklebeam",
@@ -8768,7 +9006,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.0023378141437755697
-    }
+    },
+    "zhTwDesc": "發射光線進行攻擊。有時會和其他的頭合力發射雷射，讓招式威力變成２倍。"
   },
   {
     "id": "fierydance",
@@ -8807,7 +9046,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 17,
       "usagePercent": 0.03974284044418469
-    }
+    },
+    "zhTwDesc": "讓火焰圍繞全身後，振翅攻擊對手。有時會提高自己的特攻。"
   },
   {
     "id": "fierywrath",
@@ -8836,7 +9076,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "將憤怒化為火焰般的氣場進行攻擊。有時會讓對手畏縮。"
   },
   {
     "id": "filletaway",
@@ -8865,7 +9106,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "削減自己的ＨＰ，大幅提高自己的攻擊、特攻和速度。"
   },
   {
     "id": "finalgambit",
@@ -8899,7 +9141,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 6,
       "usagePercent": 0.01402688486265342
-    }
+    },
+    "zhTwDesc": "捨身攻擊對手。雖然自己會陷入瀕死，但能夠給予對手和自己現有ＨＰ相同的傷害。"
   },
   {
     "id": "fireblast",
@@ -8937,7 +9180,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 12,
       "usagePercent": 0.02805376972530684
-    }
+    },
+    "zhTwDesc": "用大字形狀的火焰燒盡對手。有時會讓對手陷入灼傷狀態。"
   },
   {
     "id": "firefang",
@@ -8982,7 +9226,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 3,
       "usagePercent": 0.00701344243132671
-    }
+    },
+    "zhTwDesc": "用纏繞火焰的牙齒咬住對手。有時會讓對手畏縮或陷入灼傷狀態。"
   },
   {
     "id": "firelash",
@@ -9015,7 +9260,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "用燃燒的鞭子抽打對手。受到攻擊的對手防禦會降低。"
   },
   {
     "id": "firepledge",
@@ -9055,7 +9301,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用火柱進行攻擊。和草之誓約同時使用時，威力會提高，周圍會變成火海。"
   },
   {
     "id": "firepunch",
@@ -9091,7 +9338,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 5,
       "usagePercent": 0.01168907071887785
-    }
+    },
+    "zhTwDesc": "用帶有火焰的拳頭攻擊對手。有時會讓對手陷入灼傷狀態。"
   },
   {
     "id": "firespin",
@@ -9140,7 +9388,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "將對手困在熊熊燃燒的火焰旋渦中，在４～５回合內進行攻擊。"
   },
   {
     "id": "firstimpression",
@@ -9200,7 +9449,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用堅硬的鰓咬住對手。若在對手之前進行攻擊，招式的威力會變成２倍。"
   },
   {
     "id": "fissure",
@@ -9245,7 +9495,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 9,
       "usagePercent": 0.02104032729398013
-    }
+    },
+    "zhTwDesc": "讓對手掉進地面的裂縫中進行攻擊。只要命中就會一擊瀕死。"
   },
   {
     "id": "flail",
@@ -9287,7 +9538,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "抓狂般亂打進行攻擊。自己的ＨＰ越少，招式的威力越大。"
   },
   {
     "id": "flameburst",
@@ -9318,7 +9570,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "flamecharge",
@@ -9357,7 +9610,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 5,
       "usagePercent": 0.01168907071887785
-    }
+    },
+    "zhTwDesc": "讓火焰圍繞全身後攻擊對手。同時蓄積力量來提高自己的速度。"
   },
   {
     "id": "flamewheel",
@@ -9390,7 +9644,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用火焰圍繞身體，猛撞對手進行攻擊。有時會讓對手陷入灼傷狀態。"
   },
   {
     "id": "flamethrower",
@@ -9424,7 +9679,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 132,
       "usagePercent": 0.30859146697837525
-    }
+    },
+    "zhTwDesc": "向對手發射強烈火焰進行攻擊。有時會讓對手陷入灼傷狀態。"
   },
   {
     "id": "flareblitz",
@@ -9468,7 +9724,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 630,
       "usagePercent": 1.472822910578609
-    }
+    },
+    "zhTwDesc": "將火焰圍繞全身後猛撞對手。自己也會受到不小的傷害。有時會讓對手陷入灼傷狀態。"
   },
   {
     "id": "flash",
@@ -9504,7 +9761,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "放出光芒，降低對手的命中率。此外，還能照亮黑暗的洞窟。"
   },
   {
     "id": "flashcannon",
@@ -9540,7 +9798,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 295,
       "usagePercent": 0.6896551724137931
-    }
+    },
+    "zhTwDesc": "將身體的光芒聚集在一個點後釋放出去。有時會降低對手的特防。"
   },
   {
     "id": "flatter",
@@ -9577,7 +9836,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "吹捧對手，使其混亂。同時還會提高對手的特攻。"
   },
   {
     "id": "fleurcannon",
@@ -9608,7 +9868,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "放出強力光束後，自己的特攻會大幅降低。"
   },
   {
     "id": "fling",
@@ -9645,7 +9906,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 9,
       "usagePercent": 0.02104032729398013
-    }
+    },
+    "zhTwDesc": "快速投擲攜帶的道具進行攻擊。招式威力和效果會隨著道具不同而改變。"
   },
   {
     "id": "flipturn",
@@ -9677,7 +9939,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 160,
       "usagePercent": 0.3740502630040912
-    }
+    },
+    "zhTwDesc": "攻擊後迅速返回，和後備寶可夢進行替換。"
   },
   {
     "id": "floatyfall",
@@ -9709,7 +9972,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "floralhealing",
@@ -9741,7 +10005,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "回復對手最大ＨＰ的一半。在青草場地時，效果會提高。"
   },
   {
     "id": "flowershield",
@@ -9772,7 +10037,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "使用神奇的力量，提高場上全體草屬性寶可夢的防禦。"
   },
   {
     "id": "flowertrick",
@@ -9802,7 +10068,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 14,
       "usagePercent": 0.03272939801285798
-    }
+    },
+    "zhTwDesc": "將動過手腳的花束投向對手進行攻擊。必定會命中並擊中要害。"
   },
   {
     "id": "fly",
@@ -9854,7 +10121,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "使用後的第１回合飛上天空，並於第２回合攻擊對手。"
   },
   {
     "id": "flyingpress",
@@ -9892,7 +10160,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 3,
       "usagePercent": 0.00701344243132671
-    }
+    },
+    "zhTwDesc": "從空中俯衝向對手進行攻擊。此招式同時具有格鬥屬性和飛行屬性。"
   },
   {
     "id": "focusblast",
@@ -9929,7 +10198,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 356,
       "usagePercent": 0.8322618351841029
-    }
+    },
+    "zhTwDesc": "提高氣勢，釋放全身所有力量。有時會降低對手的特防。"
   },
   {
     "id": "focusenergy",
@@ -9976,7 +10246,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 2,
       "usagePercent": 0.004675628287551139
-    }
+    },
+    "zhTwDesc": "深呼吸後集中精神。讓自己的攻擊變得容易擊中要害。"
   },
   {
     "id": "focuspunch",
@@ -10019,7 +10290,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.0023378141437755697
-    }
+    },
+    "zhTwDesc": "集中精神後出拳。若出拳前受到攻擊，則會失敗。"
   },
   {
     "id": "followme",
@@ -10067,7 +10339,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 259,
       "usagePercent": 0.6054938632378726
-    }
+    },
+    "zhTwDesc": "吸引對手的注意，將對手的攻擊全部轉移到自己身上。"
   },
   {
     "id": "forcepalm",
@@ -10099,7 +10372,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "向對手的身體發出衝擊波進行攻擊。有時會讓對手陷入麻痺狀態。"
   },
   {
     "id": "foresight",
@@ -10145,7 +10419,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "forestscurse",
@@ -10182,7 +10457,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "向對手施加森林詛咒。中了詛咒的對手會被追加草屬性。"
   },
   {
     "id": "foulplay",
@@ -10214,7 +10490,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 27,
       "usagePercent": 0.06312098188194039
-    }
+    },
+    "zhTwDesc": "利用對手的力量進行攻擊。對手的攻擊越高，給予對手的傷害越大。"
   },
   {
     "id": "freezeshock",
@@ -10248,7 +10525,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "製造出帶有電流的冰塊，在下一回合攻擊對手。有時會讓對手陷入麻痺狀態。"
   },
   {
     "id": "freezedry",
@@ -10309,7 +10587,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "從雙眼釋放出精神力量進行攻擊。有時會讓對手陷入冰凍狀態。"
   },
   {
     "id": "freezyfrost",
@@ -10335,7 +10614,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "frenzyplant",
@@ -10370,7 +10650,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.0023378141437755697
-    }
+    },
+    "zhTwDesc": "將大大的樹木甩向對手進行攻擊。下一回合自己將無法動彈。"
   },
   {
     "id": "frostbreath",
@@ -10401,7 +10682,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 3,
       "usagePercent": 0.00701344243132671
-    }
+    },
+    "zhTwDesc": "將冰冷的氣息吹向對手進行攻擊。必定會擊中要害。"
   },
   {
     "id": "frustration",
@@ -10435,7 +10717,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "furyattack",
@@ -10479,7 +10762,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用角或喙刺向對手進行攻擊。連續攻擊２～５次。"
   },
   {
     "id": "furycutter",
@@ -10511,7 +10795,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用鐮刀或爪子等斬切對手進行攻擊。連續命中時威力會提高。"
   },
   {
     "id": "furyswipes",
@@ -10558,7 +10843,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用爪子或鐮刀等向對手進行攻擊。可連續攻擊２～５次。"
   },
   {
     "id": "fusionbolt",
@@ -10585,7 +10871,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "放出巨大的閃電攻擊對手。受到巨大的火焰影響時，招式的威力會提高。"
   },
   {
     "id": "fusionflare",
@@ -10613,7 +10900,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "放出巨大的火焰攻擊對手。受到巨大的閃電影響時，招式的威力會提高。"
   },
   {
     "id": "futuresight",
@@ -10652,7 +10940,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.0023378141437755697
-    }
+    },
+    "zhTwDesc": "使用招式的２回合後，向對手發送一團念力進行攻擊。"
   },
   {
     "id": "gmaxbefuddle",
@@ -11469,7 +11758,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "將胃液吐向對手的身體。沾到的胃液會消除對手的特性效果。"
   },
   {
     "id": "geargrind",
@@ -11504,7 +11794,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "向對手投擲鋼鐵齒輪進行攻擊。連續２次給予傷害。"
   },
   {
     "id": "gearup",
@@ -11536,7 +11827,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "藉由啟動齒輪，提高特性為正電和負電的寶可夢的攻擊和特攻。"
   },
   {
     "id": "genesissupernova",
@@ -11564,7 +11856,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "geomancy",
@@ -11608,7 +11901,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "使用後的第１回合吸收能量，並於第２回合大幅提高自己的特攻、特防和速度。"
   },
   {
     "id": "gigadrain",
@@ -11649,7 +11943,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 89,
       "usagePercent": 0.20806545879602573
-    }
+    },
+    "zhTwDesc": "吸取對手的養分進行攻擊。可以回復給予對手傷害的一半ＨＰ。"
   },
   {
     "id": "gigaimpact",
@@ -11684,7 +11979,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.0023378141437755697
-    }
+    },
+    "zhTwDesc": "使出全身上下所有力量突擊對手。下一回合自己將無法動彈。"
   },
   {
     "id": "gigatonhammer",
@@ -11713,7 +12009,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 10,
       "usagePercent": 0.0233781414377557
-    }
+    },
+    "zhTwDesc": "將大錘連同身體一起揮舞進行攻擊。這個招式無法連續２次使用。"
   },
   {
     "id": "gigavolthavoc",
@@ -11736,7 +12033,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "glaciallance",
@@ -11761,7 +12059,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "向對手投擲捲著暴風雪的冰矛進行攻擊。"
   },
   {
     "id": "glaciate",
@@ -11794,7 +12093,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "放出冰凍的寒氣向對手進行攻擊。可降低對手的速度。"
   },
   {
     "id": "glaiverush",
@@ -11831,7 +12131,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 28,
       "usagePercent": 0.06545879602571596
-    }
+    },
+    "zhTwDesc": "豁出己身的魯莽突擊。使出招式後對手的攻擊必定會命中，且傷害會變成２倍。"
   },
   {
     "id": "glare",
@@ -11874,7 +12175,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 3,
       "usagePercent": 0.00701344243132671
-    }
+    },
+    "zhTwDesc": "用腹部的花紋使對手心生恐懼，讓對手陷入麻痺狀態。"
   },
   {
     "id": "glitzyglow",
@@ -11903,7 +12205,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "grassknot",
@@ -11941,7 +12244,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 5,
       "usagePercent": 0.01168907071887785
-    }
+    },
+    "zhTwDesc": "用打結的草絆倒對手。對手越重，威力越大。"
   },
   {
     "id": "grasspledge",
@@ -11978,7 +12282,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用草柱進行攻擊。和水之誓約同時使用時，威力會提高，周圍會變成濕地。"
   },
   {
     "id": "grasswhistle",
@@ -12013,7 +12318,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "grassyglide",
@@ -12044,7 +12350,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 840,
       "usagePercent": 1.9637638807714786
-    }
+    },
+    "zhTwDesc": "在地面上滑行般地攻擊對手。在青草場地時，必定能夠發動先制攻擊。"
   },
   {
     "id": "grassyterrain",
@@ -12091,7 +12398,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.0023378141437755697
-    }
+    },
+    "zhTwDesc": "在５回合內將腳下變成青草場地。地面上的寶可夢每回合都會回復ＨＰ。草屬性招式的威力會提高。"
   },
   {
     "id": "gravapple",
@@ -12121,7 +12429,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "讓蘋果從高處落下，給予對手傷害。可降低對手的防禦。"
   },
   {
     "id": "gravity",
@@ -12174,7 +12483,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 6,
       "usagePercent": 0.01402688486265342
-    }
+    },
+    "zhTwDesc": "在５回合內，飄浮特性和飛行屬性的寶可夢會被地面屬性的招式擊中。且無法使用飛向空中的招式。"
   },
   {
     "id": "growl",
@@ -12215,7 +12525,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "發出可愛的叫聲，誘使對手疏忽大意，降低對手的攻擊。"
   },
   {
     "id": "growth",
@@ -12263,7 +12574,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "讓身體瞬間長大，提高自己的攻擊和特攻。"
   },
   {
     "id": "grudge",
@@ -12298,7 +12610,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "因為對手的招式而陷入瀕死時，施加怨念，讓該招式的ＰＰ變成０。"
   },
   {
     "id": "guardsplit",
@@ -12330,7 +12643,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "用超能力將自己和對手的防禦和特防各別相加後，再進行平分。"
   },
   {
     "id": "guardswap",
@@ -12363,7 +12677,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "用超能力將自己和對手的防禦與特防的能力變化互相交換。"
   },
   {
     "id": "guardianofalola",
@@ -12387,7 +12702,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "guillotine",
@@ -12432,7 +12748,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 2,
       "usagePercent": 0.004675628287551139
-    }
+    },
+    "zhTwDesc": "用巨大的鉗子或剪刀等撕裂對手進行攻擊。只要命中就會一擊瀕死。"
   },
   {
     "id": "gunkshot",
@@ -12466,7 +12783,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 111,
       "usagePercent": 0.2594973699590883
-    }
+    },
+    "zhTwDesc": "將骯髒的垃圾丟向對手進行攻擊。有時會讓對手陷入中毒狀態。"
   },
   {
     "id": "gust",
@@ -12507,7 +12825,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用翅膀刮起狂風，吹向對手進行攻擊。"
   },
   {
     "id": "gyroball",
@@ -12548,7 +12867,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.0023378141437755697
-    }
+    },
+    "zhTwDesc": "高速旋轉身體，撞擊對手。速度比對手越慢，威力越大。"
   },
   {
     "id": "hail",
@@ -12585,7 +12905,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "降下冰雹，在５回合內場上除了冰屬性以外的寶可夢都會受到傷害。"
   },
   {
     "id": "hammerarm",
@@ -12622,7 +12943,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 3,
       "usagePercent": 0.00701344243132671
-    }
+    },
+    "zhTwDesc": "揮出強力而沉重的拳頭，給予對手傷害。自己的速度會降低。"
   },
   {
     "id": "happyhour",
@@ -12656,7 +12978,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "使用歡樂時光後，戰鬥結束時獲得的錢會加倍。"
   },
   {
     "id": "hardpress",
@@ -12686,7 +13009,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 3,
       "usagePercent": 0.00701344243132671
-    }
+    },
+    "zhTwDesc": "用手臂或鉗子壓迫對手。對手現有的ＨＰ越多，招式的威力越大。"
   },
   {
     "id": "harden",
@@ -12720,7 +13044,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "使用全身的力量讓身體硬化，提高自己的防禦。"
   },
   {
     "id": "haze",
@@ -12757,7 +13082,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 67,
       "usagePercent": 0.1566335476329632
-    }
+    },
+    "zhTwDesc": "放出黑霧，讓場上全體寶可夢的能力變化回到初始狀態。"
   },
   {
     "id": "headcharge",
@@ -12789,7 +13115,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用帥氣的爆炸頭猛撞對手進行攻擊。自己也會受到少許傷害。"
   },
   {
     "id": "headsmash",
@@ -12827,7 +13154,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 121,
       "usagePercent": 0.2828755113968439
-    }
+    },
+    "zhTwDesc": "使出渾身力量，捨身向對手進行頭錘攻擊。自己也會受到非常大的傷害。"
   },
   {
     "id": "headbutt",
@@ -12859,7 +13187,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "將頭伸出，直直衝向對手進行攻擊。有時會讓對手畏縮。"
   },
   {
     "id": "headlongrush",
@@ -12896,7 +13225,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 7,
       "usagePercent": 0.01636469900642899
-    }
+    },
+    "zhTwDesc": "向對手使出灌注了全心全力的撞擊。自己的防禦和特防會降低。"
   },
   {
     "id": "healbell",
@@ -12940,7 +13270,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "發出悅耳的鈴聲，治癒我方全體的異常狀態。"
   },
   {
     "id": "healblock",
@@ -12996,7 +13327,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "healorder",
@@ -13033,7 +13365,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "healpulse",
@@ -13073,7 +13406,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 9,
       "usagePercent": 0.02104032729398013
-    }
+    },
+    "zhTwDesc": "釋放出治癒波動，讓對手回復最大ＨＰ的一半。"
   },
   {
     "id": "healingwish",
@@ -13114,7 +13448,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.0023378141437755697
-    }
+    },
+    "zhTwDesc": "雖然自己會陷入瀕死，但可以治癒接替上場的寶可夢的異常狀態並回復ＨＰ。"
   },
   {
     "id": "heartstamp",
@@ -13146,7 +13481,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "heartswap",
@@ -13178,7 +13514,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用超能力將自己和對手的能力變化互相交換。"
   },
   {
     "id": "heatcrash",
@@ -13220,7 +13557,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 3,
       "usagePercent": 0.00701344243132671
-    }
+    },
+    "zhTwDesc": "用燃燒的身體重壓對手進行攻擊。體重比對手重越多，威力越大。"
   },
   {
     "id": "heatwave",
@@ -13255,7 +13593,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 848,
       "usagePercent": 1.9824663939216831
-    }
+    },
+    "zhTwDesc": "將炎熱的氣息吹向對手進行攻擊。有時會讓對手陷入灼傷狀態。"
   },
   {
     "id": "heavyslam",
@@ -13297,7 +13636,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 56,
       "usagePercent": 0.1309175920514319
-    }
+    },
+    "zhTwDesc": "用沉重的身體衝撞對手進行攻擊。體重比對手重越多，威力越大。"
   },
   {
     "id": "helpinghand",
@@ -13336,7 +13676,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 593,
       "usagePercent": 1.386323787258913
-    }
+    },
+    "zhTwDesc": "幫助夥伴。被幫助的寶可夢，招式的威力會比原來更大。"
   },
   {
     "id": "hex",
@@ -13369,7 +13710,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 2,
       "usagePercent": 0.004675628287551139
-    }
+    },
+    "zhTwDesc": "接二連三地向對手進行攻擊。攻擊陷入異常狀態的對手時，能給予較大的傷害。"
   },
   {
     "id": "hiddenpower",
@@ -13400,7 +13742,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "招式的屬性會隨著使用此招式的寶可夢而改變。"
   },
   {
     "id": "hiddenpowerbug",
@@ -13425,7 +13768,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "招式的屬性會隨著使用此招式的寶可夢而改變。"
   },
   {
     "id": "hiddenpowerdark",
@@ -13450,7 +13794,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "招式的屬性會隨著使用此招式的寶可夢而改變。"
   },
   {
     "id": "hiddenpowerdragon",
@@ -13475,7 +13820,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "招式的屬性會隨著使用此招式的寶可夢而改變。"
   },
   {
     "id": "hiddenpowerelectric",
@@ -13500,7 +13846,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "招式的屬性會隨著使用此招式的寶可夢而改變。"
   },
   {
     "id": "hiddenpowerfighting",
@@ -13525,7 +13872,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "招式的屬性會隨著使用此招式的寶可夢而改變。"
   },
   {
     "id": "hiddenpowerfire",
@@ -13550,7 +13898,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "招式的屬性會隨著使用此招式的寶可夢而改變。"
   },
   {
     "id": "hiddenpowerflying",
@@ -13575,7 +13924,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "招式的屬性會隨著使用此招式的寶可夢而改變。"
   },
   {
     "id": "hiddenpowerghost",
@@ -13600,7 +13950,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "招式的屬性會隨著使用此招式的寶可夢而改變。"
   },
   {
     "id": "hiddenpowergrass",
@@ -13625,7 +13976,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "招式的屬性會隨著使用此招式的寶可夢而改變。"
   },
   {
     "id": "hiddenpowerground",
@@ -13650,7 +14002,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "招式的屬性會隨著使用此招式的寶可夢而改變。"
   },
   {
     "id": "hiddenpowerice",
@@ -13675,7 +14028,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "招式的屬性會隨著使用此招式的寶可夢而改變。"
   },
   {
     "id": "hiddenpowerpoison",
@@ -13700,7 +14054,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "招式的屬性會隨著使用此招式的寶可夢而改變。"
   },
   {
     "id": "hiddenpowerpsychic",
@@ -13725,7 +14080,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "招式的屬性會隨著使用此招式的寶可夢而改變。"
   },
   {
     "id": "hiddenpowerrock",
@@ -13750,7 +14106,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "招式的屬性會隨著使用此招式的寶可夢而改變。"
   },
   {
     "id": "hiddenpowersteel",
@@ -13775,7 +14132,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "招式的屬性會隨著使用此招式的寶可夢而改變。"
   },
   {
     "id": "hiddenpowerwater",
@@ -13800,7 +14158,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "招式的屬性會隨著使用此招式的寶可夢而改變。"
   },
   {
     "id": "highhorsepower",
@@ -13830,7 +14189,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 828,
       "usagePercent": 1.9357101110461719
-    }
+    },
+    "zhTwDesc": "使出全身力量，猛攻對手。"
   },
   {
     "id": "highjumpkick",
@@ -13880,7 +14240,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 7,
       "usagePercent": 0.01636469900642899
-    }
+    },
+    "zhTwDesc": "跳起後用膝蓋踢擊對手。沒踢中對手時自己會受到傷害。"
   },
   {
     "id": "holdback",
@@ -13909,7 +14270,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "在攻擊的時候手下留情，讓對手的ＨＰ一定會剩下１。"
   },
   {
     "id": "holdhands",
@@ -13948,7 +14310,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "我方的寶可夢手牽手。心情會變得非常幸福。"
   },
   {
     "id": "honeclaws",
@@ -13983,7 +14346,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "將爪子磨得更加鋒利。可提高自己的攻擊和命中率。"
   },
   {
     "id": "hornattack",
@@ -14010,7 +14374,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用尖銳的角攻擊對手。"
   },
   {
     "id": "horndrill",
@@ -14051,7 +14416,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "用旋轉的角刺進對手進行攻擊。只要命中就會一擊瀕死。"
   },
   {
     "id": "hornleech",
@@ -14087,7 +14453,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 2,
       "usagePercent": 0.004675628287551139
-    }
+    },
+    "zhTwDesc": "將角刺進對手，吸取養分。可以回復給予對手傷害的一半ＨＰ。"
   },
   {
     "id": "howl",
@@ -14130,7 +14497,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 4,
       "usagePercent": 0.009351256575102279
-    }
+    },
+    "zhTwDesc": "大聲地吼叫提升氣勢，提高自己和同伴的攻擊。"
   },
   {
     "id": "hurricane",
@@ -14172,7 +14540,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 208,
       "usagePercent": 0.4862653419053185
-    }
+    },
+    "zhTwDesc": "用強烈的風席捲對手進行攻擊。有時會使對手混亂。"
   },
   {
     "id": "hydrocannon",
@@ -14206,7 +14575,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 3,
       "usagePercent": 0.00701344243132671
-    }
+    },
+    "zhTwDesc": "向對手發射水炮進行攻擊。下一回合自己將無法動彈。"
   },
   {
     "id": "hydropump",
@@ -14235,7 +14605,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 44,
       "usagePercent": 0.10286382232612508
-    }
+    },
+    "zhTwDesc": "向對手猛烈地噴射大量水流進行攻擊。"
   },
   {
     "id": "hydrosteam",
@@ -14263,7 +14634,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "將滾燙的水猛烈地噴向對手。日照很強時，招式威力不但不會降低，還會變成１.５倍。"
   },
   {
     "id": "hydrovortex",
@@ -14286,7 +14658,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "hyperbeam",
@@ -14324,7 +14697,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 75,
       "usagePercent": 0.17533606078316774
-    }
+    },
+    "zhTwDesc": "向對手發射強烈的光線進行攻擊。下一回合自己將無法動彈。"
   },
   {
     "id": "hyperdrill",
@@ -14349,7 +14723,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "高速旋轉尖銳的身體部位進行貫穿。可無視對手的守住和看穿等招式。"
   },
   {
     "id": "hyperfang",
@@ -14382,7 +14757,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用銳利的門牙牢牢咬住對手進行攻擊。有時會使對手畏縮。"
   },
   {
     "id": "hypervoice",
@@ -14414,7 +14790,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 748,
       "usagePercent": 1.7486849795441264
-    }
+    },
+    "zhTwDesc": "製造出震耳欲聾的巨大聲波攻擊對手。"
   },
   {
     "id": "hyperspacefury",
@@ -14452,7 +14829,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "使用許多手臂，發動可不顧守住和看穿的連續攻擊。自己的防禦會降低。"
   },
   {
     "id": "hyperspacehole",
@@ -14483,7 +14861,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "利用異次元洞，突然出現在對手的側面進行攻擊。可避開對手的守住和看穿等招式。"
   },
   {
     "id": "hypnosis",
@@ -14519,7 +14898,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 114,
       "usagePercent": 0.26651081239041496
-    }
+    },
+    "zhTwDesc": "施加引發睡意的暗示，讓對手陷入睡眠狀態。"
   },
   {
     "id": "iceball",
@@ -14560,7 +14940,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "icebeam",
@@ -14594,7 +14975,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 227,
       "usagePercent": 0.5306838106370544
-    }
+    },
+    "zhTwDesc": "向對手發射冰凍光束進行攻擊。有時會讓對手陷入冰凍狀態。"
   },
   {
     "id": "iceburn",
@@ -14628,7 +15010,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "在使用後的下一回合，用能夠凍結一切的強烈寒氣包圍對手。有時會讓對手陷入灼傷狀態。"
   },
   {
     "id": "icefang",
@@ -14670,7 +15053,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 9,
       "usagePercent": 0.02104032729398013
-    }
+    },
+    "zhTwDesc": "用帶有寒氣的牙齒咬住對手。有時會讓對手畏縮或陷入冰凍狀態。"
   },
   {
     "id": "icehammer",
@@ -14707,7 +15091,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 4,
       "usagePercent": 0.009351256575102279
-    }
+    },
+    "zhTwDesc": "揮出強力而沉重的拳頭，給予對手傷害。自己的速度會降低。"
   },
   {
     "id": "icepunch",
@@ -14743,7 +15128,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 119,
       "usagePercent": 0.2781998831092928
-    }
+    },
+    "zhTwDesc": "用帶有寒氣的拳頭攻擊對手。有時會讓對手陷入冰凍狀態。"
   },
   {
     "id": "iceshard",
@@ -14773,7 +15159,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 43,
       "usagePercent": 0.1005260081823495
-    }
+    },
+    "zhTwDesc": "將瞬間製造出的冰塊快速地扔向對手。必定能夠發動先制攻擊。"
   },
   {
     "id": "icespinner",
@@ -14803,7 +15190,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 9,
       "usagePercent": 0.02104032729398013
-    }
+    },
+    "zhTwDesc": "在腳上包覆薄冰，骨碌碌地旋轉並進行撞擊。以旋轉的動作破壞場地。"
   },
   {
     "id": "iciclecrash",
@@ -14837,7 +15225,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 19,
       "usagePercent": 0.04441846873173583
-    }
+    },
+    "zhTwDesc": "將巨大冰柱猛烈地砸向對手進行攻擊。有時會使對手畏縮。"
   },
   {
     "id": "iciclespear",
@@ -14886,7 +15275,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.0023378141437755697
-    }
+    },
+    "zhTwDesc": "向對手發射尖銳的冰柱進行攻擊。可連續攻擊２～５次。"
   },
   {
     "id": "icywind",
@@ -14926,7 +15316,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 195,
       "usagePercent": 0.4558737580362361
-    }
+    },
+    "zhTwDesc": "將冰冷的寒氣吹向對手進行攻擊。可降低對手的速度。"
   },
   {
     "id": "imprison",
@@ -14978,7 +15369,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 54,
       "usagePercent": 0.12624196376388078
-    }
+    },
+    "zhTwDesc": "如果對手也學會了和自己相同的招式，則對手將不能使用該招式。"
   },
   {
     "id": "incinerate",
@@ -15010,7 +15402,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用火焰攻擊對手。能夠燒掉對手攜帶的樹果等道具，讓對手無法使用。"
   },
   {
     "id": "infernalparade",
@@ -15039,7 +15432,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "用無數的火球進行攻擊，有時會讓對手陷入灼傷狀態。攻擊處於異常狀態的對手時，威力會變成２倍。"
   },
   {
     "id": "inferno",
@@ -15069,7 +15463,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "用猛烈的火焰包圍對手進行攻擊。能讓對手陷入灼傷狀態。"
   },
   {
     "id": "infernooverdrive",
@@ -15092,7 +15487,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "infestation",
@@ -15131,7 +15527,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 37,
       "usagePercent": 0.08649912331969609
-    }
+    },
+    "zhTwDesc": "在４～５回合內死纏爛打地進行攻擊。在此期間對手將無法逃走。"
   },
   {
     "id": "ingrain",
@@ -15182,7 +15579,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "在大地上扎根，每回合會回復自己的ＨＰ。但扎根之後無法進行替換。"
   },
   {
     "id": "instruct",
@@ -15225,7 +15623,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 3,
       "usagePercent": 0.00701344243132671
-    }
+    },
+    "zhTwDesc": "對手使出招式之後，能夠透過指令讓對手再次使出相同招式。"
   },
   {
     "id": "iondeluge",
@@ -15261,7 +15660,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "irondefense",
@@ -15296,7 +15696,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 42,
       "usagePercent": 0.09818819403857393
-    }
+    },
+    "zhTwDesc": "將皮膚變得堅硬如鐵，大幅提高自己的防禦。"
   },
   {
     "id": "ironhead",
@@ -15366,7 +15767,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "將堅硬的尾巴甩向對手進行攻擊。有時會降低對手的防禦。"
   },
   {
     "id": "ivycudgel",
@@ -15393,7 +15795,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用纏繞著藤蔓的棍棒毆打。屬性會隨著所戴的面具而改變。容易擊中要害。"
   },
   {
     "id": "jawlock",
@@ -15420,7 +15823,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "使攻擊對象及自己在陷入瀕死前都無法進行替換。當兩隻寶可夢其中一方退場時，效果就會消失。"
   },
   {
     "id": "jetpunch",
@@ -15451,7 +15855,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 7,
       "usagePercent": 0.01636469900642899
-    }
+    },
+    "zhTwDesc": "讓激流圍繞在拳頭上，以迅雷不及掩耳之勢出拳。必定能夠發動先制攻擊。"
   },
   {
     "id": "judgment",
@@ -15478,7 +15883,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "向對手放出無數的光彈。招式的屬性會隨著自己攜帶的石板不同而改變。"
   },
   {
     "id": "jumpkick",
@@ -15525,7 +15931,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "junglehealing",
@@ -15551,7 +15958,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "和叢林化為一體，回復自己和場上同伴的ＨＰ和狀態。"
   },
   {
     "id": "karatechop",
@@ -15580,7 +15988,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "kinesis",
@@ -15616,7 +16025,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "折彎湯匙引起注意，降低對手的命中率。"
   },
   {
     "id": "kingsshield",
@@ -15666,7 +16076,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 7,
       "usagePercent": 0.01636469900642899
-    }
+    },
+    "zhTwDesc": "防住對手攻擊的同時，使自己變為防禦姿態。降低接觸到的對手的攻擊。"
   },
   {
     "id": "knockoff",
@@ -15749,7 +16160,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 371,
       "usagePercent": 0.8673290473407363
-    }
+    },
+    "zhTwDesc": "向對手下跪使其大意，接著對其劈斬。攻擊必定會命中。"
   },
   {
     "id": "landswrath",
@@ -15780,7 +16192,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "聚集大地的能量後，將力量集中攻擊對手給予傷害。"
   },
   {
     "id": "laserfocus",
@@ -15816,7 +16229,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "集中精神，下次攻擊必定會擊中要害。"
   },
   {
     "id": "lashout",
@@ -15846,7 +16260,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 9,
       "usagePercent": 0.02104032729398013
-    }
+    },
+    "zhTwDesc": "將惱怒砸向對手進行攻擊。如果此回合已被降低能力，招式威力就會變成２倍。"
   },
   {
     "id": "lastresort",
@@ -15877,7 +16292,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 5,
       "usagePercent": 0.01168907071887785
-    }
+    },
+    "zhTwDesc": "在戰鬥中將其他已學會的招式全部使用過後，才能夠使出的珍藏招式。"
   },
   {
     "id": "lastrespects",
@@ -15906,7 +16322,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 362,
       "usagePercent": 0.8462887200467564
-    }
+    },
+    "zhTwDesc": "為了替夥伴雪恨而攻擊。被打倒的我方寶可夢越多，招式威力就會越強。"
   },
   {
     "id": "lavaplume",
@@ -15940,7 +16357,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 2,
       "usagePercent": 0.004675628287551139
-    }
+    },
+    "zhTwDesc": "用熊熊烈火攻擊自己周圍所有的寶可夢。有時會讓對手陷入灼傷狀態。"
   },
   {
     "id": "leafblade",
@@ -15973,7 +16391,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 9,
       "usagePercent": 0.02104032729398013
-    }
+    },
+    "zhTwDesc": "如用劍般操控葉子切斬對手進行攻擊。容易擊中要害。"
   },
   {
     "id": "leafstorm",
@@ -16008,7 +16427,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 88,
       "usagePercent": 0.20572764465225016
-    }
+    },
+    "zhTwDesc": "用尖銳的葉子捲起風暴向對手進行攻擊。使用後因為反作用力，自己的特攻會大幅降低。"
   },
   {
     "id": "leaftornado",
@@ -16041,7 +16461,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用銳利的葉子包圍住對手進行攻擊。有時會降低對手的命中率。"
   },
   {
     "id": "leafage",
@@ -16067,7 +16488,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "將葉片打向對手，進行攻擊。"
   },
   {
     "id": "leechlife",
@@ -16109,7 +16531,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 92,
       "usagePercent": 0.21507890122735243
-    }
+    },
+    "zhTwDesc": "吸取對手的血液進行攻擊。可以回復給予對手傷害的一半ＨＰ。"
   },
   {
     "id": "leechseed",
@@ -16160,7 +16583,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 20,
       "usagePercent": 0.0467562828755114
-    }
+    },
+    "zhTwDesc": "在對手身上植入種子，每回合吸取對手少許的ＨＰ，用來回復自己的ＨＰ。"
   },
   {
     "id": "leer",
@@ -16199,7 +16623,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用犀利的眼神使對手害怕，降低對手的防禦。"
   },
   {
     "id": "letssnuggleforever",
@@ -16224,7 +16649,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "lick",
@@ -16256,7 +16682,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用長長的舌頭，舔遍對手進行攻擊。有時會讓對手陷入麻痺狀態。"
   },
   {
     "id": "lifedew",
@@ -16289,7 +16716,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 66,
       "usagePercent": 0.15429573348918763
-    }
+    },
+    "zhTwDesc": "灑出神奇之水，回復自己和場上同伴的ＨＰ。"
   },
   {
     "id": "lightofruin",
@@ -16326,7 +16754,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 60,
       "usagePercent": 0.1402688486265342
-    }
+    },
+    "zhTwDesc": "借用永恆之花的力量，發射出強力光線。自己也會受到不小的傷害。"
   },
   {
     "id": "lightscreen",
@@ -16386,7 +16815,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 105,
       "usagePercent": 0.24547048509643482
-    }
+    },
+    "zhTwDesc": "利用神奇的屏障，在５回合內減輕來自對手的特殊攻擊傷害。"
   },
   {
     "id": "lightthatburnsthesky",
@@ -16411,7 +16841,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "liquidation",
@@ -16448,7 +16879,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 90,
       "usagePercent": 0.2104032729398013
-    }
+    },
+    "zhTwDesc": "用水之力量撞向對手進行攻擊。有時會降低對手的防禦。"
   },
   {
     "id": "lockon",
@@ -16492,7 +16924,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "精確地瞄準，下次攻擊時一定會命中對手。"
   },
   {
     "id": "lovelykiss",
@@ -16525,7 +16958,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用恐怖的臉強吻對手。能讓對手陷入睡眠狀態。"
   },
   {
     "id": "lowkick",
@@ -16563,7 +16997,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 219,
       "usagePercent": 0.5119812974868498
-    }
+    },
+    "zhTwDesc": "用力踢對手的腳，讓對手摔倒進行攻擊。對手越重，威力越大。"
   },
   {
     "id": "lowsweep",
@@ -16600,7 +17035,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 4,
       "usagePercent": 0.009351256575102279
-    }
+    },
+    "zhTwDesc": "瞄準對手的腳，以敏捷的動作進行攻擊。可降低對手的速度。"
   },
   {
     "id": "luckychant",
@@ -16640,7 +17076,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "luminacrash",
@@ -16675,7 +17112,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 6,
       "usagePercent": 0.01402688486265342
-    }
+    },
+    "zhTwDesc": "發出對精神也會起作用的奇異光線進行攻擊。大幅降低對手的特防。"
   },
   {
     "id": "lunarblessing",
@@ -16701,7 +17139,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "向新月獻上祈禱，回復自己和場上同伴的ＨＰ和狀態。"
   },
   {
     "id": "lunardance",
@@ -16740,7 +17179,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "雖然自己會陷入瀕死，但可以讓接替上場的寶可夢回復到萬全狀態。"
   },
   {
     "id": "lunge",
@@ -16773,7 +17213,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "全力猛撲對手進行攻擊。進而降低對手的攻擊。"
   },
   {
     "id": "lusterpurge",
@@ -16809,7 +17250,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 35,
       "usagePercent": 0.08182349503214494
-    }
+    },
+    "zhTwDesc": "放出耀眼的光芒進行攻擊。有時會降低對手的特防。"
   },
   {
     "id": "machpunch",
@@ -16841,7 +17283,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 11,
       "usagePercent": 0.02571595558153127
-    }
+    },
+    "zhTwDesc": "以迅雷不及掩耳之勢出拳。必定能夠發動先制攻擊。"
   },
   {
     "id": "magiccoat",
@@ -16887,7 +17330,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "若對手使用寄生種子或其他會讓寶可夢陷入異常狀態的招式時，可將對手的招式反彈回去。"
   },
   {
     "id": "magicpowder",
@@ -16918,7 +17362,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "撒出魔法粉末，使對手變為超能力屬性。"
   },
   {
     "id": "magicroom",
@@ -16954,7 +17399,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "創造出非常不可思議的空間。在５回合內，所有寶可夢攜帶的道具都會失去效果。"
   },
   {
     "id": "magicalleaf",
@@ -16980,7 +17426,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "散落可以追蹤對手的神奇葉子。攻擊必定會命中。"
   },
   {
     "id": "magicaltorque",
@@ -17061,7 +17508,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 40,
       "usagePercent": 0.0935125657510228
-    }
+    },
+    "zhTwDesc": "將對手困在熊熊燃燒的火焰中，在４～５回合內進行攻擊。"
   },
   {
     "id": "magnetbomb",
@@ -17088,7 +17536,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "magnetrise",
@@ -17136,7 +17585,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 4,
       "usagePercent": 0.009351256575102279
-    }
+    },
+    "zhTwDesc": "利用電氣產生的磁力浮在空中。在５回合內可以飄浮。"
   },
   {
     "id": "magneticflux",
@@ -17168,7 +17618,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "操控磁場，提高特性是正電和負電的寶可夢的防禦和特防。"
   },
   {
     "id": "magnitude",
@@ -17206,7 +17657,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "makeitrain",
@@ -17270,7 +17722,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "malignantchain",
@@ -17300,7 +17753,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用毒素形成的鎖鏈纏住對手，注入毒素加以侵蝕。有時會讓對手陷入劇毒狀態。"
   },
   {
     "id": "matblock",
@@ -17341,7 +17795,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "將掀起來的榻榻米當作盾牌，防禦住攻擊我方的攻擊招式。但無法防禦住變化招式的攻擊。"
   },
   {
     "id": "matchagotcha",
@@ -17381,7 +17836,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 166,
       "usagePercent": 0.3880771478667446
-    }
+    },
+    "zhTwDesc": "像大炮般發射攪拌過的茶。可以回復給予對手傷害的一半ＨＰ，有時還會讓對手陷入灼傷狀態。"
   },
   {
     "id": "maxairstream",
@@ -17406,7 +17862,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "極巨化寶可夢所使出的飛行屬性攻擊。可提高我方的速度。"
   },
   {
     "id": "maxdarkness",
@@ -17431,7 +17888,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "極巨化寶可夢所使出的惡屬性攻擊。可降低對手的特防。"
   },
   {
     "id": "maxflare",
@@ -17456,7 +17914,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "極巨化寶可夢所使出的火屬性攻擊。可在５回合內讓日照增強。"
   },
   {
     "id": "maxflutterby",
@@ -17481,7 +17940,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "極巨化寶可夢所使出的蟲屬性攻擊。可降低對手的特攻。"
   },
   {
     "id": "maxgeyser",
@@ -17506,7 +17966,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "極巨化寶可夢所使出的水屬性攻擊。在５回合內會降下大雨。"
   },
   {
     "id": "maxguard",
@@ -17537,7 +17998,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "完全防住對手的所有攻擊。連續使用時容易失敗。"
   },
   {
     "id": "maxhailstorm",
@@ -17562,7 +18024,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "極巨化寶可夢所使出的冰屬性攻擊。在５回合內會降下冰雹。"
   },
   {
     "id": "maxknuckle",
@@ -17587,7 +18050,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "極巨化寶可夢所使出的格鬥屬性攻擊。可提高我方的攻擊。"
   },
   {
     "id": "maxlightning",
@@ -17612,7 +18076,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "極巨化寶可夢所使出的電屬性攻擊。可在５回合內將腳下變成電氣場地。"
   },
   {
     "id": "maxmindstorm",
@@ -17637,7 +18102,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "極巨化寶可夢所使出的超能力屬性攻擊。可在５回合內將腳下變成精神場地。"
   },
   {
     "id": "maxooze",
@@ -17662,7 +18128,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "極巨化寶可夢所使出的毒屬性攻擊。可提高我方的特攻。"
   },
   {
     "id": "maxovergrowth",
@@ -17687,7 +18154,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "極巨化寶可夢所使出的草屬性攻擊。可在５回合內將腳下變成青草場地。"
   },
   {
     "id": "maxphantasm",
@@ -17712,7 +18180,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "極巨化寶可夢所使出的幽靈屬性攻擊。可降低對手的防禦。"
   },
   {
     "id": "maxquake",
@@ -17737,7 +18206,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "極巨化寶可夢所使出的地面屬性攻擊。可提高我方的特防。"
   },
   {
     "id": "maxrockfall",
@@ -17762,7 +18232,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "極巨化寶可夢所使出的岩石屬性攻擊。在５回合內會捲起沙暴。"
   },
   {
     "id": "maxstarfall",
@@ -17787,7 +18258,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "極巨化寶可夢所使出的妖精屬性攻擊。可在５回合內將腳下變成薄霧場地。"
   },
   {
     "id": "maxsteelspike",
@@ -17812,7 +18284,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "極巨化寶可夢所使出的鋼屬性攻擊。可提高我方的防禦。"
   },
   {
     "id": "maxstrike",
@@ -17837,7 +18310,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "極巨化寶可夢所使出的一般屬性攻擊。可降低對手的速度。"
   },
   {
     "id": "maxwyrmwind",
@@ -17862,7 +18336,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "極巨化寶可夢所使出的龍屬性攻擊。可降低對手的攻擊。"
   },
   {
     "id": "mefirst",
@@ -17920,7 +18395,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "meanlook",
@@ -17963,7 +18439,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "用漆黑深邃的眼神一動也不動地凝視對手，讓對手無法從戰鬥中逃走。"
   },
   {
     "id": "meditate",
@@ -17997,7 +18474,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "megadrain",
@@ -18038,7 +18516,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "吸取對手的養分進行攻擊。可以回復給予對手傷害的一半ＨＰ。"
   },
   {
     "id": "megakick",
@@ -18064,7 +18543,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "用灌注了巨大力量的重踢踢飛對手進行攻擊。"
   },
   {
     "id": "megapunch",
@@ -18092,7 +18572,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用帶有強大力量的拳頭攻擊對手。"
   },
   {
     "id": "megahorn",
@@ -18118,7 +18599,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "用堅硬且華麗的角狠狠地刺進對手進行攻擊。"
   },
   {
     "id": "memento",
@@ -18163,7 +18645,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 2,
       "usagePercent": 0.004675628287551139
-    }
+    },
+    "zhTwDesc": "雖然自己會陷入瀕死，但可以大幅降低對手的攻擊和特攻。"
   },
   {
     "id": "menacingmoonrazemaelstrom",
@@ -18188,7 +18671,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "metalburst",
@@ -18225,7 +18709,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 2,
       "usagePercent": 0.004675628287551139
-    }
+    },
+    "zhTwDesc": "將發動攻擊前最後受到的招式傷害放大，向對手進行反擊。"
   },
   {
     "id": "metalclaw",
@@ -18262,7 +18747,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用鋼鐵之爪撕裂對手進行攻擊。有時會提高自己的攻擊。"
   },
   {
     "id": "metalsound",
@@ -18304,7 +18790,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 2,
       "usagePercent": 0.004675628287551139
-    }
+    },
+    "zhTwDesc": "讓對手聽如同金屬摩擦般的刺耳聲。大幅降低對手的特防。"
   },
   {
     "id": "meteorassault",
@@ -18338,7 +18825,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.0023378141437755697
-    }
+    },
+    "zhTwDesc": "揮舞粗壯的莖進行攻擊。但同時自己也會站不穩，下一回合將無法動彈。"
   },
   {
     "id": "meteorbeam",
@@ -18365,7 +18853,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "使用後的第１回合會聚集宇宙的力量來提高特攻，並於第２回合攻擊對手。"
   },
   {
     "id": "meteormash",
@@ -18405,7 +18894,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 6,
       "usagePercent": 0.01402688486265342
-    }
+    },
+    "zhTwDesc": "使出如同彗星般的拳頭攻擊對手。有時會提高自己的攻擊。"
   },
   {
     "id": "metronome",
@@ -18468,7 +18958,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "揮動手指刺激自己的大腦，從許多的招式中隨機選出１招使出。"
   },
   {
     "id": "mightycleave",
@@ -18494,7 +18985,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用積蓄在頭部的光斬斷對手。可不顧對手的守護進行攻擊。"
   },
   {
     "id": "milkdrink",
@@ -18530,7 +19022,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "回復自己最大ＨＰ的一半。"
   },
   {
     "id": "mimic",
@@ -18591,7 +19084,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "在戰鬥期間，將對手最近一次使用的招式變成自己的招式。"
   },
   {
     "id": "mindblown",
@@ -18619,7 +19113,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "會讓自己的頭爆炸，來攻擊周遭的一切。自己也會受到傷害。"
   },
   {
     "id": "mindreader",
@@ -18659,7 +19154,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用心感受對手的行動模式，下次攻擊時必定會命中對手。"
   },
   {
     "id": "minimize",
@@ -18720,7 +19216,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 4,
       "usagePercent": 0.009351256575102279
-    }
+    },
+    "zhTwDesc": "蜷縮身體使自己顯得很小，大幅提高自己的閃避率。"
   },
   {
     "id": "miracleeye",
@@ -18762,7 +19259,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "mirrorcoat",
@@ -18809,7 +19307,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 4,
       "usagePercent": 0.009351256575102279
-    }
+    },
+    "zhTwDesc": "將來自對手的特殊攻擊傷害加倍後，返還給該對手。"
   },
   {
     "id": "mirrormove",
@@ -18857,7 +19356,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "mirrorshot",
@@ -18890,7 +19390,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "mist",
@@ -18939,7 +19440,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用白霧覆蓋身體。在５回合內不會讓對手降低自己的能力。"
   },
   {
     "id": "mistball",
@@ -18976,7 +19478,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 37,
       "usagePercent": 0.08649912331969609
-    }
+    },
+    "zhTwDesc": "將霧狀的羽毛聚集成團進行攻擊。有時會降低對手的特攻。"
   },
   {
     "id": "mistyexplosion",
@@ -19002,7 +19505,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "對自己周圍的所有寶可夢進行攻擊，但使出後，自己會陷入瀕死。在薄霧場地時，招式威力會提高。"
   },
   {
     "id": "mistyterrain",
@@ -19047,7 +19551,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 2,
       "usagePercent": 0.004675628287551139
-    }
+    },
+    "zhTwDesc": "在５回合內，地面上的寶可夢不會陷入異常狀態。龍屬性招式的傷害也會減半。"
   },
   {
     "id": "moonblast",
@@ -19112,7 +19617,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "放出奇怪的光線攻擊對手。可不顧對手的特性進行攻擊。"
   },
   {
     "id": "moonlight",
@@ -19160,7 +19666,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 3,
       "usagePercent": 0.00701344243132671
-    }
+    },
+    "zhTwDesc": "回復自己的ＨＰ。回復量會隨著天氣的不同而有所變化。"
   },
   {
     "id": "morningsun",
@@ -19208,7 +19715,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.0023378141437755697
-    }
+    },
+    "zhTwDesc": "回復自己的ＨＰ。回復量會隨著天氣的不同而有所變化。"
   },
   {
     "id": "mortalspin",
@@ -19242,7 +19750,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 4,
       "usagePercent": 0.009351256575102279
-    }
+    },
+    "zhTwDesc": "藉由旋轉來攻擊對手。也可以擺脫綁緊、緊束、寄生種子等招式。讓對手陷入中毒狀態。"
   },
   {
     "id": "mountaingale",
@@ -19275,7 +19784,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.0023378141437755697
-    }
+    },
+    "zhTwDesc": "將冰山般巨大的冰塊砸向對手進行攻擊。有時會使對手畏縮。"
   },
   {
     "id": "mudbomb",
@@ -19309,7 +19819,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "mudshot",
@@ -19345,7 +19856,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.0023378141437755697
-    }
+    },
+    "zhTwDesc": "向對手投擲泥塊進行攻擊。同時降低對手的速度。"
   },
   {
     "id": "mudsport",
@@ -19391,7 +19903,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "mudslap",
@@ -19427,7 +19940,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 4,
       "usagePercent": 0.009351256575102279
-    }
+    },
+    "zhTwDesc": "向對手的臉等處投擲泥巴進行攻擊。可降低對手的命中率。"
   },
   {
     "id": "muddywater",
@@ -19464,7 +19978,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 226,
       "usagePercent": 0.5283459964932788
-    }
+    },
+    "zhTwDesc": "用渾濁的污水攻擊對手。有時會降低對手的命中率。"
   },
   {
     "id": "multiattack",
@@ -19498,7 +20013,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "讓強大能量圍繞全身，撞向對手進行攻擊。招式屬性會隨著記憶碟而改變。"
   },
   {
     "id": "mysticalfire",
@@ -19534,7 +20050,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 55,
       "usagePercent": 0.12857977790765635
-    }
+    },
+    "zhTwDesc": "從口中吐出特別灼熱的火焰進行攻擊。可降低對手的特攻。"
   },
   {
     "id": "mysticalpower",
@@ -19568,7 +20085,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "放出不可思議的力量進行攻擊。自己的特攻會提高。"
   },
   {
     "id": "nastyplot",
@@ -19603,7 +20121,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 251,
       "usagePercent": 0.586791350087668
-    }
+    },
+    "zhTwDesc": "動歪腦筋，活化大腦。大幅提高自己的特攻。"
   },
   {
     "id": "naturalgift",
@@ -19639,7 +20158,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "naturepower",
@@ -19686,7 +20206,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用自然之力進行攻擊。隨著使用地點的不同，使出的招式也會改變。"
   },
   {
     "id": "naturesmadness",
@@ -19712,7 +20233,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "向對手發洩自然之怒。會使對手的ＨＰ減半。"
   },
   {
     "id": "needlearm",
@@ -19747,7 +20269,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "neverendingnightmare",
@@ -19770,7 +20293,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "nightdaze",
@@ -19806,7 +20330,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.0023378141437755697
-    }
+    },
+    "zhTwDesc": "放出黑暗的衝擊波攻擊對手。有時會降低對手的命中率。"
   },
   {
     "id": "nightshade",
@@ -19841,7 +20366,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 2,
       "usagePercent": 0.004675628287551139
-    }
+    },
+    "zhTwDesc": "讓對手看見恐怖幻影，給予對手和自己等級相同的傷害。"
   },
   {
     "id": "nightslash",
@@ -19874,7 +20400,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 33,
       "usagePercent": 0.07714786674459381
-    }
+    },
+    "zhTwDesc": "抓住瞬間的空隙斬切對手。容易擊中要害。"
   },
   {
     "id": "nightmare",
@@ -19913,7 +20440,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "nihillight",
@@ -19942,7 +20470,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "釋放無視萬物法則的強烈光芒。連妖精屬性的寶可夢也能擊中，可不顧對手的能力變化給予傷害。"
   },
   {
     "id": "noretreat",
@@ -19976,7 +20505,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "提高自己所有的能力，但無法進行替換或逃走。"
   },
   {
     "id": "nobleroar",
@@ -20018,7 +20548,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.0023378141437755697
-    }
+    },
+    "zhTwDesc": "發出戰吼威嚇對手，降低對手的攻擊和特攻。"
   },
   {
     "id": "noxioustorque",
@@ -20085,7 +20616,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "用帶電的臉頰磨蹭對手進行攻擊。能讓對手陷入麻痺狀態。"
   },
   {
     "id": "oblivionwing",
@@ -20118,7 +20650,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "從鎖定的對手身上吸取ＨＰ。可以回復給予對手傷害的一半以上的ＨＰ。"
   },
   {
     "id": "obstruct",
@@ -20151,7 +20684,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "完全防住對手的所有攻擊。連續使用時容易失敗。一旦觸碰到，防禦會大幅降低。"
   },
   {
     "id": "oceanicoperetta",
@@ -20174,7 +20708,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "octazooka",
@@ -20208,7 +20743,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "向對手的臉等噴出墨汁進行攻擊。有時會降低對手的命中率。"
   },
   {
     "id": "octolock",
@@ -20243,7 +20779,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.0023378141437755697
-    }
+    },
+    "zhTwDesc": "讓對手無法逃走。對手被纏住後，防禦和特防每回合都會降低。"
   },
   {
     "id": "odorsleuth",
@@ -20285,7 +20822,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "ominouswind",
@@ -20324,7 +20862,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "orderup",
@@ -20352,7 +20891,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 37,
       "usagePercent": 0.08649912331969609
-    }
+    },
+    "zhTwDesc": "以瀟灑的身段進行攻擊。若口中有米立龍，會依米立龍的姿勢而提高不同能力。"
   },
   {
     "id": "originpulse",
@@ -20379,7 +20919,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "放出無數閃耀著青白色光輝的光線攻擊對手。"
   },
   {
     "id": "outrage",
@@ -20426,7 +20967,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 3,
       "usagePercent": 0.00701344243132671
-    }
+    },
+    "zhTwDesc": "在２～３回合內瘋狂亂打對手進行攻擊。大鬧一番後自己會陷入混亂。"
   },
   {
     "id": "overdrive",
@@ -20456,7 +20998,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 2,
       "usagePercent": 0.004675628287551139
-    }
+    },
+    "zhTwDesc": "彈奏吉他和貝斯，用發出巨響的激烈震動攻擊對手。"
   },
   {
     "id": "overheat",
@@ -20491,7 +21034,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 109,
       "usagePercent": 0.2548217416715371
-    }
+    },
+    "zhTwDesc": "釋放全部能量攻擊對手。使用後因為反作用力，自己的特攻會大幅降低。"
   },
   {
     "id": "painsplit",
@@ -20528,7 +21072,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 2,
       "usagePercent": 0.004675628287551139
-    }
+    },
+    "zhTwDesc": "將自己的ＨＰ和對手的ＨＰ相加，然後雙方友好地平分。"
   },
   {
     "id": "paleowave",
@@ -20592,7 +21137,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.0023378141437755697
-    }
+    },
+    "zhTwDesc": "攻擊自己周圍所有的寶可夢。可以回復給予傷害的一半ＨＰ。"
   },
   {
     "id": "partingshot",
@@ -20634,7 +21180,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 522,
       "usagePercent": 1.2203389830508475
-    }
+    },
+    "zhTwDesc": "拋下狠話恐嚇對手，降低對手的攻擊和特攻後，和後備寶可夢進行替換。"
   },
   {
     "id": "payday",
@@ -20662,7 +21209,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "往對手身上投擲金幣進行攻擊。戰鬥後可以得到錢。"
   },
   {
     "id": "payback",
@@ -20699,7 +21247,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 5,
       "usagePercent": 0.01168907071887785
-    }
+    },
+    "zhTwDesc": "累積力量進行攻擊。若在對手之後進行攻擊，招式的威力會變成２倍。"
   },
   {
     "id": "peck",
@@ -20727,7 +21276,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用尖銳的喙或角刺向對手進行攻擊。"
   },
   {
     "id": "perishsong",
@@ -20767,7 +21317,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 128,
       "usagePercent": 0.2992402104032729
-    }
+    },
+    "zhTwDesc": "聽了歌聲的寶可夢３回合後將陷入瀕死。替換寶可夢後效果就會消失。"
   },
   {
     "id": "petalblizzard",
@@ -20794,7 +21345,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "猛烈地刮起飛雪般的落花，攻擊自己周圍所有的寶可夢。"
   },
   {
     "id": "petaldance",
@@ -20842,7 +21394,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "在２～３回合內不斷灑出花瓣攻擊對手。招式結束後自己會陷入混亂狀態。"
   },
   {
     "id": "phantomforce",
@@ -20886,7 +21439,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 16,
       "usagePercent": 0.037405026300409115
-    }
+    },
+    "zhTwDesc": "使用後的第１回合消失到某處，並於第２回合攻擊對手。可不顧對手的守護進行攻擊。"
   },
   {
     "id": "photongeyser",
@@ -20913,7 +21467,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "以光柱進行攻擊。會比較自己的攻擊和特攻，以數值較高的一方進行攻擊。"
   },
   {
     "id": "pikapapow",
@@ -20939,7 +21494,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "pinmissile",
@@ -20991,7 +21547,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 2,
       "usagePercent": 0.004675628287551139
-    }
+    },
+    "zhTwDesc": "向對手發射銳利的針進行攻擊。可連續攻擊２～５次。"
   },
   {
     "id": "plasmafists",
@@ -21020,7 +21577,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用帶有電流的拳頭進行攻擊。可以將一般屬性的招式轉變為電屬性。"
   },
   {
     "id": "playnice",
@@ -21056,7 +21614,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "和對手和睦相處，讓對手失去戰鬥意志，降低對手的攻擊。"
   },
   {
     "id": "playrough",
@@ -21093,7 +21652,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 34,
       "usagePercent": 0.07948568088836938
-    }
+    },
+    "zhTwDesc": "在和對手嬉鬧的同時進行攻擊。有時會降低對手的攻擊。"
   },
   {
     "id": "pluck",
@@ -21129,7 +21689,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 2,
       "usagePercent": 0.004675628287551139
-    }
+    },
+    "zhTwDesc": "用鳥喙進行攻擊。可以吃下對手攜帶的樹果，並獲得樹果的效果。"
   },
   {
     "id": "poisonfang",
@@ -21165,7 +21726,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "用有毒的牙齒咬住對手進行攻擊。有時會讓對手陷入劇毒狀態。"
   },
   {
     "id": "poisongas",
@@ -21202,7 +21764,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "將毒瓦斯吹到對手的臉上，讓對手陷入中毒狀態。"
   },
   {
     "id": "poisonjab",
@@ -21237,7 +21800,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 76,
       "usagePercent": 0.1776738749269433
-    }
+    },
+    "zhTwDesc": "以帶有毒性的觸手或手臂刺進對手。有時會讓對手陷入中毒狀態。"
   },
   {
     "id": "poisonpowder",
@@ -21271,7 +21835,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "撒出大量的有毒粉末讓對手陷入中毒狀態。"
   },
   {
     "id": "poisonsting",
@@ -21306,7 +21871,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "將有毒的針刺進對手進行攻擊。有時會讓對手陷入中毒狀態。"
   },
   {
     "id": "poisontail",
@@ -21339,7 +21905,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "將尾巴甩向對手進行攻擊。有時會讓對手陷入中毒狀態，且容易擊中要害。"
   },
   {
     "id": "polarflare",
@@ -21400,7 +21967,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 7,
       "usagePercent": 0.01636469900642899
-    }
+    },
+    "zhTwDesc": "對敵人使用時，用會爆炸的花粉團來攻擊。對我方同伴使用時，則給予有回復效果的花粉團。"
   },
   {
     "id": "poltergeist",
@@ -21429,7 +21997,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 22,
       "usagePercent": 0.05143191116306254
-    }
+    },
+    "zhTwDesc": "操控對手的持有物進行攻擊。對手沒有攜帶道具時，則會失敗。"
   },
   {
     "id": "populationbomb",
@@ -21461,7 +22030,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 10,
       "usagePercent": 0.0233781414377557
-    }
+    },
+    "zhTwDesc": "夥伴們紛紛聚集而來，以群體形式逐一給予攻擊。連續命中１～１０次。"
   },
   {
     "id": "pounce",
@@ -21493,7 +22063,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "撲向對手進行攻擊。可降低對手的速度。"
   },
   {
     "id": "pound",
@@ -21519,7 +22090,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "使用長長的尾巴或手等拍打對手進行攻擊。"
   },
   {
     "id": "powder",
@@ -21564,7 +22136,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "被撒到粉塵的對手使用火屬性招式時，會發生爆炸並受到傷害。"
   },
   {
     "id": "powdersnow",
@@ -21598,7 +22171,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "將冰冷的細雪吹向對手進行攻擊。有時會讓對手陷入冰凍狀態。"
   },
   {
     "id": "powergem",
@@ -21627,7 +22201,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 265,
       "usagePercent": 0.619520748100526
-    }
+    },
+    "zhTwDesc": "發射如寶石般閃耀的光芒攻擊對手。"
   },
   {
     "id": "powershift",
@@ -21655,7 +22230,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "將自己的攻擊與防禦互相交換。"
   },
   {
     "id": "powersplit",
@@ -21687,7 +22263,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "用超能力將自己和對手的攻擊和特攻各別相加後，再進行平分。"
   },
   {
     "id": "powerswap",
@@ -21720,7 +22297,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "用超能力將自己和對手的攻擊與特攻的能力變化互相交換。"
   },
   {
     "id": "powertrick",
@@ -21754,7 +22332,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "利用超能力，將自己的攻擊和防禦互相交換。"
   },
   {
     "id": "powertrip",
@@ -21791,7 +22370,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 7,
       "usagePercent": 0.01636469900642899
-    }
+    },
+    "zhTwDesc": "耀武揚威地攻擊對手，自己的能力提高得越多，威力就越大。"
   },
   {
     "id": "powerwhip",
@@ -21821,7 +22401,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 19,
       "usagePercent": 0.04441846873173583
-    }
+    },
+    "zhTwDesc": "激烈地揮舞藤蔓或觸手向對手進行攻擊。"
   },
   {
     "id": "poweruppunch",
@@ -21858,7 +22439,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "反覆出拳擊打對手，使自己的拳頭慢慢變硬。命中對手時會提高自己的攻擊。"
   },
   {
     "id": "precipiceblades",
@@ -21885,7 +22467,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "將大地的力量化為利刃攻擊對手。"
   },
   {
     "id": "present",
@@ -21915,7 +22498,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "將暗藏機關的盒子遞給對手進行攻擊。但也有可能回復對手的ＨＰ。"
   },
   {
     "id": "prismaticlaser",
@@ -21946,7 +22530,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用稜鏡的力量發射強烈光線。下一回合自己將無法動彈。"
   },
   {
     "id": "protect",
@@ -22007,7 +22592,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 7195,
       "usagePercent": 16.820572764465226
-    }
+    },
+    "zhTwDesc": "完全防住對手的所有攻擊。連續使用時容易失敗。"
   },
   {
     "id": "psybeam",
@@ -22038,7 +22624,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "向對手發射神奇的光線進行攻擊。有時會使對手混亂。"
   },
   {
     "id": "psyblade",
@@ -22066,7 +22653,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用無形的刀刃劈開對手。在電氣場地時，招式威力會變成１.５倍。"
   },
   {
     "id": "psychup",
@@ -22102,7 +22690,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 17,
       "usagePercent": 0.03974284044418469
-    }
+    },
+    "zhTwDesc": "向自己施加自我暗示，讓能力變化的狀態變得與對手相同。"
   },
   {
     "id": "psychic",
@@ -22142,7 +22731,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 448,
       "usagePercent": 1.0473407364114553
-    }
+    },
+    "zhTwDesc": "向對手發送強大的念力進行攻擊。有時會降低對手的特防。"
   },
   {
     "id": "psychicfangs",
@@ -22174,7 +22764,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 64,
       "usagePercent": 0.14962010520163646
-    }
+    },
+    "zhTwDesc": "利用精神力量咬住對手進行攻擊。並可破壞光牆和反射壁等。"
   },
   {
     "id": "psychicnoise",
@@ -22209,7 +22800,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 15,
       "usagePercent": 0.03506721215663355
-    }
+    },
+    "zhTwDesc": "用令人不快的音波攻擊對手，使對手在２回合內變得無法透過招式、特性或攜帶的道具回復ＨＰ。"
   },
   {
     "id": "psychicterrain",
@@ -22255,7 +22847,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 4,
       "usagePercent": 0.009351256575102279
-    }
+    },
+    "zhTwDesc": "在５回合內，地面上的寶可夢不會受到先制招式攻擊。超能力屬性的招式威力會提高。"
   },
   {
     "id": "psychoboost",
@@ -22287,7 +22880,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "釋放全部能量攻擊對手。使用後因為反作用力，自己的特攻會大幅降低。"
   },
   {
     "id": "psychocut",
@@ -22319,7 +22913,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 18,
       "usagePercent": 0.04208065458796026
-    }
+    },
+    "zhTwDesc": "用實體化的精神利刃斬向對手。容易擊中要害。"
   },
   {
     "id": "psychoshift",
@@ -22352,7 +22947,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用超能力施加暗示，將自己的異常狀態轉移給對手。"
   },
   {
     "id": "psyshieldbash",
@@ -22390,7 +22986,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 2,
       "usagePercent": 0.004675628287551139
-    }
+    },
+    "zhTwDesc": "讓意念的能量圍繞全身，撞向對手進行攻擊。提高自己的防禦。"
   },
   {
     "id": "psyshock",
@@ -22421,7 +23018,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 23,
       "usagePercent": 0.05376972530683811
-    }
+    },
+    "zhTwDesc": "將神奇的念力波實體化後攻擊對手。給予對手物理傷害。"
   },
   {
     "id": "psystrike",
@@ -22449,7 +23047,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "將神奇的念力波實體化後攻擊對手。給予對手物理傷害。"
   },
   {
     "id": "psywave",
@@ -22483,7 +23082,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "pulverizingpancake",
@@ -22508,7 +23108,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "punishment",
@@ -22542,7 +23143,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "purify",
@@ -22579,7 +23181,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "治癒對手的異常狀態。治癒後可以回復自己的ＨＰ。"
   },
   {
     "id": "pursuit",
@@ -22628,7 +23231,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "pyroball",
@@ -22662,7 +23266,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 11,
       "usagePercent": 0.02571595558153127
-    }
+    },
+    "zhTwDesc": "燃燒小石子，形成火球攻擊對手。有時會讓對手陷入灼傷狀態。"
   },
   {
     "id": "quash",
@@ -22697,7 +23302,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 7,
       "usagePercent": 0.01636469900642899
-    }
+    },
+    "zhTwDesc": "壓制對手，讓對手在回合的最後才能行動。"
   },
   {
     "id": "quickattack",
@@ -22728,7 +23334,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 68,
       "usagePercent": 0.15897136177673876
-    }
+    },
+    "zhTwDesc": "以迅雷不及掩耳之勢撲向對手。必定能夠發動先制攻擊。"
   },
   {
     "id": "quickguard",
@@ -22780,7 +23387,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 27,
       "usagePercent": 0.06312098188194039
-    }
+    },
+    "zhTwDesc": "保護自己和同伴，防禦來自對手的先制攻擊。"
   },
   {
     "id": "quiverdance",
@@ -22818,7 +23426,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 75,
       "usagePercent": 0.17533606078316774
-    }
+    },
+    "zhTwDesc": "輕巧地跳起神秘又美麗的舞蹈。提高自己的特攻、特防和速度。"
   },
   {
     "id": "rage",
@@ -22863,7 +23472,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "ragefist",
@@ -22938,7 +23548,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 266,
       "usagePercent": 0.6218585622443016
-    }
+    },
+    "zhTwDesc": "將令人煩躁的粉末撒在自己身上，吸引對手的注意。進而將對手的攻擊全部轉移到自己身上。"
   },
   {
     "id": "ragingbull",
@@ -22964,7 +23575,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "憤怒狂亂的暴牛發動之猛烈衝撞。招式的屬性會依形態而改變，並可破壞光牆和反射壁等。"
   },
   {
     "id": "ragingfury",
@@ -22991,7 +23603,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "在２～３回合內放出火焰，同時瘋狂亂打。大鬧一番後自己會陷入混亂。"
   },
   {
     "id": "raindance",
@@ -23031,7 +23644,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 35,
       "usagePercent": 0.08182349503214494
-    }
+    },
+    "zhTwDesc": "降下大雨，在５回合內提高水屬性招式的威力。火屬性招式的威力會降低。"
   },
   {
     "id": "rapidspin",
@@ -23076,7 +23690,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "藉由旋轉來攻擊對手。也可以擺脫綁緊、緊束、寄生種子等招式。自己的速度也會提高。"
   },
   {
     "id": "razorleaf",
@@ -23108,7 +23723,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "飛射葉子，切斬對手進行攻擊。容易擊中要害。"
   },
   {
     "id": "razorshell",
@@ -23142,7 +23758,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "用鋒利的貝殼斬切對手進行攻擊。有時會降低對手的防禦。"
   },
   {
     "id": "razorwind",
@@ -23189,7 +23806,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "recover",
@@ -23232,7 +23850,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 57,
       "usagePercent": 0.13325540619520748
-    }
+    },
+    "zhTwDesc": "讓細胞再生，回復自己最大ＨＰ的一半。"
   },
   {
     "id": "recycle",
@@ -23269,7 +23888,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "將在戰鬥中已消耗完的寶可夢持有物回收後，回復成可以使用的狀態。"
   },
   {
     "id": "reflect",
@@ -23329,7 +23949,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 89,
       "usagePercent": 0.20806545879602573
-    }
+    },
+    "zhTwDesc": "利用神奇的屏障，在５回合內減輕來自對手的物理攻擊傷害。"
   },
   {
     "id": "reflecttype",
@@ -23368,7 +23989,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "在自己身上反映出對手的屬性，讓自己也變成相同的屬性。"
   },
   {
     "id": "refresh",
@@ -23397,7 +24019,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "relicsong",
@@ -23429,7 +24052,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "唱出古老之歌，打動對手的心進行攻擊。有時會讓對手陷入睡眠狀態。"
   },
   {
     "id": "rest",
@@ -23468,7 +24092,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 4,
       "usagePercent": 0.009351256575102279
-    }
+    },
+    "zhTwDesc": "連續睡２回合。回復自己的全部ＨＰ以及治癒所有異常狀態。"
   },
   {
     "id": "retaliate",
@@ -23496,7 +24121,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "為倒下的同伴報仇。前一回合有同伴被打倒時，招式的威力會提高。"
   },
   {
     "id": "return",
@@ -23530,7 +24156,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "revelationdance",
@@ -23558,7 +24185,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "全力跳舞進行攻擊。此招式的屬性將變得和自己的屬性相同。"
   },
   {
     "id": "revenge",
@@ -23593,7 +24221,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "如果受到對手的招式攻擊，給予該對手的傷害就會變成２倍。"
   },
   {
     "id": "reversal",
@@ -23632,7 +24261,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "竭盡全力進行攻擊。自己的ＨＰ越少，招式的威力越大。"
   },
   {
     "id": "revivalblessing",
@@ -23667,7 +24297,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 9,
       "usagePercent": 0.02104032729398013
-    }
+    },
+    "zhTwDesc": "懷著慈愛之心祈禱，使後備中瀕死的寶可夢以一半的ＨＰ復活。"
   },
   {
     "id": "risingvoltage",
@@ -23699,7 +24330,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 12,
       "usagePercent": 0.02805376972530684
-    }
+    },
+    "zhTwDesc": "用從地面升騰的電擊攻擊。當對手在電氣場地時，招式威力會變成２倍。"
   },
   {
     "id": "roar",
@@ -23750,7 +24382,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 20,
       "usagePercent": 0.0467562828755114
-    }
+    },
+    "zhTwDesc": "趕走對手，強制讓後備寶可夢上場。對手為野生寶可夢時，戰鬥將直接結束。"
   },
   {
     "id": "roaroftime",
@@ -23781,7 +24414,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "釋放出足以扭曲時間的強大力量攻擊對手。下一回合自己將無法動彈。"
   },
   {
     "id": "rockblast",
@@ -23831,7 +24465,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 4,
       "usagePercent": 0.009351256575102279
-    }
+    },
+    "zhTwDesc": "向對手發射堅硬的岩石進行攻擊。連續攻擊２～５次。"
   },
   {
     "id": "rockclimb",
@@ -23863,7 +24498,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用盡全力撲向對手進行攻擊。有時會使對手混亂。是寶可錶的秘傳招式之一。"
   },
   {
     "id": "rockpolish",
@@ -23894,7 +24530,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "打磨自己的身體，減少空氣阻力。可大幅提高自己的速度。"
   },
   {
     "id": "rockslide",
@@ -23935,7 +24572,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 871,
       "usagePercent": 2.0362361192285214
-    }
+    },
+    "zhTwDesc": "將大岩石猛烈地砸向對手進行攻擊。有時會讓對手畏縮。"
   },
   {
     "id": "rocksmash",
@@ -23969,7 +24607,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用拳頭進行攻擊。有時會降低對手的防禦。"
   },
   {
     "id": "rockthrow",
@@ -23995,7 +24634,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "舉起小岩石，向對手投擲進行攻擊。"
   },
   {
     "id": "rocktomb",
@@ -24031,7 +24671,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 124,
       "usagePercent": 0.28988895382817065
-    }
+    },
+    "zhTwDesc": "投擲岩石進行攻擊。封住對手的行動，進而降低其速度。"
   },
   {
     "id": "rockwrecker",
@@ -24066,7 +24707,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 11,
       "usagePercent": 0.02571595558153127
-    }
+    },
+    "zhTwDesc": "向對手發射巨大的岩石進行攻擊。下一回合自己將無法動彈。"
   },
   {
     "id": "roleplay",
@@ -24116,7 +24758,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "扮演成對手，讓自己的特性也變得和對手相同。"
   },
   {
     "id": "rollingkick",
@@ -24148,7 +24791,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "rollout",
@@ -24188,7 +24832,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "在５回合內連續滾動攻擊對手。每擊中一次，威力就會提高。"
   },
   {
     "id": "roost",
@@ -24240,7 +24885,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 96,
       "usagePercent": 0.22443015780245473
-    }
+    },
+    "zhTwDesc": "降落到地面，讓身體休息。回復自己最大ＨＰ的一半。"
   },
   {
     "id": "rototiller",
@@ -24272,7 +24918,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "round",
@@ -24304,7 +24951,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 15,
       "usagePercent": 0.03506721215663355
-    }
+    },
+    "zhTwDesc": "用歌聲攻擊對手。大家一起輪唱便可以接連使出，威力也會提高。"
   },
   {
     "id": "ruination",
@@ -24330,7 +24978,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "捲起破滅之災厄，使對手的ＨＰ減半。"
   },
   {
     "id": "sacredfire",
@@ -24362,7 +25011,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用神秘的火焰燒盡對手進行攻擊。有時會讓對手陷入灼傷狀態。"
   },
   {
     "id": "sacredsword",
@@ -24396,7 +25046,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 22,
       "usagePercent": 0.05143191116306254
-    }
+    },
+    "zhTwDesc": "用劍斬切對手進行攻擊。可不顧對手的能力變化給予傷害。"
   },
   {
     "id": "safeguard",
@@ -24441,7 +25092,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "在５回合內被神奇的力量守護，不會陷入異常狀態。"
   },
   {
     "id": "saltcure",
@@ -24512,7 +25164,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "向對手的臉上潑沙，降低對手的命中率。"
   },
   {
     "id": "sandtomb",
@@ -24560,7 +25213,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.0023378141437755697
-    }
+    },
+    "zhTwDesc": "將對手困在鋪天蓋地的沙暴中，在４～５回合內進行攻擊。"
   },
   {
     "id": "sandsearstorm",
@@ -24591,7 +25245,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用灼熱的沙子和強烈的風席捲對手進行攻擊。有時會讓對手陷入灼傷狀態。"
   },
   {
     "id": "sandstorm",
@@ -24632,7 +25287,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "揚起沙暴，在５回合內給予岩石、地面和鋼屬性以外的寶可夢傷害。岩石屬性寶可夢的特防會提高。"
   },
   {
     "id": "sappyseed",
@@ -24659,7 +25315,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "savagespinout",
@@ -24682,7 +25339,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "scald",
@@ -24722,7 +25380,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 123,
       "usagePercent": 0.28755113968439505
-    }
+    },
+    "zhTwDesc": "向對手噴射滾燙的熱水進行攻擊。有時會讓對手陷入灼傷狀態。"
   },
   {
     "id": "scaleshot",
@@ -24767,7 +25426,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 9,
       "usagePercent": 0.02104032729398013
-    }
+    },
+    "zhTwDesc": "射出鱗片進行攻擊。可連續攻擊２～５次。速度會提高但防禦會降低。"
   },
   {
     "id": "scaryface",
@@ -24807,7 +25467,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 2,
       "usagePercent": 0.004675628287551139
-    }
+    },
+    "zhTwDesc": "用恐怖的表情瞪著對手，讓對手害怕，大幅降低對手的速度。"
   },
   {
     "id": "scorchingsands",
@@ -24842,7 +25503,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 41,
       "usagePercent": 0.09585037989479836
-    }
+    },
+    "zhTwDesc": "向對手投灑熾熱的沙子進行攻擊。有時會讓對手陷入灼傷狀態。"
   },
   {
     "id": "scratch",
@@ -24869,7 +25531,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用堅硬且無比鋒利的爪子抓對手進行攻擊。"
   },
   {
     "id": "screech",
@@ -24911,7 +25574,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 4,
       "usagePercent": 0.009351256575102279
-    }
+    },
+    "zhTwDesc": "發出令人不由自主想要摀起耳朵的刺耳聲，大幅降低對手的防禦。"
   },
   {
     "id": "searingshot",
@@ -24943,7 +25607,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用熊熊烈火攻擊自己周圍所有的寶可夢。有時會讓對手陷入灼傷狀態。"
   },
   {
     "id": "searingsunrazesmash",
@@ -24970,7 +25635,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "secretpower",
@@ -25012,7 +25678,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "secretsword",
@@ -25040,7 +25707,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用長角斬切對手進行攻擊。角上擁有的神奇力量會給予對手物理傷害。"
   },
   {
     "id": "seedbomb",
@@ -25070,7 +25738,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 2,
       "usagePercent": 0.004675628287551139
-    }
+    },
+    "zhTwDesc": "從上方砸下外殼堅硬的大種子，攻擊對手。"
   },
   {
     "id": "seedflare",
@@ -25103,7 +25772,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "從身體裡發出衝擊波攻擊對手。有時會大幅降低對手的特防。"
   },
   {
     "id": "seismictoss",
@@ -25139,7 +25809,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "利用引力將對手甩飛出去。給予對手和自己等級相同的傷害。"
   },
   {
     "id": "selfdestruct",
@@ -25184,7 +25855,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 3,
       "usagePercent": 0.00701344243132671
-    }
+    },
+    "zhTwDesc": "引起爆炸，攻擊自己周圍所有的寶可夢。使用後自己會陷入瀕死。"
   },
   {
     "id": "shadowball",
@@ -25221,7 +25893,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 674,
       "usagePercent": 1.5756867329047342
-    }
+    },
+    "zhTwDesc": "投擲一團黑影進行攻擊。有時會降低對手的特防。"
   },
   {
     "id": "shadowbone",
@@ -25254,7 +25927,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用寄宿了靈魂的骨頭毆打對手進行攻擊。有時會降低對手的防禦。"
   },
   {
     "id": "shadowclaw",
@@ -25287,7 +25961,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 34,
       "usagePercent": 0.07948568088836938
-    }
+    },
+    "zhTwDesc": "用黑影化成的銳利爪子撕裂對手。容易擊中要害。"
   },
   {
     "id": "shadowforce",
@@ -25331,7 +26006,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "使用後的第１回合消失身影，並於第２回合攻擊對手。處於守護的對手也能擊中。"
   },
   {
     "id": "shadowpunch",
@@ -25362,7 +26038,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 2,
       "usagePercent": 0.004675628287551139
-    }
+    },
+    "zhTwDesc": "暗藏在陰影之中出拳。攻擊必定會命中。"
   },
   {
     "id": "shadowsneak",
@@ -25393,7 +26070,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 21,
       "usagePercent": 0.049094097019286964
-    }
+    },
+    "zhTwDesc": "伸長自己的影子，從對手的背後進行攻擊。必定能夠發動先制攻擊。"
   },
   {
     "id": "shadowstrike",
@@ -25457,7 +26135,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "shatteredpsyche",
@@ -25480,7 +26159,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "shedtail",
@@ -25514,7 +26194,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 3,
       "usagePercent": 0.00701344243132671
-    }
+    },
+    "zhTwDesc": "削減自己的ＨＰ，製造分身後返回，和後備寶可夢進行替換。"
   },
   {
     "id": "sheercold",
@@ -25555,7 +26236,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 5,
       "usagePercent": 0.01168907071887785
-    }
+    },
+    "zhTwDesc": "一擊讓對手陷入瀕死。冰屬性以外的寶可夢使用時，會比較不易命中對手。"
   },
   {
     "id": "shellsidearm",
@@ -25584,7 +26266,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "用物理攻擊和特殊攻擊中能夠給予更大傷害的能力進行攻擊。有時會讓對手陷入中毒狀態。"
   },
   {
     "id": "shellsmash",
@@ -25623,7 +26306,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 27,
       "usagePercent": 0.06312098188194039
-    }
+    },
+    "zhTwDesc": "破殼而出。自己的防禦和特防會降低，但能大幅提高攻擊、特攻和速度。"
   },
   {
     "id": "shelltrap",
@@ -25659,7 +26343,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "設下甲殼陷阱。若對手使出物理招式，就會爆炸並給予傷害。"
   },
   {
     "id": "shelter",
@@ -25690,7 +26375,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 3,
       "usagePercent": 0.00701344243132671
-    }
+    },
+    "zhTwDesc": "讓皮膚變得像鐵盾般堅硬，大幅提高自己的防禦。"
   },
   {
     "id": "shiftgear",
@@ -25726,7 +26412,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.0023378141437755697
-    }
+    },
+    "zhTwDesc": "轉動齒輪，提高自己的攻擊，同時大幅提高自己的速度。"
   },
   {
     "id": "shockwave",
@@ -25752,7 +26439,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "向對手迅速放出電流。攻擊一定會命中。"
   },
   {
     "id": "shoreup",
@@ -25782,7 +26470,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "回復自己最大ＨＰ的一半。在沙暴中回復得更多。"
   },
   {
     "id": "signalbeam",
@@ -25813,7 +26502,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "silktrap",
@@ -25841,7 +26531,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "布下線製成的陷阱。防住對手攻擊的同時，降低接觸到的對手的速度。"
   },
   {
     "id": "silverwind",
@@ -25880,7 +26571,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "simplebeam",
@@ -25929,7 +26621,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 4,
       "usagePercent": 0.009351256575102279
-    }
+    },
+    "zhTwDesc": "向對手發射謎樣的念力波。接收了念力波的對手，特性會變成單純。"
   },
   {
     "id": "sing",
@@ -25963,7 +26656,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "唱出舒服美妙的歌聲，讓對手陷入睡眠狀態。"
   },
   {
     "id": "sinisterarrowraid",
@@ -25986,7 +26680,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "sizzlyslide",
@@ -26018,7 +26713,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "sketch",
@@ -26072,7 +26768,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "將對手使用的招式變成自己的。寫生在使用１次之後就會消失。"
   },
   {
     "id": "skillswap",
@@ -26128,7 +26825,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 12,
       "usagePercent": 0.02805376972530684
-    }
+    },
+    "zhTwDesc": "用超能力將自己和對手的特性互相交換。"
   },
   {
     "id": "skittersmack",
@@ -26160,7 +26858,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "從對手背後爬近後進行攻擊。會降低對手的特攻。"
   },
   {
     "id": "skullbash",
@@ -26199,7 +26898,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "使用後的第１回合把頭後縮，提高防禦。並於第２回合攻擊對手。"
   },
   {
     "id": "skyattack",
@@ -26242,7 +26942,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "在使用後的下一回合進行攻擊。有時會使對手畏縮。且容易擊中要害。"
   },
   {
     "id": "skydrop",
@@ -26290,7 +26991,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "skyuppercut",
@@ -26323,7 +27025,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "slackoff",
@@ -26363,7 +27066,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 14,
       "usagePercent": 0.03272939801285798
-    }
+    },
+    "zhTwDesc": "偷懶休息。回復自己最大ＨＰ的一半。"
   },
   {
     "id": "slam",
@@ -26391,7 +27095,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "將長長的尾巴或藤蔓等甩向對手進行攻擊。"
   },
   {
     "id": "slash",
@@ -26424,7 +27129,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.0023378141437755697
-    }
+    },
+    "zhTwDesc": "用爪子或鐮刀等劈開對手進行攻擊。容易擊中要害。"
   },
   {
     "id": "sleeppowder",
@@ -26461,7 +27167,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 111,
       "usagePercent": 0.2594973699590883
-    }
+    },
+    "zhTwDesc": "撒出大量令人想睡的粉末，讓對手陷入睡眠狀態。"
   },
   {
     "id": "sleeptalk",
@@ -26520,7 +27227,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 2,
       "usagePercent": 0.004675628287551139
-    }
+    },
+    "zhTwDesc": "從自己已學會的招式中隨機選出１個使出。只有在睡眠狀態時可以使用。"
   },
   {
     "id": "sludge",
@@ -26555,7 +27263,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "向對手投擲污泥進行攻擊。有時會讓對手陷入中毒狀態。"
   },
   {
     "id": "sludgebomb",
@@ -26590,7 +27299,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 282,
       "usagePercent": 0.6592635885447107
-    }
+    },
+    "zhTwDesc": "向對手投擲污泥進行攻擊。有時會讓對手陷入中毒狀態。"
   },
   {
     "id": "sludgewave",
@@ -26624,7 +27334,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 10,
       "usagePercent": 0.0233781414377557
-    }
+    },
+    "zhTwDesc": "用污泥波攻擊自己周圍所有的寶可夢。有時會讓對手陷入中毒狀態。"
   },
   {
     "id": "smackdown",
@@ -26660,7 +27371,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 4,
       "usagePercent": 0.009351256575102279
-    }
+    },
+    "zhTwDesc": "向空中的對手投擲石頭或炮彈等物體進行攻擊。對手會被擊落，掉到地面。"
   },
   {
     "id": "smartstrike",
@@ -26690,7 +27402,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.0023378141437755697
-    }
+    },
+    "zhTwDesc": "用尖尖的角刺進對手進行攻擊。攻擊必定會命中。"
   },
   {
     "id": "smellingsalts",
@@ -26725,7 +27438,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "smog",
@@ -26756,7 +27470,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "將骯髒的濃霧吹向對手進行攻擊。有時會讓對手陷入中毒狀態。"
   },
   {
     "id": "smokescreen",
@@ -26792,7 +27507,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "向對手噴出煙霧或墨汁等，降低對手的命中率。"
   },
   {
     "id": "snaptrap",
@@ -26823,7 +27539,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "用捕獸夾，在４～５回合內夾住對手進行攻擊。"
   },
   {
     "id": "snarl",
@@ -26860,7 +27577,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 175,
       "usagePercent": 0.4091174751607247
-    }
+    },
+    "zhTwDesc": "沒完沒了地向對手大聲咆哮，降低對手的特攻。"
   },
   {
     "id": "snatch",
@@ -26903,7 +27621,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "snipeshot",
@@ -26934,7 +27653,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 7,
       "usagePercent": 0.01636469900642899
-    }
+    },
+    "zhTwDesc": "能不受具有吸引對手招式效果的特性或招式影響，向選定的對手進行攻擊。"
   },
   {
     "id": "snore",
@@ -26966,7 +27686,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "在自己睡著時，發出噪音進行攻擊。有時會讓對手畏縮。"
   },
   {
     "id": "snowscape",
@@ -26992,7 +27713,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.0023378141437755697
-    }
+    },
+    "zhTwDesc": "在５回合內會下雪。冰屬性寶可夢的防禦會提高。"
   },
   {
     "id": "soak",
@@ -27038,7 +27760,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 11,
       "usagePercent": 0.02571595558153127
-    }
+    },
+    "zhTwDesc": "朝對手灑下大量的水，讓對手變成水屬性。"
   },
   {
     "id": "softboiled",
@@ -27077,7 +27800,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "回復自己最大ＨＰ的一半。"
   },
   {
     "id": "solarbeam",
@@ -27133,7 +27857,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 195,
       "usagePercent": 0.4558737580362361
-    }
+    },
+    "zhTwDesc": "使用後的第１回合吸收大量日光，並於第２回合發射光束進行攻擊。"
   },
   {
     "id": "solarblade",
@@ -27171,7 +27896,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "使用後的第１回合吸收大量日光，並於第２回合把力量注入劍裡進行攻擊。"
   },
   {
     "id": "sonicboom",
@@ -27202,7 +27928,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "soulstealing7starstrike",
@@ -27227,7 +27954,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "spacialrend",
@@ -27255,7 +27983,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "將對手連同周圍的空間一起切開，給予對手傷害。容易擊中要害。"
   },
   {
     "id": "spark",
@@ -27287,7 +28016,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用電流圍繞身體，猛撞對手進行攻擊。有時會讓對手陷入麻痺狀態。"
   },
   {
     "id": "sparklingaria",
@@ -27323,7 +28053,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.0023378141437755697
-    }
+    },
+    "zhTwDesc": "隨著歌聲放出許多水球。受此招式攻擊時，灼傷會被治癒。"
   },
   {
     "id": "sparklyswirl",
@@ -27350,7 +28081,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "spectralthief",
@@ -27380,7 +28112,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "潛入對手的影子，奪取對手的能力提升進行攻擊。"
   },
   {
     "id": "speedswap",
@@ -27418,7 +28151,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 5,
       "usagePercent": 0.01168907071887785
-    }
+    },
+    "zhTwDesc": "將對手和自己的速度進行互換。"
   },
   {
     "id": "spicyextract",
@@ -27447,7 +28181,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "放出相當強勁的辣味精華。對手的攻擊會大幅提高，防禦會大幅降低。"
   },
   {
     "id": "spiderweb",
@@ -27492,7 +28227,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "spikecannon",
@@ -27535,7 +28271,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "spikes",
@@ -27585,7 +28322,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "將撒菱散布在對手的腳下。讓對手替換出場的寶可夢受到傷害。"
   },
   {
     "id": "spikyshield",
@@ -27635,7 +28373,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 89,
       "usagePercent": 0.20806545879602573
-    }
+    },
+    "zhTwDesc": "防禦來自對手的攻擊，同時削減接觸到自己的對手的ＨＰ。"
   },
   {
     "id": "spinout",
@@ -27667,7 +28406,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "藉由在腳上負重來劇烈地旋轉並給予傷害。自己的速度會大幅降低。"
   },
   {
     "id": "spiritbreak",
@@ -27702,7 +28442,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 60,
       "usagePercent": 0.1402688486265342
-    }
+    },
+    "zhTwDesc": "用足以讓對手一蹶不振的氣勢進行攻擊。可降低對手的特攻。"
   },
   {
     "id": "spiritshackle",
@@ -27738,7 +28479,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.0023378141437755697
-    }
+    },
+    "zhTwDesc": "攻擊的同時，縫住對手的影子，使其無法逃走。"
   },
   {
     "id": "spitup",
@@ -27769,7 +28511,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "將蓄積的力量撞向對手進行攻擊。蓄積得越多，威力越大。"
   },
   {
     "id": "spite",
@@ -27808,7 +28551,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "向對手最近一次使用的招式發出怨念，讓該招式減少４ＰＰ。"
   },
   {
     "id": "splash",
@@ -27839,7 +28583,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "不攻擊對手，只是蹦蹦跳跳的，什麼事也不會發生……"
   },
   {
     "id": "splinteredstormshards",
@@ -27863,7 +28608,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "splishysplash",
@@ -27893,7 +28639,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "spore",
@@ -27924,7 +28671,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "大把撒出有催眠效果的孢子，讓對手陷入睡眠狀態。"
   },
   {
     "id": "spotlight",
@@ -27966,7 +28714,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "springtidestorm",
@@ -27998,7 +28747,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用交織著愛與恨的烈風席捲對手進行攻擊。有時會降低對手的攻擊。"
   },
   {
     "id": "stealthrock",
@@ -28044,7 +28794,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 4,
       "usagePercent": 0.009351256575102279
-    }
+    },
+    "zhTwDesc": "在對手周圍撒下無數飄浮的岩石，讓對手替換出場的寶可夢受到傷害。"
   },
   {
     "id": "steameruption",
@@ -28076,7 +28827,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "將超高溫的蒸汽噴向對手。有時會讓對手陷入灼傷狀態。"
   },
   {
     "id": "steamroller",
@@ -28112,7 +28864,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "steelbeam",
@@ -28142,7 +28895,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 6,
       "usagePercent": 0.01402688486265342
-    }
+    },
+    "zhTwDesc": "將從全身匯聚起來的鋼鐵化為光束激烈地發射出去。自己也會受到傷害。"
   },
   {
     "id": "steelroller",
@@ -28172,7 +28926,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 7,
       "usagePercent": 0.01636469900642899
-    }
+    },
+    "zhTwDesc": "一邊破壞場地，一邊進行攻擊。在不是特殊狀態的場地上使用，招式就會失敗。"
   },
   {
     "id": "steelwing",
@@ -28207,7 +28962,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "用堅硬的翅膀撞擊對手進行攻擊。有時會提高自己的防禦。"
   },
   {
     "id": "stickyweb",
@@ -28245,7 +29001,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "在對手周圍撒下黏黏的網，降低替換出場的對手的速度。"
   },
   {
     "id": "stockpile",
@@ -28287,7 +29044,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 11,
       "usagePercent": 0.02571595558153127
-    }
+    },
+    "zhTwDesc": "蓄積力量，提高自己的防禦和特防。最多蓄積３次。"
   },
   {
     "id": "stokedsparksurfer",
@@ -28315,7 +29073,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "stomp",
@@ -28364,7 +29123,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用大腳踩踏對手進行攻擊。有時會讓對手畏縮。"
   },
   {
     "id": "stompingtantrum",
@@ -28395,7 +29155,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 251,
       "usagePercent": 0.586791350087668
-    }
+    },
+    "zhTwDesc": "化悔恨為力量進行攻擊。如果上一回合的招式沒有命中，威力就會加倍。"
   },
   {
     "id": "stoneaxe",
@@ -28427,7 +29188,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 6,
       "usagePercent": 0.01402688486265342
-    }
+    },
+    "zhTwDesc": "用岩石之斧進行攻擊。散落的岩石碎片會在對手周圍飄浮。"
   },
   {
     "id": "stoneedge",
@@ -28458,7 +29220,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 18,
       "usagePercent": 0.04208065458796026
-    }
+    },
+    "zhTwDesc": "用尖銳的岩石刺進對手進行攻擊。容易擊中要害。"
   },
   {
     "id": "storedpower",
@@ -28494,7 +29257,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 9,
       "usagePercent": 0.02104032729398013
-    }
+    },
+    "zhTwDesc": "用蓄積的力量攻擊對手。自己的能力提高越多，招式的威力越大。"
   },
   {
     "id": "stormthrow",
@@ -28527,7 +29291,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 7,
       "usagePercent": 0.01636469900642899
-    }
+    },
+    "zhTwDesc": "向對手發動強烈的一擊。一定會擊中要害。"
   },
   {
     "id": "strangesteam",
@@ -28556,7 +29321,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "噴出煙霧攻擊對手。有時會使對手混亂。"
   },
   {
     "id": "strength",
@@ -28583,7 +29349,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "使出渾身力量毆打對手進行攻擊。"
   },
   {
     "id": "strengthsap",
@@ -28620,7 +29387,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 65,
       "usagePercent": 0.15195791934541203
-    }
+    },
+    "zhTwDesc": "將自己的ＨＰ回復到和對手的攻擊力相同。然後降低對手的攻擊。"
   },
   {
     "id": "stringshot",
@@ -28666,7 +29434,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.0023378141437755697
-    }
+    },
+    "zhTwDesc": "用口中吐出的絲纏繞對手，大幅降低對手的速度。"
   },
   {
     "id": "struggle",
@@ -28718,7 +29487,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "在自己的ＰＰ耗盡時，努力掙扎攻擊對手。自己也會受到少許傷害。"
   },
   {
     "id": "strugglebug",
@@ -28754,7 +29524,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 73,
       "usagePercent": 0.1706604324956166
-    }
+    },
+    "zhTwDesc": "抵抗對手進行攻擊。可降低對手的特攻。"
   },
   {
     "id": "stuffcheeks",
@@ -28820,7 +29591,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "撒出大量令人麻痺的粉末，讓對手陷入麻痺狀態。"
   },
   {
     "id": "submission",
@@ -28861,7 +29633,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "將對手連同自己一起摔向地面進行攻擊。自己也會受到少許傷害。"
   },
   {
     "id": "substitute",
@@ -28913,7 +29686,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 69,
       "usagePercent": 0.16130917592051433
-    }
+    },
+    "zhTwDesc": "消耗一些自己的ＨＰ，製造分身。分身將成為自己的替身。"
   },
   {
     "id": "subzeroslammer",
@@ -28936,7 +29710,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "suckerpunch",
@@ -28970,7 +29745,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 457,
       "usagePercent": 1.0683810637054354
-    }
+    },
+    "zhTwDesc": "可以搶先對手一步進行攻擊。若對手使用的不是攻擊招式則會失敗。"
   },
   {
     "id": "sunnyday",
@@ -29010,7 +29786,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 45,
       "usagePercent": 0.10520163646990065
-    }
+    },
+    "zhTwDesc": "讓日照增強，在５回合內提高火屬性招式的威力。水屬性招式的威力會降低。"
   },
   {
     "id": "sunsteelstrike",
@@ -29038,7 +29815,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "以流星般的氣勢猛撞對手。可不顧對手的特性進行攻擊。"
   },
   {
     "id": "superfang",
@@ -29073,7 +29851,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 12,
       "usagePercent": 0.02805376972530684
-    }
+    },
+    "zhTwDesc": "用銳利的門牙猛烈地咬住對手進行攻擊。對手的ＨＰ將會減半。"
   },
   {
     "id": "supercellslam",
@@ -29102,7 +29881,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "讓身體帶電然後壓向對手。沒命中對手時自己會受到傷害。"
   },
   {
     "id": "superpower",
@@ -29139,7 +29919,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 20,
       "usagePercent": 0.0467562828755114
-    }
+    },
+    "zhTwDesc": "發揮驚人的力量攻擊對手。自己的攻擊和防禦會降低。"
   },
   {
     "id": "supersonic",
@@ -29174,7 +29955,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "從身上發出特殊的音波，讓對手陷入混亂狀態。"
   },
   {
     "id": "supersonicskystrike",
@@ -29197,7 +29979,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "surf",
@@ -29239,7 +30022,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 15,
       "usagePercent": 0.03506721215663355
-    }
+    },
+    "zhTwDesc": "使用大浪攻擊自己周圍所有的寶可夢。"
   },
   {
     "id": "surgingstrikes",
@@ -29274,7 +30058,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "將水之流派鍛鍊到了極致，猶如行雲流水的３次連擊。必定會擊中要害。"
   },
   {
     "id": "swagger",
@@ -29316,7 +30101,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.0023378141437755697
-    }
+    },
+    "zhTwDesc": "讓對手火大並陷入混亂。但對手的攻擊會因憤怒而大幅提高。"
   },
   {
     "id": "swallow",
@@ -29351,7 +30137,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "將蓄積的力量吞下，回復自己的ＨＰ。蓄積得越多，回復越多。"
   },
   {
     "id": "sweetkiss",
@@ -29383,7 +30170,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "像天使般可愛地親吻對手，進而使對手混亂。"
   },
   {
     "id": "sweetscent",
@@ -29425,7 +30213,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "用香氣大幅降低對手的閃避率。"
   },
   {
     "id": "swift",
@@ -29459,7 +30248,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "發射星型光線攻擊對手。攻擊必定會命中。"
   },
   {
     "id": "switcheroo",
@@ -29545,7 +30335,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 200,
       "usagePercent": 0.46756282875511396
-    }
+    },
+    "zhTwDesc": "激烈地跳起戰舞提升氣勢，大幅提高自己的攻擊。"
   },
   {
     "id": "synchronoise",
@@ -29572,7 +30363,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "synthesis",
@@ -29620,7 +30412,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 5,
       "usagePercent": 0.01168907071887785
-    }
+    },
+    "zhTwDesc": "回復自己的ＨＰ。回復量會隨著天氣的不同而有所變化。"
   },
   {
     "id": "syrupbomb",
@@ -29656,7 +30449,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "使黏稠的糖漿爆炸，使對手陷入滿身糖狀態，在３回合內持續降低對手的速度。"
   },
   {
     "id": "tachyoncutter",
@@ -29691,7 +30485,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "連續發射粒子的利刃，連續２次給予傷害。攻擊必定會命中。"
   },
   {
     "id": "tackle",
@@ -29718,7 +30513,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用整個身體撞向對手進行攻擊。"
   },
   {
     "id": "tailglow",
@@ -29754,7 +30550,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "凝視閃爍的光芒集中自己的精神，極大幅提高自己的特攻。"
   },
   {
     "id": "tailslap",
@@ -29794,7 +30591,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "將堅硬的尾巴掃向對手進行攻擊。可連續攻擊２～５次。"
   },
   {
     "id": "tailwhip",
@@ -29833,7 +30631,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "可愛地左右搖晃尾巴，誘使對手疏忽大意。可降低對手的防禦。"
   },
   {
     "id": "tailwind",
@@ -29878,7 +30677,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 971,
       "usagePercent": 2.270017533606078
-    }
+    },
+    "zhTwDesc": "刮起猛烈的強風，在４回合內提高我方全體的速度。"
   },
   {
     "id": "takedown",
@@ -29919,7 +30719,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "以驚人的氣勢撞向對手進行攻擊。自己也會受到少許傷害。"
   },
   {
     "id": "takeheart",
@@ -29944,7 +30745,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "鼓起衝勁，治癒自己的異常狀態，同時提高自己的特攻和特防。"
   },
   {
     "id": "tarshot",
@@ -29979,7 +30781,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "射出黏黏的瀝青，降低對手的速度。火屬性會變成對手的弱點。"
   },
   {
     "id": "taunt",
@@ -30042,7 +30845,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 72,
       "usagePercent": 0.16832261835184104
-    }
+    },
+    "zhTwDesc": "激怒對手。在３回合內讓對手只能使出給予傷害的招式。"
   },
   {
     "id": "tearfullook",
@@ -30081,7 +30885,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 2,
       "usagePercent": 0.004675628287551139
-    }
+    },
+    "zhTwDesc": "變得淚眼汪汪，令對手喪失鬥志。進而降低對手的攻擊和特攻。"
   },
   {
     "id": "teatime",
@@ -30107,7 +30912,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "舉辦茶會，在場上的寶可夢都會吃掉自己攜帶的樹果。"
   },
   {
     "id": "technoblast",
@@ -30133,7 +30939,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "向對手發射光彈。招式的屬性會隨著自己攜帶的卡帶不同而改變。"
   },
   {
     "id": "tectonicrage",
@@ -30156,7 +30963,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "teeterdance",
@@ -30193,7 +31001,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.0023378141437755697
-    }
+    },
+    "zhTwDesc": "搖搖晃晃地跳起舞，讓自己周圍的寶可夢陷入混亂狀態。"
   },
   {
     "id": "telekinesis",
@@ -30242,7 +31051,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "teleport",
@@ -30279,7 +31089,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "在有後備寶可夢時使用，可進行替換。野生寶可夢則會逃走。"
   },
   {
     "id": "temperflare",
@@ -30309,7 +31120,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 4,
       "usagePercent": 0.009351256575102279
-    }
+    },
+    "zhTwDesc": "用自暴自棄的狠勁攻擊對手。如果上一回合的招式沒有命中，威力就會加倍。"
   },
   {
     "id": "terablast",
@@ -30336,7 +31148,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用攻擊和特攻中數值較高的一方攻擊。對手處於太晶化時效果絕佳。自己的攻擊和特攻會降低。"
   },
   {
     "id": "terastarstorm",
@@ -30365,7 +31178,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "投射結晶之力來掃除敵人。當太樂巴戈斯以星晶形態使出時，能給予所有對手傷害。"
   },
   {
     "id": "terrainpulse",
@@ -30401,7 +31215,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 29,
       "usagePercent": 0.06779661016949153
-    }
+    },
+    "zhTwDesc": "藉助場地的力量進行攻擊。視使出招式時場地狀態不同，招式的屬性和威力會有所變化。"
   },
   {
     "id": "thief",
@@ -30486,7 +31301,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "能夠命中飄浮在空中的寶可夢。飄浮在空中的對手會被擊落掉到地面。"
   },
   {
     "id": "thousandwaves",
@@ -30516,7 +31332,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "化成波浪從地面進行攻擊。被捲入波浪中的對手將無法從戰鬥中逃走。"
   },
   {
     "id": "thrash",
@@ -30563,7 +31380,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "在２～３回合內瘋狂亂打對手進行攻擊。大鬧一番後自己會陷入混亂。"
   },
   {
     "id": "throatchop",
@@ -30606,7 +31424,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 190,
       "usagePercent": 0.44418468731735833
-    }
+    },
+    "zhTwDesc": "受到此招式攻擊的對手，會因為地獄般的痛苦，在２回合內無法使用會發出聲音的招式。"
   },
   {
     "id": "thunder",
@@ -30656,7 +31475,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 11,
       "usagePercent": 0.02571595558153127
-    }
+    },
+    "zhTwDesc": "向對手劈下暴雷進行攻擊。有時會讓對手陷入麻痺狀態。"
   },
   {
     "id": "thundercage",
@@ -30689,7 +31509,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 13,
       "usagePercent": 0.030391583869082407
-    }
+    },
+    "zhTwDesc": "將對手困在電流奔竄的電牢中，在４～５回合內進行攻擊。"
   },
   {
     "id": "thunderfang",
@@ -30731,7 +31552,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 2,
       "usagePercent": 0.004675628287551139
-    }
+    },
+    "zhTwDesc": "用蓄滿電流的牙齒咬住對手。有時會讓對手畏縮或陷入麻痺狀態。"
   },
   {
     "id": "thunderpunch",
@@ -30767,7 +31589,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 8,
       "usagePercent": 0.018702513150204558
-    }
+    },
+    "zhTwDesc": "用帶有電流的拳頭攻擊對手。有時會讓對手陷入麻痺狀態。"
   },
   {
     "id": "thundershock",
@@ -30798,7 +31621,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "發出電流刺激對手進行攻擊。有時會讓對手陷入麻痺狀態。"
   },
   {
     "id": "thunderwave",
@@ -30836,7 +31660,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 9,
       "usagePercent": 0.02104032729398013
-    }
+    },
+    "zhTwDesc": "放出微弱的電流。讓對手陷入麻痺狀態。"
   },
   {
     "id": "thunderbolt",
@@ -30870,7 +31695,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 273,
       "usagePercent": 0.6382232612507306
-    }
+    },
+    "zhTwDesc": "向對手放出強力電流進行攻擊。有時會讓對手陷入麻痺狀態。"
   },
   {
     "id": "thunderclap",
@@ -30897,7 +31723,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "可以搶先對手一步用電擊進行攻擊。若對手使用的不是攻擊招式則會失敗。"
   },
   {
     "id": "thunderouskick",
@@ -30929,7 +31756,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "以雷電般的動作一邊戲弄對手一邊使出踢擊。可降低對手的防禦。"
   },
   {
     "id": "tickle",
@@ -30970,7 +31798,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 2,
       "usagePercent": 0.004675628287551139
-    }
+    },
+    "zhTwDesc": "搔癢對手的身體，讓對手發笑，降低對手的攻擊和防禦。"
   },
   {
     "id": "tidyup",
@@ -30996,7 +31825,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 2,
       "usagePercent": 0.004675628287551139
-    }
+    },
+    "zhTwDesc": "將撒菱、隱形岩、黏黏網、毒菱、替身全部清理乾淨。自己的攻擊和速度會提高。"
   },
   {
     "id": "topsyturvy",
@@ -31029,7 +31859,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "讓對手身上所有的能力變化顛倒過來，變成和原來相反的狀態。"
   },
   {
     "id": "torchsong",
@@ -31069,7 +31900,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 11,
       "usagePercent": 0.02571595558153127
-    }
+    },
+    "zhTwDesc": "將熊熊燃燒的火焰如唱歌般地吹向對手將其燒焦。會提高自己的特攻。"
   },
   {
     "id": "torment",
@@ -31108,7 +31940,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "無理取鬧，讓對手不能連續２次使出相同招式。"
   },
   {
     "id": "toxic",
@@ -31149,7 +31982,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 44,
       "usagePercent": 0.10286382232612508
-    }
+    },
+    "zhTwDesc": "讓對手陷入劇毒狀態。中毒傷害會隨著回合的進行而增加。"
   },
   {
     "id": "toxicspikes",
@@ -31194,7 +32028,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "在對手腳下散布毒菱。讓對手替換出場的寶可夢陷入中毒狀態。"
   },
   {
     "id": "toxicthread",
@@ -31270,7 +32105,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.0023378141437755697
-    }
+    },
+    "zhTwDesc": "從草叢裡跳出來進行攻擊。輕快的腳步會使得自己的速度提高。"
   },
   {
     "id": "transform",
@@ -31317,7 +32153,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 2,
       "usagePercent": 0.004675628287551139
-    }
+    },
+    "zhTwDesc": "變身成對手寶可夢的樣子，能夠使用和對手完全相同的招式。"
   },
   {
     "id": "triattack",
@@ -31357,7 +32194,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 4,
       "usagePercent": 0.009351256575102279
-    }
+    },
+    "zhTwDesc": "用３種光線進行攻擊。有時會讓對手陷入麻痺、灼傷或冰凍的狀態。"
   },
   {
     "id": "trick",
@@ -31457,7 +32295,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 645,
       "usagePercent": 1.5078901227352426
-    }
+    },
+    "zhTwDesc": "創造出非常不可思議的空間。在５回合內，速度慢的寶可夢可以先行動。"
   },
   {
     "id": "trickortreat",
@@ -31495,7 +32334,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "邀請對手參加萬聖夜。讓對手追加幽靈屬性。"
   },
   {
     "id": "triplearrows",
@@ -31537,7 +32377,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 3,
       "usagePercent": 0.00701344243132671
-    }
+    },
+    "zhTwDesc": "使出腿技後同時發射３箭。有時會降低對手的防禦或讓對手畏縮。容易擊中要害。"
   },
   {
     "id": "tripleaxel",
@@ -31575,7 +32416,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 36,
       "usagePercent": 0.08416130917592052
-    }
+    },
+    "zhTwDesc": "連續踢對手３次進行攻擊。每踢中一次，威力就會提高。"
   },
   {
     "id": "tripledive",
@@ -31603,7 +32445,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "默契十足地飛身鑽入水中，將水花濺向對手。連續３次給予傷害。"
   },
   {
     "id": "triplekick",
@@ -31649,7 +32492,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "連續踢對手３次進行攻擊。每踢中一次，威力就會提高。"
   },
   {
     "id": "tropkick",
@@ -31686,7 +32530,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 4,
       "usagePercent": 0.009351256575102279
-    }
+    },
+    "zhTwDesc": "向對手使出來自南國的火熱腳踢。進而降低對手的攻擊。"
   },
   {
     "id": "trumpcard",
@@ -31720,7 +32565,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "twinbeam",
@@ -31750,7 +32596,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 17,
       "usagePercent": 0.03974284044418469
-    }
+    },
+    "zhTwDesc": "從雙眼發射不可思議的光線進行攻擊。連續２次給予傷害。"
   },
   {
     "id": "twineedle",
@@ -31798,7 +32645,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "twinkletackle",
@@ -31821,7 +32669,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "twister",
@@ -31860,7 +32709,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "刮起龍捲風，將對手捲入進行攻擊。有時會使對手畏縮。"
   },
   {
     "id": "uturn",
@@ -31899,7 +32749,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 323,
       "usagePercent": 0.7551139684395091
-    }
+    },
+    "zhTwDesc": "攻擊後迅速返回，和後備寶可夢進行替換。"
   },
   {
     "id": "upperhand",
@@ -31933,7 +32784,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 11,
       "usagePercent": 0.02571595558153127
-    }
+    },
+    "zhTwDesc": "察覺對手動作並以掌底攻擊來反應，讓對手畏縮。若對手使用的招式不是先制攻擊則會失敗。"
   },
   {
     "id": "uproar",
@@ -31992,7 +32844,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.0023378141437755697
-    }
+    },
+    "zhTwDesc": "在３回合內大吵大鬧攻擊對手。在此期間誰都無法入眠。"
   },
   {
     "id": "vcreate",
@@ -32029,7 +32882,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "在前額產生灼熱的火焰，然後捨身撞擊對手。自己的防禦、特防和速度會降低。"
   },
   {
     "id": "vacuumwave",
@@ -32059,7 +32913,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 8,
       "usagePercent": 0.018702513150204558
-    }
+    },
+    "zhTwDesc": "揮動拳頭，捲起真空波。必定能夠發動先制攻擊。"
   },
   {
     "id": "veeveevolley",
@@ -32086,7 +32941,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "venomdrench",
@@ -32119,7 +32975,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "向對手發射特殊的毒液。陷入中毒狀態的對手攻擊、特攻和速度會降低。"
   },
   {
     "id": "venoshock",
@@ -32149,7 +33006,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.0023378141437755697
-    }
+    },
+    "zhTwDesc": "將特殊的毒液潑向對手。攻擊陷入中毒狀態的對手時，威力會變成２倍。"
   },
   {
     "id": "victorydance",
@@ -32180,7 +33038,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "激烈地跳起喚來勝利的舞蹈，提高自己的攻擊、防禦和速度。"
   },
   {
     "id": "vinewhip",
@@ -32207,7 +33066,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "將如同鞭子般彎曲而細長的藤蔓甩向對手進行攻擊。"
   },
   {
     "id": "visegrip",
@@ -32234,7 +33094,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "從兩側夾住對手，給予傷害。"
   },
   {
     "id": "vitalthrow",
@@ -32262,7 +33123,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "攻擊的順序會在對手之後。但是自己的攻擊必定會命中。"
   },
   {
     "id": "voltswitch",
@@ -32297,7 +33159,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 176,
       "usagePercent": 0.4114552893045003
-    }
+    },
+    "zhTwDesc": "攻擊後迅速返回，和後備寶可夢進行替換。"
   },
   {
     "id": "volttackle",
@@ -32344,7 +33207,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 41,
       "usagePercent": 0.09585037989479836
-    }
+    },
+    "zhTwDesc": "用電流圍繞全身後猛撞對手。自己也會受到不小的傷害。有時會讓對手陷入麻痺狀態。"
   },
   {
     "id": "wakeupslap",
@@ -32375,7 +33239,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "watergun",
@@ -32401,7 +33266,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "向對手噴射強烈水流進行攻擊。"
   },
   {
     "id": "waterpledge",
@@ -32438,7 +33304,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用水柱進行攻擊。和火之誓約同時使用時，威力會提高，天空會出現彩虹。"
   },
   {
     "id": "waterpulse",
@@ -32470,7 +33337,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "用水的震動攻擊對手。有時會使對手混亂。"
   },
   {
     "id": "watershuriken",
@@ -32510,7 +33378,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 9,
       "usagePercent": 0.02104032729398013
-    }
+    },
+    "zhTwDesc": "射出用黏液製成的手裡劍，連續攻擊２～５次。必定能夠發動先制攻擊。"
   },
   {
     "id": "watersport",
@@ -32556,7 +33425,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "waterspout",
@@ -32586,7 +33456,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 26,
       "usagePercent": 0.06078316773816481
-    }
+    },
+    "zhTwDesc": "噴起潮水進行攻擊。自己的ＨＰ越少，招式的威力越小。"
   },
   {
     "id": "waterfall",
@@ -32625,7 +33496,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 23,
       "usagePercent": 0.05376972530683811
-    }
+    },
+    "zhTwDesc": "以驚人的氣勢撲向對手。有時會讓對手畏縮。"
   },
   {
     "id": "wavecrash",
@@ -32659,7 +33531,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 404,
       "usagePercent": 0.9444769140853302
-    }
+    },
+    "zhTwDesc": "用水圍繞全身並撞向對手，但自己也會受到不小的傷害。"
   },
   {
     "id": "weatherball",
@@ -32707,7 +33580,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 559,
       "usagePercent": 1.3068381063705437
-    }
+    },
+    "zhTwDesc": "招式屬性和威力會隨著使用時天氣的不同而改變。"
   },
   {
     "id": "whirlpool",
@@ -32755,7 +33629,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 2,
       "usagePercent": 0.004675628287551139
-    }
+    },
+    "zhTwDesc": "將對手困在激烈的水流漩渦中，在４～５回合內進行攻擊。"
   },
   {
     "id": "whirlwind",
@@ -32802,7 +33677,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "吹飛對手，強制讓後備寶可夢上場。對手為野生寶可夢時，戰鬥將直接結束。"
   },
   {
     "id": "wickedblow",
@@ -32830,7 +33706,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "將惡之流派鍛鍊到了極致的強烈一擊。必定會擊中要害。"
   },
   {
     "id": "wickedtorque",
@@ -32919,7 +33796,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 248,
       "usagePercent": 0.5797779076563413
-    }
+    },
+    "zhTwDesc": "在１回合內，防禦住攻擊我方全體的攻擊招式。"
   },
   {
     "id": "wildcharge",
@@ -32954,7 +33832,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 4,
       "usagePercent": 0.009351256575102279
-    }
+    },
+    "zhTwDesc": "讓電流圍繞全身，衝撞對手進行攻擊。自己也會受到少許傷害。"
   },
   {
     "id": "wildboltstorm",
@@ -32985,7 +33864,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "呼喚雷雲引起風暴，用雷與風進行激烈的攻擊。有時還會讓對手陷入麻痺狀態。"
   },
   {
     "id": "willowisp",
@@ -33022,7 +33902,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 86,
       "usagePercent": 0.201052016364699
-    }
+    },
+    "zhTwDesc": "放出詭異的火焰，讓對手陷入灼傷狀態。"
   },
   {
     "id": "wingattack",
@@ -33050,7 +33931,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用大大伸展開來的美麗翅膀，撞向對手進行攻擊。"
   },
   {
     "id": "wish",
@@ -33094,7 +33976,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.0023378141437755697
-    }
+    },
+    "zhTwDesc": "在下一回合回復自己或是替換上場的寶可夢最大ＨＰ的一半。"
   },
   {
     "id": "withdraw",
@@ -33128,7 +34011,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "縮入殼中保護身體，提高自己的防禦。"
   },
   {
     "id": "wonderroom",
@@ -33164,7 +34048,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "創造出非常不可思議的空間。在５回合內，讓所有寶可夢的防禦和特防互相交換。"
   },
   {
     "id": "woodhammer",
@@ -33203,7 +34088,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 761,
       "usagePercent": 1.7790765634132086
-    }
+    },
+    "zhTwDesc": "用堅硬的軀體撞擊對手進行攻擊。自己也會受到不小的傷害。"
   },
   {
     "id": "workup",
@@ -33238,7 +34124,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "激勵自己，提高自己的攻擊和特攻。"
   },
   {
     "id": "worryseed",
@@ -33290,7 +34177,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.0023378141437755697
-    }
+    },
+    "zhTwDesc": "埋下令人心煩意亂的種子，讓對手睡不著，將對手的特性變成不眠。"
   },
   {
     "id": "wrap",
@@ -33344,7 +34232,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.0023378141437755697
-    }
+    },
+    "zhTwDesc": "使用長長的身體或藤蔓等，在４～５回合內緊束對手進行攻擊。"
   },
   {
     "id": "wringout",
@@ -33381,7 +34270,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   },
   {
     "id": "xscissor",
@@ -33412,7 +34302,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 9,
       "usagePercent": 0.02104032729398013
-    }
+    },
+    "zhTwDesc": "將鐮刀或爪子像剪刀般地交叉，順勢劈開對手。"
   },
   {
     "id": "yawn",
@@ -33455,7 +34346,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 55,
       "usagePercent": 0.12857977790765635
-    }
+    },
+    "zhTwDesc": "打個大哈欠引起睡意。在下一回合讓對手陷入睡眠狀態。"
   },
   {
     "id": "zapcannon",
@@ -33490,7 +34382,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 329,
       "usagePercent": 0.7691408533021624
-    }
+    },
+    "zhTwDesc": "發射如大炮般的電流進行攻擊。能讓對手陷入麻痺狀態。"
   },
   {
     "id": "zenheadbutt",
@@ -33525,7 +34418,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 7,
       "usagePercent": 0.01636469900642899
-    }
+    },
+    "zhTwDesc": "將意念的力量集中在前額進行攻擊。有時會讓對手畏縮。"
   },
   {
     "id": "zingzap",
@@ -33556,7 +34450,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "撞向對手，並利用強電流使其感到麻麻刺刺的。有時會使對手畏縮。"
   },
   {
     "id": "zippyzap",
@@ -33595,6 +34490,7 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "無法使用此招式。雖然忘記後將無法再想起來，但還是建議忘記此招式。"
   }
 ]

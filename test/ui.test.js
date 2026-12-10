@@ -1041,7 +1041,7 @@ test("standalone moves page keeps the four combined filters and full catalog tab
   assert.match(html, /src\/ui\/moves-page\.js/);
   assert.match(source, /loadCatalogs/);
   assert.match(source, /filterMoves/);
-  assert.match(source, /moveEffect/);
+  assert.match(source, /localizedEffectText/);
   assert.match(source, /moveNameCell/);
   assert.match(source, /onLocaleChange/);
   assert.match(html, /data-i18n-aria-label="moves\.ariaLabel"/);
