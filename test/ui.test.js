@@ -32,7 +32,7 @@ test("battle keeps Soak in the Battle state list, not the Status menu", () => {
     const select = html.match(new RegExp(`<select id="${side}-status">[\\s\\S]*?<\\/select>`))?.[0] ?? "";
     assert.ok(select, `${side} status selector exists`);
     assert.doesNotMatch(select, /value="soak"/);
-    for (const id of ["effects-add", "effects-list", "effects-menu", "effects-search", "effects-options", "effects-preview"]) {
+    for (const id of ["effects-add", "effects-list", "effects-menu", "effects-search", "effects-options"]) {
       assert.match(html, new RegExp(`id="${side}-${id}"`), `${side}-${id}`);
     }
   }

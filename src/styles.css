@@ -10024,6 +10024,17 @@ footer a {
   outline-offset: 2px;
 }
 
+/* Stage changes applied on entry (Intimidate, Intrepid Sword), not set in the popup. */
+.turn-slot-entry {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--type-caption);
+}
+
+.turn-slot-entry:empty {
+  display: none;
+}
+
 .turn-slot-targets {
   min-height: 28px;
 }

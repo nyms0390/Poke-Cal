@@ -101,7 +101,7 @@ import { expandedMoveIndexAfterClick, mostEffectiveMoveIndex } from "./battle-re
 import { mountBattleTeamStrip } from "./battle-team-strip.js";
 import { damageBar, primaryType } from "./damage-bar.js";
 import { createFadingStatus } from "./fading-status.js";
-import { buildFacts, spStrip, stateChips } from "./build-sheet.js";
+import { buildFacts, spStrip } from "./build-sheet.js";
 
 const elements = {
   damageSource: document.querySelector("#damage-source"),
@@ -176,7 +176,6 @@ const setPreviews = Object.fromEntries(["attacker", "defender"].map((side) => [s
   types: document.querySelector(`#${side}-types-preview`),
   build: document.querySelector(`#${side}-build`),
   moves: document.querySelector(`#${side}-moves-preview`),
-  effects: document.querySelector(`#${side}-effects-preview`),
 }]));
 
 const SP_STATS = STAT_KEYS;
@@ -1793,7 +1792,6 @@ function renderSetPreview(side) {
     document.querySelector(`#${side}-stripe`).className = "battle-set-stripe";
     preview.types.replaceChildren();
     preview.moves.replaceChildren();
-    preview.effects.replaceChildren();
     preview.build.replaceChildren();
     return;
   }
@@ -1802,11 +1800,10 @@ function renderSetPreview(side) {
   const otherSide = side === "attacker" ? "defender" : "attacker";
   const currentTypes = effectiveSideTypes(state, effectiveSideTypes(damageState[otherSide]) ?? damageState[otherSide]?.pokemon?.types ?? []);
   preview.types.replaceChildren(...(currentTypes ?? state.pokemon.types).map(typeBadge));
-  // The card is a build sheet: only what Edit set changes (item, ability, nature, SP, moves),
-  // then chips for any Battle state that is set.
+  // The card is a build sheet: only the build Edit set changes (item, ability, nature, SP,
+  // moves). Status, HP, stages and Battle state live in the Edit set popup.
   preview.build.replaceChildren(buildFacts(state), spStrip(state));
   preview.moves.replaceChildren(...selectedDamageMoves(side).map(({ move }) => moveChip(move)));
-  preview.effects.replaceChildren(...stateChips(effectLists[side]?.summaries() ?? []));
 }
 
 function renderSheetSummaries() {

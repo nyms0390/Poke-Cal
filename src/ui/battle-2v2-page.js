@@ -26,7 +26,7 @@ import { applyControl, buildCalcInput, createSideState, resetSideConditions } fr
 import { mountBattleTeamStrip } from "./battle-team-strip.js";
 import { loadCatalogs, showStatus } from "./bootstrap.js";
 import { STAT_LABELS, browserStorage, moveTypeIcon, typeBadge } from "./components.js";
-import { buildFacts, spStrip, stateChips } from "./build-sheet.js";
+import { buildFacts, spStrip } from "./build-sheet.js";
 import { ambientFieldLabels, mountAmbientFieldControls } from "./field-controls.js";
 import { applyAmbientFieldControl, createAmbientFieldState } from "./field-state.js";
 import { moveOptionsForSlot } from "./move-conditions.js";
@@ -77,7 +77,7 @@ const slotCards = Object.fromEntries(SLOT_KEYS.map((key) => {
     stripe: card.querySelector(".battle-set-stripe"),
     build: card.querySelector(".battle-set-build"),
     move: card.querySelector(".turn-slot-moves"),
-    state: card.querySelector(".turn-slot-state"),
+    state: card.querySelector(".turn-slot-entry"),
     targets: card.querySelector(".turn-slot-targets"),
   }];
 }));
@@ -538,13 +538,13 @@ function renderSlot(key) {
 }
 
 // Entry-ability stage changes this slot starts the turn with (Intimidate from a foe, its own
-// Intrepid Sword, …), which the build sheet and the editor's Stage column don't show: a chip
-// under the moves only when there are some.
+// Intrepid Sword, …). They are applied automatically, not set in the popup, so a small muted
+// line under the moves says so when there are some.
 function renderState(key) {
   const { state: holder } = slotCards[key];
   const state = slots[key];
   if (!state?.pokemon) {
-    holder.replaceChildren();
+    holder.textContent = "";
     return;
   }
   const before = state.stages ?? {};
@@ -553,7 +553,7 @@ function renderState(key) {
   const stages = changed
     .map((stat) => `${localizedTerm("stat", STAT_LABELS[stat])} ${after[stat] > 0 ? "+" : "−"}${Math.abs(after[stat])}`)
     .join(" · ");
-  holder.replaceChildren(...stateChips([stages ? t("turn.entryStages", { stages }) : ""]));
+  holder.textContent = stages ? t("turn.entryStages", { stages }) : "";
 }
 
 function renderField() {

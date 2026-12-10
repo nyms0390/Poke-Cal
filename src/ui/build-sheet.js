@@ -57,13 +57,3 @@ export function spStrip(state) {
   }
   return strip;
 }
-
-// Chips for state the sheet doesn't hold (Battle state, entry stages), shown only when set.
-export function stateChips(texts) {
-  return texts.filter(Boolean).map((text) => {
-    const chip = document.createElement("span");
-    chip.className = "battle-field-chip";
-    chip.textContent = text;
-    return chip;
-  });
-}
