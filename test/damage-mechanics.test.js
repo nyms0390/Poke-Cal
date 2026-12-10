@@ -113,6 +113,10 @@ test("Leftovers and Sitrus Berry recovery are included in KO chances", () => {
   // Sitrus (+50 once HP drops to 101 or less) always buys a fourth hit.
   assert.equal(sitrus.ko.text, "guaranteed 4HKO after Sitrus Berry recovery");
   assert.equal(unnerved.ko.text, plain.ko.text);
+  // Exposed for the 2v2 calculator (src/engine/combined-damage.js).
+  assert.equal(sitrus.pinchHeal, 50);
+  assert.equal(unnerved.pinchHeal, 0);
+  assert.equal(plain.pinchHeal, 0);
 });
 
 test("Snow raises the Defense of Ice types", () => {
@@ -593,4 +597,29 @@ test("a commanded Dondozo takes spread moves as the only target", () => {
   assert.equal(commanded.notes.includes("Doubles spread move"), false);
   assert.equal(commanded.notes.includes("Commander: only target"), true);
   assert.deepEqual(commanded.rolls, singleTarget.rolls);
+});
+
+test("abilities of the other Pokémon on a doubles field apply (2v2 calculator bystanders)", () => {
+  const hit = (field, attackerState = jollyGarchomp, defenderState = bulky(), move = dragonClaw) =>
+    calculateDamage({ attacker: garchomp, defender: kingambit, move, attackerState, defenderState, field: createField(field) });
+  const plain = hit({}).maxDamage;
+  // Sword of Ruin on the attacker's ally lowers the target's Defense like the attacker's own.
+  const sword = hit({ bystanderAbilities: ["swordofruin"] }).maxDamage;
+  const ownSword = hit({}, { ...jollyGarchomp, ability: { id: "swordofruin", name: "Sword of Ruin" } }).maxDamage;
+  assert.ok(sword > plain);
+  assert.equal(sword, ownSword);
+  // Ruins don't stack, and a holder of the same Ruin is unaffected.
+  assert.equal(hit({ bystanderAbilities: ["swordofruin"] }, { ...jollyGarchomp, ability: { id: "swordofruin", name: "Sword of Ruin" } }).maxDamage, ownSword);
+  assert.equal(hit({ bystanderAbilities: ["swordofruin"] }, jollyGarchomp, bulky({ ability: { id: "swordofruin", name: "Sword of Ruin" } })).maxDamage, plain);
+  // Tablets of Ruin on either ally lowers the attacker's Attack.
+  assert.ok(hit({ bystanderAbilities: ["tabletsofruin"] }).maxDamage < plain);
+  // Neutralizing Gas on a bystander silences the bystanders and the attacker's ability.
+  assert.equal(hit({ bystanderAbilities: ["swordofruin", "neutralizinggas"] }).maxDamage, plain);
+  // A bystander's Cloud Nine removes the weather, and Dark Aura boosts Dark moves.
+  const crunch = { id: "crunch", name: "Crunch", type: "Dark", category: "Physical", basePower: 80, target: "normal", flags: { contact: 1, bite: 1 } };
+  assert.ok(hit({ bystanderAbilities: ["darkaura"] }, jollyGarchomp, bulky(), crunch).maxDamage > hit({}, jollyGarchomp, bulky(), crunch).maxDamage);
+  const flareBlitz = { id: "flareblitz", name: "Flare Blitz", type: "Fire", category: "Physical", basePower: 120, target: "normal", flags: { contact: 1 } };
+  const sun = hit({ weather: "SunnyDay" }, jollyGarchomp, bulky(), flareBlitz).maxDamage;
+  assert.equal(hit({ weather: "SunnyDay", bystanderAbilities: ["cloudnine"] }, jollyGarchomp, bulky(), flareBlitz).maxDamage, hit({}, jollyGarchomp, bulky(), flareBlitz).maxDamage);
+  assert.ok(sun > hit({}, jollyGarchomp, bulky(), flareBlitz).maxDamage);
 });
