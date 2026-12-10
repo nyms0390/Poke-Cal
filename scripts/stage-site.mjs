@@ -2,7 +2,8 @@
 // src/, the slim catalogs in public/web/, public/icons/, public/images/, and the screenshot
 // reader's name font in public/fonts/. Tests, docs, MCP, scripts, agent skills, and the full public/*.json catalogs are
 // deliberately not published.
-import { cp, mkdir, readdir, rm, writeFile } from "node:fs/promises";
+import { execFileSync } from "node:child_process";
+import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { basename, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -11,17 +12,56 @@ import { argumentValue, isMainModule } from "./lib/sync-utils.mjs";
 
 const repositoryRoot = fileURLToPath(new URL("../", import.meta.url));
 
-export async function stageSite({ root = repositoryRoot, out = join(root, "_site") } = {}) {
+// Every deploy gets its own module URLs ("./i18n.js?v=<commit>"), so a browser never mixes a new
+// page with JavaScript or CSS it cached from an older deploy (a new page with an old locale file
+// showed raw i18n keys after the 2v2 page shipped).
+const RELATIVE_SPECIFIER = /(\bfrom\s*|\bimport\s*\(?\s*)"(\.{1,2}\/[^"?]+\.js)"/g;
+const HTML_ASSET = /((?:src|href)=")(\.\/src\/[^"?]+\.(?:js|css))"/g;
+
+export function versionSpecifiers(source, version) {
+  return source.replace(RELATIVE_SPECIFIER, (_, prefix, path) => `${prefix}"${path}?v=${version}"`);
+}
+
+export function versionHtmlAssets(html, version) {
+  return html.replace(HTML_ASSET, (_, prefix, path) => `${prefix}${path}?v=${version}"`);
+}
+
+function siteVersion(root) {
+  const fromCi = process.env.GITHUB_SHA;
+  if (fromCi) return fromCi.slice(0, 12);
+  try {
+    return execFileSync("git", ["rev-parse", "--short=12", "HEAD"], { cwd: root, encoding: "utf8" }).trim();
+  } catch {
+    return String(Date.now());
+  }
+}
+
+async function jsFiles(directory) {
+  const entries = await readdir(directory, { withFileTypes: true });
+  const nested = await Promise.all(entries.map((entry) => {
+    const path = join(directory, entry.name);
+    if (entry.isDirectory()) return jsFiles(path);
+    return entry.name.endsWith(".js") ? [path] : [];
+  }));
+  return nested.flat();
+}
+
+export async function stageSite({ root = repositoryRoot, out = join(root, "_site"), version = siteVersion(root) } = {}) {
   const outDirectory = resolve(out);
   await rm(outDirectory, { recursive: true, force: true });
   await mkdir(outDirectory, { recursive: true });
 
   const pages = (await readdir(root)).filter((name) => name.endsWith(".html")).sort();
   if (pages.length === 0) throw new Error(`No HTML pages found in ${root}.`);
-  for (const page of pages) await cp(join(root, page), join(outDirectory, page));
+  for (const page of pages) {
+    await writeFile(join(outDirectory, page), versionHtmlAssets(await readFile(join(root, page), "utf8"), version));
+  }
 
   const skipHidden = (source) => !basename(source).startsWith(".");
   await cp(join(root, "src"), join(outDirectory, "src"), { recursive: true, filter: skipHidden });
+  for (const file of await jsFiles(join(outDirectory, "src"))) {
+    await writeFile(file, versionSpecifiers(await readFile(file, "utf8"), version));
+  }
   await cp(join(root, "public", "icons"), join(outDirectory, "public", "icons"), {
     recursive: true,
     filter: (source) => skipHidden(source) && !source.endsWith(".md"),
@@ -45,7 +85,7 @@ export async function stageSite({ root = repositoryRoot, out = join(root, "_site
   // Serve files as-is (no Jekyll processing on GitHub Pages).
   await writeFile(join(outDirectory, ".nojekyll"), "");
 
-  return { out: outDirectory, pages };
+  return { out: outDirectory, pages, version };
 }
 
 if (isMainModule(import.meta.url)) {

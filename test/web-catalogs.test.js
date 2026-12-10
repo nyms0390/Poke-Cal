@@ -12,7 +12,7 @@ import {
   serializeWebCatalog,
   stripGenerationHistory,
 } from "../src/data/web-catalogs.js";
-import { stageSite } from "../scripts/stage-site.mjs";
+import { stageSite, versionHtmlAssets, versionSpecifiers } from "../scripts/stage-site.mjs";
 
 const readPublic = (path) =>
   readFileSync(new URL(`../public/${path}`, import.meta.url), "utf8");
@@ -91,6 +91,27 @@ test("slim browser catalogs are minified and much smaller than the full catalogs
   const slim = readPublic("web/pokemon.json");
   assert.equal(slim.includes("\n  "), false);
   assert.ok(slim.length < full.length / 2);
+});
+
+test("staged module and stylesheet URLs carry the deploy version", async () => {
+  assert.equal(
+    versionSpecifiers('import { t } from "../i18n.js";\nexport { a } from "./a.js";\nconst m = import("./b.js");\nimport "node:fs";', "abc"),
+    'import { t } from "../i18n.js?v=abc";\nexport { a } from "./a.js?v=abc";\nconst m = import("./b.js?v=abc");\nimport "node:fs";',
+  );
+  assert.equal(
+    versionHtmlAssets('<link rel="stylesheet" href="./src/styles.css" /><script type="module" src="./src/ui/battle-page.js"></script><a href="./battle.html">', "abc"),
+    '<link rel="stylesheet" href="./src/styles.css?v=abc" /><script type="module" src="./src/ui/battle-page.js?v=abc"></script><a href="./battle.html">',
+  );
+  const out = await mkdtemp(join(tmpdir(), "pokecal-site-"));
+  try {
+    await stageSite({ out, version: "test123" });
+    const i18n = readFileSync(join(out, "src", "i18n.js"), "utf8");
+    assert.match(i18n, /from "\.\/locales\/en\.js\?v=test123"/);
+    assert.doesNotMatch(i18n, /from "\.{1,2}\/[^"?]+\.js"/);
+    assert.match(readFileSync(join(out, "battle-2v2.html"), "utf8"), /src="\.\/src\/ui\/battle-2v2-page\.js\?v=test123"/);
+  } finally {
+    await rm(out, { recursive: true, force: true });
+  }
 });
 
 test("stages only the browser site for GitHub Pages", async () => {
