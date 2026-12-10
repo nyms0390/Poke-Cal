@@ -54,7 +54,7 @@ import {
 } from "../i18n.js";
 import { formatKoText } from "../i18n-formatters.js";
 import { applyControl } from "./battle-state.js";
-import { loadCatalogs, rankByUsage, requestedPokemonStatus, showStatus } from "./bootstrap.js";
+import { loadCatalogs, rankByUsage, rankMovesByUsage, requestedPokemonStatus, showStatus } from "./bootstrap.js";
 import { restoreBuilderCardFocus } from "./builder-focus.js";
 import {
   analysisRenderKey,
@@ -1509,7 +1509,7 @@ function threatBuildEditor(threat, cardKey) {
     return label;
   }));
 
-  const moveOptions = rankByUsage(
+  const moveOptions = rankMovesByUsage(
     resolveChampionsPokemonMoves(threat.pokemon, catalogs.moveLookup),
     threat.pokemon.champions?.usage?.moves,
   ).filter(({ category }) => category === "Physical" || category === "Special");

@@ -21,7 +21,7 @@ import {
   t,
   translateSubtree,
 } from "../i18n.js";
-import { rankByUsage } from "./bootstrap.js";
+import { rankByUsage, rankMovesByUsage } from "./bootstrap.js";
 import {
   STAT_LABELS,
   attachCombobox,
@@ -63,7 +63,7 @@ export function statusOptions() {
 /** The moves a set can pick from, most used first. */
 export function setEditorMoves(pokemon, moveLookup) {
   if (!pokemon) return [];
-  return rankByUsage(resolveChampionsPokemonMoves(pokemon, moveLookup), pokemon.champions?.usage?.moves);
+  return rankMovesByUsage(resolveChampionsPokemonMoves(pokemon, moveLookup), pokemon.champions?.usage?.moves);
 }
 
 /** Final stats with stat stages (HP has none). */
