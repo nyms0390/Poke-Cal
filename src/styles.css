@@ -8859,6 +8859,49 @@ dialog.my-teams-dialog::backdrop {
   margin-bottom: 8px;
 }
 
+.my-teams-screens-example {
+  justify-self: stretch;
+}
+
+.my-teams-screens-example > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--accent-dark);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.my-teams-screens-example > summary:focus-visible {
+  outline: none;
+  border-radius: 4px;
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+.my-teams-screens-example-body {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.my-teams-screens-example figure {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+}
+
+.my-teams-screens-example img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-control);
+}
+
+.my-teams-screens-example figcaption {
+  color: var(--muted);
+  font-size: var(--type-supporting);
+}
+
 .my-teams-screens .teams-search-help,
 .my-teams-screens-status {
   margin: 0;

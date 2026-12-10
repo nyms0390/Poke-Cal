@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
 import {
   attachCombobox,
@@ -1683,4 +1683,14 @@ test("Battle's Reset field button clears only the field", () => {
   assert.match(html, /<button id="field-reset" class="team-action" type="button" data-i18n="battle\.resetField">/);
   assert.match(source, /function resetField\(\) \{\n  fieldState = fieldFromShare\(null\);\n  syncFieldInputs\(\);\n  renderDamage\(\);\n\}/);
   assert.match(source, /elements\.fieldReset\.disabled = Object\.keys\(fieldShare\(fieldState\)\)\.length === 0;/);
+});
+
+test("My teams shows blurred example screenshots, with translated alt text", () => {
+  const html = readFileSync(new URL("../my-teams.html", import.meta.url), "utf8");
+  for (const screen of ["abilities", "stats"]) {
+    assert.ok(existsSync(new URL(`../public/images/team-screens-example-${screen}.webp`, import.meta.url)));
+    assert.match(html, new RegExp(`src="\\./public/images/team-screens-example-${screen}\\.webp"[^>]*loading="lazy"[^>]*data-i18n-alt=`));
+  }
+  const i18n = readFileSync(new URL("../src/i18n.js", import.meta.url), "utf8");
+  assert.match(i18n, /const KEYED_ATTRIBUTES = \[[^\]]*"alt"\]/);
 });

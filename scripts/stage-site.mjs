@@ -1,6 +1,6 @@
 // Stages the browser site for GitHub Pages into _site/ (or --out <dir>): the HTML pages,
-// src/, the slim catalogs in public/web/, public/icons/, and the screenshot reader's name font in
-// public/fonts/. Tests, docs, MCP, scripts, agent skills, and the full public/*.json catalogs are
+// src/, the slim catalogs in public/web/, public/icons/, public/images/, and the screenshot
+// reader's name font in public/fonts/. Tests, docs, MCP, scripts, agent skills, and the full public/*.json catalogs are
 // deliberately not published.
 import { cp, mkdir, readdir, rm, writeFile } from "node:fs/promises";
 import { basename, join, resolve } from "node:path";
@@ -26,6 +26,10 @@ export async function stageSite({ root = repositoryRoot, out = join(root, "_site
     recursive: true,
     filter: (source) => skipHidden(source) && !source.endsWith(".md"),
   });
+  await cp(join(root, "public", "images"), join(outDirectory, "public", "images"), {
+    recursive: true,
+    filter: skipHidden,
+  });
   // The screenshot reader's name font and its licence.
   await mkdir(join(outDirectory, "public", "fonts"), { recursive: true });
   for (const name of ["pokecal-names.woff2", "OFL.txt"]) {
@@ -49,7 +53,7 @@ if (isMainModule(import.meta.url)) {
     const { out, pages } = await stageSite({
       out: argumentValue(process.argv.slice(2), "--out") ?? join(repositoryRoot, "_site"),
     });
-    console.log(`Staged ${pages.length} pages, src/, public/icons/, and public/web/ into ${out}`);
+    console.log(`Staged ${pages.length} pages, src/, public/icons/, public/images/, and public/web/ into ${out}`);
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;
