@@ -9,6 +9,7 @@ A compact competitive Pokémon toolkit for Pokémon Champions doubles: lookup, a
 | `/` | Pokémon lookup: stats, usage, teammates, spreads, move pool |
 | `/moves.html` | Filterable, sortable Champions move catalog |
 | `/battle.html` | Damage, KO chance and move order for two Pokémon |
+| `/battle-2v2.html` | One doubles turn: both your Pokémon against both of theirs, with spread moves and combined KO chances |
 | `/speed.html` | Interactive Speed tiers and breakpoints |
 | `/builder.html` | Defensive bulk and offensive break points against top threats |
 | `/matchups.html` | What beats one set, what it beats, and where Speed decides |

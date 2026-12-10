@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f8f5" />
+    <meta
+      name="description"
+      content="Doubles turn calculator: both of your Pokémon against both of theirs, with move order, spread moves and one-turn KO chances."
+    />
+    <title>PokéCal — 2v2 Calculator</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <main id="main-content">
+      <header class="lookup-header">
+        <a class="lookup-brand" href="./index.html" aria-label="PokéCal home" translate="no">Poké<span>Cal</span></a>
+        <nav class="page-nav" aria-label="PokéCal pages">
+          <a href="./index.html">Lookup</a>
+          <a href="./moves.html">Moves</a>
+          <a class="active" href="./battle.html" aria-current="page">Battle Calculator</a>
+          <a href="./speed.html">Speed Tiers</a>
+          <a href="./builder.html">Builder</a>
+          <a href="./matchups.html">Matchups</a>
+          <a href="./teams.html">Teams</a>
+          <label class="language-switch">
+            <span>Language</span>
+            <select data-language-switch aria-label="Language">
+              <option value="en">English</option>
+              <option value="zh-TW">繁體中文</option>
+            </select>
+          </label>
+        </nav>
+      </header>
+      <div class="battle-workspace turn-tool">
+        <div class="battle-page-head">
+          <div>
+            <h1 data-i18n="turn.title">2v2 Calculator</h1>
+            <p class="intro" data-i18n="turn.intro">Both of your Pokémon against both of theirs, for one turn.</p>
+            <nav class="view-switch" aria-label="Battle views" data-i18n-aria-label="battle.viewsLabel">
+              <a href="./battle.html" data-i18n="battle.view1v1">1v1</a>
+              <a href="./battle-2v2.html" aria-current="page" data-i18n="battle.view2v2">2v2</a>
+            </nav>
+            <p id="turn-share-status" class="battle-team-status battle-share-status" role="status" aria-live="polite" aria-atomic="true"></p>
+          </div>
+          <div class="battle-page-actions">
+            <button id="turn-share-link" type="button" data-i18n="battle.shareLink">Copy link</button>
+          </div>
+        </div>
+        <div class="turn-body">
+          <div class="turn-sides">
+            <section class="turn-side" aria-labelledby="turn-own-title">
+              <h2 id="turn-own-title" class="turn-side-title" data-i18n="turn.yourSide">Your side</h2>
+              <div class="turn-side-slots">
+            <article class="turn-slot" data-slot="ownLeft">
+              <span class="turn-slot-stripe" aria-hidden="true"></span>
+              <div class="turn-slot-summary" id="turn-ownLeft-summary"></div>
+              <label class="turn-slot-move">
+                <span class="visually-hidden" data-i18n="turn.move">Move</span>
+                <select data-slot="ownLeft" data-kind="turn-move"></select>
+              </label>
+              <div class="turn-slot-targets" data-slot="ownLeft"></div>
+            </article>
+            <article class="turn-slot" data-slot="ownRight">
+              <span class="turn-slot-stripe" aria-hidden="true"></span>
+              <div class="turn-slot-summary" id="turn-ownRight-summary"></div>
+              <label class="turn-slot-move">
+                <span class="visually-hidden" data-i18n="turn.move">Move</span>
+                <select data-slot="ownRight" data-kind="turn-move"></select>
+              </label>
+              <div class="turn-slot-targets" data-slot="ownRight"></div>
+            </article>
+              </div>
+            </section>
+            <section class="turn-side" aria-labelledby="turn-foe-title">
+              <h2 id="turn-foe-title" class="turn-side-title" data-i18n="turn.theirSide">Their side</h2>
+              <div class="turn-side-slots">
+            <article class="turn-slot" data-slot="foeLeft">
+              <span class="turn-slot-stripe" aria-hidden="true"></span>
+              <div class="turn-slot-summary" id="turn-foeLeft-summary"></div>
+              <label class="turn-slot-move">
+                <span class="visually-hidden" data-i18n="turn.move">Move</span>
+                <select data-slot="foeLeft" data-kind="turn-move"></select>
+              </label>
+              <div class="turn-slot-targets" data-slot="foeLeft"></div>
+            </article>
+            <article class="turn-slot" data-slot="foeRight">
+              <span class="turn-slot-stripe" aria-hidden="true"></span>
+              <div class="turn-slot-summary" id="turn-foeRight-summary"></div>
+              <label class="turn-slot-move">
+                <span class="visually-hidden" data-i18n="turn.move">Move</span>
+                <select data-slot="foeRight" data-kind="turn-move"></select>
+              </label>
+              <div class="turn-slot-targets" data-slot="foeRight"></div>
+            </article>
+              </div>
+            </section>
+          </div>
+          <div class="battle-field-strip">
+            <div id="turn-field-summary"></div>
+            <span id="turn-field-chips" class="battle-field-chips"></span>
+          <section id="turn-field-editor" class="field-card" aria-label="Field conditions">
+            <div class="field-grid">
+              <div id="turn-ambient-field"></div>
+              <label id="turn-trick-room-toggle" class="inline-toggle"><input id="turn-trick-room" type="checkbox" /> Trick Room</label>
+
+              <fieldset class="radio-group field-side-panel">
+                <legend><span data-i18n="turn.yourSide">Your side</span></legend>
+                <div class="inline-toggles">
+                  <label class="inline-toggle"><input type="checkbox" data-kind="field-side" data-side="attackerSide" data-key="tailwind" /> Tailwind</label>
+                  <label class="inline-toggle"><input type="checkbox" data-kind="field-side" data-side="attackerSide" data-key="reflect" /> Reflect</label>
+                  <label class="inline-toggle"><input type="checkbox" data-kind="field-side" data-side="attackerSide" data-key="lightScreen" /> Light Screen</label>
+                  <label class="inline-toggle"><input type="checkbox" data-kind="field-side" data-side="attackerSide" data-key="auroraVeil" /> Aurora Veil</label>
+                </div>
+              </fieldset>
+
+              <fieldset class="radio-group field-side-panel">
+                <legend><span data-i18n="turn.theirSide">Their side</span></legend>
+                <div class="inline-toggles">
+                  <label class="inline-toggle"><input type="checkbox" data-kind="field-side" data-side="defenderSide" data-key="tailwind" /> Tailwind</label>
+                  <label class="inline-toggle"><input type="checkbox" data-kind="field-side" data-side="defenderSide" data-key="reflect" /> Reflect</label>
+                  <label class="inline-toggle"><input type="checkbox" data-kind="field-side" data-side="defenderSide" data-key="lightScreen" /> Light Screen</label>
+                  <label class="inline-toggle"><input type="checkbox" data-kind="field-side" data-side="defenderSide" data-key="auroraVeil" /> Aurora Veil</label>
+                </div>
+              </fieldset>
+            </div>
+          </section>
+          </div>
+          <div class="turn-switch" role="tablist" aria-label="Turn" data-i18n-aria-label="turn.switchLabel">
+            <button type="button" role="tab" id="turn-tab-own" aria-controls="turn-own-results" aria-selected="true" data-turn="own" data-i18n="turn.yourTurn">Your turn</button>
+            <button type="button" role="tab" id="turn-tab-foe" aria-controls="turn-foe-results" aria-selected="false" data-turn="foe" data-i18n="turn.theirTurn">Their turn</button>
+          </div>
+          <div class="turn-results">
+            <section id="turn-own-results" class="turn-result-column" role="tabpanel" aria-labelledby="turn-own-heading">
+              <h2 id="turn-own-heading" data-i18n="turn.yourTurn">Your turn</h2>
+              <div class="turn-target-list" id="turn-own-targets" aria-live="polite"></div>
+            </section>
+            <section id="turn-foe-results" class="turn-result-column" role="tabpanel" aria-labelledby="turn-foe-heading">
+              <h2 id="turn-foe-heading" data-i18n="turn.theirTurn">Their turn</h2>
+              <div class="turn-target-list" id="turn-foe-targets" aria-live="polite"></div>
+            </section>
+          </div>
+          <p class="turn-limits">
+            <span class="matchups-info-mark" aria-hidden="true">i</span>
+            <span data-i18n="turn.limits">One turn, each side on its own: your two moves, then their two, all from full HP. Fainting, HP carried into later moves (Water Spout, Eruption), Speed changes mid-turn, switching, accuracy and secondary effects are left out.</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="turn-editor" id="turn-ownLeft-editor"><div id="turn-ownLeft-set-editor"></div></div>
+      <div class="turn-editor" id="turn-ownRight-editor"><div id="turn-ownRight-set-editor"></div></div>
+      <div class="turn-editor" id="turn-foeLeft-editor"><div id="turn-foeLeft-set-editor"></div></div>
+      <div class="turn-editor" id="turn-foeRight-editor"><div id="turn-foeRight-set-editor"></div></div>
+
+      <footer>
+        <span id="status" role="status" aria-live="polite" aria-atomic="true"></span>
+        <span><span>Limitless usage defaults · Showdown catalog · Level 50 · 31 IV · 1 SP = 8 EV</span> · <a href="./accuracy.html" data-i18n="battle.accuracyLink">How accuracy is checked</a></span>
+      </footer>
+    </main>
+    <script type="module" src="./src/ui/battle-2v2-page.js"></script>
+  </body>
+</html>
