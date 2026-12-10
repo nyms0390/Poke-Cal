@@ -180,11 +180,18 @@ export function sortByGameMoveOrder(moves) {
   return [...moves].sort(compareGameMoveOrder);
 }
 
-// Moves for a picker: moves seen in usage first (most used first), then every other move
-// in the game's order.
-export function sortMovesByUsage(moves) {
-  return [...moves].sort((a, b) =>
-    championsUsageCount(b) - championsUsageCount(a) || compareGameMoveOrder(a, b));
+// How many of a Pokémon's most used moves a move picker lists first.
+export const PICKER_TOP_USAGE_MOVES = 6;
+
+// Moves for a picker: the `top` most used moves first (most used first), then every other
+// move in the game's order, so a move is easy to find by type without its name.
+export function sortMovesByUsage(moves, { top = PICKER_TOP_USAGE_MOVES } = {}) {
+  const used = moves
+    .filter((move) => championsUsageCount(move) > 0)
+    .sort((a, b) => championsUsageCount(b) - championsUsageCount(a) || compareGameMoveOrder(a, b))
+    .slice(0, top);
+  const usedSet = new Set(used);
+  return [...used, ...sortByGameMoveOrder(moves.filter((move) => !usedSet.has(move)))];
 }
 
 const MOVE_SORT_KEYS = new Set(["name", "type", "category", "power", "accuracy", "pp", "effect"]);

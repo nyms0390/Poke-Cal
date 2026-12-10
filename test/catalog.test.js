@@ -460,11 +460,15 @@ test("sorts moves in the game's order: type, category, power, then newer move fi
   assert.equal(GAME_TYPE_ORDER.length, 18);
 });
 
-test("move pickers put used moves first by usage, then the rest in the game's order", () => {
+test("move pickers put the top used moves first by usage, then the rest in the game's order", () => {
   const unused = (id) => ({ ...webMove(id), champions: {} });
   const withUsage = (id, usageCount) => ({ ...webMove(id), champions: { usageCount } });
   const moves = [unused("protect"), unused("earthquake"), withUsage("swordsdance", 3), unused("gigaimpact"), withUsage("closecombat", 9)];
   assert.deepEqual(sortMovesByUsage(moves).map(({ id }) => id), [
     "closecombat", "swordsdance", "gigaimpact", "protect", "earthquake",
+  ]);
+  // Past the top N, used moves fall back into the game's order.
+  assert.deepEqual(sortMovesByUsage(moves, { top: 1 }).map(({ id }) => id), [
+    "closecombat", "gigaimpact", "protect", "swordsdance", "earthquake",
   ]);
 });
