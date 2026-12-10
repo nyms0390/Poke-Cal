@@ -13,7 +13,7 @@ export const MCP_CATALOG_NAMES = Object.freeze(["pokemon", "moves", "abilities",
 export const MCP_CATALOG_DIRECTORY = "mcp-catalogs";
 
 // Catalog metadata no Worker code reads (Showdown numbering, contest/Z/Max data, sprites).
-const UNUSED_METADATA_KEYS = ["num", "contestType", "isNonstandard", "zMove", "maxMove", "spritenum", "rating"];
+const UNUSED_METADATA_KEYS = ["num", "contestType", "isNonstandard", "zMove", "maxMove", "spritenum", "rating", "zhTwDesc"];
 // The Worker reads Champions legality, tier, and aggregate usage (for search ranking and the
 // lookup summaries), and get_sets/speed_tiers read per-Pokémon usage and NCP sets; source
 // labels/URLs, spread and NCP metadata, and ability/item overlay descriptions are browser-only

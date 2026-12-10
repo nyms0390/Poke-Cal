@@ -5,6 +5,7 @@ import {
 } from "../src/data/champions-data.js";
 import { normalizeId } from "../src/identifiers.js";
 import { applyZhTwNameOverrides } from "../src/locales/zh-tw-name-overrides.js";
+import { POKEAPI_FLAVOR_TEXT_URLS, attachZhEffectText, zhFlavorTextById } from "../src/data/zh-effect-text.js";
 import {
   extractAbilities,
   extractCatalogEntries,
@@ -78,6 +79,9 @@ export async function downloadEverything(fetcher = fetchText, { pin } = {}) {
     abilityNamesCsv,
     itemsCsv,
     itemNamesCsv,
+    moveFlavorCsv,
+    abilityFlavorCsv,
+    itemFlavorCsv,
   ] = await Promise.all([
     fetcher(showdown.pokedex),
     fetcher(showdown.learnsets),
@@ -97,6 +101,9 @@ export async function downloadEverything(fetcher = fetchText, { pin } = {}) {
     fetcher(ABILITY_NAMES_URL),
     fetcher(ITEMS_URL),
     fetcher(ITEM_NAMES_URL),
+    fetcher(POKEAPI_FLAVOR_TEXT_URLS.moves),
+    fetcher(POKEAPI_FLAVOR_TEXT_URLS.abilities),
+    fetcher(POKEAPI_FLAVOR_TEXT_URLS.items),
   ]);
 
   const pokedex = parseShowdownExport(pokedexSource, "Pokedex");
@@ -120,8 +127,10 @@ export async function downloadEverything(fetcher = fetchText, { pin } = {}) {
   const itemIdsByIdentifier = parsePokeApiItemIds(itemsCsv);
   const itemAliasesByNumber = parseLocalizedNamesByNumber(itemNamesCsv);
 
-  // Hand-maintained zh-TW names (src/locales/zh-tw-name-overrides.js) win over PokeAPI.
-  return applyZhTwNameOverrides(applyChampionsData(
+  // Hand-maintained zh-TW names (src/locales/zh-tw-name-overrides.js) win over PokeAPI. The
+  // official zh-Hant effect text goes on after the Champions overlay, which decides where it
+  // would be out of date (src/data/zh-effect-text.js).
+  const catalogs = applyZhTwNameOverrides(applyChampionsData(
     {
       pokemon: buildPokemon(pokedex, learnsets, aliasesByNumber),
       abilities: attachNumberedAliases(
@@ -137,6 +146,12 @@ export async function downloadEverything(fetcher = fetchText, { pin } = {}) {
     },
     championsMod,
   ));
+  return attachZhEffectText(catalogs, {
+    moveTexts: zhFlavorTextById(moveFlavorCsv),
+    abilityTexts: zhFlavorTextById(abilityFlavorCsv),
+    itemTexts: zhFlavorTextById(itemFlavorCsv),
+    itemIdsByIdentifier,
+  });
 }
 
 export async function writeEverything(data, directory = outputDirectory) {
