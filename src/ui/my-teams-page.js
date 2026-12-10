@@ -1,3 +1,4 @@
+import { attachShareLinkField, hideShareLink, showShareLink } from "./share-link-field.js";
 import {
   TEAM_MEMBER_LIMIT,
   applyParsedMember,
@@ -36,6 +37,7 @@ const elements = {
   share: document.querySelector("#my-teams-share"),
   remove: document.querySelector("#my-teams-delete"),
   teamStatus: document.querySelector("#my-teams-status"),
+  shareUrl: document.querySelector("#my-teams-share-url"),
   members: document.querySelector("#my-teams-members"),
   dialog: document.querySelector("#my-teams-dialog"),
   form: document.querySelector("#my-teams-form"),
@@ -45,6 +47,7 @@ const elements = {
   paste: document.querySelector("#my-teams-paste"),
   parse: document.querySelector("#my-teams-parse"),
   cancel: document.querySelector("#my-teams-cancel"),
+  save: document.querySelector("#my-teams-save"),
   screensButton: document.querySelector("#my-teams-screens-button"),
   screensInput: document.querySelector("#my-teams-screens-input"),
   screensStatus: document.querySelector("#my-teams-screens-status"),
@@ -108,6 +111,7 @@ elements.add.addEventListener("click", () => {
 });
 elements.copy.addEventListener("click", copySelectedTeam);
 elements.share.addEventListener("click", copyTeamLink);
+attachShareLinkField(elements.shareUrl);
 elements.remove.addEventListener("click", deleteSelectedTeam);
 elements.open.addEventListener("click", () => {
   const team = store.selectedTeam();
@@ -163,16 +167,14 @@ async function copyTeamLink() {
   const team = store.selectedTeam();
   if (!team) return;
   const url = shareUrl(globalThis.location.href, TEAM_SHARE_KEY, teamSharePayload(team));
+  showShareLink(elements.shareUrl, url);
   try {
     await navigator.clipboard.writeText(url);
     elements.teamStatus.textContent = t("myTeams.shareCopied", { name: team.name });
   } catch {
-    try {
-      globalThis.history?.replaceState(globalThis.history.state, "", url);
-      elements.teamStatus.textContent = t("myTeams.shareCopyFailed");
-    } catch {
-      elements.teamStatus.textContent = url;
-    }
+    // No clipboard (insecure context or refused): the link stays selected in the field below.
+    elements.teamStatus.textContent = t("myTeams.shareCopyFailed");
+    elements.shareUrl.focus();
   }
 }
 
@@ -181,6 +183,8 @@ function defaultTeamName(number) {
 }
 
 function render() {
+  // The team or its members changed, so a link copied before may no longer match.
+  hideShareLink(elements.shareUrl);
   const teams = store.listTeams();
   const selected = store.selectedTeam();
   elements.list.replaceChildren(...(teams.length > 0
@@ -333,8 +337,13 @@ function renderParse() {
   const { members } = splitTeamPaste(elements.paste.value);
   const parsed = members.slice(0, TEAM_MEMBER_LIMIT).map((text) => parseSetPaste(text, catalogs));
   const lines = [];
+  const recognized = parsed.filter((entry) => entry.pokemon).length;
+  // A paste with no recognized Pokémon would save a team of "?" cards (docs/DECISIONS.md "My teams").
+  elements.save.disabled = recognized === 0;
   if (members.length === 0) {
     lines.push(["", t("myTeams.parseEmpty")]);
+  } else if (recognized === 0) {
+    lines.push(["warn", t("myTeams.parseNone")]);
   } else {
     const names = parsed.map((entry) => entry.pokemon ? localizedName(entry.pokemon) : "?");
     lines.push(["ok", t("myTeams.parseFound", { count: parsed.length, names: names.join(" · ") })]);
@@ -398,6 +407,7 @@ function screenFieldLabel(field) {
 }
 
 function saveDialog() {
+  if (elements.save.disabled) return;
   const { name: pastedName, members } = splitTeamPaste(elements.paste.value);
   const name = elements.nameInput.value.trim() || pastedName || elements.nameInput.placeholder;
   const kept = members.slice(0, TEAM_MEMBER_LIMIT);
