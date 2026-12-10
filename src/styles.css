@@ -2559,21 +2559,14 @@ button:disabled {
 .damage-results {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  gap: 16px;
 }
 
 .damage-result-column {
   display: grid;
-  gap: 10px;
+  gap: 8px;
   min-width: 0;
   align-content: start;
-}
-
-.damage-result-column h3 {
-  margin: 0 0 6px;
-  color: var(--ink);
-  font-size: var(--type-subsection-title);
-  font-weight: 700;
 }
 
 .damage-result-card {
@@ -2581,7 +2574,7 @@ button:disabled {
   display: grid;
   gap: 8px;
   min-width: 0;
-  padding: 16px;
+  padding: 12px 16px;
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
   background: var(--surface);
@@ -2631,11 +2624,12 @@ button:disabled {
   gap: 8px;
 }
 
+/* Name on the left, then the range and the KO pill (the 2v2 target card's head). */
 .damage-result-heading {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto auto;
   align-items: baseline;
-  gap: 12px;
+  gap: 8px;
 }
 
 .damage-result-heading strong {
@@ -2646,7 +2640,9 @@ button:disabled {
 
 .damage-percent {
   color: var(--ink);
+  font-size: var(--type-subsection-title);
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
@@ -2685,20 +2681,17 @@ button:disabled {
   line-height: 1.4;
 }
 
+/* Move order and Speed: plain muted lines under the results, like the 2v2 limits note. */
 .damage-result-summary {
   display: grid;
-  gap: 8px;
-  margin-top: 18px;
-  padding: 16px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-card);
-  background: var(--surface-soft);
+  gap: 4px;
+  margin-top: 16px;
 }
 
 .damage-result-summary p {
   margin: 0;
   color: var(--muted);
-  font-size: var(--text-md);
+  font-size: var(--type-supporting);
   line-height: 1.45;
 }
 
@@ -2817,14 +2810,6 @@ button:disabled {
     padding: 12px;
   }
 
-  .damage-result-heading {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 6px;
-  }
-
-  .damage-percent {
-    white-space: normal;
-  }
 
   /* Move table collapses to labeled cards. */
   .move-table-wrap {
@@ -5348,21 +5333,41 @@ textarea:focus-visible {
   gap: 16px;
 }
 
+/* Both Battle views: a "Your side" / "Their side" label over each group of set cards and over
+   each results column, and set cards with a 4px top stripe in the Pokémon's first type color. */
+.battle-side-group,
+.turn-side {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.battle-side-title {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--type-label);
+  font-weight: 600;
+}
+
 .battle-set-card {
+  position: relative;
   display: grid;
   align-content: start;
   gap: 12px;
   min-width: 0;
   container: battle-set / inline-size;
   padding: 16px;
+  overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
   background: var(--surface);
 }
 
-.battle-set-card h2 {
-  margin: 0;
-  font-size: var(--type-section-title);
+.battle-set-stripe {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
 }
 
 .battle-set-card .set-summary {
@@ -5394,7 +5399,7 @@ textarea:focus-visible {
 }
 
 .battle-set-card .set-summary-text strong {
-  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  font-size: var(--type-section-title);
 }
 
 .battle-set-card .set-summary-edit {
@@ -5427,19 +5432,48 @@ textarea:focus-visible {
   display: none;
 }
 
-/* Set body: facts on the left, the four moves as rows on the right (the in-game set summary). */
+/* Set body in two rows: Nature, Item / Ability, Speed on the left and the four moves as a 2×2
+   grid on the right, then the spread and Battle state chips on one line under both. */
 .battle-set-body {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
   align-items: start;
-  gap: 16px;
+  gap: 12px 16px;
   padding-top: 12px;
   border-top: 1px solid var(--line);
 }
 
 .battle-set-facts {
   display: grid;
-  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px;
+}
+
+.battle-set-moves.set-move-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.battle-set-extra {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.battle-set-extra:not(:has(strong:not(:empty))):not(:has(.battle-field-chip)) {
+  display: none;
+}
+
+.battle-set-spread {
+  color: var(--muted);
+  font-size: var(--type-caption);
+}
+
+.battle-set-spread strong {
+  color: var(--ink);
+  font-size: var(--type-meta);
+  font-variant-numeric: tabular-nums;
 }
 
 .battle-set-facts > div {
@@ -5464,26 +5498,42 @@ textarea:focus-visible {
   font-weight: inherit;
 }
 
-.battle-set-facts #attacker-spread-preview,
-.battle-set-facts #defender-spread-preview,
 .battle-set-facts #attacker-speed-preview,
 .battle-set-facts #defender-speed-preview {
   font-variant-numeric: tabular-nums;
 }
 
-.battle-set-moves h3 {
-  margin: 0 0 6px;
-  color: var(--muted);
-  font-size: var(--type-caption);
-}
-
-@container battle-set (max-width: 400px) {
+@container battle-set (max-width: 560px) {
   .battle-set-body {
     grid-template-columns: minmax(0, 1fr);
   }
+}
 
-  .battle-set-moves .set-move-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+/* Narrow cards (2v2's four across, phones): a smaller sprite and name, and Edit set under the
+   name so a long name keeps its line. */
+@container battle-set (max-width: 380px) {
+  .battle-set-card .set-summary {
+    grid-template-columns: 56px minmax(0, 1fr);
+  }
+
+  .battle-set-card .set-summary-sprite {
+    grid-row: span 2;
+    width: 56px;
+    height: 56px;
+  }
+
+  .battle-set-card .set-summary-sprite img {
+    max-width: 56px;
+    max-height: 56px;
+  }
+
+  .battle-set-card .set-summary-text strong {
+    font-size: var(--type-subsection-title);
+  }
+
+  .battle-set-card .set-summary-edit {
+    grid-column: 2;
+    justify-self: start;
   }
 }
 
@@ -5537,6 +5587,12 @@ textarea:focus-visible {
 
 .battle-workspace .catalog-panel {
   padding: 0;
+}
+
+.battle-results-panel {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 @media (max-width: 950px) {
@@ -5601,11 +5657,6 @@ textarea:focus-visible {
     max-height: 56px;
   }
 
-  .battle-set-card .set-summary-text > span:not(.battle-set-types) {
-    display: block;
-  }
-
-  .battle-set-types,
   .battle-set-body {
     display: none;
   }
@@ -9911,57 +9962,33 @@ footer a {
   gap: 16px;
 }
 
-.turn-side {
-  display: grid;
-  align-content: start;
-  gap: 8px;
-  min-width: 0;
-}
-
-.turn-side-title {
-  margin: 0;
-  color: var(--muted);
-  font-size: var(--type-label);
-  font-weight: 600;
-}
-
 .turn-side-slots {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
 
-.turn-slot {
-  position: relative;
-  display: grid;
-  align-content: start;
-  gap: 10px;
-  min-width: 0;
-  padding: 16px 14px 14px;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-card);
-  background: var(--surface);
+/* The card's one grey line under the header: nature, item, final Speed and entry stages. */
+.turn-slot-meta {
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--type-supporting);
+  overflow-wrap: break-word;
 }
 
-.turn-slot-stripe {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 4px;
+.turn-slot-meta .item-label {
+  font-size: inherit;
+  font-weight: inherit;
 }
 
-.turn-slot .set-summary {
-  display: grid;
-  grid-template-columns: 48px minmax(0, 1fr) auto;
-  gap: 10px;
-  padding: 0;
-  border: 0;
-  box-shadow: none;
+.turn-slot-meta > span {
+  white-space: nowrap;
 }
 
-.turn-slot .set-summary-sprite {
-  width: 48px;
-  height: 48px;
+.turn-slot-meta:empty {
+  display: none;
 }
 
 .turn-slot-move select {
@@ -9971,12 +9998,6 @@ footer a {
 
 .turn-slot-targets {
   min-height: 28px;
-}
-
-.turn-slot-stages {
-  margin: 0;
-  color: var(--muted);
-  font-size: var(--type-caption);
 }
 
 .turn-target-chips {
@@ -10060,13 +10081,8 @@ main > .turn-editor {
 .turn-result-column {
   display: grid;
   align-content: start;
-  gap: 10px;
+  gap: 8px;
   min-width: 0;
-}
-
-.turn-result-column h2 {
-  margin: 0;
-  font-size: var(--type-subsection-title);
 }
 
 .turn-target-list {
@@ -10077,7 +10093,7 @@ main > .turn-editor {
 .turn-target {
   display: grid;
   gap: 8px;
-  padding: 12px 14px;
+  padding: 12px 16px;
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
   background: var(--surface);
@@ -10262,11 +10278,15 @@ main > .turn-editor {
   }
 
   .turn-results[data-turn="own"] #turn-foe-results,
-  .turn-results[data-turn="foe"] #turn-own-results {
+  .turn-results[data-turn="foe"] #turn-own-results,
+  .damage-results[data-turn="attacker"] #damage-column-defender,
+  .damage-results[data-turn="defender"] #damage-column-attacker {
     display: none;
   }
 
-  .turn-result-column h2 {
+  /* The Your side | Their side tabs name the column on phones. */
+  .turn-result-column h2,
+  .damage-result-column h2 {
     position: absolute;
     width: 1px;
     height: 1px;

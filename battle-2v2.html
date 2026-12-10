@@ -36,7 +36,7 @@
       <div class="battle-workspace turn-tool">
         <div class="battle-page-head">
           <div>
-            <h1 data-i18n="turn.title">2v2 Calculator</h1>
+            <h1 data-i18n="nav.battle">Battle Calculator</h1>
             <p class="intro" data-i18n="turn.intro">Both of your Pokémon against both of theirs, for one turn.</p>
             <nav class="view-switch" aria-label="Battle views" data-i18n-aria-label="battle.viewsLabel">
               <a href="./battle.html" data-i18n="battle.view1v1">1v1</a>
@@ -46,25 +46,45 @@
           </div>
           <div class="battle-page-actions">
             <button id="turn-share-link" type="button" data-i18n="battle.shareLink">Copy link</button>
+            <button id="turn-reset-all" type="button" data-i18n="battle.resetAll">Reset all</button>
           </div>
         </div>
         <div class="turn-body">
+          <section class="battle-team-strip" aria-labelledby="turn-team-title">
+            <div class="battle-team-controls">
+              <label class="battle-team-pick" for="turn-team-select">
+                <span id="turn-team-title" data-i18n="myTeams.stripTitle">My team</span>
+                <select id="turn-team-select" data-i18n-skip></select>
+              </label>
+              <fieldset class="battle-team-target">
+                <legend data-i18n="myTeams.loadInto">Tap loads into</legend>
+                <label><input type="radio" name="turn-team-target" value="own" checked /><span data-i18n="side.attacker">Your side</span></label>
+                <label><input type="radio" name="turn-team-target" value="foe" /><span data-i18n="side.defender">Their side</span></label>
+              </fieldset>
+              <button id="turn-team-save" class="team-action" type="button">Save your side to team</button>
+              <a class="battle-team-manage" href="./my-teams.html" data-i18n="myTeams.manage">Manage teams</a>
+            </div>
+            <div id="turn-team-members" class="battle-team-members" data-i18n-skip></div>
+            <p id="turn-team-status" class="battle-team-status" role="status" aria-live="polite" aria-atomic="true"></p>
+          </section>
           <div class="turn-sides">
             <section class="turn-side" aria-labelledby="turn-own-title">
-              <h2 id="turn-own-title" class="turn-side-title" data-i18n="turn.yourSide">Your side</h2>
+              <h2 id="turn-own-title" class="battle-side-title" data-i18n="turn.yourSide">Your side</h2>
               <div class="turn-side-slots">
-            <article class="turn-slot" data-slot="ownLeft">
-              <span class="turn-slot-stripe" aria-hidden="true"></span>
+            <article class="battle-set-card turn-slot" data-slot="ownLeft">
+              <span class="battle-set-stripe" aria-hidden="true"></span>
               <div class="turn-slot-summary" id="turn-ownLeft-summary"></div>
+              <p class="turn-slot-meta" id="turn-ownLeft-meta"></p>
               <label class="turn-slot-move">
                 <span class="visually-hidden" data-i18n="turn.move">Move</span>
                 <select data-slot="ownLeft" data-kind="turn-move"></select>
               </label>
               <div class="turn-slot-targets" data-slot="ownLeft"></div>
             </article>
-            <article class="turn-slot" data-slot="ownRight">
-              <span class="turn-slot-stripe" aria-hidden="true"></span>
+            <article class="battle-set-card turn-slot" data-slot="ownRight">
+              <span class="battle-set-stripe" aria-hidden="true"></span>
               <div class="turn-slot-summary" id="turn-ownRight-summary"></div>
+              <p class="turn-slot-meta" id="turn-ownRight-meta"></p>
               <label class="turn-slot-move">
                 <span class="visually-hidden" data-i18n="turn.move">Move</span>
                 <select data-slot="ownRight" data-kind="turn-move"></select>
@@ -74,20 +94,22 @@
               </div>
             </section>
             <section class="turn-side" aria-labelledby="turn-foe-title">
-              <h2 id="turn-foe-title" class="turn-side-title" data-i18n="turn.theirSide">Their side</h2>
+              <h2 id="turn-foe-title" class="battle-side-title" data-i18n="turn.theirSide">Their side</h2>
               <div class="turn-side-slots">
-            <article class="turn-slot" data-slot="foeLeft">
-              <span class="turn-slot-stripe" aria-hidden="true"></span>
+            <article class="battle-set-card turn-slot" data-slot="foeLeft">
+              <span class="battle-set-stripe" aria-hidden="true"></span>
               <div class="turn-slot-summary" id="turn-foeLeft-summary"></div>
+              <p class="turn-slot-meta" id="turn-foeLeft-meta"></p>
               <label class="turn-slot-move">
                 <span class="visually-hidden" data-i18n="turn.move">Move</span>
                 <select data-slot="foeLeft" data-kind="turn-move"></select>
               </label>
               <div class="turn-slot-targets" data-slot="foeLeft"></div>
             </article>
-            <article class="turn-slot" data-slot="foeRight">
-              <span class="turn-slot-stripe" aria-hidden="true"></span>
+            <article class="battle-set-card turn-slot" data-slot="foeRight">
+              <span class="battle-set-stripe" aria-hidden="true"></span>
               <div class="turn-slot-summary" id="turn-foeRight-summary"></div>
+              <p class="turn-slot-meta" id="turn-foeRight-meta"></p>
               <label class="turn-slot-move">
                 <span class="visually-hidden" data-i18n="turn.move">Move</span>
                 <select data-slot="foeRight" data-kind="turn-move"></select>
@@ -128,16 +150,16 @@
           </section>
           </div>
           <div class="turn-switch" role="tablist" aria-label="Turn" data-i18n-aria-label="turn.switchLabel">
-            <button type="button" role="tab" id="turn-tab-own" aria-controls="turn-own-results" aria-selected="true" data-turn="own" data-i18n="turn.yourTurn">Your turn</button>
-            <button type="button" role="tab" id="turn-tab-foe" aria-controls="turn-foe-results" aria-selected="false" data-turn="foe" data-i18n="turn.theirTurn">Their turn</button>
+            <button type="button" role="tab" id="turn-tab-own" aria-controls="turn-own-results" aria-selected="true" data-turn="own" data-i18n="turn.yourSide">Your side</button>
+            <button type="button" role="tab" id="turn-tab-foe" aria-controls="turn-foe-results" aria-selected="false" data-turn="foe" data-i18n="turn.theirSide">Their side</button>
           </div>
           <div class="turn-results">
             <section id="turn-own-results" class="turn-result-column" role="tabpanel" aria-labelledby="turn-own-heading">
-              <h2 id="turn-own-heading" data-i18n="turn.yourTurn">Your turn</h2>
+              <h2 id="turn-own-heading" class="battle-side-title" data-i18n="turn.yourSide">Your side</h2>
               <div class="turn-target-list" id="turn-own-targets" aria-live="polite"></div>
             </section>
             <section id="turn-foe-results" class="turn-result-column" role="tabpanel" aria-labelledby="turn-foe-heading">
-              <h2 id="turn-foe-heading" data-i18n="turn.theirTurn">Their turn</h2>
+              <h2 id="turn-foe-heading" class="battle-side-title" data-i18n="turn.theirSide">Their side</h2>
               <div class="turn-target-list" id="turn-foe-targets" aria-live="polite"></div>
             </section>
           </div>

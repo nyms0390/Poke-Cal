@@ -111,7 +111,7 @@ test("formats usage, KO, order, damage reasons, and paste warnings in zh-TW", ()
       attackerSpeed: 100,
       defenderSpeed: 200,
     }, { trickRoom: false }, "zh-TW"),
-    "攻擊方依優先度先行（+1 對 0）。",
+    "我方依優先度先行（+1 對 0）。",
   );
   assert.equal(formatDamageReason("Status moves do not deal direct damage.", "zh-TW"), "變化招式不會造成直接傷害。");
   assert.equal(formatDamageReason("Natural Gift requires a held Berry.", "zh-TW"), "自然之恩需要攜帶樹果。");

@@ -28,3 +28,10 @@
 - Context: New Battle / set editor control that skips the doubles spread modifier.
 - Locale: zh-TW
 - Status: approved
+
+## 2026-12-10
+
+- Decision: Battle's sides are 我方 / 對手 on both views (1v1 used 攻擊方 / 防守方), matching the 2v2 view's existing "Your side" / "Their side"; "Edit set" = 編輯配置 for both sides' dialogs.
+- Context: Owner asked to align Battle's 1v1 and 2v2 layouts and to call the attacker "your side".
+- Locale: zh-TW
+- Status: approved

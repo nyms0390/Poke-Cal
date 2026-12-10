@@ -46,8 +46,8 @@
             <input id="battle-share-url" class="share-link-field" type="url" readonly hidden aria-label="Share link" data-i18n-aria-label="share.linkLabel" />
           </div>
           <div class="battle-page-actions">
-            <button id="battle-share-link" type="button" data-i18n="battle.shareLink">Copy link</button>
             <button id="swap-sides" type="button" data-i18n="battle.swapSides">Swap sides</button>
+            <button id="battle-share-link" type="button" data-i18n="battle.shareLink">Copy link</button>
             <button id="battle-reset-all" type="button" data-i18n="battle.resetAll">Reset all</button>
           </div>
         </div>
@@ -60,8 +60,8 @@
               </label>
               <fieldset class="battle-team-target">
                 <legend data-i18n="myTeams.loadInto">Tap loads into</legend>
-                <label><input type="radio" name="battle-team-target" value="attacker" checked /><span data-i18n="side.attacker">Attacker</span></label>
-                <label><input type="radio" name="battle-team-target" value="defender" /><span data-i18n="side.defender">Defender</span></label>
+                <label><input type="radio" name="battle-team-target" value="attacker" checked /><span data-i18n="side.attacker">Your side</span></label>
+                <label><input type="radio" name="battle-team-target" value="defender" /><span data-i18n="side.defender">Their side</span></label>
               </fieldset>
               <button id="battle-team-save" class="team-action" type="button">Save attacker to team</button>
               <a class="battle-team-manage" href="./my-teams.html" data-i18n="myTeams.manage">Manage teams</a>
@@ -70,35 +70,36 @@
             <p id="battle-team-status" class="battle-team-status" role="status" aria-live="polite" aria-atomic="true"></p>
           </section>
           <div class="battle-pairing">
-            <article class="battle-set-card" aria-labelledby="battle-attacker-title">
-              <h2 id="battle-attacker-title" data-i18n="sheet.attacker">Attacker</h2>
+            <section class="battle-side-group" aria-labelledby="battle-attacker-title">
+            <h2 id="battle-attacker-title" class="battle-side-title" data-i18n="sheet.attacker">Your side</h2>
+            <article class="battle-set-card">
+              <span id="attacker-stripe" class="battle-set-stripe" aria-hidden="true"></span>
               <div id="attacker-summary-card"></div>
               <span id="attacker-types-preview" class="battle-set-types"></span>
               <p id="attacker-mobile-preview" class="battle-set-mobile-preview"></p>
               <div class="battle-set-body">
                 <div class="battle-set-facts">
-                  <div><span data-i18n="label.ability">Ability</span><strong id="attacker-ability-preview">—</strong></div>
                   <div><span data-i18n="label.nature">Nature</span><strong id="attacker-nature-preview">—</strong></div>
                   <div><span data-i18n="label.item">Item</span><strong id="attacker-item-preview">—</strong></div>
-                  <div><span data-i18n="matchups.spread">Spread</span><strong id="attacker-spread-preview">—</strong></div>
+                  <div><span data-i18n="label.ability">Ability</span><strong id="attacker-ability-preview">—</strong></div>
                   <div><span data-i18n="label.speed">Speed</span><strong id="attacker-speed-preview">—</strong></div>
                 </div>
-                <div class="battle-set-moves">
-                  <h3 data-i18n="label.moves">Moves</h3>
-                  <div id="attacker-moves-preview" class="set-move-list"></div>
+                <div id="attacker-moves-preview" class="set-move-list battle-set-moves" aria-label="Moves" data-i18n-aria-label="label.moves"></div>
+                <div class="battle-set-extra">
+                  <span class="battle-set-spread"><span data-i18n="matchups.spread">Spread</span> <strong id="attacker-spread-preview">—</strong></span>
+                  <div id="attacker-effects-preview" class="battle-field-chips battle-set-effects"></div>
                 </div>
               </div>
-              <div id="attacker-effects-preview" class="battle-field-chips battle-set-effects"></div>
-            <section id="attacker-editor" class="damage-side" aria-label="Attacker">
+            <section id="attacker-editor" class="damage-side" aria-label="Your side">
               <div class="panel-heading sheet-hidden">
-                <span>Attacker</span>
+                <span>Your side</span>
                 <div class="battle-side-summary">
                   <strong id="attacker-summary">—</strong>
                   <div id="attacker-pokemon-sprite" class="battle-pokemon-sprite"></div>
                 </div>
               </div>
               <!-- Team building is hidden here pending a dedicated team page; state wiring stays active. -->
-              <div id="attacker-team-slots" class="team-slots" aria-label="Attacker team slots" hidden></div>
+              <div id="attacker-team-slots" class="team-slots" aria-label="Your side's team slots" hidden></div>
 
               <label class="pokemon-search-label" for="attacker-pokemon-search">Pokémon</label>
               <div class="battle-pokemon-picker">
@@ -128,7 +129,7 @@
                   <select id="attacker-spread"></select>
                 </label>
               </div>
-              <div id="attacker-stat-editor" class="battle-stat-editor" aria-label="Attacker stats"></div>
+              <div id="attacker-stat-editor" class="battle-stat-editor" aria-label="Your side's stats"></div>
               <div class="damage-picks">
                 <label>
                   Nature
@@ -155,13 +156,13 @@
                   </select>
                 </label>
               </div>
-              <div class="stat-inputs hp-inputs" aria-label="Attacker current HP">
+              <div class="stat-inputs hp-inputs" aria-label="Your side's current HP">
                 <label>Current HP
                   <span><input id="attacker-current-hp" type="number" step="1" /><span id="attacker-max-hp"> / —</span></span>
                 </label>
                 <label>Current HP %<input id="attacker-hp-percent" type="number" min="0.1" max="100" step="0.1" /></label>
               </div>
-              <div id="attacker-move-picks" class="damage-move-picks" aria-label="Attacker moves"></div>
+              <div id="attacker-move-picks" class="damage-move-picks" aria-label="Your side's moves"></div>
               <div class="damage-picks speed-row">
                 <label>
                   Speed modifier
@@ -172,7 +173,7 @@
                     <option value="2">Swift Swim or equivalent ×2.0</option>
                   </select>
                 </label>
-                <output id="attacker-speed-readout" aria-label="Attacker final Speed">Speed —</output>
+                <output id="attacker-speed-readout" aria-label="Your side's final Speed">Speed —</output>
               </div>
               <section class="battle-effects" aria-labelledby="attacker-effects-title">
                 <div class="battle-effects-head">
@@ -187,35 +188,37 @@
               </section>
             </section>
             </article>
-            <article class="battle-set-card" aria-labelledby="battle-defender-title">
-              <h2 id="battle-defender-title" data-i18n="sheet.defender">Defender</h2>
+            </section>
+            <section class="battle-side-group" aria-labelledby="battle-defender-title">
+            <h2 id="battle-defender-title" class="battle-side-title" data-i18n="sheet.defender">Their side</h2>
+            <article class="battle-set-card">
+              <span id="defender-stripe" class="battle-set-stripe" aria-hidden="true"></span>
               <div id="defender-summary-card"></div>
               <span id="defender-types-preview" class="battle-set-types"></span>
               <p id="defender-mobile-preview" class="battle-set-mobile-preview"></p>
               <div class="battle-set-body">
                 <div class="battle-set-facts">
-                  <div><span data-i18n="label.ability">Ability</span><strong id="defender-ability-preview">—</strong></div>
                   <div><span data-i18n="label.nature">Nature</span><strong id="defender-nature-preview">—</strong></div>
                   <div><span data-i18n="label.item">Item</span><strong id="defender-item-preview">—</strong></div>
-                  <div><span data-i18n="matchups.spread">Spread</span><strong id="defender-spread-preview">—</strong></div>
+                  <div><span data-i18n="label.ability">Ability</span><strong id="defender-ability-preview">—</strong></div>
                   <div><span data-i18n="label.speed">Speed</span><strong id="defender-speed-preview">—</strong></div>
                 </div>
-                <div class="battle-set-moves">
-                  <h3 data-i18n="label.moves">Moves</h3>
-                  <div id="defender-moves-preview" class="set-move-list"></div>
+                <div id="defender-moves-preview" class="set-move-list battle-set-moves" aria-label="Moves" data-i18n-aria-label="label.moves"></div>
+                <div class="battle-set-extra">
+                  <span class="battle-set-spread"><span data-i18n="matchups.spread">Spread</span> <strong id="defender-spread-preview">—</strong></span>
+                  <div id="defender-effects-preview" class="battle-field-chips battle-set-effects"></div>
                 </div>
               </div>
-              <div id="defender-effects-preview" class="battle-field-chips battle-set-effects"></div>
-            <section id="defender-editor" class="damage-side" aria-label="Defender">
+            <section id="defender-editor" class="damage-side" aria-label="Their side">
               <div class="panel-heading sheet-hidden">
-                <span>Defender</span>
+                <span>Their side</span>
                 <div class="battle-side-summary">
                   <strong id="defender-summary">—</strong>
                   <div id="defender-pokemon-sprite" class="battle-pokemon-sprite"></div>
                 </div>
               </div>
               <!-- Team building is hidden here pending a dedicated team page; state wiring stays active. -->
-              <div id="defender-team-slots" class="team-slots" aria-label="Defender team slots" hidden></div>
+              <div id="defender-team-slots" class="team-slots" aria-label="Their side's team slots" hidden></div>
 
               <label class="pokemon-search-label" for="defender-pokemon-search">Pokémon</label>
               <div class="battle-pokemon-picker">
@@ -245,7 +248,7 @@
                   <select id="defender-spread"></select>
                 </label>
               </div>
-              <div id="defender-stat-editor" class="battle-stat-editor" aria-label="Defender stats"></div>
+              <div id="defender-stat-editor" class="battle-stat-editor" aria-label="Their side's stats"></div>
               <div class="damage-picks">
                 <label>
                   Nature
@@ -272,13 +275,13 @@
                   </select>
                 </label>
               </div>
-              <div class="stat-inputs hp-inputs" aria-label="Defender current HP">
+              <div class="stat-inputs hp-inputs" aria-label="Their side's current HP">
                 <label>Current HP
                   <span><input id="defender-current-hp" type="number" step="1" /><span id="defender-max-hp"> / —</span></span>
                 </label>
                 <label>Current HP %<input id="defender-hp-percent" type="number" min="0.1" max="100" step="0.1" /></label>
               </div>
-              <div id="defender-move-picks" class="damage-move-picks" aria-label="Defender moves"></div>
+              <div id="defender-move-picks" class="damage-move-picks" aria-label="Their side's moves"></div>
               <div class="damage-picks speed-row">
                 <label>
                   Speed modifier
@@ -289,7 +292,7 @@
                     <option value="2">Swift Swim or equivalent ×2.0</option>
                   </select>
                 </label>
-                <output id="defender-speed-readout" aria-label="Defender final Speed">Speed —</output>
+                <output id="defender-speed-readout" aria-label="Their side's final Speed">Speed —</output>
               </div>
               <section class="battle-effects" aria-labelledby="defender-effects-title">
                 <div class="battle-effects-head">
@@ -304,6 +307,7 @@
               </section>
             </section>
             </article>
+            </section>
           </div>
           <div class="battle-field-strip">
             <div id="field-summary-card"></div>
@@ -314,7 +318,7 @@
                 <label id="trick-room-toggle" class="inline-toggle"><input id="trick-room" type="checkbox" /> Trick Room</label>
 
                 <fieldset class="radio-group field-side-panel">
-                  <legend>Attacker's side</legend>
+                  <legend><span data-i18n="turn.yourSide">Your side</span></legend>
                   <div class="inline-toggles">
                     <label class="inline-toggle"><input type="checkbox" data-kind="field-side" data-side="attackerSide" data-key="helpingHand" /> Helping Hand</label>
                     <label class="inline-toggle"><input type="checkbox" data-kind="field-side" data-side="attackerSide" data-key="tailwind" /> Tailwind</label>
@@ -326,7 +330,7 @@
                 </fieldset>
 
                 <fieldset class="radio-group field-side-panel">
-                  <legend>Defender's side</legend>
+                  <legend><span data-i18n="turn.theirSide">Their side</span></legend>
                   <div class="inline-toggles">
                     <label class="inline-toggle"><input type="checkbox" data-kind="field-side" data-side="defenderSide" data-key="helpingHand" /> Helping Hand</label>
                     <label class="inline-toggle"><input type="checkbox" data-kind="field-side" data-side="defenderSide" data-key="tailwind" /> Tailwind</label>
@@ -340,12 +344,16 @@
             </section>
           </div>
           <p id="damage-source" class="usage-source">Champions defaults loading…</p>
-          <section class="catalog-panel" aria-label="Damage ranges">
-            <div class="panel-heading">
+          <section class="catalog-panel battle-results-panel" aria-label="Damage ranges">
+            <div class="visually-hidden">
               <span>Move damage</span>
               <strong id="damage-count">—</strong>
             </div>
-            <div id="damage-list" class="damage-results"></div>
+            <div class="turn-switch" role="tablist" aria-label="Results" data-i18n-aria-label="battle.resultsSwitchLabel">
+              <button type="button" role="tab" id="damage-tab-attacker" aria-controls="damage-column-attacker" aria-selected="true" data-turn="attacker" data-i18n="sheet.attacker">Your side</button>
+              <button type="button" role="tab" id="damage-tab-defender" aria-controls="damage-column-defender" aria-selected="false" data-turn="defender" data-i18n="sheet.defender">Their side</button>
+            </div>
+            <div id="damage-list" class="damage-results" data-turn="attacker"></div>
             <section class="damage-result-summary" aria-label="Battle summary">
               <p id="move-order">—</p>
               <p id="speed-summary">—</p>

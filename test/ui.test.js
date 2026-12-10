@@ -1131,7 +1131,7 @@ test("Battle and the 2v2 calculator share one view switch, and Battle stays curr
   assert.match(turn, /data-kind="field-side" data-side="defenderSide" data-key="reflect"/);
   assert.doesNotMatch(turn, /data-key="(helpingHand|friendGuard)"/);
   for (const slot of ["ownLeft", "ownRight", "foeLeft", "foeRight"]) {
-    assert.match(turn, new RegExp(`class="turn-slot" data-slot="${slot}"`), slot);
+    assert.match(turn, new RegExp(`class="battle-set-card turn-slot" data-slot="${slot}"`), slot);
     assert.match(turn, new RegExp(`id="turn-${slot}-set-editor"`), slot);
   }
 });
@@ -1252,7 +1252,10 @@ test("set-editing pages name the editors and summary hosts the phone sheets use"
   for (const [page, controller] of [["matchups.html", "matchups-page"], ["builder.html", "builder-page"], ["battle.html", "battle-page"], ["speed.html", "speed-page"]]) {
     const source = readFileSync(new URL(`../src/ui/${controller}.js`, import.meta.url), "utf8");
     assert.match(source, /mountSetSheet\(/, page);
-    assert.match(source, /mountSheetBar\(/, page);
+    // Battle has no phone edit bar: each card has Edit set and the field strip has Edit, and
+    // its Your side | Their side tabs switch the results (as on 2v2).
+    if (controller === "battle-page") assert.doesNotMatch(source, /mountSheetBar\(/, page);
+    else assert.match(source, /mountSheetBar\(/, page);
   }
 });
 
@@ -1537,7 +1540,7 @@ test("Battle set cards, Teams and the shared set editor mark moves with the same
   assert.match(read("src/ui/set-editor.js"), /const icon = moveTypeIcon\(selected\)/);
   // Game-style set previews: Battle's set card lists the four moves as rows beside the facts,
   // and Teams, Lookup's NCP sets and Matchups' opponent set share the one-row setRow.
-  assert.match(read("battle.html"), /id="attacker-moves-preview" class="set-move-list"/);
+  assert.match(read("battle.html"), /id="attacker-moves-preview" class="set-move-list battle-set-moves"/);
   assert.match(read("src/ui/battle-page.js"), /preview\.nature\.replaceChildren\(natureLabel\(state\.nature\)\)/);
   for (const page of ["teams-page", "lookup-page", "matchups-page"]) {
     assert.match(read(`src/ui/${page}.js`), /setRow\(\{/);
@@ -1584,11 +1587,11 @@ test("headings take their size from a type role, and nested headings step down a
     ".set-editor-title": "section-title",
     ".matchups-heading": "section-title",
     ".compare-card-title": "section-title",
-    ".battle-set-card h2": "section-title",
+    ".battle-set-card .set-summary-text strong": "section-title",
     ".lookup-section .panel-heading > h3": "subsection-title",
     ".set-editor-subtitle": "subsection-title",
     ".matchups-subheading": "subsection-title",
-    ".damage-result-column h3": "subsection-title",
+    ".battle-side-title": "label",
     ".lookup-section-heading p": "supporting",
     ".panel-heading strong": "meta",
   };

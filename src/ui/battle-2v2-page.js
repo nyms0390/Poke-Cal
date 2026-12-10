@@ -4,7 +4,9 @@
 // summed by turnDamage with a Sitrus Berry between hits and the one-turn KO chance. The second
 // view of Battle (1v1 | 2v2 switch). Pure parts: src/ui/battle-2v2-state.js.
 // See docs/DECISIONS.md "2v2 calculator".
-import { applyActiveSet, createActiveSetStore } from "../data/active-set.js";
+import { activeSetFromState, applyActiveSet, createActiveSetStore } from "../data/active-set.js";
+import { MY_TEAMS_STORAGE_KEY, applyParsedMember, createMyTeamStore } from "../data/my-teams.js";
+import { formatSetPaste } from "../data/set-paste.js";
 import { normalizeId } from "../data/catalog.js";
 import { readShareHash, shareUrl, urlWithoutHash } from "../data/share-link.js";
 import { rankedOpponents } from "../data/matchup-analysis.js";
@@ -14,18 +16,23 @@ import { turnDamage } from "../engine/combined-damage.js";
 import { effectivePriority } from "../engine/battle-order.js";
 import { calculateDamage } from "../engine/damage.js";
 import { impliedField } from "../engine/modifiers.js";
+import { finalSpeed } from "../engine/speed.js";
 import { initI18n, localizedName, localizedTerm, onLocaleChange, t, translateSubtree } from "../i18n.js";
 import {
   SLOT_KEYS, TURN_SHARE_KEY, allySupport, allyMovesFirst, applyTurnMoves, bystanderAbilities, createTurnStore, entryStages, fieldForHit,
   hitsByTarget, moveTargeting, opposingSide, planHits, sideSlots, slotSide, turnStateFromPayload, turnStatePayload, withAllySupport,
   withEntryStages,
 } from "./battle-2v2-state.js";
-import { applyControl, buildCalcInput, createSideState } from "./battle-state.js";
+import { applyControl, buildCalcInput, createSideState, resetSideConditions, sideStateForCalc } from "./battle-state.js";
+import { mountBattleTeamStrip } from "./battle-team-strip.js";
 import { loadCatalogs, showStatus } from "./bootstrap.js";
-import { STAT_LABELS, browserStorage, optionElement } from "./components.js";
+import { STAT_LABELS, browserStorage, optionElement, typeBadge } from "./components.js";
+import { itemTerm } from "./entry-tooltip.js";
 import { ambientFieldLabels, mountAmbientFieldControls } from "./field-controls.js";
 import { applyAmbientFieldControl, createAmbientFieldState } from "./field-state.js";
 import { moveOptionsForSlot } from "./move-conditions.js";
+import { damageBar, primaryType } from "./damage-bar.js";
+import { createFadingStatus } from "./fading-status.js";
 import { mountSetEditor } from "./set-editor.js";
 import { mountSetSheet } from "./set-sheet.js";
 
@@ -45,6 +52,7 @@ const elements = {
   fieldInputs: [...document.querySelectorAll('#turn-field-editor input[data-kind="field-side"]')],
   fieldChips: $("#turn-field-chips"),
   shareLink: $("#turn-share-link"),
+  resetAll: $("#turn-reset-all"),
   shareStatus: $("#turn-share-status"),
 };
 
@@ -67,7 +75,8 @@ const slotCards = Object.fromEntries(SLOT_KEYS.map((key) => {
   const card = $(`.turn-slot[data-slot="${key}"]`);
   return [key, {
     card,
-    stripe: card.querySelector(".turn-slot-stripe"),
+    stripe: card.querySelector(".battle-set-stripe"),
+    meta: card.querySelector(".turn-slot-meta"),
     move: card.querySelector('select[data-kind="turn-move"]'),
     targets: card.querySelector(".turn-slot-targets"),
   }];
@@ -99,9 +108,18 @@ const sheets = Object.fromEntries(SLOT_KEYS.map((key) => {
     doneKey: "sheet.viewResults",
     summaryHost: $(`#turn-${key}-summary`),
     media: "(min-width: 0px)",
+    artwork: true,
   });
   sheet.element.classList.add("editor-dialog");
   return [key, sheet];
+}));
+
+// Type badges sit under each name inside the shared summary card, as on Battle's 1v1 cards.
+const slotTypes = Object.fromEntries(SLOT_KEYS.map((key) => {
+  const types = document.createElement("span");
+  types.className = "battle-set-types";
+  $(`#turn-${key}-summary .set-summary-text`)?.append(types);
+  return [key, types];
 }));
 
 const fieldSheet = mountSetSheet({
@@ -150,6 +168,59 @@ for (const [key, { move, targets }] of Object.entries(slotCards)) {
 }
 
 elements.shareLink.addEventListener("click", copyShareLink);
+elements.resetAll.addEventListener("click", resetAll);
+const fadingStatus = createFadingStatus(elements.shareStatus);
+
+// ---------- My teams strip ----------
+
+const myTeamStore = createMyTeamStore(browserStorage(), { defaultName: (number) => t("myTeams.defaultName", { number }) });
+// When a tap loads a new Pokémon into a side, it replaces the slot loaded longest ago (left first).
+let loadOrder = { own: ["ownLeft", "ownRight"], foe: ["foeLeft", "foeRight"] };
+const teamStrip = mountBattleTeamStrip($(".battle-team-strip"), {
+  store: myTeamStore,
+  sides: ["own", "foe"],
+  getCatalogs: () => catalogs,
+  sideSets: (side) => sideSlots(side).filter((key) => slots[key]?.pokemon).map((key) => activeSetFromState(slots[key])),
+  onLoad: loadTeamMember,
+  sideSaves: (side) => sideSlots(side).filter((key) => slots[key]?.pokemon).map((key) => ({
+    pokemonId: slots[key].pokemon.id,
+    name: localizedName(slots[key].pokemon),
+    text: formatSetPaste(slots[key], { moves: catalogs.moves }),
+  })),
+});
+globalThis.addEventListener?.("pageshow", (event) => {
+  if (event.persisted) teamStrip.render();
+});
+globalThis.addEventListener?.("storage", (event) => {
+  if (event.key === MY_TEAMS_STORAGE_KEY) teamStrip.render();
+});
+
+// A member already on that side is updated in place; otherwise it takes the slot loaded
+// longest ago. Like Battle, the load replaces that slot without asking.
+function loadTeamMember(parsed, side) {
+  const keys = sideSlots(side);
+  const id = normalizeId(parsed.pokemon.id);
+  const key = keys.find((slot) => normalizeId(slots[slot]?.pokemon?.id) === id) ?? loadOrder[side][0];
+  slots = { ...slots, [key]: applyParsedMember(createSide(parsed.pokemon), parsed) };
+  actions = { ...actions, [key]: { moveIndex: null, target: actions[key].target } };
+  loadOrder = { ...loadOrder, [side]: [...loadOrder[side].filter((slot) => slot !== key), key] };
+  applyImpliedField(slots[key].ability);
+  editors[key].renderOptions();
+  update();
+}
+
+// "Reset all", as on Battle: the field back to defaults and every slot's battle conditions
+// (stages, status, HP, Battle state) cleared; Pokémon, sets, moves and targets stay. Abilities
+// that set weather or terrain apply again.
+function resetAll() {
+  field = { ...createAmbientFieldState(), trickRoom: false, attackerSide: neutralPanel(), defenderSide: neutralPanel() };
+  slots = Object.fromEntries(SLOT_KEYS.map((key) => [key, slots[key] ? resetSideConditions(slots[key]) : null]));
+  for (const key of SLOT_KEYS) if (slots[key]) applyImpliedField(slots[key].ability);
+  syncFieldInputs();
+  for (const editor of Object.values(editors)) editor.renderOptions();
+  update();
+  fadingStatus.show(t("battle.resetAllDone"));
+}
 
 for (const tab of elements.tabs) {
   tab.addEventListener("click", () => {
@@ -162,6 +233,7 @@ initI18n();
 onLocaleChange(() => {
   if (!catalogs) return;
   for (const editor of Object.values(editors)) editor.renderOptions();
+  teamStrip.render();
   render();
 });
 initialize();
@@ -190,6 +262,7 @@ async function initialize() {
   });
   fillEmptySlots();
   syncFieldInputs();
+  teamStrip.render();
   for (const editor of Object.values(editors)) editor.renderOptions();
   update();
 }
@@ -206,6 +279,7 @@ function removeShareHash() {
 
 // Copies a link that restores all four sets, their moves and targets, and the field.
 async function copyShareLink() {
+  fadingStatus.cancel();
   const url = shareUrl(globalThis.location.href, TURN_SHARE_KEY, turnStatePayload({ slots, actions, field }));
   try {
     await navigator.clipboard.writeText(url);
@@ -396,14 +470,11 @@ function update() {
 
 function render() {
   for (const key of SLOT_KEYS) renderSlot(key);
+  teamStrip.sync();
   renderField();
   renderTurn("own", elements.ownTargets);
   renderTurn("foe", elements.foeTargets);
   renderTabs();
-}
-
-function primaryType(state) {
-  return String(state?.pokemon?.types?.[0] ?? "normal").toLowerCase();
 }
 
 function renderSlot(key) {
@@ -412,11 +483,10 @@ function renderSlot(key) {
   sheets[key].update({
     pokemon: state?.pokemon ?? null,
     title: state?.pokemon ? localizedName(state.pokemon) : t("turn.emptySlot"),
-    meta: state?.pokemon
-      ? [localizedTerm("nature", state.nature), state.item ? localizedName(state.item) : t("builder.noItem")].join(" · ")
-      : "",
+    meta: "",
   });
-  stripe.className = `turn-slot-stripe type-${primaryType(state)}`;
+  slotTypes[key].replaceChildren(...(state?.pokemon?.types ?? []).map(typeBadge));
+  stripe.className = `battle-set-stripe type-${primaryType(state)}`;
   card.dataset.type = primaryType(state);
   const options = [];
   for (let index = 0; index < 4; index += 1) {
@@ -455,30 +525,44 @@ function renderSlot(key) {
     note.textContent = t(targeting === "foes" ? "turn.targetFoes" : targeting === "all" ? "turn.targetAll" : "turn.targetNone");
     targets.replaceChildren(note);
   }
-  renderEntryStages(key);
+  renderMeta(key);
 }
 
-// The stage changes entry abilities give this slot (Intimidate from a foe, its own Intrepid
-// Sword, …), which the editor's Stage column doesn't show.
-function renderEntryStages(key) {
-  const { card } = slotCards[key];
-  let note = card.querySelector(".turn-slot-stages");
-  const before = slots[key]?.stages ?? {};
-  const after = battleSlots()[key]?.stages ?? {};
-  const changed = Object.keys(STAT_LABELS).filter((stat) => (after[stat] ?? 0) !== (before[stat] ?? 0));
-  if (changed.length === 0) {
-    note?.remove();
+// The card's one grey line, as on Battle's phone cards: nature, item, final Speed and the stage
+// changes entry abilities give this slot (Intimidate from a foe, its own Intrepid Sword, …),
+// which the editor's Stage column doesn't show.
+function renderMeta(key) {
+  const { meta } = slotCards[key];
+  const state = slots[key];
+  if (!state?.pokemon) {
+    meta.replaceChildren();
     return;
   }
-  if (!note) {
-    note = document.createElement("p");
-    note.className = "turn-slot-stages";
-    card.append(note);
+  const staged = battleSlots()[key];
+  const before = state.stages ?? {};
+  const after = staged?.stages ?? {};
+  const changed = Object.keys(STAT_LABELS).filter((stat) => (after[stat] ?? 0) !== (before[stat] ?? 0));
+  const speed = finalSpeed({
+    ...sideStateForCalc(staged),
+    tailwind: Boolean((slotSide(key) === "own" ? field.attackerSide : field.defenderSide)?.tailwind),
+  }, field);
+  const parts = [
+    localizedTerm("nature", state.nature),
+    state.item ? itemTerm(state.item) : t("builder.noItem"),
+    `${t("label.speed")} ${speed}`,
+  ];
+  if (changed.length > 0) {
+    const stages = changed
+      .map((stat) => `${localizedTerm("stat", STAT_LABELS[stat])} ${after[stat] > 0 ? "+" : "−"}${Math.abs(after[stat])}`)
+      .join(" · ");
+    parts.push(t("turn.entryStages", { stages }));
   }
-  const stages = changed
-    .map((stat) => `${localizedTerm("stat", STAT_LABELS[stat])} ${after[stat] > 0 ? "+" : "−"}${Math.abs(after[stat])}`)
-    .join(" · ");
-  note.textContent = t("turn.entryStages", { stages });
+  // Each part stays whole, so the line wraps between parts, never inside one.
+  meta.replaceChildren(...parts.flatMap((part, index) => {
+    const span = document.createElement("span");
+    span.append(part);
+    return index === 0 ? [span] : [" · ", span];
+  }));
 }
 
 function renderField() {
@@ -493,7 +577,7 @@ function renderField() {
     title: ambientFieldLabels(field).join(" · "),
     meta: meta.join(" · ") || t("sheet.noFieldEffects"),
   });
-  elements.fieldChips.replaceChildren(...[...ambientFieldLabels(field), ...(meta.length > 0 ? meta : [t("sheet.noFieldEffects")])]
+  elements.fieldChips.replaceChildren(...[...ambientFieldLabels(field), ...meta]
     .map((text) => {
       const chip = document.createElement("span");
       chip.className = "battle-field-chip";
@@ -614,7 +698,7 @@ function targetCard(targetKey, hits, isAlly) {
   ko.textContent = total.koChance === 1 ? t("turn.koSure") : total.koChance > 0 ? t("turn.koChance", { chance: formatChance(total.koChance) }) : t("turn.koNone");
   header.append(ko);
 
-  card.append(damageBar(results, total, target), hitList(results, total, { ...target, slot: targetKey }));
+  card.append(turnBar(results, total, target), hitList(results, total, { ...target, slot: targetKey }));
   if (blocked.length > 0) card.append(blockedList(blocked));
   return card;
 }
@@ -646,43 +730,14 @@ function guardUser(targetKey, moveId) {
 
 // Each hit's minimum as a segment in its attacker's card color, the spread to the maximum
 // hatched, and the Sitrus heal as a green hatch over the damage it gives back.
-function damageBar(results, total, target) {
-  const bar = document.createElement("div");
-  bar.className = "turn-bar";
-  bar.setAttribute("role", "img");
-  bar.setAttribute("aria-label", t("turn.barLabel", {
-    name: localizedName(target.pokemon),
-    min: total.minPercent,
-    max: total.maxPercent,
-  }));
-  const track = document.createElement("div");
-  track.className = "turn-bar-track";
-  let left = 0;
-  const segment = (className, width) => {
-    const element = document.createElement("span");
-    element.className = className;
-    element.style.left = `${Math.min(100, left)}%`;
-    element.style.width = `${Math.max(0, Math.min(100 - left, width))}%`;
-    return element;
-  };
-  results.forEach(({ attacker }, index) => {
-    const width = total.hits[index].minPercent;
-    track.append(segment(`turn-bar-hit type-${primaryType(slots[attacker])}`, width));
-    left += width;
+function turnBar(results, total, target) {
+  return damageBar({
+    segments: results.map(({ attacker }, index) => ({ percent: total.hits[index].minPercent, type: primaryType(slots[attacker]) })),
+    maxPercent: total.maxPercent,
+    healPercent: total.healChance > 0 ? total.healPercent : 0,
+    half: results.some(({ result }) => result?.pinchHeal > 0) || total.healChance > 0,
+    label: t("turn.barLabel", { name: localizedName(target.pokemon), min: total.minPercent, max: total.maxPercent }),
   });
-  const lastType = primaryType(slots[results.at(-1).attacker]);
-  track.append(segment(`turn-bar-range type-${lastType}`, total.maxPercent - total.minPercent));
-  if (total.healChance > 0) {
-    left = Math.max(0, total.minPercent - total.healPercent);
-    track.append(segment("turn-bar-heal", total.healPercent));
-  }
-  bar.append(track);
-  if (results.some(({ result }) => result?.pinchHeal > 0) || total.healChance > 0) {
-    const mark = document.createElement("span");
-    mark.className = "turn-bar-half";
-    bar.append(mark);
-  }
-  return bar;
 }
 
 function allyOfTarget(targetKey) {
