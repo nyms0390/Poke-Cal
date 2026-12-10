@@ -1608,3 +1608,11 @@ test("My teams' member editor ids do not collide with the page's own ids", () =>
   assert.ok(editorIds.length > 5);
   assert.deepEqual(editorIds.filter((id) => pageIds.has(id)), []);
 });
+
+test("Battle saves its field and restores it on load", () => {
+  const source = readFileSync(new URL("../src/ui/battle-page.js", import.meta.url), "utf8");
+  assert.match(source, /const FIELD_STORAGE_KEY = "pokecal\.battle\.field\.v1";/);
+  assert.match(source, /let fieldState = fieldFromShare\(fieldStore\.read\(\)\.field\);/);
+  assert.match(source, /function renderDamage\(\) \{\n(?:  .*\n)*?  persistField\(\);/);
+  assert.match(source, /renderDamageShell\(\{ incoming, incomingSet \}\);\n(?:  \/\/.*\n)*  syncFieldInputs\(\);/);
+});
