@@ -707,6 +707,7 @@ export const ZH_TW_MESSAGES = {
   "turn.allBlocked": "所有攻擊都被擋下",
   "turn.blocked": ({ name, move, by, user }) => `${name}的${move}：被${user}的${by}擋下`,
   "turn.redirected": "（目標被轉移）",
+  "turn.limits": "只計算一回合，雙方分開計算：你的兩個招式與對手的兩個招式各自從滿 HP 開始。倒下、招式之間的 HP 變化（噴水、噴火）、回合中的速度變化、交換、命中率與追加效果都不計入。",
   "turn.friendGuard": ({ ability, name }) => `${ability}（${name}）：傷害 0.75 倍`,
   "turn.title": "2v2 計算機",
   "turn.intro": "你的兩隻寶可夢對上對手兩隻，計算一個回合。",

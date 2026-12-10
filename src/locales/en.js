@@ -706,6 +706,7 @@ export const EN_MESSAGES = {
   "turn.allBlocked": "Every hit blocked",
   "turn.blocked": ({ name, move, by, user }) => `${name} ${move}: blocked by ${user}'s ${by}`,
   "turn.redirected": "(redirected)",
+  "turn.limits": "One turn, each side on its own: your two moves, then their two, all from full HP. Fainting, HP carried into later moves (Water Spout, Eruption), Speed changes mid-turn, switching, accuracy and secondary effects are left out.",
   "turn.friendGuard": ({ ability, name }) => `${ability} (${name}): 0.75x damage`,
   "turn.title": "2v2 Calculator",
   "turn.intro": "Both of your Pokémon against both of theirs, for one turn.",

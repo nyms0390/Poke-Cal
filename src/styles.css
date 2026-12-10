@@ -9889,6 +9889,15 @@ main > .turn-editor {
   gap: 16px;
 }
 
+.turn-limits {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--type-supporting);
+}
+
 .turn-result-column {
   display: grid;
   align-content: start;
