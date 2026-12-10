@@ -20,6 +20,7 @@
     "sync-ncp-spreads": "node scripts/sync-ncp-spreads.mjs",
     "bump-showdown": "node scripts/bump-showdown-pin.mjs",
     "sync-all": "npm run sync-data && npm run sync-champions-data && npm run sync-champions-spreads && npm run sync-ncp-spreads && npm run build-web-catalogs",
+    "build-accuracy-summary": "node scripts/build-accuracy-summary.mjs",
     "build-web-catalogs": "node scripts/build-web-catalogs.mjs",
     "apply-name-overrides": "node scripts/apply-name-overrides.mjs",
     "validate-data": "node scripts/validate-data.mjs",
