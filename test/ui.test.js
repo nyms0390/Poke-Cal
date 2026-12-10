@@ -1648,4 +1648,8 @@ test("Speed Tiers stacks breakpoints at narrow widths and names the Trick Room o
   assert.match(css, /@container workspace \(max-width: 640px\) \{\n  \.speed-axis-header,\n  \.speed-axis-row \{\n    grid-template-columns: 48px minmax\(0, 1fr\);\n    min-width: 0;/);
   assert.match(html, /<p id="speed-axis-order" class="speed-axis-order" hidden><\/p>/);
   assert.match(source, /elements\.axisOrder\.hidden = !options\.trickRoom \|\| mode !== "battle";/);
+test("ability/item name buttons and radio labels meet the 24px target size", () => {
+  assert.match(css, /\.entry-term \{\n  display: inline;\n  margin: 0;\n  padding: 4px 0;/);
+  assert.match(css, /\.radio-option \{\n  min-height: 32px;\n\}/);
+  assert.match(css, /  \.inline-toggle,\n  \.radio-option \{\n    min-height: 44px;\n  \}/);
 });
