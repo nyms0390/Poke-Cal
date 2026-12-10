@@ -15,6 +15,7 @@ import {
   rankBulkCoverageGroups,
   threatDamage,
   zeroBulkState,
+  bulkPointsShortfall,
 } from "../src/data/bulk-points.js";
 import { calculateDamage } from "../src/engine/damage.js";
 import { createField } from "../src/engine/field.js";
@@ -871,4 +872,35 @@ test("bulk points size SP against raw damage, ignoring the user's Focus Sash", (
     bulkPoints(userState(sash), { threat, move: ohkoMove }),
     bulkPoints(userState(), { threat, move: ohkoMove }),
   );
+});
+
+test("explains an empty bulk-points list with the nearest survival tier", () => {
+  const scenario = (move) => ({ threat, move, field: createField() });
+  const withSp = (sp) => ({ ...userState(), sp: { ...userState().sp, ...sp } });
+
+  // The next tier costs 38 SP, more than the 10 still free: name the spread and the gap.
+  assert.deepEqual(bulkPoints(userState(), scenario(physicalMove), { budget: 10 }), []);
+  assert.deepEqual(bulkPointsShortfall(userState(), scenario(physicalMove), { budget: 10 }), {
+    reason: "overBudget",
+    defenseStat: "def",
+    hpSp: 6,
+    defSp: 32,
+    totalSp: 38,
+    extraSp: 38,
+    freeSp: 10,
+    fromKoText: "guaranteed 2HKO",
+    koText: "guaranteed 3HKO",
+    maxPct: 49.7,
+  });
+
+  // Even 32 HP / 32 Def stays a 2HKO.
+  const maxed = bulkPointsShortfall(withSp({ hp: 32, def: 32 }), scenario(ohkoMove), { budget: 66 });
+  assert.equal(maxed.reason, "maxedOut");
+  assert.equal(maxed.koText, "guaranteed 2HKO");
+
+  // Five uses cannot KO: no higher tier exists.
+  assert.equal(bulkPointsShortfall(withSp({ hp: 32, spd: 32 }), scenario(waterMove), { budget: 66 }).reason, "noKo");
+
+  // A non-empty list needs no explanation.
+  assert.equal(bulkPointsShortfall(userState(), scenario(physicalMove), { budget: 66 }), null);
 });

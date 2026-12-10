@@ -5236,6 +5236,12 @@ textarea:focus-visible {
   border-bottom: 1px solid var(--line);
 }
 
+/* The title block takes the free width so the share link field (below the status) can widen. */
+.battle-page-head > div:first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
 .battle-page-head h1 {
   margin: 0 0 2px;
   font-size: var(--type-page-title);
@@ -5255,6 +5261,43 @@ textarea:focus-visible {
 
 .battle-share-status {
   margin-top: 4px;
+  transition: opacity 600ms ease;
+}
+
+.battle-share-status.fading {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .battle-share-status {
+    transition: none;
+  }
+}
+
+/* Share links: the read-only field that shows the copied link (src/ui/share-link-field.js). */
+.share-link-field {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  min-height: var(--control-height);
+  margin-top: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  outline: none;
+  background: var(--surface-soft);
+  color: var(--muted);
+  font-size: var(--type-supporting);
+}
+
+.share-link-field:focus-visible {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-ring);
+  color: var(--ink);
+}
+
+.share-link-field[hidden] {
+  display: none;
 }
 
 .battle-page-head .battle-page-actions button {
@@ -9774,4 +9817,386 @@ main > .my-teams-editor {
 footer a {
   color: var(--accent-dark);
   font-weight: 600;
+}
+
+/* ---------- 2v2 calculator (battle-2v2.html) ---------- */
+/* Battle's second view: four set cards, Battle's field strip, then each turn's targets. Each
+   card's top stripe, its bar segments and its hit swatches share the Pokémon's first type color
+   (the .type-* classes). */
+
+.turn-body {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  padding: 20px var(--panel-pad) var(--panel-pad);
+}
+
+.turn-sides {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.turn-side {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.turn-side-title {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--type-label);
+  font-weight: 600;
+}
+
+.turn-side-slots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.turn-slot {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  min-width: 0;
+  padding: 16px 14px 14px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.turn-slot-stripe {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+}
+
+.turn-slot .set-summary {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+}
+
+.turn-slot .set-summary-sprite {
+  width: 48px;
+  height: 48px;
+}
+
+.turn-slot-move select {
+  width: 100%;
+  min-width: 0;
+}
+
+.turn-slot-targets {
+  min-height: 28px;
+}
+
+.turn-slot-stages {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--type-caption);
+}
+
+.turn-target-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.turn-target-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 3px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--type-caption);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.turn-target-chip input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.turn-target-chip:has(input:checked),
+.turn-target-chip.is-fixed {
+  border-color: var(--accent);
+  background: var(--surface-tint);
+  color: var(--accent-dark);
+  font-weight: 600;
+}
+
+.turn-target-chip.is-fixed {
+  cursor: default;
+}
+
+.turn-target-chip:has(input:focus-visible) {
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+.turn-target-note {
+  color: var(--muted);
+  font-size: var(--type-caption);
+}
+
+/* The editors live in their dialogs; hide them until set-sheet.js has moved them there. */
+main > .turn-editor {
+  display: none;
+}
+
+.turn-editor {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+}
+
+.turn-switch {
+  display: none;
+}
+
+.turn-results {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.turn-limits {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--type-supporting);
+}
+
+.turn-result-column {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.turn-result-column h2 {
+  margin: 0;
+  font-size: var(--type-subsection-title);
+}
+
+.turn-target-list {
+  display: grid;
+  gap: 10px;
+}
+
+.turn-target {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.turn-target.is-empty {
+  background: var(--surface-soft);
+}
+
+.turn-target-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+}
+
+.turn-target-head h3 {
+  margin: 0 auto 0 0;
+  font-size: var(--type-label);
+  font-weight: 700;
+}
+
+.turn-target-total {
+  font-size: var(--type-subsection-title);
+  font-variant-numeric: tabular-nums;
+}
+
+.turn-target-after,
+.turn-target-empty {
+  color: var(--muted);
+  font-size: var(--type-caption);
+}
+
+.turn-ko {
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: var(--type-caption);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.turn-ko.is-sure {
+  background: rgb(194 59 59 / 12%);
+  color: var(--danger-dark);
+}
+
+.turn-ko.is-chance {
+  background: rgb(154 103 0 / 14%);
+  color: var(--warning-dark);
+}
+
+.turn-ko.is-none {
+  background: var(--canvas);
+  color: var(--muted);
+}
+
+.turn-bar {
+  position: relative;
+  height: 12px;
+}
+
+.turn-bar-track {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--canvas);
+}
+
+.turn-bar-track > span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+/* The roll range: the last hit's color, hatched over the track. */
+.turn-bar-range {
+  opacity: 0.4;
+  mask-image: repeating-linear-gradient(45deg, #000 0 4px, transparent 4px 8px);
+}
+
+.turn-bar-heal {
+  background: repeating-linear-gradient(-45deg, var(--success) 0 3px, rgb(255 255 255 / 70%) 3px 6px);
+}
+
+.turn-bar-half {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  left: calc(50% - 1px);
+  width: 2px;
+  background: var(--ink);
+}
+
+.turn-hits {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--type-supporting);
+}
+
+.turn-hits li {
+  display: grid;
+  grid-template-columns: 10px auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.turn-hit-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.turn-hits li.turn-hit-note {
+  display: block;
+  color: var(--muted);
+  font-size: var(--type-caption);
+}
+
+.turn-hit-heal .turn-hit-swatch {
+  background: var(--success);
+}
+
+.turn-hit-order {
+  color: var(--muted);
+}
+
+.turn-hit-label {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.turn-hit-value {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+@media (max-width: 1100px) {
+  .turn-sides {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .turn-body {
+    padding: 0;
+  }
+
+  .turn-side-slots {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .turn-switch {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-control);
+  }
+
+  .turn-switch button {
+    min-height: 44px;
+    border: 0;
+    background: var(--surface);
+    color: var(--accent-dark);
+    font-size: var(--type-label);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .turn-switch button[aria-selected="true"] {
+    background: var(--accent);
+    color: var(--surface);
+  }
+
+  .turn-results {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .turn-results[data-turn="own"] #turn-foe-results,
+  .turn-results[data-turn="foe"] #turn-own-results {
+    display: none;
+  }
+
+  .turn-result-column h2 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
 }
