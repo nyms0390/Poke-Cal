@@ -493,7 +493,8 @@ function auraPowerModifier(ctx) {
       : "";
   if (!auraType) return null;
   if (!hasActiveAbility(ctx.attackerState, auraType, ctx.suppressAttackerAbility) &&
-    !hasActiveAbility(ctx.defenderState, auraType, ctx.suppressDefenderAbility)) return null;
+    !hasActiveAbility(ctx.defenderState, auraType, ctx.suppressDefenderAbility) &&
+    !bystanderHas(ctx, auraType)) return null;
   return { kind: "power", value: 1.33, value4096: 5448, label: auraType === "fairyaura" ? "Fairy Aura" : "Dark Aura" };
 }
 
@@ -592,7 +593,35 @@ const GENERIC_ATTACKER_MODIFIERS = [
   mistyTerrainDragonModifier,
   grassyTerrainGroundMoveModifier,
   attackerSideConditionModifiers,
+  bystanderRuinModifiers,
 ];
+
+function bystanderHas(ctx, abilityId) {
+  const list = (ctx.ambientField ?? ctx.field)?.bystanderAbilities ?? ctx.field?.bystanderAbilities;
+  return Array.isArray(list) && list.includes(abilityId);
+}
+
+// Ruin abilities on a bystander (the attacker's or the target's ally in doubles) lower that stat
+// of every other active Pokémon. They don't stack, so one already applied by the attacker's or
+// target's own ability is skipped, and a holder of the same Ruin is unaffected.
+const BYSTANDER_RUINS = [
+  { id: "swordofruin", side: "defender", stat: "def", kind: "defense", label: "Sword of Ruin" },
+  { id: "beadsofruin", side: "defender", stat: "spd", kind: "defense", label: "Beads of Ruin" },
+  { id: "tabletsofruin", side: "attacker", stat: "atk", kind: "attack", label: "Tablets of Ruin" },
+  { id: "vesselofruin", side: "attacker", stat: "spa", kind: "attack", label: "Vessel of Ruin" },
+];
+
+function bystanderRuinModifiers(ctx) {
+  const modifiers = [];
+  for (const ruin of BYSTANDER_RUINS) {
+    if (!bystanderHas(ctx, ruin.id)) continue;
+    const stat = ruin.side === "defender" ? ctx.defenseStat : ctx.attackStat;
+    if (stat !== ruin.stat) continue;
+    if (hasAbility(ctx.attackerState, ruin.id) || hasAbility(ctx.defenderState, ruin.id)) continue;
+    modifiers.push({ kind: ruin.kind, value: 0.75, label: ruin.label });
+  }
+  return modifiers;
+}
 
 // Glaive Rush leaves its user taking double damage until its next turn (Showdown volatile
 // onSourceModifyDamage ×2); `glaiveRush` is set on the side that used it.

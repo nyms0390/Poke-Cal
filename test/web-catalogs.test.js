@@ -99,6 +99,7 @@ test("stages only the browser site for GitHub Pages", async () => {
     const { pages } = await stageSite({ out });
     assert.deepEqual(pages, [
       "accuracy.html",
+      "battle-2v2.html",
       "battle.html",
       "builder.html",
       "compare.html",
