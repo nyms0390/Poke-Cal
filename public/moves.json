@@ -2012,7 +2012,8 @@
     },
     "aliases": [
       "打嗝"
-    ]
+    ],
+    "zhTwDesc": "朝著對手打嗝進行攻擊。沒吃下樹果時無法使用。"
   },
   {
     "id": "bellydrum",
@@ -5341,7 +5342,8 @@
     },
     "aliases": [
       "渴望"
-    ]
+    ],
+    "zhTwDesc": "一邊可愛地撒嬌，一邊靠近對手，奪取對手攜帶的道具。"
   },
   {
     "id": "crabhammer",
@@ -6221,7 +6223,8 @@
     },
     "aliases": [
       "剋命爪"
-    ]
+    ],
+    "zhTwDesc": "以破滅之爪進行攻擊。有時還會讓對手陷入中毒、麻痺、睡眠之中的一種狀態。"
   },
   {
     "id": "disable",
@@ -8735,7 +8738,8 @@
     },
     "aliases": [
       "擊掌奇襲"
-    ]
+    ],
+    "zhTwDesc": "利用先制攻擊使對手畏縮。要在上場後立即使用才會成功。"
   },
   {
     "id": "faketears",
@@ -9421,7 +9425,8 @@
     },
     "aliases": [
       "迎頭一擊"
-    ]
+    ],
+    "zhTwDesc": "招式的威力雖高，但只有在出場戰鬥時，立刻使出才能成功。"
   },
   {
     "id": "fishiousrend",
@@ -10558,7 +10563,8 @@
     },
     "aliases": [
       "冷凍乾燥"
-    ]
+    ],
+    "zhTwDesc": "急速冷凍對手。對水屬性寶可夢也是效果絕佳。"
   },
   {
     "id": "freezingglare",
@@ -15734,7 +15740,8 @@
     },
     "aliases": [
       "鐵頭"
-    ]
+    ],
+    "zhTwDesc": "用如同鋼鐵般堅硬的頭部進行攻擊。有時會讓對手畏縮。"
   },
   {
     "id": "irontail",
@@ -16130,7 +16137,8 @@
     "removeItem": "  {SOURCE} knocked off {POKEMON}'s {ITEM}!",
     "aliases": [
       "拍落"
-    ]
+    ],
+    "zhTwDesc": "拍落對手的持有物，讓對手在戰鬥結束前都無法使用。對手有攜帶物品時，傷害會增加。"
   },
   {
     "id": "kowtowcleave",
@@ -17695,7 +17703,8 @@
     "activate": "#payday",
     "aliases": [
       "淘金潮"
-    ]
+    ],
+    "zhTwDesc": "撒出大量硬幣進行攻擊。自己的特攻會大幅降低。戰鬥後還可以得到錢。"
   },
   {
     "id": "maliciousmoonsault",
@@ -19590,7 +19599,8 @@
     },
     "aliases": [
       "月亮之力"
-    ]
+    ],
+    "zhTwDesc": "借用月亮的力量攻擊對手。有時會降低對手的特攻。"
   },
   {
     "id": "moongeistbeam",
@@ -23505,7 +23515,8 @@
     },
     "aliases": [
       "憤怒之拳"
-    ]
+    ],
+    "zhTwDesc": "將憤怒化為能量進行攻擊。受到的攻擊次數越多，招式的威力越大。交換下場後次數會重新計算。"
   },
   {
     "id": "ragepowder",
@@ -25128,7 +25139,8 @@
     "damage": "  {POKEMON} is hurt by Salt Cure!",
     "aliases": [
       "鹽醃"
-    ]
+    ],
+    "zhTwDesc": "讓對手陷入鹽醃狀態，每回合都會受到傷害。鋼、水屬性的寶可夢還會更痛苦。"
   },
   {
     "id": "sandattack",
@@ -29551,7 +29563,8 @@
     },
     "aliases": [
       "大快朵頤"
-    ]
+    ],
+    "zhTwDesc": "吃掉攜帶的樹果，大幅提高自己的防禦。"
   },
   {
     "id": "stunspore",
@@ -30299,7 +30312,8 @@
     "activate": "#trick",
     "aliases": [
       "掉包"
-    ]
+    ],
+    "zhTwDesc": "以肉眼看不清的速度將自己和對手的持有物互相交換。"
   },
   {
     "id": "swordsdance",
@@ -31267,7 +31281,8 @@
     },
     "aliases": [
       "小偷"
-    ]
+    ],
+    "zhTwDesc": "在攻擊的同時偷取道具。當寶可夢自己有攜帶道具時，則無法偷取。"
   },
   {
     "id": "thousandarrows",
@@ -32067,7 +32082,8 @@
     },
     "aliases": [
       "毒絲"
-    ]
+    ],
+    "zhTwDesc": "將混有毒的絲吐向對手。使其中毒，進而大幅降低對手的速度。"
   },
   {
     "id": "trailblaze",
@@ -32252,7 +32268,8 @@
     "activate": "  {POKEMON} switched items with its target!",
     "aliases": [
       "戲法"
-    ]
+    ],
+    "zhTwDesc": "在對手露出空隙時，趁機交換自己和對手的持有物。"
   },
   {
     "id": "trickroom",

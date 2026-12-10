@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { readFileSync } from "node:fs";
 import { localizedEffectText } from "../src/data/catalog.js";
 import {
   attachZhEffectText,
@@ -31,25 +32,42 @@ test("takes the newest zh-Hant text, with Legends: Z-A only as a last resort", (
   assert.deepEqual([...zhFlavorTextById(csv)], [[1, "朱紫說明"], [2, "只有ZA"]]);
 });
 
-test("leaves entries the Champions mod rewrote without zh-TW text", () => {
+test("attaches the official text, and a corrected one where Champions makes it wrong", () => {
   const catalogs = {
     moves: [
       { id: "tackle", num: 33, shortDesc: "No additional effect." },
-      { id: "fakeout", num: 252, shortDesc: "Hits first.", champions: { shortDesc: "Champions text." }, zhTwDesc: "舊" },
+      { id: "fakeout", num: 252, shortDesc: "Hits first.", champions: { desc: "Champions text." }, zhTwDesc: "舊" },
+      { id: "freezedry", num: 573, champions: { shortDesc: "Super effective on Water." } },
+      { id: "nonofficial", num: 9999, zhTwDesc: "舊" },
     ],
     abilities: [{ id: "static", num: 9 }],
     items: [{ id: "lightball", num: 236 }],
   };
   const result = attachZhEffectText(catalogs, {
-    moveTexts: new Map([[33, "撞擊"], [252, "擊掌"]]),
+    moveTexts: new Map([[33, "撞擊"], [252, "擊掌"], [573, "有時會讓對手陷入冰凍狀態。"]]),
     abilityTexts: new Map([[9, "靜電"]]),
     itemTexts: new Map([[236, "電氣球"]]),
     itemIdsByIdentifier: pokeApiItemIds("id,identifier\n236,light-ball\n"),
+    overrides: { moves: { freezedry: "對水屬性寶可夢也是效果絕佳。" }, abilities: {}, items: {} },
   });
   assert.equal(result.moves[0].zhTwDesc, "撞擊");
-  assert.equal("zhTwDesc" in result.moves[1], false);
+  assert.equal(result.moves[1].zhTwDesc, "擊掌");
+  assert.equal(result.moves[2].zhTwDesc, "對水屬性寶可夢也是效果絕佳。");
+  assert.equal("zhTwDesc" in result.moves[3], false);
   assert.equal(result.abilities[0].zhTwDesc, "靜電");
   assert.equal(result.items[0].zhTwDesc, "電氣球");
+});
+
+test("every corrected zh-TW text names a Champions-changed catalog entry", async () => {
+  const { ZH_EFFECT_TEXT_OVERRIDES } = await import("../src/data/zh-effect-text-overrides.js");
+  for (const kind of ["moves", "abilities", "items"]) {
+    const catalog = JSON.parse(readFileSync(new URL(`../public/${kind}.json`, import.meta.url), "utf8"));
+    for (const [id, text] of Object.entries(ZH_EFFECT_TEXT_OVERRIDES[kind])) {
+      const entry = catalog.find((candidate) => candidate.id === id);
+      assert.ok(entry?.champions?.shortDesc || entry?.champions?.desc, `${kind}.${id} has no Champions text`);
+      assert.equal(entry.zhTwDesc, text, `${kind}.${id} in public/${kind}.json`);
+    }
+  }
 });
 
 test("zh-TW shows the official text and falls back to English with its language", () => {

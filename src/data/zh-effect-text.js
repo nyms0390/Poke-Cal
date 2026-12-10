@@ -1,10 +1,11 @@
 // Official Traditional Chinese effect text for moves, abilities and items, from PokeAPI's
 // in-game flavor text CSVs (move_flavor_text, ability_flavor_text, item_flavor_text), stored on
 // each catalog entry as `zhTwDesc` and shown in zh-TW (docs/DECISIONS.md "Effect text follows
-// the Champions mod"). Entries whose effect the Champions mod rewrote (`champions.shortDesc` or
-// `champions.desc`) get none, so zh-TW never shows text the balance change made wrong. Pure and
-// browser-safe; scripts/sync-pokemon-data.mjs and scripts/sync-zh-effect-text.mjs fetch the CSVs.
+// the Champions mod"). Where the Champions mod makes the official text wrong, the corrected text
+// in zh-effect-text-overrides.js replaces it. Pure and browser-safe;
+// scripts/sync-pokemon-data.mjs and scripts/sync-zh-effect-text.mjs fetch the CSVs.
 import { normalizeId } from "../identifiers.js";
+import { ZH_EFFECT_TEXT_OVERRIDES } from "./zh-effect-text-overrides.js";
 
 export const ZH_HANT_LANGUAGE_ID = 4;
 // Legends: Z-A text describes its own action-battle rules, so it is used only when no other
@@ -85,24 +86,26 @@ export function zhFlavorTextById(csv) {
   return new Map([...best].map(([id, { text }]) => [id, text]));
 }
 
-function championsRewrote(entry) {
-  return Boolean(entry?.champions?.shortDesc || entry?.champions?.desc);
-}
-
-function withZhText(entry, text) {
+function withZhText(entry, text, overrides = {}) {
   const { zhTwDesc: _old, ...rest } = entry;
-  return text && !championsRewrote(entry) ? { ...rest, zhTwDesc: text } : rest;
+  const zhTwDesc = overrides[normalizeId(entry.id)] ?? text;
+  return zhTwDesc ? { ...rest, zhTwDesc } : rest;
 }
 
 // Returns the catalogs with `zhTwDesc` set (or cleared) on moves and abilities by `num`, and on
 // items by their PokeAPI id (`itemIdsByIdentifier`, from items.csv).
-export function attachZhEffectText(catalogs, { moveTexts, abilityTexts, itemTexts, itemIdsByIdentifier }) {
+// `overrides` (default ZH_EFFECT_TEXT_OVERRIDES) replaces the official text by catalog id.
+export function attachZhEffectText(
+  catalogs,
+  { moveTexts, abilityTexts, itemTexts, itemIdsByIdentifier, overrides = ZH_EFFECT_TEXT_OVERRIDES },
+) {
   return {
     ...catalogs,
-    moves: catalogs.moves.map((entry) => withZhText(entry, moveTexts.get(entry.num))),
-    abilities: catalogs.abilities.map((entry) => withZhText(entry, abilityTexts.get(entry.num))),
+    moves: catalogs.moves.map((entry) => withZhText(entry, moveTexts.get(entry.num), overrides.moves)),
+    abilities: catalogs.abilities.map((entry) =>
+      withZhText(entry, abilityTexts.get(entry.num), overrides.abilities)),
     items: catalogs.items.map((entry) =>
-      withZhText(entry, itemTexts.get(itemIdsByIdentifier.get(normalizeId(entry.id))))),
+      withZhText(entry, itemTexts.get(itemIdsByIdentifier.get(normalizeId(entry.id))), overrides.items)),
   };
 }
 
