@@ -1324,9 +1324,9 @@ function clearMoveComboboxes(side) {
 }
 
 function renderDamage() {
-  persistField();
   // The calc changed, so a link copied before no longer matches it.
   hideShareLink(elements.shareUrl);
+  persistField();
   const attacker = damageState.attacker;
   const defender = damageState.defender;
   if (!attacker?.pokemon || !defender?.pokemon) {
