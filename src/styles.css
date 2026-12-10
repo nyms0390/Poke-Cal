@@ -9814,6 +9814,12 @@ footer a {
   min-height: 28px;
 }
 
+.turn-slot-stages {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--type-caption);
+}
+
 .turn-target-chips {
   display: flex;
   flex-wrap: wrap;

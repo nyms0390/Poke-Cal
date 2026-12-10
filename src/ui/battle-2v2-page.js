@@ -11,15 +11,18 @@ import { rankedOpponents } from "../data/matchup-analysis.js";
 import { commonTeammates } from "../data/pokemon.js";
 import { championsDefaultsForPokemon } from "../data/usage-defaults.js";
 import { turnDamage } from "../engine/combined-damage.js";
+import { effectivePriority } from "../engine/battle-order.js";
 import { calculateDamage } from "../engine/damage.js";
+import { impliedField } from "../engine/modifiers.js";
 import { initI18n, localizedName, localizedTerm, onLocaleChange, t, translateSubtree } from "../i18n.js";
 import {
-  SLOT_KEYS, TURN_SHARE_KEY, allySupport, allyMovesFirst, createTurnStore, fieldForHit, hitsByTarget, moveTargeting, opposingSide, planHits,
-  sideSlots, slotSide, turnStateFromPayload, turnStatePayload, withAllySupport,
+  SLOT_KEYS, TURN_SHARE_KEY, allySupport, allyMovesFirst, applyTurnMoves, bystanderAbilities, createTurnStore, entryStages, fieldForHit,
+  hitsByTarget, moveTargeting, opposingSide, planHits, sideSlots, slotSide, turnStateFromPayload, turnStatePayload, withAllySupport,
+  withEntryStages,
 } from "./battle-2v2-state.js";
 import { applyControl, buildCalcInput, createSideState } from "./battle-state.js";
 import { loadCatalogs, showStatus } from "./bootstrap.js";
-import { browserStorage, optionElement } from "./components.js";
+import { STAT_LABELS, browserStorage, optionElement } from "./components.js";
 import { ambientFieldLabels, mountAmbientFieldControls } from "./field-controls.js";
 import { applyAmbientFieldControl, createAmbientFieldState } from "./field-state.js";
 import { moveOptionsForSlot } from "./move-conditions.js";
@@ -77,11 +80,13 @@ const editors = Object.fromEntries(SLOT_KEYS.map((key) => [key, mountSetEditor($
   onPokemonSelect: (pokemon) => {
     slots = { ...slots, [key]: createSide(pokemon) };
     actions = { ...actions, [key]: { moveIndex: null, target: actions[key].target } };
+    applyImpliedField(slots[key].ability);
     editors[key].renderOptions();
     update();
   },
   onControl: (control) => {
     slots = { ...slots, [key]: applyControl(slots[key], control) };
+    if (control.kind === "ability") applyImpliedField(slots[key].ability);
     update();
   },
 })]));
@@ -250,6 +255,7 @@ function restoreSlot(stored) {
 // Empty slots start from the shared active set (your left), its most common Limitless teammate
 // (your right) and the two most used Pokémon not already on the field (their side).
 function fillEmptySlots() {
+  const empty = SLOT_KEYS.filter((key) => !slots[key]);
   const used = () => new Set(SLOT_KEYS.map((key) => slots[key] && normalizeId(slots[key].pokemon.id)).filter(Boolean));
   if (!slots.ownLeft) {
     const active = activeStore.readSet();
@@ -272,6 +278,27 @@ function fillEmptySlots() {
     const pick = ranked.find((pokemon) => !taken.has(normalizeId(pokemon.id)));
     if (pick) slots[key] = createSide(pick);
   }
+  for (const key of empty) if (slots[key]) applyImpliedField(slots[key].ability);
+}
+
+// Weather and terrain setters (Drought, Electric Surge, …) set the field when picked, as on
+// Battle; the field controls can still change it afterwards.
+function applyImpliedField(ability) {
+  const implied = impliedField(ability);
+  if (implied.weather !== undefined) field = { ...field, weather: implied.weather };
+  if (implied.terrain !== undefined) field = { ...field, terrain: implied.terrain };
+  if (implied.weather !== undefined || implied.terrain !== undefined) ambientControls.sync(field);
+}
+
+function chosenMoves() {
+  return Object.fromEntries(SLOT_KEYS.map((key) => [key, moveAt(slots[key], actions[key]?.moveIndex)]));
+}
+
+// Each slot with the stage changes its and the foes' entry abilities cause (Intimidate,
+// Intrepid Sword, …), on stats still at 0 in its editor.
+function battleSlots() {
+  const changes = entryStages(slots);
+  return Object.fromEntries(SLOT_KEYS.map((key) => [key, withEntryStages(slots[key], changes[key])]));
 }
 
 function moveAt(state, index) {
@@ -287,10 +314,29 @@ function calculateHit(attackerKey, targetKey, spread, index = actions[attackerKe
   const attacker = slots[attackerKey];
   const move = moveAt(attacker, index);
   if (!move) return null;
-  const input = buildCalcInput(
-    { attacker, defender: slots[targetKey] },
-    withAllySupport(fieldForHit(field, slotSide(attackerKey), slotSide(targetKey)), supportFor(attackerKey, targetKey)),
+  const staged = battleSlots();
+  const support = supportFor(attackerKey, targetKey);
+  const hitField = withAllySupport(
+    fieldForHit(field, slotSide(attackerKey), slotSide(targetKey)),
+    support,
+    bystanderAbilities(slots, attackerKey, targetKey),
   );
+  const input = buildCalcInput({ attacker: staged[attackerKey], defender: staged[targetKey] }, hitField);
+  // buildCalcInput keeps only the panels' Helping Hand and screens; the ally abilities and the
+  // bystanders come from the Pokémon on the field.
+  input.field = {
+    ...input.field,
+    bystanderAbilities: hitField.bystanderAbilities,
+    attackerSide: {
+      ...input.field.attackerSide,
+      powerSpot: support.powerSpot,
+      battery: support.battery,
+      steelySpirit: support.steelySpirit,
+      flowerGift: support.flowerGift,
+    },
+    defenderSide: { ...input.field.defenderSide, flowerGift: support.targetFlowerGift },
+  };
+  input.attackerState = { ...input.attackerState, allyPlusMinus: support.allyPlusMinus };
   const moveOptions = { ...moveOptionsForSlot(attacker, index, move), singleTarget: !spread };
   return calculateDamage({
     attacker: input.attacker,
@@ -305,8 +351,7 @@ function calculateHit(attackerKey, targetKey, spread, index = actions[attackerKe
 }
 
 function supportFor(attackerKey, targetKey) {
-  const moves = Object.fromEntries(SLOT_KEYS.map((key) => [key, moveAt(slots[key], actions[key]?.moveIndex)]));
-  return allySupport({ slots, moves, attacker: attackerKey, target: targetKey });
+  return allySupport({ slots, moves: chosenMoves(), attacker: attackerKey, target: targetKey });
 }
 
 // Keeps each slot's chosen move and target valid: a missing move starts on the damaging move
@@ -410,6 +455,30 @@ function renderSlot(key) {
     note.textContent = t(targeting === "foes" ? "turn.targetFoes" : targeting === "all" ? "turn.targetAll" : "turn.targetNone");
     targets.replaceChildren(note);
   }
+  renderEntryStages(key);
+}
+
+// The stage changes entry abilities give this slot (Intimidate from a foe, its own Intrepid
+// Sword, …), which the editor's Stage column doesn't show.
+function renderEntryStages(key) {
+  const { card } = slotCards[key];
+  let note = card.querySelector(".turn-slot-stages");
+  const before = slots[key]?.stages ?? {};
+  const after = battleSlots()[key]?.stages ?? {};
+  const changed = Object.keys(STAT_LABELS).filter((stat) => (after[stat] ?? 0) !== (before[stat] ?? 0));
+  if (changed.length === 0) {
+    note?.remove();
+    return;
+  }
+  if (!note) {
+    note = document.createElement("p");
+    note.className = "turn-slot-stages";
+    card.append(note);
+  }
+  const stages = changed
+    .map((stat) => `${localizedTerm("stat", STAT_LABELS[stat])} ${after[stat] > 0 ? "+" : "−"}${Math.abs(after[stat])}`)
+    .join(" · ");
+  note.textContent = t("turn.entryStages", { stages });
 }
 
 function renderField() {
@@ -474,7 +543,14 @@ function renderTurn(side, container) {
     move: moveAt(slots[key], actions[key]?.moveIndex),
     target: actions[key]?.target,
   }])));
-  const groups = hitsByTarget(hits, moveFirst(side));
+  // Follow Me, Rage Powder, Lightning Rod and Storm Drain move hits; Protect, Wide Guard and
+  // Quick Guard block them (the blocked hits stay listed).
+  const moved = applyTurnMoves(hits, {
+    slots,
+    moves: chosenMoves(),
+    priorityOf: (key) => effectivePriority(moveAt(slots[key], actions[key]?.moveIndex), slots[key], field),
+  });
+  const groups = hitsByTarget(moved, moveFirst(side));
   const targets = [
     ...sideSlots(opposingSide(side)).filter((key) => slots[key]?.pokemon),
     ...sideSlots(side).filter((key) => groups.has(key)),
@@ -502,7 +578,18 @@ function targetCard(targetKey, hits, isAlly) {
     return card;
   }
 
-  const results = hits.map((hit) => ({ ...hit, result: calculateHit(hit.attacker, hit.target, hit.spread) }));
+  const blocked = hits.filter((hit) => hit.blockedBy);
+  const results = hits.filter((hit) => !hit.blockedBy)
+    .map((hit) => ({ ...hit, result: calculateHit(hit.attacker, hit.target, hit.spread) }));
+  if (results.length === 0) {
+    card.classList.add("is-empty");
+    const note = document.createElement("span");
+    note.className = "turn-target-empty";
+    note.textContent = t("turn.allBlocked");
+    header.append(note);
+    card.append(blockedList(blocked));
+    return card;
+  }
   const total = turnDamage(results.map(({ result }) => result));
   if (!total) {
     const note = document.createElement("span");
@@ -528,7 +615,33 @@ function targetCard(targetKey, hits, isAlly) {
   header.append(ko);
 
   card.append(damageBar(results, total, target), hitList(results, total, { ...target, slot: targetKey }));
+  if (blocked.length > 0) card.append(blockedList(blocked));
   return card;
+}
+
+function blockedList(hits) {
+  const list = document.createElement("ul");
+  list.className = "turn-hits turn-hits-blocked";
+  for (const { attacker, blockedBy, target } of hits) {
+    const state = slots[attacker];
+    const row = document.createElement("li");
+    row.className = "turn-hit-note";
+    row.textContent = t("turn.blocked", {
+      name: localizedName(state.pokemon),
+      move: localizedName(moveAt(state, actions[attacker].moveIndex)),
+      by: localizedName(catalogs.moveLookup.get(blockedBy)) || blockedBy,
+      user: localizedName(slots[guardUser(target, blockedBy)]?.pokemon) || "",
+    });
+    list.append(row);
+  }
+  return list;
+}
+
+// The Pokémon whose move blocked a hit: the target for Protect, otherwise whichever of the
+// target's side picked Wide Guard or Quick Guard.
+function guardUser(targetKey, moveId) {
+  const moves = chosenMoves();
+  return sideSlots(slotSide(targetKey)).find((key) => normalizeId(moves[key]?.id) === moveId) ?? targetKey;
 }
 
 // Each hit's minimum as a segment in its attacker's card color, the spread to the maximum
@@ -580,7 +693,7 @@ function allyOfTarget(targetKey) {
 function hitList(results, total, target) {
   const list = document.createElement("ol");
   list.className = "turn-hits";
-  results.forEach(({ attacker, spread }, index) => {
+  results.forEach(({ attacker, spread, redirected }, index) => {
     const state = slots[attacker];
     const move = moveAt(state, actions[attacker].moveIndex);
     const row = document.createElement("li");
@@ -596,6 +709,7 @@ function hitList(results, total, target) {
     label.textContent = [
       t(spread ? "turn.hitSpread" : "turn.hit", { name: localizedName(state.pokemon), move: localizedName(move) }),
       helped ? t("turn.helped", { move: localizedName(catalogs.moveLookup.get("helpinghand")) || "Helping Hand" }) : "",
+      redirected ? t("turn.redirected") : "",
     ].filter(Boolean).join(" ");
     const value = document.createElement("span");
     value.className = "turn-hit-value";

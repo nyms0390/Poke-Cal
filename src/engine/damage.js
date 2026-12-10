@@ -185,8 +185,11 @@ function calculateDamageUnchecked({
   defender = withTypesOverride(defender, defenderState);
   field = createField(field ?? {});
   moveOptions = moveOptions ?? {};
+  // `field.bystanderAbilities`: ability ids of the other Pokémon on the field in doubles (the
+  // attacker's ally and the target's ally), for field-wide abilities (2v2 calculator).
+  const bystanders = Array.isArray(field.bystanderAbilities) ? field.bystanderAbilities.map((id) => normalizeId(id)) : [];
   const neutralizingGasActive = hasAnyAbility(attackerState, ["neutralizinggas"]) ||
-    hasAnyAbility(defenderState, ["neutralizinggas"]);
+    hasAnyAbility(defenderState, ["neutralizinggas"]) || bystanders.includes("neutralizinggas");
   const suppressAttackerAbility = neutralizingGasActive;
   // Mold Breaker-style abilities and ability-ignoring moves only bypass "breakable" abilities.
   const moldBreakerActive = Boolean(move.ignoreAbility) ||
@@ -199,10 +202,13 @@ function calculateDamageUnchecked({
   attackerState = chargeBoost.state;
   const weatherSuppressed = !neutralizingGasActive && (
     hasAnyAbility(attackerState, ["cloudnine", "airlock"]) ||
-    hasAnyAbility(defenderState, ["cloudnine", "airlock"])
+    hasAnyAbility(defenderState, ["cloudnine", "airlock"]) ||
+    bystanders.some((id) => id === "cloudnine" || id === "airlock")
   );
   const effectiveField = {
     ...field,
+    // Neutralizing Gas also silences the bystanders' own abilities.
+    bystanderAbilities: neutralizingGasActive ? [] : bystanders,
     weather: weatherSuppressed ? "" : field.weather,
     weatherSuppressed,
   };

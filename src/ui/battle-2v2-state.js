@@ -3,6 +3,7 @@
 // src/ui/battle-2v2-page.js; the hit sums are src/engine/combined-damage.js (turnDamage).
 // See docs/DECISIONS.md "2v2 calculator".
 
+import { entryStageChanges } from "../data/matchups.js";
 import { compareMoveOrder } from "../engine/battle-order.js";
 import { fieldFromShare, fieldShare, sideFromShare, sideShare } from "./battle-share.js";
 
@@ -114,32 +115,155 @@ export function fieldForHit(field, attackerSide, targetSide) {
   return { ...field, attackerSide: panel(attackerSide), defenderSide: panel(targetSide) };
 }
 
+const id = (value) => String(value ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
+const abilityId = (state) => id(state?.ability?.id ?? state?.ability?.name);
+const itemId = (state) => id(state?.item?.id ?? state?.item?.name);
+const present = (slots, key) => Boolean(key && slots[key]?.pokemon);
+
 /**
  * Support that comes from a Pokémon on the field, not from the field panels: Helping Hand when
- * the attacker's ally picked it this turn, and Friend Guard when the target's ally has it.
+ * the attacker's ally picked it this turn; Power Spot, Battery, Steely Spirit, Flower Gift and
+ * Plus/Minus from the attacker's ally; Friend Guard and Flower Gift from the target's ally.
  * `moves` maps slot keys to the move each picked (null for none).
  */
 export function allySupport({ slots, moves, attacker, target }) {
   const attackerAlly = allyOf(attacker);
   const targetAlly = allyOf(target);
-  const present = (key) => Boolean(slots[key]?.pokemon);
-  const id = (value) => String(value ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  const helper = present(slots, attackerAlly) && attackerAlly !== target ? abilityId(slots[attackerAlly]) : "";
+  const guard = present(slots, targetAlly) && targetAlly !== target ? abilityId(slots[targetAlly]) : "";
+  const own = abilityId(slots[attacker]);
   return {
-    helpingHand: present(attackerAlly) && id(moves[attackerAlly]?.id) === "helpinghand",
-    friendGuard: present(targetAlly) && targetAlly !== target && id(slots[targetAlly].ability?.id ?? slots[targetAlly].ability?.name) === "friendguard",
+    helpingHand: present(slots, attackerAlly) && id(moves[attackerAlly]?.id) === "helpinghand",
+    powerSpot: helper === "powerspot",
+    battery: helper === "battery",
+    steelySpirit: helper === "steelyspirit",
+    flowerGift: helper === "flowergift",
+    allyPlusMinus: ["plus", "minus"].includes(own) && ["plus", "minus"].includes(helper),
+    friendGuard: guard === "friendguard",
+    targetFlowerGift: guard === "flowergift",
   };
 }
 
 /**
  * The field for one hit with the support above in place of the panels' own Helping Hand and
- * Friend Guard (the 2v2 page has no checkboxes for them).
+ * Friend Guard (the 2v2 page has no checkboxes for them), plus the bystanders' abilities.
  */
-export function withAllySupport(hitField, support) {
+export function withAllySupport(hitField, support, bystanderAbilities = []) {
   return {
     ...hitField,
-    attackerSide: { ...hitField.attackerSide, helpingHand: support.helpingHand },
-    defenderSide: { ...hitField.defenderSide, friendGuard: support.friendGuard },
+    bystanderAbilities,
+    attackerSide: {
+      ...hitField.attackerSide,
+      helpingHand: support.helpingHand,
+      powerSpot: support.powerSpot,
+      battery: support.battery,
+      steelySpirit: support.steelySpirit,
+      flowerGift: support.flowerGift,
+    },
+    defenderSide: { ...hitField.defenderSide, friendGuard: support.friendGuard, flowerGift: support.targetFlowerGift },
   };
+}
+
+// Abilities of the Pokémon on the field other than the attacker and the target (Ruin
+// abilities, auras, Neutralizing Gas, Cloud Nine and Air Lock act field-wide).
+export function bystanderAbilities(slots, attacker, target) {
+  return SLOT_KEYS
+    .filter((key) => key !== attacker && key !== target && present(slots, key))
+    .map((key) => abilityId(slots[key]))
+    .filter(Boolean);
+}
+
+/**
+ * Stage changes from abilities on entry, per slot: each foe's Intimidate (with the reactions in
+ * entryStageChanges: Clear Body and similar, Guard Dog, Contrary, Simple, Defiant, Competitive,
+ * Mirror Armor), plus the Pokémon's own Intrepid Sword and Special Order once. Download needs the
+ * foes' defenses, so it is left to the set editor's Stage column.
+ */
+export function entryStages(slots) {
+  const result = {};
+  for (const key of SLOT_KEYS) {
+    if (!present(slots, key)) continue;
+    const own = slots[key].ability;
+    const changes = { ...entryStageChanges(own, null) };
+    for (const foe of sideSlots(opposingSide(slotSide(key)))) {
+      if (!present(slots, foe)) continue;
+      const withFoe = entryStageChanges(own, slots[foe].ability);
+      const base = entryStageChanges(own, null);
+      for (const stat of new Set([...Object.keys(withFoe), ...Object.keys(base)])) {
+        const delta = (withFoe[stat] ?? 0) - (base[stat] ?? 0);
+        if (delta) changes[stat] = (changes[stat] ?? 0) + delta;
+      }
+    }
+    const nonzero = Object.fromEntries(Object.entries(changes).filter(([stat, value]) => value !== 0 && stat !== "spe"));
+    if (Object.keys(nonzero).length) result[key] = nonzero;
+  }
+  return result;
+}
+
+// The entry changes applied to a side state: only stats whose stage is still 0, so a stage set
+// in the editor wins (as Battle's implied stage defaults do).
+export function withEntryStages(state, changes = {}) {
+  if (!state || Object.keys(changes).length === 0) return state;
+  const stages = { ...(state.stages ?? {}) };
+  for (const [stat, value] of Object.entries(changes)) {
+    if ((stages[stat] ?? 0) === 0) stages[stat] = Math.max(-6, Math.min(6, value));
+  }
+  return { ...state, stages };
+}
+
+// ---------- This turn's protection and redirection ----------
+
+const PROTECT_MOVES = new Set([
+  "protect", "detect", "spikyshield", "kingsshield", "banefulbunker", "silktrap", "burningbulwark", "obstruct",
+]);
+const REDIRECT_MOVES = new Set(["followme", "ragepowder"]);
+const REDIRECT_ABILITIES = { lightningrod: "Electric", stormdrain: "Water" };
+const IGNORES_REDIRECTION = new Set(["stalwart", "propellertail"]);
+
+/**
+ * Applies the moves picked this turn to the planned hits: Follow Me and Rage Powder (then
+ * Lightning Rod and Storm Drain for their type) pull single-target hits from the other side to
+ * the user, except moves faster than Follow Me's +2 (Fake Out), Stalwart, Propeller Tail, Snipe
+ * Shot, and Rage Powder against Grass types, Overcoat or Safety Goggles. Then Protect and the
+ * like block hits on their user (Feint goes through, and Unseen Fist for contact moves), Wide
+ * Guard blocks spread moves on its side and Quick Guard blocks priority moves on its side.
+ * `priorityOf(slot)` is the effective priority of that slot's move. Returns the hits with
+ * `target` updated and `blockedBy` (a move id) on blocked ones.
+ */
+export function applyTurnMoves(hits, { slots, moves, priorityOf }) {
+  const chose = (key, ids) => present(slots, key) && ids.has(id(moves[key]?.id));
+  return hits.map((hit) => {
+    const move = moves[hit.attacker];
+    const moveId = id(move?.id);
+    const attacker = slots[hit.attacker];
+    let target = hit.target;
+    const targetSide = slotSide(target);
+    const fromFoe = slotSide(hit.attacker) !== targetSide;
+    if (fromFoe && moveTargeting(move) === "single" && moveId !== "snipeshot" && !IGNORES_REDIRECTION.has(abilityId(attacker))) {
+      const sideKeys = sideSlots(targetSide);
+      const follower = priorityOf(hit.attacker) <= 2 && sideKeys.find((key) => {
+        if (!chose(key, REDIRECT_MOVES)) return false;
+        if (id(moves[key]?.id) !== "ragepowder") return true;
+        const grass = (attacker.pokemon?.types ?? []).includes("Grass");
+        return !grass && abilityId(attacker) !== "overcoat" && itemId(attacker) !== "safetygoggles";
+      });
+      const rod = !follower && sideKeys.find((key) => present(slots, key) && REDIRECT_ABILITIES[abilityId(slots[key])] === move?.type);
+      target = follower || rod || target;
+    }
+    let blockedBy = null;
+    if (moveId !== "feint") {
+      const unseenFist = abilityId(attacker) === "unseenfist" && Boolean(move?.flags?.contact);
+      if (!unseenFist && chose(target, PROTECT_MOVES)) blockedBy = id(moves[target].id);
+      const guardSide = sideSlots(slotSide(target));
+      if (!blockedBy && ["foes", "all"].includes(moveTargeting(move)) && guardSide.some((key) => chose(key, new Set(["wideguard"])))) {
+        blockedBy = "wideguard";
+      }
+      if (!blockedBy && priorityOf(hit.attacker) > 0 && guardSide.some((key) => chose(key, new Set(["quickguard"])))) {
+        blockedBy = "quickguard";
+      }
+    }
+    return { ...hit, target, redirected: target !== hit.target, blockedBy };
+  });
 }
 
 // ---------- Saved state ----------
