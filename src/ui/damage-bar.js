@@ -4,8 +4,9 @@
 // green hatch over the damage it gives back, and an optional 50% mark.
 //
 // segments: [{ percent, type }] in hit order; maxPercent: the total maximum; healPercent: the
-// heal drawn back from the minimum; half: show the 50% mark; label: the bar's accessible name.
-export function damageBar({ segments, maxPercent, healPercent = 0, half = false, label = "" }) {
+// heal drawn back from the minimum; half: show the 50% mark; label: the bar's accessible name;
+// text: the HP range written on the bar's right end (owner asked for the HP on the bar).
+export function damageBar({ segments, maxPercent, healPercent = 0, half = false, label = "", text = "" }) {
   const bar = document.createElement("div");
   bar.className = "turn-bar";
   bar.setAttribute("role", "img");
@@ -32,6 +33,14 @@ export function damageBar({ segments, maxPercent, healPercent = 0, half = false,
     track.append(segment("turn-bar-heal", healPercent));
   }
   bar.append(track);
+  if (text) {
+    bar.classList.add("has-text");
+    const value = document.createElement("span");
+    value.className = "turn-bar-text";
+    value.setAttribute("aria-hidden", "true");
+    value.textContent = text;
+    bar.append(value);
+  }
   if (half) {
     const mark = document.createElement("span");
     mark.className = "turn-bar-half";

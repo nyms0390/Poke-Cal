@@ -728,6 +728,7 @@ function turnBar(results, total, target) {
     healPercent: total.healChance > 0 ? total.healPercent : 0,
     half: results.some(({ result }) => result?.pinchHeal > 0) || total.healChance > 0,
     label: t("turn.barLabel", { name: localizedName(target.pokemon), min: total.minPercent, max: total.maxPercent }),
+    text: t("battle.damageHp", { min: total.minDamage, max: total.maxDamage }),
   });
 }
 

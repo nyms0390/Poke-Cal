@@ -2627,8 +2627,16 @@ button:disabled {
 .damage-result-heading {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto auto;
-  align-items: baseline;
+  align-items: center;
   gap: 8px;
+}
+
+/* Type badge, move name and any priority badge on one line. */
+.damage-result-title {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
 }
 
 /* Only the title row clears the + toggle, so the bar under it runs the card's full width. */
@@ -2651,13 +2659,6 @@ button:disabled {
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-}
-
-.damage-result-meta {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
 }
 
 .damage-ko {
@@ -5444,6 +5445,7 @@ textarea:focus-visible {
 
 .battle-set-build {
   display: grid;
+  align-content: start;
   gap: 12px;
   padding-top: 12px;
   border-top: 1px solid var(--line);
@@ -5478,7 +5480,20 @@ textarea:focus-visible {
   overflow-wrap: break-word;
 }
 
+.build-facts .build-value {
+  line-height: 20px;
+}
+
+/* The term button keeps its 28px tap height but takes one 20px line, so an item or ability
+   with a popup sits level with plain "No item". */
+.build-facts .entry-term {
+  margin-block: -4px;
+  vertical-align: top;
+}
+
 .build-facts .item-label {
+  height: 20px;
+  vertical-align: top;
   gap: 4px;
   font-size: inherit;
   font-weight: inherit;
@@ -9996,6 +10011,94 @@ footer a {
   gap: 12px;
 }
 
+/* Side by side (above 950px), the two 1v1 cards line up block by block the same way: header,
+   build sheet and moves share rows through subgrid. */
+@media (min-width: 951px) {
+  .battle-pairing {
+    row-gap: 8px;
+  }
+
+  .battle-side-group {
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    gap: 8px;
+  }
+
+  .battle-side-group > .battle-set-card {
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    container-type: normal;
+  }
+
+  .battle-side-group > .battle-set-card > .battle-set-body {
+    display: contents;
+  }
+
+  .battle-side-group > .battle-set-card > #attacker-summary-card,
+  .battle-side-group > .battle-set-card > #defender-summary-card,
+  .battle-side-group .battle-set-build {
+    container: battle-set / inline-size;
+  }
+
+  .battle-side-group .set-summary {
+    align-items: start;
+  }
+}
+
+/* Above phone widths every block of the four 2v2 cards lines up across cards: the sides and
+   their cards share the rows of .turn-sides through subgrid (header, build sheet, two move rows,
+   targets, On entry), so a second type badge or a two-line move name grows that row on every
+   card rather than pushing one card's blocks down. */
+@media (min-width: 721px) {
+  .turn-sides {
+    row-gap: 8px;
+  }
+
+  .turn-side {
+    grid-row: span 7;
+    grid-template-rows: subgrid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 12px;
+  }
+
+  .turn-side > .battle-side-title {
+    grid-column: 1 / -1;
+  }
+
+  .turn-side-slots,
+  .turn-slot-moves.set-move-list {
+    display: contents;
+  }
+
+  /* A size container can't be a subgrid (containment makes its own layout), so here the
+     header and the build sheet carry the battle-set container queries instead of the card. */
+  .turn-slot.battle-set-card {
+    grid-row: span 6;
+    grid-template-rows: subgrid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    container-type: normal;
+  }
+
+  .turn-slot > .turn-slot-summary,
+  .turn-slot > .battle-set-build {
+    container: battle-set / inline-size;
+  }
+
+  .turn-slot > :not(.turn-slot-moves, .turn-move-pick, .battle-set-stripe) {
+    grid-column: 1 / -1;
+  }
+
+  .turn-slot > .battle-set-build {
+    margin-top: 4px;
+  }
+
+  /* Header content starts at the top, so names, art and Edit set line up whatever the badges. */
+  .turn-slot .set-summary {
+    align-items: start;
+  }
+}
+
 /* 2v2 moves: the four as 2×2 buttons; the one this slot uses this turn is pressed (teal). */
 .turn-slot-moves.set-move-list {
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -10145,7 +10248,7 @@ main > .turn-editor {
 .turn-target-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   gap: 4px 8px;
 }
 
@@ -10216,6 +10319,32 @@ main > .turn-editor {
   background: repeating-linear-gradient(-45deg, var(--success) 0 3px, rgb(255 255 255 / 70%) 3px 6px);
 }
 
+/* With the HP range written on it, the bar is one text line tall and the numbers sit on a
+   light pill at the right end, readable over any fill. */
+.turn-bar.has-text {
+  height: 20px;
+}
+
+.turn-bar.has-text .turn-bar-track {
+  border-radius: 10px;
+}
+
+.turn-bar-text {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 88%);
+  color: var(--ink);
+  font-size: var(--type-caption);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 16px;
+  white-space: nowrap;
+  transform: translateY(-50%);
+}
+
 .turn-bar-half {
   position: absolute;
   top: -3px;
@@ -10274,6 +10403,10 @@ main > .turn-editor {
 @media (max-width: 1100px) {
   .turn-sides {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .turn-side + .turn-side {
+    margin-top: 8px;
   }
 }
 

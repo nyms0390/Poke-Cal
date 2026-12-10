@@ -1612,8 +1612,11 @@ function renderDamageCard(move, sourceSide, selected, calcInput, moveOptions = {
   const heading = document.createElement("span");
   heading.className = "damage-result-heading";
 
+  // The move's type badge leads the title, then the name and any priority (owner asked).
   const name = document.createElement("strong");
-  name.textContent = localizedName(move);
+  name.className = "damage-result-title";
+  if (move.type) name.append(typeBadge(move.type));
+  name.append(localizedName(move));
 
   const percent = document.createElement("span");
   percent.className = "damage-percent";
@@ -1623,25 +1626,16 @@ function renderDamageCard(move, sourceSide, selected, calcInput, moveOptions = {
   heading.append(name, percent);
   if (damageResult.supported) heading.append(koPill(damageResult.ko));
 
-  const meta = document.createElement("span");
-  meta.className = "damage-result-meta";
-  if (move.type) meta.append(typeBadge(move.type));
-
   const priority = Number(move.priority ?? 0);
   if (priority !== 0) {
     const priorityBadge = document.createElement("span");
     priorityBadge.className = `move-priority-badge inline ${priority > 0 ? "positive" : "negative"}`;
     priorityBadge.textContent = formatMovePriority(priority);
-    meta.append(priorityBadge);
+    name.append(priorityBadge);
   }
 
-  // The KO pill carries the verdict; the line under the bar gives the HP numbers (the expanded
-  // card's description has the full text).
-  const ko = document.createElement("span");
-  ko.className = "damage-ko";
-  ko.textContent = damageResult.supported
-    ? t("battle.damageHp", { min: damageResult.minDamage, max: damageResult.maxDamage })
-    : formatDamageReason(formatDamageResult(damageResult), getLocale());
+  // The KO pill carries the verdict and the bar carries the HP numbers (the expanded card's
+  // description has the full text); an unsupported move gets its reason as a line instead.
   if (damageResult.supported) {
     const target = damageState[isDefenderSource ? "attacker" : "defender"];
     const bar = damageBar({
@@ -1652,10 +1646,14 @@ function renderDamageCard(move, sourceSide, selected, calcInput, moveOptions = {
         min: damageResult.minPercent,
         max: damageResult.maxPercent,
       }),
+      text: t("battle.damageHp", { min: damageResult.minDamage, max: damageResult.maxDamage }),
     });
-    summary.append(heading, bar, meta, ko);
+    summary.append(heading, bar);
   } else {
-    summary.append(heading, meta, ko);
+    const reason = document.createElement("span");
+    reason.className = "damage-ko";
+    reason.textContent = formatDamageReason(formatDamageResult(damageResult), getLocale());
+    summary.append(heading, reason);
   }
   card.append(summary);
 
