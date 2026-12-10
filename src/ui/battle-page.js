@@ -26,8 +26,7 @@ import { ncpSetPaste } from "../data/ncp-data.js";
 import { createSavedSetStore } from "../data/saved-sets.js";
 import { confirmDialog, promptSetName } from "./app-dialog.js";
 import { createStorageStore } from "../data/storage-store.js";
-import { MY_TEAMS_STORAGE_KEY, createMyTeamStore, memberSlotFor, parseTeamMembers } from "../data/my-teams.js";
-import { sameBuild, teamMemberSets } from "../data/team-sets.js";
+import { MY_TEAMS_STORAGE_KEY, createMyTeamStore } from "../data/my-teams.js";
 import { finalSpeed } from "../engine/speed.js";
 import { readShareHash, shareUrl, urlWithoutHash } from "../data/share-link.js";
 import { attachShareLinkField, hideShareLink, showShareLink } from "./share-link-field.js";
@@ -47,7 +46,6 @@ import {
 import {
   formatDamageNote,
   formatDamageReason,
-  formatKoResult,
   formatMoveOrderResult,
   formatResultDescription,
   formatSetWarning,
@@ -91,17 +89,19 @@ import {
   typeBadge,
   moveChip,
   moveTypeIcon,
-  natureLabel,
 } from "./components.js";
 import { watchActiveSet } from "./active-set-sync.js";
-import { abilityTerm, attachEntryTooltip, itemTerm } from "./entry-tooltip.js";
+import { attachEntryTooltip } from "./entry-tooltip.js";
 import { ambientFieldLabels, mountAmbientFieldControls } from "./field-controls.js";
-import { mountSetSheet, mountSheetBar } from "./set-sheet.js";
+import { mountSetSheet } from "./set-sheet.js";
 import {
   applyAmbientFieldControl,
 } from "./field-state.js";
 import { expandedMoveIndexAfterClick, mostEffectiveMoveIndex } from "./battle-results.js";
-import { teamMemberSprite } from "./my-teams-ui.js";
+import { mountBattleTeamStrip } from "./battle-team-strip.js";
+import { damageBar, primaryType } from "./damage-bar.js";
+import { createFadingStatus } from "./fading-status.js";
+import { buildFacts, spStrip } from "./build-sheet.js";
 
 const elements = {
   damageSource: document.querySelector("#damage-source"),
@@ -167,24 +167,15 @@ const elements = {
   speedSummary: document.querySelector("#speed-summary"),
   damageCount: document.querySelector("#damage-count"),
   damageList: document.querySelector("#damage-list"),
+  resultTabs: [...document.querySelectorAll(".battle-results-panel .turn-switch [role=tab]")],
   status: document.querySelector("#status"),
-  teamSelect: document.querySelector("#battle-team-select"),
-  teamMembers: document.querySelector("#battle-team-members"),
-  teamSave: document.querySelector("#battle-team-save"),
-  teamStatus: document.querySelector("#battle-team-status"),
-  teamTargets: [...document.querySelectorAll('input[name="battle-team-target"]')],
 };
+const fadingStatus = createFadingStatus(elements.shareStatus);
 
 const setPreviews = Object.fromEntries(["attacker", "defender"].map((side) => [side, {
   types: document.querySelector(`#${side}-types-preview`),
-  nature: document.querySelector(`#${side}-nature-preview`),
-  spread: document.querySelector(`#${side}-spread-preview`),
-  ability: document.querySelector(`#${side}-ability-preview`),
-  item: document.querySelector(`#${side}-item-preview`),
-  speed: document.querySelector(`#${side}-speed-preview`),
+  build: document.querySelector(`#${side}-build`),
   moves: document.querySelector(`#${side}-moves-preview`),
-  effects: document.querySelector(`#${side}-effects-preview`),
-  mobile: document.querySelector(`#${side}-mobile-preview`),
 }]));
 
 const SP_STATS = STAT_KEYS;
@@ -227,6 +218,7 @@ let moveLookup = new Map();
 let items = [];
 let moves = [];
 let teams = createTeamsState();
+let shownResults = "attacker";
 let damageState = {
   attacker: null,
   defender: null,
@@ -241,8 +233,6 @@ const moveComboboxCleanups = { attacker: [], defender: [] };
 // The field is saved (in the share-link shape) so it survives a reload or a jump from another page
 // (docs/DECISIONS.md "Battle keeps its field").
 const FIELD_STORAGE_KEY = "pokecal.battle.field.v1";
-const STATUS_VISIBLE_MS = 4000;
-const STATUS_FADE_MS = 600;
 const fieldStore = createStorageStore(browserStorage(), {
   key: FIELD_STORAGE_KEY,
   createEmpty: () => ({ version: 1, field: null }),
@@ -269,7 +259,7 @@ ambientFieldControls.sync(fieldState);
 const sideSheets = Object.fromEntries(["attacker", "defender"].map((side) => [side, mountSetSheet({
   editor: document.querySelector(`#${side}-editor`),
   id: `${side}-sheet`,
-  titleKey: side === "attacker" ? "sheet.editAttacker" : "sheet.editDefender",
+  titleKey: "sheet.editSet",
   doneKey: "sheet.viewResults",
   summaryHost: document.querySelector(`#${side}-summary-card`),
   media: "(min-width: 0px)",
@@ -294,12 +284,27 @@ for (const side of ["attacker", "defender"]) {
 }
 const fieldConditionsPreview = document.querySelector("#field-conditions-preview");
 document.querySelector("#field-summary-card .set-summary-text")?.append(fieldConditionsPreview);
-const sheetBar = mountSheetBar({
-  actions: [
-    { sheet: sideSheets.attacker, labelKey: "sheet.attacker" },
-    { sheet: sideSheets.defender, labelKey: "sheet.defender" },
-    { sheet: fieldSheet, labelKey: "sheet.field" },
-  ],
+
+const teamStrip = mountBattleTeamStrip(document.querySelector(".battle-team-strip"), {
+  store: myTeamStore,
+  sides: ["attacker", "defender"],
+  getCatalogs: () => (pokemon.length > 0
+    ? { ...setPasteCatalogs(), abilityLookup, itemLookup, moveLookup }
+    : null),
+  sideSets: (side) => (damageState[side]?.pokemon ? [activeSetFromState(damageState[side])] : []),
+  onLoad: (parsed, side) => {
+    applyParsedSet(side, parsed);
+    setSetPasteStatus(parsed.warnings);
+  },
+  sideSaves: (side) => {
+    const state = damageState[side];
+    if (!state?.pokemon) return [];
+    return [{
+      pokemonId: state.pokemon.id,
+      name: localizedName(state.pokemon),
+      text: formatSetPaste(state, { moves: damageMovesForSide(side) }),
+    }];
+  },
 });
 
 initI18n();
@@ -514,15 +519,14 @@ function handleEffectControl(control) {
 
 elements.swapSides.addEventListener("click", swapSides);
 elements.resetAll.addEventListener("click", resetAll);
+for (const tab of elements.resultTabs) {
+  tab.addEventListener("click", () => {
+    shownResults = tab.dataset.turn;
+    renderResultTabs();
+  });
+}
 elements.shareLink.addEventListener("click", copyShareLink);
 attachShareLinkField(elements.shareUrl);
-elements.teamSelect.addEventListener("input", () => {
-  myTeamStore.selectTeam(elements.teamSelect.value);
-  elements.teamStatus.textContent = "";
-  renderTeamStrip();
-});
-for (const target of elements.teamTargets) target.addEventListener("input", renderTeamStrip);
-elements.teamSave.addEventListener("click", saveSideToTeam);
 document.addEventListener("keydown", handleKeyboardControl);
 
 elements.importAttackerSet.addEventListener("click", () => importSetPaste("attacker"));
@@ -1046,26 +1050,12 @@ function resetAll() {
   showFadingStatus(t("battle.resetAllDone"));
 }
 
-// A status line that fades out after a few seconds (Reset all's confirmation). Any later write to
-// the line (Copy link) cancels the fade.
-let fadingStatusTimer = null;
 function showFadingStatus(text) {
-  const status = elements.shareStatus;
-  clearTimeout(fadingStatusTimer);
-  status.classList.remove("fading");
-  status.textContent = text;
-  fadingStatusTimer = setTimeout(() => {
-    status.classList.add("fading");
-    fadingStatusTimer = setTimeout(() => {
-      if (status.textContent === text) status.textContent = "";
-      status.classList.remove("fading");
-    }, STATUS_FADE_MS);
-  }, STATUS_VISIBLE_MS);
+  fadingStatus.show(text);
 }
 
 function cancelFadingStatus() {
-  clearTimeout(fadingStatusTimer);
-  elements.shareStatus.classList.remove("fading");
+  fadingStatus.cancel();
 }
 
 function syncFieldInputs() {
@@ -1370,15 +1360,16 @@ function renderDamage() {
   const rows = [...attackerRows, ...defenderRows];
   elements.damageCount.textContent = t("count.moves", { count: rows.length });
   elements.damageList.replaceChildren(
-    damageColumn(t("battle.damageDirection", {
+    damageColumn("attacker", t("battle.damageDirection", {
       attacker: localizedName(attacker.pokemon),
       defender: localizedName(defender.pokemon),
     }), attackerRows),
-    damageColumn(t("battle.damageDirection", {
+    damageColumn("defender", t("battle.damageDirection", {
       attacker: localizedName(defender.pokemon),
       defender: localizedName(attacker.pokemon),
     }), defenderRows),
   );
+  renderResultTabs();
   translateSubtree(elements.attackerStatEditor, elements.defenderStatEditor, elements.damageList);
 }
 
@@ -1527,15 +1518,30 @@ function finalStat(state, stat, field = {}, speedOptions = {}) {
   });
 }
 
-function damageColumn(title, cards) {
+// One side's moves against the other, headed "Your side" or "Their side" like the set cards
+// (and like the 2v2 view); the column's accessible name keeps the direction.
+function damageColumn(side, direction, cards) {
   const column = document.createElement("section");
   column.className = "damage-result-column";
-  column.setAttribute("aria-label", title);
+  column.id = `damage-column-${side}`;
+  column.setAttribute("role", "tabpanel");
+  column.setAttribute("aria-label", direction);
 
-  const heading = document.createElement("h3");
-  heading.textContent = title;
+  const heading = document.createElement("h2");
+  heading.className = "battle-side-title";
+  heading.textContent = t(side === "attacker" ? "sheet.attacker" : "sheet.defender");
   column.append(heading, ...cards);
   return column;
+}
+
+// Phones show one side's results at a time behind the Your side | Their side tabs.
+function renderResultTabs() {
+  elements.damageList.dataset.turn = shownResults;
+  for (const tab of elements.resultTabs) {
+    const selected = tab.dataset.turn === shownResults;
+    tab.setAttribute("aria-selected", String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+  }
 }
 
 function renderDamageCards(sourceSide, calcInput) {
@@ -1606,32 +1612,49 @@ function renderDamageCard(move, sourceSide, selected, calcInput, moveOptions = {
   const heading = document.createElement("span");
   heading.className = "damage-result-heading";
 
+  // The move's type badge leads the title, then the name and any priority (owner asked).
   const name = document.createElement("strong");
-  name.textContent = localizedName(move);
+  name.className = "damage-result-title";
+  if (move.type) name.append(typeBadge(move.type));
+  name.append(localizedName(move));
 
   const percent = document.createElement("span");
   percent.className = "damage-percent";
-  percent.textContent = damageResult.supported ? formatDamageResult(damageResult) : t("battle.unsupported");
+  percent.textContent = damageResult.supported
+    ? `${damageResult.minPercent}–${damageResult.maxPercent}%`
+    : t("battle.unsupported");
   heading.append(name, percent);
-
-  const meta = document.createElement("span");
-  meta.className = "damage-result-meta";
-  if (move.type) meta.append(typeBadge(move.type));
+  if (damageResult.supported) heading.append(koPill(damageResult.ko));
 
   const priority = Number(move.priority ?? 0);
   if (priority !== 0) {
     const priorityBadge = document.createElement("span");
     priorityBadge.className = `move-priority-badge inline ${priority > 0 ? "positive" : "negative"}`;
     priorityBadge.textContent = formatMovePriority(priority);
-    meta.append(priorityBadge);
+    name.append(priorityBadge);
   }
 
-  const ko = document.createElement("span");
-  ko.className = "damage-ko";
-  ko.textContent = damageResult.supported
-    ? formatKoResult(damageResult.ko, getLocale())
-    : formatDamageReason(formatDamageResult(damageResult), getLocale());
-  summary.append(heading, meta, ko);
+  // The KO pill carries the verdict and the bar carries the HP numbers (the expanded card's
+  // description has the full text); an unsupported move gets its reason as a line instead.
+  if (damageResult.supported) {
+    const target = damageState[isDefenderSource ? "attacker" : "defender"];
+    const bar = damageBar({
+      segments: [{ percent: damageResult.minPercent, type: primaryType(damageState[sourceSide]) }],
+      maxPercent: damageResult.maxPercent,
+      label: t("battle.barLabel", {
+        name: localizedName(target.pokemon),
+        min: damageResult.minPercent,
+        max: damageResult.maxPercent,
+      }),
+      text: t("battle.damageHp", { min: damageResult.minDamage, max: damageResult.maxDamage }),
+    });
+    summary.append(heading, bar);
+  } else {
+    const reason = document.createElement("span");
+    reason.className = "damage-ko";
+    reason.textContent = formatDamageReason(formatDamageResult(damageResult), getLocale());
+    summary.append(heading, reason);
+  }
   card.append(summary);
 
   const details = document.createElement("div");
@@ -1670,6 +1693,27 @@ function renderDamageCard(move, sourceSide, selected, calcInput, moveOptions = {
   card.append(details);
   card.addEventListener("toggle", () => onToggle?.(card.open));
   return card;
+}
+
+// One hit's verdict as a pill, like the 2v2 target cards: a sure OHKO in the danger color, a
+// chance to KO in the warning color, a later KO or none in grey.
+function koPill(ko) {
+  const pill = document.createElement("span");
+  const hits = Number(ko?.hits) || 0;
+  const chance = Number(ko?.chance) || 0;
+  const label = hits === 1 ? t("ko.ohko") : hits > 1 ? t("ko.hko", { hits }) : "";
+  let kind = "is-none";
+  let text = t("turn.koNone");
+  if (label && chance >= 1) {
+    kind = hits === 1 ? "is-sure" : "is-none";
+    text = label;
+  } else if (label && chance > 0) {
+    kind = "is-chance";
+    text = t("battle.koChancePill", { chance: (Math.round(chance * 1000) / 10).toFixed(1).replace(/\.0$/, ""), label });
+  }
+  pill.className = `turn-ko ${kind}`;
+  pill.textContent = text;
+  return pill;
 }
 
 function renderMoveOrder(field, calcInput) {
@@ -1743,42 +1787,25 @@ function renderSetPreview(side) {
   const state = damageState[side];
   const preview = setPreviews[side];
   if (!state?.pokemon) {
+    document.querySelector(`#${side}-stripe`).className = "battle-set-stripe";
     preview.types.replaceChildren();
     preview.moves.replaceChildren();
-    preview.effects.replaceChildren();
-    for (const key of ["nature", "spread", "ability", "item", "speed"]) preview[key].textContent = "—";
-    preview.mobile.textContent = "";
+    preview.build.replaceChildren();
     return;
   }
 
+  document.querySelector(`#${side}-stripe`).className = `battle-set-stripe type-${primaryType(state)}`;
   const otherSide = side === "attacker" ? "defender" : "attacker";
   const currentTypes = effectiveSideTypes(state, effectiveSideTypes(damageState[otherSide]) ?? damageState[otherSide]?.pokemon?.types ?? []);
   preview.types.replaceChildren(...(currentTypes ?? state.pokemon.types).map(typeBadge));
-  preview.nature.replaceChildren(natureLabel(state.nature));
-  preview.spread.textContent = `${SP_STATS.map((stat) => state.sp[stat] ?? 0).join("/")} SP`;
-  if (state.ability) preview.ability.replaceChildren(abilityTerm(state.ability));
-  else preview.ability.textContent = t("builder.noAbility");
-  if (state.item) preview.item.replaceChildren(itemTerm(state.item));
-  else preview.item.textContent = t("builder.noItem");
-  const speedContext = finalSpeedContext();
-  const speed = finalSpeed({
-    ...sideStateForCalc(state),
-    tailwind: Boolean(fieldState[`${side}Side`]?.tailwind),
-  }, speedContext.field, speedContext.options);
-  const selectedMoves = selectedDamageMoves(side);
-  preview.speed.textContent = String(speed);
-  preview.mobile.textContent = t("battle.mobileSetPreview", { speed, count: selectedMoves.length });
-  preview.moves.replaceChildren(...selectedMoves.map(({ move }) => moveChip(move)));
-  preview.effects.replaceChildren(...(effectLists[side]?.summaries() ?? []).map((text) => {
-    const chip = document.createElement("span");
-    chip.className = "battle-field-chip";
-    chip.textContent = text;
-    return chip;
-  }));
+  // The card is a build sheet: only the build Edit set changes (item, ability, nature, SP,
+  // moves). Status, HP, stages and Battle state live in the Edit set popup.
+  preview.build.replaceChildren(buildFacts(state), spStrip(state));
+  preview.moves.replaceChildren(...selectedDamageMoves(side).map(({ move }) => moveChip(move)));
 }
 
 function renderSheetSummaries() {
-  const names = ["attacker", "defender"].map((side) => {
+  for (const side of ["attacker", "defender"]) {
     const state = damageState[side];
     renderSetPreview(side);
     sideSheets[side].update({
@@ -1789,8 +1816,7 @@ function renderSheetSummaries() {
         ? [localizedTerm("nature", state.nature), state.item ? localizedName(state.item) : t("builder.noItem")].join(" · ")
         : "",
     });
-    return state?.pokemon ? localizedName(state.pokemon) : "";
-  });
+  }
   const sideConditions = ["attackerSide", "defenderSide"]
     .reduce((total, side) => total + Object.values(fieldState[side] ?? {}).filter(Boolean).length, 0);
   const fieldMeta = [
@@ -1804,145 +1830,20 @@ function renderSheetSummaries() {
   });
   fieldConditionsPreview.replaceChildren(...[
     ...ambientFieldLabels(fieldState),
-    ...(fieldMeta.length > 0 ? fieldMeta : [t("sheet.noFieldEffects")]),
+    ...fieldMeta,
   ].map((text) => {
     const chip = document.createElement("span");
     chip.className = "battle-field-chip";
     chip.textContent = text;
     return chip;
   }));
-  sheetBar.setNames([...names, ""]);
-  syncTeamStripSides();
+  teamStrip.sync();
 }
 
 // ---------- My teams strip ----------
 
-function teamTargetSide() {
-  return elements.teamTargets.find((input) => input.checked)?.value === "defender" ? "defender" : "attacker";
-}
-
-function teamSideLabel(side) {
-  return t(side === "defender" ? "myTeams.sideDefender" : "myTeams.sideAttacker");
-}
-
 function renderTeamStrip() {
-  if (pokemon.length === 0) return;
-  const savedTeams = myTeamStore.listTeams();
-  const team = myTeamStore.selectedTeam();
-  const side = teamTargetSide();
-  elements.teamSelect.replaceChildren(...(savedTeams.length > 0
-    ? savedTeams.map((entry) => optionElement(entry.id, entry.name))
-    : [optionElement("", t("myTeams.emptyList"))]));
-  elements.teamSelect.value = team?.id ?? "";
-  elements.teamSelect.disabled = savedTeams.length === 0;
-  elements.teamSave.textContent = t(team ? "myTeams.saveSide" : "myTeams.saveSideNew", { side: teamSideLabel(side) });
-
-  // With no team the select, the save button and Manage teams say what to do.
-  if (!team) {
-    elements.teamMembers.replaceChildren();
-    return;
-  }
-  if (team.members.length === 0) {
-    const empty = document.createElement("p");
-    empty.className = "battle-team-empty";
-    empty.textContent = t("myTeams.emptyTeam");
-    elements.teamMembers.replaceChildren(empty);
-    return;
-  }
-  elements.teamMembers.replaceChildren(...parseTeamMembers(team, setPasteCatalogs()).map(({ parsed }, index) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "battle-team-member";
-    button.dataset.pokemonId = normalizeDamageId(parsed.pokemon?.id);
-    button.dataset.memberIndex = String(index);
-    button.disabled = !parsed.pokemon;
-    const name = parsed.pokemon ? localizedName(parsed.pokemon) : t("myTeams.unknownPokemon");
-    button.setAttribute("aria-label", t("myTeams.loadMember", { name, side: teamSideLabel(side) }));
-    const sprite = teamMemberSprite(parsed.pokemon, { size: 40 });
-    sprite.setAttribute("aria-hidden", "true");
-    const label = document.createElement("span");
-    label.className = "battle-team-member-name";
-    label.textContent = name;
-    const badge = document.createElement("span");
-    badge.className = "battle-team-member-side";
-    badge.setAttribute("aria-hidden", "true");
-    const edited = document.createElement("span");
-    edited.className = "team-panel-edited-mark";
-    edited.hidden = true;
-    const editedText = document.createElement("span");
-    editedText.className = "visually-hidden";
-    edited.append(editedText);
-    button.append(sprite, label, badge, edited);
-    button.addEventListener("click", () => loadTeamMember(myTeamStore.getTeam(team.id), index, teamTargetSide()));
-    return button;
-  }));
-  syncTeamStripSides();
-}
-
-// Marks the members currently loaded on each side (by species), and those a side has edited
-// since loading (the same "Edited" state as the shared team panel on the other pages).
-function syncTeamStripSides() {
-  const loaded = {
-    attacker: normalizeDamageId(damageState.attacker?.pokemon?.id),
-    defender: normalizeDamageId(damageState.defender?.pokemon?.id),
-  };
-  const setCatalogs = { ...setPasteCatalogs(), abilityLookup, itemLookup, moveLookup };
-  const members = teamMemberSets(myTeamStore.selectedTeam(), setCatalogs);
-  for (const button of elements.teamMembers.querySelectorAll(".battle-team-member")) {
-    const sides = ["attacker", "defender"].filter((side) => loaded[side] && loaded[side] === button.dataset.pokemonId);
-    const member = members[Number(button.dataset.memberIndex)];
-    const edited = Boolean(member?.set) && sides.some((side) =>
-      !sameBuild(activeSetFromState(damageState[side]), member.set, setCatalogs));
-    const mark = button.querySelector(".team-panel-edited-mark");
-    mark.hidden = !edited;
-    mark.firstChild.textContent = t("teamPanel.edited");
-    button.classList.toggle("on-attacker", sides.includes("attacker"));
-    button.classList.toggle("on-defender", sides.includes("defender"));
-    button.querySelector(".battle-team-member-side").textContent = sides
-      .map((side) => t(side === "attacker" ? "sheet.attacker" : "sheet.defender"))
-      .join(" · ");
-  }
-}
-
-// Loads a saved member into a side, replacing what that side holds (by owner decision, without
-// asking), the same way Battle's set import does.
-function loadTeamMember(team, index, side) {
-  const member = team ? parseTeamMembers(team, setPasteCatalogs())[index] : null;
-  if (!member?.parsed.pokemon) {
-    elements.teamStatus.textContent = t("myTeams.memberMissing");
-    return;
-  }
-  applyParsedSet(side, member.parsed);
-  setSetPasteStatus(member.parsed.warnings);
-  // The member's side badge shows the load; no message repeats it.
-  elements.teamStatus.textContent = "";
-  syncTeamStripSides();
-}
-
-// Saves the chosen side's set into the selected team: over the member of the same species, else
-// into a free place; with no saved team yet, it starts one.
-function saveSideToTeam() {
-  const side = teamTargetSide();
-  const state = damageState[side];
-  if (!state?.pokemon) return;
-  const text = formatSetPaste(state, { moves: damageMovesForSide(side) });
-  const name = localizedName(state.pokemon);
-  const team = myTeamStore.selectedTeam();
-  if (!team) {
-    const created = myTeamStore.createTeam({ name: t("myTeams.defaultName", { number: 1 }), members: [text] });
-    elements.teamStatus.textContent = t("myTeams.added", { name, team: created.name });
-    renderTeamStrip();
-    return;
-  }
-  const memberIds = parseTeamMembers(team, setPasteCatalogs()).map(({ parsed }) => parsed.pokemon?.id ?? "");
-  const { outcome, index } = memberSlotFor(memberIds, state.pokemon.id);
-  if (outcome === "full") {
-    elements.teamStatus.textContent = t("myTeams.teamFull", { team: team.name });
-    return;
-  }
-  myTeamStore.setMember(team.id, index, text);
-  elements.teamStatus.textContent = t(outcome === "replaced" ? "myTeams.replaced" : "myTeams.added", { name, team: team.name });
-  renderTeamStrip();
+  teamStrip.render();
 }
 
 function normalizeDamageId(value) {

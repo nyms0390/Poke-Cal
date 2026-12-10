@@ -32,7 +32,7 @@ test("battle keeps Soak in the Battle state list, not the Status menu", () => {
     const select = html.match(new RegExp(`<select id="${side}-status">[\\s\\S]*?<\\/select>`))?.[0] ?? "";
     assert.ok(select, `${side} status selector exists`);
     assert.doesNotMatch(select, /value="soak"/);
-    for (const id of ["effects-add", "effects-list", "effects-menu", "effects-search", "effects-options", "effects-preview"]) {
+    for (const id of ["effects-add", "effects-list", "effects-menu", "effects-search", "effects-options"]) {
       assert.match(html, new RegExp(`id="${side}-${id}"`), `${side}-${id}`);
     }
   }
@@ -1131,7 +1131,7 @@ test("Battle and the 2v2 calculator share one view switch, and Battle stays curr
   assert.match(turn, /data-kind="field-side" data-side="defenderSide" data-key="reflect"/);
   assert.doesNotMatch(turn, /data-key="(helpingHand|friendGuard)"/);
   for (const slot of ["ownLeft", "ownRight", "foeLeft", "foeRight"]) {
-    assert.match(turn, new RegExp(`class="turn-slot" data-slot="${slot}"`), slot);
+    assert.match(turn, new RegExp(`class="battle-set-card turn-slot" data-slot="${slot}"`), slot);
     assert.match(turn, new RegExp(`id="turn-${slot}-set-editor"`), slot);
   }
 });
@@ -1252,7 +1252,10 @@ test("set-editing pages name the editors and summary hosts the phone sheets use"
   for (const [page, controller] of [["matchups.html", "matchups-page"], ["builder.html", "builder-page"], ["battle.html", "battle-page"], ["speed.html", "speed-page"]]) {
     const source = readFileSync(new URL(`../src/ui/${controller}.js`, import.meta.url), "utf8");
     assert.match(source, /mountSetSheet\(/, page);
-    assert.match(source, /mountSheetBar\(/, page);
+    // Battle has no phone edit bar: each card has Edit set and the field strip has Edit, and
+    // its Your side | Their side tabs switch the results (as on 2v2).
+    if (controller === "battle-page") assert.doesNotMatch(source, /mountSheetBar\(/, page);
+    else assert.match(source, /mountSheetBar\(/, page);
   }
 });
 
@@ -1274,6 +1277,7 @@ test("sidebar routes use the shared Matchups workspace", () => {
 test("battle shows both set summaries and shared field before full-width results", () => {
   const read = (page) => readFileSync(new URL(`../${page}`, import.meta.url), "utf8");
   const battle = read("battle.html");
+  const controller = () => read("src/ui/battle-page.js");
   assert.match(battle, /class="battle-workspace[ "]/);
   assert.doesNotMatch(battle, /name="battle-side"/);
   const ordered = ["attacker-summary-card", "defender-summary-card", "field-summary-card", "damage-list"];
@@ -1283,14 +1287,18 @@ test("battle shows both set summaries and shared field before full-width results
   assert.match(battle, /id="attacker-editor"/);
   assert.match(battle, /id="defender-editor"/);
   assert.match(battle, /id="field-editor"/);
-  assert.match(battle, /id="attacker-mobile-preview"/);
-  assert.match(battle, /id="defender-mobile-preview"/);
+  // Each card is a build sheet (build-sheet.js) at every width, the same as on 2v2.
+  assert.match(battle, /id="attacker-build" class="battle-set-build"/);
+  assert.match(battle, /id="defender-build" class="battle-set-build"/);
+  assert.match(read("battle-2v2.html"), /class="battle-set-build" id="turn-ownLeft-build"/);
+  assert.match(controller(), /preview\.build\.replaceChildren\(buildFacts\(state\), spStrip\(state\)\)/);
   assert.match(battle, /id="field-conditions-preview"/);
-  assert.equal((battle.match(/data-i18n="label.speed"/g) ?? []).length, 2);
-  const controller = read("src/ui/battle-page.js");
-  assert.match(controller, /media: "\(min-width: 0px\)"/);
+  // No derived Speed on the cards: they show only what Edit set changes (owner, 2026-12-10).
+  assert.doesNotMatch(battle, /data-i18n="label.speed"/);
+  const controllerText = controller();
+  assert.match(controllerText, /media: "\(min-width: 0px\)"/);
   // Results columns name the direction (attacker → defender) instead of a generic side label.
-  assert.match(controller, /t\("battle\.damageDirection"/);
+  assert.match(controllerText, /t\("battle\.damageDirection"/);
 });
 
 test("the set sheet breakpoint matches the stylesheet", async () => {
@@ -1528,17 +1536,17 @@ test("Battle set cards, Teams and the shared set editor mark moves with the same
   const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
   assert.match(read("src/ui/components.js"), /export function moveTypeIcon\(move/);
   assert.match(read("src/ui/components.js"), /chip\.append\(moveTypeIcon\(move, \{ className: "move-chip-type" \}\), label\)/);
-  assert.match(read("src/ui/battle-page.js"), /selectedMoves\.map\(\(\{ move \}\) => moveChip\(move\)\)/);
+  assert.match(read("src/ui/battle-page.js"), /selectedDamageMoves\(side\)\.map\(\(\{ move \}\) => moveChip\(move\)\)/);
+  assert.match(read("src/ui/battle-2v2-page.js"), /button\.append\(moveTypeIcon\(entry, \{ className: "move-chip-type" \}\), localizedName\(entry\)\)/);
   // Teams lists each submitted move with the same chip, keeping the raw name for unknown moves.
   assert.match(read("src/ui/teams-page.js"), /return moveChip\(entry, \{ label: entry \? localizedName\(entry\) : move \}\)/);
   // Its item shows the same sprite label as Lookup in the Item fact, with the details popup.
   assert.match(read("src/ui/teams-page.js"), /return entry \? itemTerm\(entry\) : value;/);
   assert.match(read("src/ui/teams-page.js"), /\[t\("label\.item"\), itemValue\(submitted\.item\)\]/);
   assert.match(read("src/ui/set-editor.js"), /const icon = moveTypeIcon\(selected\)/);
-  // Game-style set previews: Battle's set card lists the four moves as rows beside the facts,
-  // and Teams, Lookup's NCP sets and Matchups' opponent set share the one-row setRow.
-  assert.match(read("battle.html"), /id="attacker-moves-preview" class="set-move-list"/);
-  assert.match(read("src/ui/battle-page.js"), /preview\.nature\.replaceChildren\(natureLabel\(state\.nature\)\)/);
+  // Game-style set previews: Battle's set card lists the four moves under its build sheet,
+  // and Teams and Matchups' opponent set share the one-row setRow (Lookup's NCP sets add the build sheet).
+  assert.match(read("battle.html"), /id="attacker-moves-preview" class="set-move-list battle-set-moves"/);
   for (const page of ["teams-page", "lookup-page", "matchups-page"]) {
     assert.match(read(`src/ui/${page}.js`), /setRow\(\{/);
   }
@@ -1584,11 +1592,11 @@ test("headings take their size from a type role, and nested headings step down a
     ".set-editor-title": "section-title",
     ".matchups-heading": "section-title",
     ".compare-card-title": "section-title",
-    ".battle-set-card h2": "section-title",
+    ".battle-set-card .set-summary-text strong": "section-title",
     ".lookup-section .panel-heading > h3": "subsection-title",
     ".set-editor-subtitle": "subsection-title",
     ".matchups-subheading": "subsection-title",
-    ".damage-result-column h3": "subsection-title",
+    ".battle-side-title": "label",
     ".lookup-section-heading p": "supporting",
     ".panel-heading strong": "meta",
   };
