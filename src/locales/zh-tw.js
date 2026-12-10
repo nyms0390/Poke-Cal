@@ -256,6 +256,9 @@ export const ZH_TW_MESSAGES = {
   "builder.coverageCount": ({ cards, matchups }) =>
     `${cards} 張卡片 · ${matchups} 個已分析招式`,
   "builder.noSurvival": "在目前的能力分配上再加 SP，也無法達到更高的存活等級。",
+  "builder.shortfallNoKo": "這組配置已經撐得過 5 次攻擊，沒有更高的存活等級。",
+  "builder.shortfallMaxed": ({ stat, value, ko }) => `只靠 SP 無法達到下一個存活等級：即使 HP 與${stat}各 32 SP，最多仍受到 ${value}% 傷害（${ko}）。`,
+  "builder.shortfallOverBudget": ({ stat, ko, extra, free }) => `下一個存活等級（${ko}）需要在 HP 與${stat}多加 ${extra} SP，但目前只剩 ${free} SP。`,
   "builder.respreadNote": ({ stats }) =>
     `再加 SP 無法提升存活等級，但把${stats}的 SP 移出來，就能讓每個招式都多撐一擊：`,
   "builder.totalSp": ({ count }) => `總計 ${count} SP`,

@@ -321,6 +321,64 @@ export function bulkPoints(userState, scenario, { budget = 66 } = {}) {
   return frontier;
 }
 
+// Why bulkPoints found nothing, and the nearest survival tier, for an empty bulk-points list
+// (2026-12-10 verification: "0 spreads" alone did not say whether more SP could ever help).
+// - { reason: "noKo" }: five uses already cannot KO, so there is no higher tier.
+// - { reason: "overBudget", ... }: the next tier is reachable with HP and the attacked defence at
+//   32 SP each or less, but it costs more than the SP still free (`freeSp`).
+// - { reason: "maxedOut", ... }: even 32 HP / 32 SP in that defence misses the next tier.
+// Null when bulkPoints is not empty or the move is not supported.
+export function bulkPointsShortfall(userState, scenario, { budget = 66 } = {}) {
+  const initial = damageResult(userState, scenario);
+  if (!initial.supported) return null;
+  if (bulkPoints(userState, scenario, { budget }).length > 0) return null;
+  const current = threatDamage(userState, scenario);
+  const currentHits = koHitCount(current);
+  if (currentHits >= 6) return { reason: "noKo", koText: current.koText };
+
+  const defenseStat = initial.defenseStat ?? defenseStatForMove(scenario.move);
+  const otherDefenseStat = defenseStat === "def" ? "spd" : "def";
+  const otherDefenseSp = normalizeSp(userState.sp?.[otherDefenseStat]);
+  const currentHpSp = normalizeSp(userState.sp?.hp);
+  const currentDefSp = normalizeSp(userState.sp?.[defenseStat]);
+  const currentTotalSp = currentHpSp + currentDefSp;
+  const freeSp = Math.max(0, Math.trunc(Number(budget) || 0) - otherDefenseSp - currentTotalSp);
+  const targetHits = currentHits + 1;
+  const at = (totalSp) => bestAllocationAtCost(
+    userState, scenario, totalSp, defenseStat, currentHpSp, currentDefSp);
+  const maximum = at(64);
+  if (!maximum || koHitCount(maximum.damage) < targetHits) {
+    return {
+      reason: "maxedOut",
+      defenseStat,
+      fromKoText: current.koText,
+      koText: maximum?.damage.koText ?? current.koText,
+      maxPct: maximum?.damage.maxPct ?? current.maxPct,
+    };
+  }
+  let lowerCost = currentTotalSp + 1;
+  let upperCost = 64;
+  while (lowerCost < upperCost) {
+    const middleCost = Math.floor((lowerCost + upperCost) / 2);
+    const middle = at(middleCost);
+    if (middle && koHitCount(middle.damage) >= targetHits) upperCost = middleCost;
+    else lowerCost = middleCost + 1;
+  }
+  const nearest = at(lowerCost);
+  return {
+    reason: "overBudget",
+    defenseStat,
+    hpSp: nearest.hpSp,
+    defSp: nearest.defSp,
+    totalSp: lowerCost,
+    extraSp: lowerCost - currentTotalSp,
+    freeSp,
+    fromKoText: current.koText,
+    koText: nearest.damage.koText,
+    maxPct: nearest.damage.maxPct,
+  };
+}
+
 function bestAllocationAtCost(
   userState,
   scenario,
