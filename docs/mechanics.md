@@ -85,3 +85,9 @@ all of them. An entry is removed when its fix lands.
 
 These rarely matter in practice: Normal Gem, terrain seeds, Light Metal, Long Reach against
 Fluffy, Poltergeist into an itemless target, and Tera Shell on neutral hits.
+
+The 2v2 calculator works out one turn with each side on its own: your two moves, then their two,
+each against targets at full HP. It does not put all four moves on one timeline, so fainting,
+HP lost before a later move (Water Spout, Eruption), Speed changes during the turn, switching,
+accuracy and secondary effects are left out. The owner chose this on purpose: a full turn
+belongs in a battle simulator (docs/DECISIONS.md, "2v2 calculator").

@@ -7,6 +7,7 @@ PokéCal/
 ├── index.html                 # Lookup page (loads src/ui/lookup-page.js)
 ├── moves.html                 # Move catalog (loads src/ui/moves-page.js)
 ├── battle.html                # Battle calculator page (loads src/ui/battle-page.js)
+├── battle-2v2.html            # 2v2 calculator, Battle's second view (loads src/ui/battle-2v2-page.js)
 ├── builder.html               # SP builder (loads src/ui/builder-page.js)
 ├── matchups.html              # Matchup overview (loads src/ui/matchups-page.js)
 ├── compare.html               # Set comparison (loads src/ui/compare-page.js)
@@ -71,6 +72,7 @@ PokéCal/
 │   │   ├── lookup-page.js       # Lookup page controller
 │   │   ├── moves-page.js        # Move catalog controller
 │   │   ├── battle-page.js       # Battle calculator page controller
+│   │   ├── battle-2v2-page.js   # 2v2 calculator controller (pure parts in battle-2v2-state.js)
 │   │   ├── builder-page.js      # SP builder controller
 │   │   ├── matchups-page.js     # Matchups page controller
 │   │   ├── speed-page.js        # Speed tiers controller
