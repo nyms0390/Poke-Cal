@@ -799,6 +799,7 @@ export const EN_MESSAGES = {
   "myTeams.restored": ({ name }) => `Restored ${name}.`,
   "myTeams.defaultName": ({ number }) => `Team ${number}`,
   "myTeams.parseEmpty": "No Pokémon pasted yet.",
+  "myTeams.parseNone": "No Pokémon recognized. Check the names before saving.",
   "myTeams.parseFound": ({ count, names }) => `${count} Pokémon found: ${names}`,
   "myTeams.parseTooMany": ({ count }) => `A team holds 6 Pokémon, so the last ${count} will not be saved.`,
   "myTeams.saved": ({ name }) => `Saved ${name}.`,

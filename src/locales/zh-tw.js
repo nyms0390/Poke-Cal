@@ -798,6 +798,7 @@ export const ZH_TW_MESSAGES = {
   "myTeams.restored": ({ name }) => `已復原${name}。`,
   "myTeams.defaultName": ({ number }) => `隊伍 ${number}`,
   "myTeams.parseEmpty": "尚未貼上寶可夢。",
+  "myTeams.parseNone": "無法辨識任何寶可夢，請先確認名稱再儲存。",
   "myTeams.parseFound": ({ count, names }) => `找到 ${count} 隻寶可夢：${names}`,
   "myTeams.parseTooMany": ({ count }) => `一支隊伍最多 6 隻寶可夢，最後 ${count} 隻不會儲存。`,
   "myTeams.saved": ({ name }) => `已儲存「${name}」。`,
