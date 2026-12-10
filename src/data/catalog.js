@@ -180,6 +180,16 @@ export function sortByGameMoveOrder(moves) {
   return [...moves].sort(compareGameMoveOrder);
 }
 
+// The most used moves sortMovesByUsage put at the front of `moves`.
+export function pickerTopMoves(moves, { top = PICKER_TOP_USAGE_MOVES } = {}) {
+  const leading = [];
+  for (const move of moves) {
+    if (leading.length >= top || championsUsageCount(move) <= 0) break;
+    leading.push(move);
+  }
+  return leading;
+}
+
 // How many of a Pokémon's most used moves a move picker lists first.
 export const PICKER_TOP_USAGE_MOVES = 6;
 

@@ -22,6 +22,7 @@ import {
   GAME_TYPE_ORDER,
   sortByGameMoveOrder,
   sortMoves,
+  pickerTopMoves,
   sortMovesByUsage,
   usageForPokemon,
 } from "../src/data/catalog.js";
@@ -471,4 +472,8 @@ test("move pickers put the top used moves first by usage, then the rest in the g
   assert.deepEqual(sortMovesByUsage(moves, { top: 1 }).map(({ id }) => id), [
     "closecombat", "gigaimpact", "protect", "swordsdance", "earthquake",
   ]);
+  // The picker's "Most used" group is exactly the leading used moves.
+  assert.deepEqual(pickerTopMoves(sortMovesByUsage(moves)).map(({ id }) => id), ["closecombat", "swordsdance"]);
+  assert.deepEqual(pickerTopMoves(sortMovesByUsage(moves, { top: 1 }), { top: 1 }).map(({ id }) => id), ["closecombat"]);
+  assert.deepEqual(pickerTopMoves([unused("protect")]), []);
 });

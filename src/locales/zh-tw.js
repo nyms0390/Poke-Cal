@@ -84,6 +84,7 @@ export const ZH_TW_MESSAGES = {
   "label.allTypes": "所有屬性",
   "label.allCategories": "所有分類",
   "label.allMoveProperties": "所有性質",
+  "label.mostUsedMoves": "最常使用",
   "label.showAll": "顯示全部結果",
   "search.noMatches": "找不到符合的寶可夢或招式。請檢查拼字或使用更廣泛的關鍵字。",
   "moveProperty.contact": "接觸",

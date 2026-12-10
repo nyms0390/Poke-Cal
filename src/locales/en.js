@@ -81,6 +81,7 @@ export const EN_MESSAGES = {
   "label.allTypes": "All types",
   "label.allCategories": "All categories",
   "label.allMoveProperties": "All properties",
+  "label.mostUsedMoves": "Most used",
   "label.showAll": "Show all results",
   "search.noMatches": "No matching Pokémon or moves. Check the spelling or try a broader search.",
   "moveProperty.contact": "Contact",
