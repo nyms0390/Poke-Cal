@@ -31,7 +31,7 @@ import { sameBuild, teamMemberSets } from "../data/team-sets.js";
 import { finalSpeed } from "../engine/speed.js";
 import { readShareHash, shareUrl, urlWithoutHash } from "../data/share-link.js";
 import { attachShareLinkField, hideShareLink, showShareLink } from "./share-link-field.js";
-import { CALC_SHARE_KEY, battleFromShare, battleSharePayload, planSharedSlot } from "./battle-share.js";
+import { CALC_SHARE_KEY, battleFromShare, battleSharePayload, fieldFromShare, fieldShare, planSharedSlot } from "./battle-share.js";
 import { championsDefaultsForPokemon } from "../data/usage-defaults.js";
 import {
   getLocale,
@@ -67,6 +67,7 @@ import {
   setTeamSlot as setTeamSlotState,
   sideStateForCalc,
   spreadSelectionForState,
+  resetTeamsConditions,
   swapTeamsState,
   TEAM_SIZE,
   updateActiveTeamSlot,
@@ -98,7 +99,6 @@ import { ambientFieldLabels, mountAmbientFieldControls } from "./field-controls.
 import { mountSetSheet, mountSheetBar } from "./set-sheet.js";
 import {
   applyAmbientFieldControl,
-  createAmbientFieldState,
 } from "./field-state.js";
 import { expandedMoveIndexAfterClick, mostEffectiveMoveIndex } from "./battle-results.js";
 import { teamMemberSprite } from "./my-teams-ui.js";
@@ -150,6 +150,7 @@ const elements = {
   trickRoom: document.querySelector("#trick-room"),
   trickRoomToggle: document.querySelector("#trick-room-toggle"),
   swapSides: document.querySelector("#swap-sides"),
+  resetAll: document.querySelector("#battle-reset-all"),
   shareLink: document.querySelector("#battle-share-link"),
   shareStatus: document.querySelector("#battle-share-status"),
   shareUrl: document.querySelector("#battle-share-url"),
@@ -232,30 +233,30 @@ let damageState = {
 };
 const moveComboboxCleanups = { attacker: [], defender: [] };
 
-// One field-card panel's worth of side conditions — see battle-state.js's buildCalcInput doc
-// comment for why this combines boost- and screen-type keys.
-function neutralFieldSidePanel() {
-  return {
-    helpingHand: false,
-    tailwind: false,
-    lightScreen: false,
-    reflect: false,
-    auroraVeil: false,
-    friendGuard: false,
-  };
-}
-
 // Module-level field selections (docs/ROADMAP.md P1-01 step 2) — kept separate from damageState so
 // switching either side's Pokémon never resets weather/terrain/format/gravity/Trick Room.
 // attackerSide/defenderSide (P1-02) are keyed by physical field side ("Attacker's side"/
 // "Defender's side" panels), not by calculation direction — buildCalcInput derives both
 // directions' Field objects from these two panels.
-let fieldState = {
-  ...createAmbientFieldState(),
-  trickRoom: false,
-  attackerSide: neutralFieldSidePanel(),
-  defenderSide: neutralFieldSidePanel(),
-};
+// The field is saved (in the share-link shape) so it survives a reload or a jump from another page
+// (docs/DECISIONS.md "Battle keeps its field").
+const FIELD_STORAGE_KEY = "pokecal.battle.field.v1";
+const STATUS_VISIBLE_MS = 4000;
+const STATUS_FADE_MS = 600;
+const fieldStore = createStorageStore(browserStorage(), {
+  key: FIELD_STORAGE_KEY,
+  createEmpty: () => ({ version: 1, field: null }),
+  isValid: (value) => value?.version === 1,
+});
+let fieldState = fieldFromShare(fieldStore.read().field);
+let persistedField = JSON.stringify(fieldShare(fieldState));
+
+function persistField() {
+  const stored = JSON.stringify(fieldShare(fieldState));
+  if (stored === persistedField) return;
+  persistedField = stored;
+  fieldStore.write({ version: 1, field: fieldShare(fieldState) });
+}
 const ambientFieldControls = mountAmbientFieldControls(elements.ambientField, {
   namePrefix: "battle",
   onChange: handleAmbientFieldControl,
@@ -348,8 +349,9 @@ async function initialize() {
   removeConsumedUrlParams();
   if (shared) removeShareHash();
   renderDamageShell({ incoming, incomingSet });
+  // The saved field (or the share link's) also sets Trick Room and the side panels.
+  syncFieldInputs();
   if (shared) {
-    syncFieldInputs();
     if (damageState.attacker) persistActiveAttacker(damageState.attacker);
     elements.shareStatus.textContent = sharedMessage;
   }
@@ -406,6 +408,7 @@ function removeShareHash() {
 
 // Copies a link that restores both active sides and the field (src/ui/battle-share.js).
 async function copyShareLink() {
+  cancelFadingStatus();
   const url = shareUrl(globalThis.location.href, CALC_SHARE_KEY, battleSharePayload({
     attacker: damageState.attacker,
     defender: damageState.defender,
@@ -510,6 +513,7 @@ function handleEffectControl(control) {
 }
 
 elements.swapSides.addEventListener("click", swapSides);
+elements.resetAll.addEventListener("click", resetAll);
 elements.shareLink.addEventListener("click", copyShareLink);
 attachShareLinkField(elements.shareUrl);
 elements.teamSelect.addEventListener("input", () => {
@@ -1025,6 +1029,45 @@ function reconcileDownloadBoosts() {
   return changed;
 }
 
+// "Reset all": the field back to defaults and every team member's battle conditions cleared;
+// Pokémon and sets stay. Abilities that set weather, terrain or stages apply again, as on load.
+function resetAll() {
+  fieldState = fieldFromShare(null);
+  teams = resetTeamsConditions(teams);
+  persistTeams();
+  renderActiveTeamSlot("attacker");
+  renderActiveTeamSlot("defender");
+  for (const side of ["attacker", "defender"]) applyAbilityImpliedField(damageState[side]?.ability);
+  syncFieldInputs();
+  applyAbilityImpliedStages();
+  syncSideInputs("attacker");
+  syncSideInputs("defender");
+  renderDamage();
+  showFadingStatus(t("battle.resetAllDone"));
+}
+
+// A status line that fades out after a few seconds (Reset all's confirmation). Any later write to
+// the line (Copy link) cancels the fade.
+let fadingStatusTimer = null;
+function showFadingStatus(text) {
+  const status = elements.shareStatus;
+  clearTimeout(fadingStatusTimer);
+  status.classList.remove("fading");
+  status.textContent = text;
+  fadingStatusTimer = setTimeout(() => {
+    status.classList.add("fading");
+    fadingStatusTimer = setTimeout(() => {
+      if (status.textContent === text) status.textContent = "";
+      status.classList.remove("fading");
+    }, STATUS_FADE_MS);
+  }, STATUS_VISIBLE_MS);
+}
+
+function cancelFadingStatus() {
+  clearTimeout(fadingStatusTimer);
+  elements.shareStatus.classList.remove("fading");
+}
+
 function syncFieldInputs() {
   ambientFieldControls.sync(fieldState);
   elements.trickRoom.checked = fieldState.trickRoom;
@@ -1283,6 +1326,7 @@ function clearMoveComboboxes(side) {
 function renderDamage() {
   // The calc changed, so a link copied before no longer matches it.
   hideShareLink(elements.shareUrl);
+  persistField();
   const attacker = damageState.attacker;
   const defender = damageState.defender;
   if (!attacker?.pokemon || !defender?.pokemon) {

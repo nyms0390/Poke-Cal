@@ -5219,6 +5219,17 @@ textarea:focus-visible {
 
 .battle-share-status {
   margin-top: 4px;
+  transition: opacity 600ms ease;
+}
+
+.battle-share-status.fading {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .battle-share-status {
+    transition: none;
+  }
 }
 
 /* Share links: the read-only field that shows the copied link (src/ui/share-link-field.js). */

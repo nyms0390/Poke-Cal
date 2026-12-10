@@ -1629,6 +1629,22 @@ test("My teams' member editor ids do not collide with the page's own ids", () =>
   assert.deepEqual(editorIds.filter((id) => pageIds.has(id)), []);
 });
 
+test("Battle saves its field and restores it on load", () => {
+  const source = readFileSync(new URL("../src/ui/battle-page.js", import.meta.url), "utf8");
+  assert.match(source, /const FIELD_STORAGE_KEY = "pokecal\.battle\.field\.v1";/);
+  assert.match(source, /let fieldState = fieldFromShare\(fieldStore\.read\(\)\.field\);/);
+  assert.match(source, /function renderDamage\(\) \{\n(?:  .*\n)*?  persistField\(\);/);
+  assert.match(source, /renderDamageShell\(\{ incoming, incomingSet \}\);\n(?:  \/\/.*\n)*  syncFieldInputs\(\);/);
+});
+
+test("Battle's Reset all button clears the field and every member's conditions", () => {
+  const html = readFileSync(new URL("../battle.html", import.meta.url), "utf8");
+  const source = readFileSync(new URL("../src/ui/battle-page.js", import.meta.url), "utf8");
+  assert.match(html, /<button id="battle-reset-all" type="button" data-i18n="battle\.resetAll">/);
+  assert.match(source, /function resetAll\(\) \{\n  fieldState = fieldFromShare\(null\);\n  teams = resetTeamsConditions\(teams\);\n  persistTeams\(\);/);
+  assert.match(source, /renderDamage\(\);\n  showFadingStatus\(t\("battle\.resetAllDone"\)\);\n\}/);
+});
+
 test("My teams' Save team stays off until the paste has a recognized Pokémon", () => {
   const source = readFileSync(new URL("../src/ui/my-teams-page.js", import.meta.url), "utf8");
   assert.match(source, /elements\.save\.disabled = recognized === 0;/);

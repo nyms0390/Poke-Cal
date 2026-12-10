@@ -12,6 +12,7 @@ import {
   normalizeTypeChangeState,
   reconcileDownloadBoost,
   planIncomingTeamSlot,
+  resetTeamsConditions,
   setTeamSlot,
   spreadMatchesState,
   spreadSelectionForState,
@@ -548,4 +549,36 @@ test("Download's +1 moves with the foe instead of stacking, and leaves with the 
   assert.deepEqual(capped.downloadBoost, { stat: "spa", applied: 0 });
   assert.equal(reconcileDownloadBoost(capped, bulkySpd).stages.spa, 6);
   assert.equal(reconcileDownloadBoost(base, null), base, "no foe yet: no boost");
+});
+
+test("resetTeamsConditions clears battle conditions on every member and keeps the sets", () => {
+  const entry = { id: "pikachu", types: ["Electric"], baseStats: { hp: 35, atk: 55, def: 40, spa: 50, spd: 50, spe: 90 } };
+  const set = { nature: "Jolly", sp: { spe: 32 }, ability: { id: "static" }, item: { id: "focussash" }, moves: [{ id: "fakeout" }] };
+  const member = {
+    ...createSideState(entry, set),
+    stages: { atk: 2, def: 0, spa: 0, spd: -1, spe: 1 },
+    status: "par",
+    currentHpFraction: 0.4,
+    critMoves: [true, false, false, false],
+    charged: true,
+    typeEffects: ["soak"],
+    speedMultiplier: 2,
+  };
+  const teams = { attacker: { activeIndex: 0, slots: [member, null] }, defender: { activeIndex: 0, slots: [member] } };
+  const reset = resetTeamsConditions(teams);
+  for (const state of [reset.attacker.slots[0], reset.defender.slots[0]]) {
+    assert.deepEqual(state.stages, { atk: 0, def: 0, spa: 0, spd: 0, spe: 0 });
+    assert.equal(state.status, "");
+    assert.equal(state.currentHpFraction, 1);
+    assert.deepEqual(state.critMoves, [false, false, false, false]);
+    assert.equal(state.charged, false);
+    assert.deepEqual(state.typeEffects, []);
+    assert.equal(state.speedMultiplier, 1);
+    assert.equal(state.nature, "Jolly");
+    assert.deepEqual(state.sp, { spe: 32 });
+    assert.equal(state.item.id, "focussash");
+    assert.deepEqual(state.selectedMoveIds, member.selectedMoveIds);
+  }
+  assert.equal(reset.attacker.slots[1], null);
+  assert.equal(member.status, "par");
 });
