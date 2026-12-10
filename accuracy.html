@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f8f5" />
+    <meta name="description" content="How PokéCal checks its damage and Speed numbers against the reference calculator." />
+    <title>PokéCal — Accuracy</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <main id="main-content">
+      <header class="lookup-header">
+        <a class="lookup-brand" href="./index.html" aria-label="PokéCal home" translate="no">Poké<span>Cal</span></a>
+        <nav class="page-nav" aria-label="PokéCal pages">
+          <a href="./index.html">Lookup</a>
+          <a href="./moves.html">Moves</a>
+          <a href="./battle.html">Battle Calculator</a>
+          <a href="./speed.html">Speed Tiers</a>
+          <a href="./builder.html">Builder</a>
+          <a href="./matchups.html">Matchups</a>
+          <a href="./teams.html">Teams</a>
+          <label class="language-switch">
+            <span>Language</span>
+            <select data-language-switch aria-label="Language">
+              <option value="en">English</option>
+              <option value="zh-TW">繁體中文</option>
+            </select>
+          </label>
+        </nav>
+      </header>
+      <div class="workspace accuracy-page">
+        <div class="workspace-intro">
+          <h1 data-i18n="accuracy.title">Accuracy</h1>
+          <p class="intro" data-i18n="accuracy.intro">How PokéCal checks its damage and Speed numbers against the reference calculator.</p>
+        </div>
+
+        <div class="workspace-content">
+          <section class="accuracy-stats" aria-label="Checks" data-i18n-aria-label="accuracy.statsLabel">
+            <p class="accuracy-stat"><strong id="accuracy-scenarios">—</strong> <span data-i18n="accuracy.statScenarios">damage scenarios</span></p>
+            <p class="accuracy-stat"><strong id="accuracy-rolls">—</strong> <span data-i18n="accuracy.statRolls">rolls compared</span></p>
+            <p class="accuracy-stat"><strong id="accuracy-speed">—</strong> <span data-i18n="accuracy.statSpeed">Speed checks</span></p>
+            <p class="accuracy-verdict" data-i18n="accuracy.allMatch">✓ All match</p>
+          </section>
+
+          <section class="accuracy-section" aria-labelledby="accuracy-groups-title">
+            <h2 id="accuracy-groups-title" data-i18n="accuracy.groupsTitle">Damage scenarios</h2>
+            <div class="accuracy-table-wrap">
+              <table class="accuracy-table accuracy-groups-table">
+                <thead>
+                  <tr>
+                    <th scope="col" class="accuracy-group-col" data-i18n="accuracy.groupColumn">Group</th>
+                    <th scope="col" class="numeric" data-i18n="accuracy.scenarioColumn">Scenarios</th>
+                    <th scope="col" class="numeric" data-i18n="accuracy.rollsColumn">Rolls</th>
+                    <th scope="col" class="accuracy-result-col" data-i18n="accuracy.resultColumn">Result</th>
+                  </tr>
+                </thead>
+                <tbody id="accuracy-groups"></tbody>
+              </table>
+            </div>
+            <button type="button" id="accuracy-groups-toggle" class="accuracy-groups-toggle" aria-controls="accuracy-groups" aria-expanded="false"></button>
+          </section>
+
+          <section class="accuracy-section" aria-labelledby="accuracy-differ-title">
+            <h2 id="accuracy-differ-title" data-i18n="accuracy.differTitle">Differences from the reference</h2>
+            <div class="accuracy-table-wrap">
+              <table class="accuracy-table accuracy-differ-table">
+                <thead>
+                  <tr>
+                    <th scope="col" class="accuracy-mechanic-col" data-i18n="accuracy.mechanicColumn">Mechanic</th>
+                    <th scope="col" data-i18n="accuracy.pokecalColumn">PokéCal</th>
+                    <th scope="col" data-i18n="accuracy.referenceColumn">Reference</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row" data-i18n="accuracy.differCommanderName">Commander</th>
+                    <td><span class="accuracy-cell-label" aria-hidden="true" data-i18n="accuracy.pokecalColumn">PokéCal</span><span data-i18n="accuracy.differCommanderPokecal">Spread moves into a commanded Dondozo do single-target damage.</span></td>
+                    <td><span class="accuracy-cell-label" aria-hidden="true" data-i18n="accuracy.referenceColumn">Reference</span><span data-i18n="accuracy.differCommanderReference">Counts Tatsugiri as a second target (Showdown).</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row" data-i18n="accuracy.differToxicBoostName">Toxic Boost</th>
+                    <td><span class="accuracy-cell-label" aria-hidden="true" data-i18n="accuracy.pokecalColumn">PokéCal</span><span data-i18n="accuracy.differToxicBoostPokecal">Doubles physical power (Champions).</span></td>
+                    <td><span class="accuracy-cell-label" aria-hidden="true" data-i18n="accuracy.referenceColumn">Reference</span><span data-i18n="accuracy.differPinned">Not modeled; PokéCal's own tests pin it.</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row" data-i18n="accuracy.differFocusSashName">Focus Sash</th>
+                    <td><span class="accuracy-cell-label" aria-hidden="true" data-i18n="accuracy.pokecalColumn">PokéCal</span><span data-i18n="accuracy.differFocusSashPokecal">Counted in KO odds.</span></td>
+                    <td><span class="accuracy-cell-label" aria-hidden="true" data-i18n="accuracy.referenceColumn">Reference</span><span data-i18n="accuracy.differPinned">Not modeled; PokéCal's own tests pin it.</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <a class="accuracy-gaps-link" href="https://github.com/nyms0390/Poke-Cal/blob/main/docs/mechanics.md#mechanics-not-modeled-yet" data-i18n="accuracy.gapsLink">Mechanics not modeled yet →</a>
+        </div>
+
+        <aside class="workspace-sidebar accuracy-sidebar" aria-labelledby="accuracy-reference-title">
+          <h2 id="accuracy-reference-title" class="workspace-sidebar-title" data-i18n="accuracy.referenceTitle">Reference</h2>
+          <dl class="accuracy-reference">
+            <div>
+              <dt data-i18n="accuracy.referenceDamageTerm">Damage</dt>
+              <dd id="accuracy-reference-damage" translate="no">—</dd>
+            </div>
+            <div>
+              <dt data-i18n="accuracy.referenceSpeedTerm">Speed</dt>
+              <dd data-i18n="accuracy.referenceSpeed">getFinalSpeed, same version</dd>
+            </div>
+            <div>
+              <dt data-i18n="accuracy.referenceRulesTerm">Rules</dt>
+              <dd data-i18n="accuracy.referenceRules">Gen 9 · Level 50 · 31 IV · 1 SP = 8 EV</dd>
+            </div>
+            <div>
+              <dt data-i18n="accuracy.referenceDataTerm">Data</dt>
+              <dd><span data-i18n="accuracy.referenceData">Showdown Champions mod</span> · <a href="https://github.com/nyms0390/Poke-Cal/blob/main/scripts/showdown-pin.json" data-i18n="accuracy.pinLink">pinned commit</a></dd>
+            </div>
+            <div>
+              <dt data-i18n="accuracy.referenceCheckedTerm">Checked</dt>
+              <dd data-i18n="accuracy.referenceChecked">On every pull request, before it can merge</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+
+      <footer>
+        <span id="status" role="status" aria-live="polite" aria-atomic="true"></span>
+      </footer>
+    </main>
+    <script type="module" src="./src/ui/accuracy-page.js"></script>
+  </body>
+</html>
