@@ -1608,3 +1608,17 @@ test("My teams' member editor ids do not collide with the page's own ids", () =>
   assert.ok(editorIds.length > 5);
   assert.deepEqual(editorIds.filter((id) => pageIds.has(id)), []);
 });
+
+test("tournament teams copy as Showdown text with base species and no made-up SPs", () => {
+  const source = readFileSync(new URL("../src/ui/teams-page.js", import.meta.url), "utf8");
+  assert.match(source, /submittedMemberPaste\(submitted, \{ megaForm: false \}\)/);
+  assert.match(source, /pokemon: \(asMegaForm \? megaForm : null\) \?\? species,/);
+  assert.doesNotMatch(source, /submittedMemberPaste[\s\S]{0,1200}sp:/);
+});
+
+test("My teams names the screenshot files it reads", () => {
+  const source = readFileSync(new URL("../src/ui/my-teams-page.js", import.meta.url), "utf8");
+  const html = readFileSync(new URL("../my-teams.html", import.meta.url), "utf8");
+  assert.match(html, /<p id="my-teams-screens-files" class="my-teams-screens-status" data-i18n-skip><\/p>/);
+  assert.match(source, /elements\.screensFiles\.textContent = t\("myTeams\.screensFiles"/);
+});

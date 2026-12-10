@@ -48,6 +48,7 @@ const elements = {
   screensButton: document.querySelector("#my-teams-screens-button"),
   screensInput: document.querySelector("#my-teams-screens-input"),
   screensStatus: document.querySelector("#my-teams-screens-status"),
+  screensFiles: document.querySelector("#my-teams-screens-files"),
 };
 
 const store = createMyTeamStore(browserStorage(), { defaultName: defaultTeamName });
@@ -321,6 +322,7 @@ function openDialog(team) {
   elements.nameInput.placeholder = t("myTeams.defaultName", { number: store.listTeams().length + 1 });
   elements.paste.value = team ? formatTeamPaste(team) : "";
   elements.screensStatus.textContent = "";
+  elements.screensFiles.textContent = "";
   renderParse();
   elements.dialog.showModal();
   elements.nameInput.focus();
@@ -358,6 +360,7 @@ function renderParse() {
 let textRenderer = null;
 async function readScreens(files) {
   if (!catalogs) return;
+  elements.screensFiles.textContent = t("myTeams.screensFiles", { names: files.map((file) => file.name).join(" · ") });
   elements.screensButton.disabled = true;
   elements.screensStatus.textContent = t("myTeams.screensReading");
   try {
