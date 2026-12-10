@@ -86,10 +86,10 @@ import {
   singleTargetToggleButton,
   statEditorRow,
   STAT_LABELS,
+  natureLabel,
   typeBadge,
   moveChip,
   moveTypeIcon,
-  natureLabel,
 } from "./components.js";
 import { watchActiveSet } from "./active-set-sync.js";
 import { abilityTerm, attachEntryTooltip, itemTerm } from "./entry-tooltip.js";

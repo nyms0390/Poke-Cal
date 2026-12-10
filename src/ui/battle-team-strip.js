@@ -55,9 +55,10 @@ export function mountBattleTeamStrip(root, { store, sides, getCatalogs, sideSets
       : [optionElement("", t("myTeams.emptyList"))]));
     select.value = team?.id ?? "";
     select.disabled = savedTeams.length === 0;
+    // With no saved team there is nothing to pick or tap: one row of Save and Manage teams.
+    root.classList.toggle("is-empty", savedTeams.length === 0);
     save.textContent = t(team ? "myTeams.saveSide" : "myTeams.saveSideNew", { side: sideLabel(side) });
 
-    // With no team the select, the save button and Manage teams say what to do.
     if (!team) {
       members.replaceChildren();
       return;

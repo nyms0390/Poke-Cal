@@ -2590,7 +2590,6 @@ button:disabled {
 .damage-result-card > summary {
   display: grid;
   gap: 8px;
-  padding-right: 24px;
   cursor: pointer;
   list-style: none;
 }
@@ -2632,10 +2631,18 @@ button:disabled {
   gap: 8px;
 }
 
-.damage-result-heading strong {
+/* Only the title row clears the + toggle, so the bar under it runs the card's full width. */
+.damage-result-card > summary > .damage-result-heading {
+  padding-right: 24px;
+}
+
+/* Result card titles (1v1 move, 2v2 target) share one size. */
+.damage-result-heading strong,
+.turn-target-head h3 {
   min-width: 0;
+  font-size: var(--type-intro);
   font-weight: 600;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .damage-percent {
@@ -5338,7 +5345,7 @@ textarea:focus-visible {
 .battle-side-group,
 .turn-side {
   display: grid;
-  align-content: start;
+  grid-template-rows: auto 1fr;
   gap: 8px;
   min-width: 0;
 }
@@ -5480,6 +5487,11 @@ textarea:focus-visible {
   min-width: 0;
 }
 
+/* Nature takes the full row so its ▲/▼ chips stay on one line beside the name. */
+.battle-set-facts > div:first-child {
+  grid-column: 1 / -1;
+}
+
 .battle-set-facts > div > span {
   display: block;
   color: var(--muted);
@@ -5493,9 +5505,19 @@ textarea:focus-visible {
   overflow-wrap: anywhere;
 }
 
-.battle-set-facts .item-label {
+.battle-set-facts .item-label,
+.turn-slot-meta .item-label {
+  gap: 4px;
   font-size: inherit;
   font-weight: inherit;
+  line-height: inherit;
+}
+
+/* The 24px sprite cell drawn at 16px so it sits inside one text line. */
+.battle-set-facts .item-icon,
+.turn-slot-meta .item-icon {
+  margin: -4px;
+  transform: scale(0.6667);
 }
 
 .battle-set-facts #attacker-speed-preview,
@@ -5503,21 +5525,20 @@ textarea:focus-visible {
   font-variant-numeric: tabular-nums;
 }
 
-@container battle-set (max-width: 560px) {
+@container battle-set (max-width: 520px) {
   .battle-set-body {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
-/* Narrow cards (2v2's four across, phones): a smaller sprite and name, and Edit set under the
-   name so a long name keeps its line. */
+/* Narrow cards (2v2's four across, phones): a smaller sprite and name; Edit set stays on the
+   right and a long name wraps. */
 @container battle-set (max-width: 380px) {
   .battle-set-card .set-summary {
-    grid-template-columns: 56px minmax(0, 1fr);
+    grid-template-columns: 56px minmax(0, 1fr) auto;
   }
 
   .battle-set-card .set-summary-sprite {
-    grid-row: span 2;
     width: 56px;
     height: 56px;
   }
@@ -5531,10 +5552,6 @@ textarea:focus-visible {
     font-size: var(--type-subsection-title);
   }
 
-  .battle-set-card .set-summary-edit {
-    grid-column: 2;
-    justify-self: start;
-  }
 }
 
 .battle-field-strip .set-summary {
@@ -5674,6 +5691,11 @@ textarea:focus-visible {
     padding: 16px;
     border: 1px solid var(--line);
     border-radius: var(--radius-card);
+  }
+  /* Results stay bare like 2v2's: the tabs and cards need no panel around them. */
+  .battle-workspace .battle-results-panel {
+    padding: 0;
+    border: 0;
   }
 }
 
@@ -9036,6 +9058,11 @@ main > .my-teams-editor {
   background: var(--surface);
 }
 
+.battle-team-strip.is-empty .battle-team-pick,
+.battle-team-strip.is-empty .battle-team-target {
+  display: none;
+}
+
 .battle-team-controls {
   display: flex;
   flex-wrap: wrap;
@@ -9973,18 +10000,21 @@ footer a {
   margin: 0;
   padding-top: 12px;
   border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
   color: var(--muted);
   font-size: var(--type-supporting);
-  overflow-wrap: break-word;
-}
-
-.turn-slot-meta .item-label {
-  font-size: inherit;
-  font-weight: inherit;
 }
 
 .turn-slot-meta > span {
   white-space: nowrap;
+}
+
+.turn-slot-meta > .turn-slot-entry {
+  flex-basis: 100%;
+  white-space: normal;
 }
 
 .turn-slot-meta:empty {
@@ -10112,8 +10142,6 @@ main > .turn-editor {
 
 .turn-target-head h3 {
   margin: 0 auto 0 0;
-  font-size: var(--type-label);
-  font-weight: 700;
 }
 
 .turn-target-total {

@@ -557,11 +557,13 @@ function renderMeta(key) {
       .join(" · ");
     parts.push(t("turn.entryStages", { stages }));
   }
-  // Each part stays whole, so the line wraps between parts, never inside one.
-  meta.replaceChildren(...parts.flatMap((part, index) => {
+  // Each part stays whole, so the line wraps between parts, never inside one; entry stages
+  // take their own line.
+  meta.replaceChildren(...parts.map((part, index) => {
     const span = document.createElement("span");
+    if (index === 3) span.className = "turn-slot-entry";
     span.append(part);
-    return index === 0 ? [span] : [" · ", span];
+    return span;
   }));
 }
 

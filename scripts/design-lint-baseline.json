@@ -214,7 +214,6 @@
   "wrap-mid-word | .compare-other-changes | overflow-wrap: anywhere",
   "wrap-mid-word | .compare-variant-text strong, .compare-selected-text strong | overflow-wrap: anywhere",
   "wrap-mid-word | .compare-variant-title | overflow-wrap: anywhere",
-  "wrap-mid-word | .damage-result-heading strong | overflow-wrap: anywhere",
   "wrap-mid-word | .damage-result-line | overflow-wrap: anywhere",
   "wrap-mid-word | .lookup-browse-names strong, .lookup-browse-names small | overflow-wrap: anywhere",
   "wrap-mid-word | .lookup-page .common-build-fact strong | overflow-wrap: anywhere",
