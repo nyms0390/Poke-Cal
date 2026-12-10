@@ -38,8 +38,12 @@
           <div>
             <h1 data-i18n="nav.battle">Battle Calculator</h1>
             <p class="intro">See who moves first and how hard each hit lands.</p>
+            <p id="battle-share-status" class="battle-team-status battle-share-status" role="status" aria-live="polite" aria-atomic="true"></p>
           </div>
-          <button id="swap-sides" type="button" data-i18n="battle.swapSides">Swap sides</button>
+          <div class="battle-page-actions">
+            <button id="battle-share-link" type="button" data-i18n="battle.shareLink">Copy link</button>
+            <button id="swap-sides" type="button" data-i18n="battle.swapSides">Swap sides</button>
+          </div>
         </div>
         <div class="battle-workspace-body">
           <section class="battle-team-strip" aria-labelledby="battle-team-title">

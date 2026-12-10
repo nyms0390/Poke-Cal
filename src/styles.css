@@ -669,7 +669,7 @@ input[type="radio"] {
 .teams-more,
 .matchups-filter button,
 .panel-heading button,
-.battle-page-head #swap-sides,
+.battle-page-head .battle-page-actions button,
 .saved-set-controls button,
 .set-paste-actions button,
 .damage-copy-button,
@@ -694,8 +694,8 @@ input[type="radio"] {
 .matchups-filter button:focus-visible,
 .panel-heading button:hover,
 .panel-heading button:focus-visible,
-.battle-page-head #swap-sides:hover,
-.battle-page-head #swap-sides:focus-visible,
+.battle-page-head .battle-page-actions button:hover,
+.battle-page-head .battle-page-actions button:focus-visible,
 .saved-set-controls button:hover,
 .saved-set-controls button:focus-visible,
 .set-paste-actions button:hover,
@@ -5200,7 +5200,19 @@ textarea:focus-visible {
   margin: 0;
 }
 
-.battle-page-head #swap-sides {
+.battle-page-actions {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.battle-share-status {
+  margin-top: 4px;
+}
+
+.battle-page-head .battle-page-actions button {
   flex: none;
   min-height: var(--control-height);
   padding: 8px 14px;
@@ -5422,14 +5434,25 @@ textarea:focus-visible {
   }
 
   .battle-page-head {
+    flex-wrap: wrap;
     align-items: flex-start;
+    gap: 10px;
     padding: 4px 4px 12px;
     border-bottom: 0;
   }
 
-  .battle-page-head #swap-sides {
+  /* Two actions beside the title would squeeze it, so they take their own row. */
+  .battle-page-head > :first-child {
+    flex: 1 1 100%;
+  }
+
+  .battle-page-actions {
+    justify-content: flex-start;
+  }
+
+  .battle-page-head .battle-page-actions button {
     padding-inline: 8px;
-    font-size: var(--text-sm);
+    font-size: var(--type-label);
   }
 
   .battle-workspace-body {

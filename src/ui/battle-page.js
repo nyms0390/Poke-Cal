@@ -29,6 +29,8 @@ import { createStorageStore } from "../data/storage-store.js";
 import { MY_TEAMS_STORAGE_KEY, createMyTeamStore, memberSlotFor, parseTeamMembers } from "../data/my-teams.js";
 import { sameBuild, teamMemberSets } from "../data/team-sets.js";
 import { finalSpeed } from "../engine/speed.js";
+import { readShareHash, shareUrl, urlWithoutHash } from "../data/share-link.js";
+import { CALC_SHARE_KEY, battleFromShare, battleSharePayload, planSharedSlot } from "./battle-share.js";
 import { championsDefaultsForPokemon } from "../data/usage-defaults.js";
 import {
   getLocale,
@@ -61,6 +63,7 @@ import {
   normalizeTypeChangeState,
   planIncomingTeamSlot,
   reconcileDownloadBoost,
+  setTeamSlot as setTeamSlotState,
   sideStateForCalc,
   spreadSelectionForState,
   swapTeamsState,
@@ -146,6 +149,8 @@ const elements = {
   trickRoom: document.querySelector("#trick-room"),
   trickRoomToggle: document.querySelector("#trick-room-toggle"),
   swapSides: document.querySelector("#swap-sides"),
+  shareLink: document.querySelector("#battle-share-link"),
+  shareStatus: document.querySelector("#battle-share-status"),
   ambientField: document.querySelector("#battle-ambient-field"),
   fieldSideInputs: document.querySelectorAll('input[data-kind="field-side"]'),
   setPaste: document.querySelector("#set-paste"),
@@ -330,13 +335,26 @@ async function initialize() {
   const activePokemon = isActiveSetUnconsumed(activeEntry, activeSetConsumedStore.read().revision)
     ? findPokemon(activeEntry.set.pokemonId)
     : null;
-  const incoming = requestedLeft ?? activePokemon ?? null;
+  // A share link wins over a `?left=` link or a pending hand-off.
+  const shared = battleFromShare(readShareHash(globalThis.location?.hash, CALC_SHARE_KEY));
+  const sharedMessage = shared ? placeSharedBattle(shared) : "";
+  const incoming = shared ? null : requestedLeft ?? activePokemon ?? null;
   const incomingSet = incoming && activeEntry.set?.pokemonId === normalizeDamageId(incoming.id)
     ? activeEntry.set
     : null;
   markActiveSetConsumed(activeEntry.revision);
   removeConsumedUrlParams();
+  if (shared) removeShareHash();
   renderDamageShell({ incoming, incomingSet });
+  if (shared) {
+    syncFieldInputs();
+    if (damageState.attacker) persistActiveAttacker(damageState.attacker);
+    elements.shareStatus.textContent = sharedMessage;
+  }
+  // A share link pasted into this tab's address bar only changes the hash: read it like a load.
+  globalThis.addEventListener?.("hashchange", () => {
+    if (readShareHash(globalThis.location?.hash, CALC_SHARE_KEY)) globalThis.location.reload();
+  });
   renderTeamStrip();
   // Back from My teams, or an edit in another tab, refreshes the strip.
   globalThis.addEventListener?.("pageshow", (event) => {
@@ -349,6 +367,60 @@ async function initialize() {
   // Forward (as a fresh load would), never from a background tab: placing a Pokémon already on
   // the team can write Battle's copy to the shared set (see incomingSetUpdatesMember).
   watchActiveSet(takePendingHandOff, { crossTab: false });
+}
+
+// Puts a share link's sides on their teams (planSharedSlot) and takes its field. Returns the
+// status line: which calc was loaded, and which member it replaced on a full team.
+function placeSharedBattle(shared) {
+  const replaced = [];
+  const names = [];
+  for (const side of ["attacker", "defender"]) {
+    if (!shared[side]) continue;
+    const state = restoreSideState(shared[side]);
+    if (!state) continue;
+    const { index, replaced: wasReplaced } = planSharedSlot(teams[side], state.pokemon.id, normalizeDamageId);
+    const previous = teams[side].slots[index];
+    if (wasReplaced && previous?.pokemon) replaced.push(localizedName(previous.pokemon));
+    teams = setTeamSlotState(teams, side, index, state);
+    teams = activateTeamSlotState(teams, side, index);
+    names.push(localizedName(state.pokemon));
+  }
+  fieldState = { ...fieldState, ...shared.field };
+  persistTeams();
+  if (names.length === 0) return t("battle.shareMissing");
+  const loaded = t("battle.shareLoaded", { names: names.join(t("battle.shareVs")) });
+  return replaced.length ? `${loaded} ${t("battle.shareReplaced", { names: replaced.join(", ") })}` : loaded;
+}
+
+function removeShareHash() {
+  const next = urlWithoutHash(globalThis.location?.href ?? "");
+  if (next === null) return;
+  try {
+    globalThis.history?.replaceState(globalThis.history.state, "", next);
+  } catch {
+    // See removeConsumedUrlParams.
+  }
+}
+
+// Copies a link that restores both active sides and the field (src/ui/battle-share.js).
+async function copyShareLink() {
+  const url = shareUrl(globalThis.location.href, CALC_SHARE_KEY, battleSharePayload({
+    attacker: damageState.attacker,
+    defender: damageState.defender,
+    field: fieldState,
+  }));
+  try {
+    await navigator.clipboard.writeText(url);
+    elements.shareStatus.textContent = t("battle.shareCopied");
+  } catch {
+    // No clipboard (insecure context or refused): put the link in the address bar instead.
+    try {
+      globalThis.history?.replaceState(globalThis.history.state, "", url);
+      elements.shareStatus.textContent = t("battle.shareCopyFailed");
+    } catch {
+      elements.shareStatus.textContent = url;
+    }
+  }
 }
 
 // Back / Forward restored this page: take a hand-off written since it was last shown.
@@ -439,6 +511,7 @@ function handleEffectControl(control) {
 }
 
 elements.swapSides.addEventListener("click", swapSides);
+elements.shareLink.addEventListener("click", copyShareLink);
 elements.teamSelect.addEventListener("input", () => {
   myTeamStore.selectTeam(elements.teamSelect.value);
   elements.teamStatus.textContent = "";
