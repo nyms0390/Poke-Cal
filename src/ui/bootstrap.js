@@ -1,4 +1,4 @@
-import { applyScopedUsage, sortByChampionsUsage } from "../data/catalog.js";
+import { applyScopedUsage, sortByChampionsUsage, sortMovesByUsage } from "../data/catalog.js";
 import { loadPokemonData } from "../data/data.js";
 import { t } from "../i18n.js";
 import { loadErrorPanel, updateLoadErrorPanel } from "./components.js";
@@ -172,6 +172,12 @@ export function requestedPokemonStatus(data, unavailableId = "") {
 // and moves on both pages.
 export function rankByUsage(entries, scope) {
   return sortByChampionsUsage(applyScopedUsage(entries, scope));
+}
+
+// A Pokémon's moves for a picker or list: used moves first by usage, the rest in the
+// game's move order.
+export function rankMovesByUsage(moves, scope) {
+  return sortMovesByUsage(applyScopedUsage(moves, scope));
 }
 
 export function rankObservedUsage(entries, scope) {

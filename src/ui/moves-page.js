@@ -3,6 +3,7 @@ import {
   formatMoveAccuracy,
   formatMovePower,
   localizedEffectText,
+  sortByGameMoveOrder,
   sortMoves,
 } from "../data/catalog.js";
 import { MOVE_PROPERTY_FLAGS } from "../data/move-properties.js";
@@ -69,7 +70,7 @@ async function initialize() {
     },
   });
   if (!catalogs) return;
-  moves = catalogs.moves;
+  moves = sortByGameMoveOrder(catalogs.moves);
   renderPage();
 }
 

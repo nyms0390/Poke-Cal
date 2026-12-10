@@ -1,4 +1,4 @@
-import { filterMoves } from "../data/catalog.js";
+import { filterMoves, pickerTopMoves } from "../data/catalog.js";
 import { pokemonHomeArtFile, pokemonSpriteId, searchPokemon } from "../data/pokemon.js";
 import { MOVE_PROPERTY_FLAGS } from "../data/move-properties.js";
 import { formatMovePriority } from "../engine/battle-order.js";
@@ -526,6 +526,9 @@ export function moveSlotCombobox({ index, moves, selectedMove, showSelection = "
   element.className = "move-combobox";
   element.append(input, results);
   const allMatches = (query) => filterMoves(moves, { query });
+  // The picker's leading most-used moves (see sortMovesByUsage) get their own group; the
+  // rest are grouped by type in the game's order.
+  const topMoves = new Set(pickerTopMoves(moves));
   const combobox = attachCombobox({
     input,
     resultsEl: results,
@@ -534,6 +537,7 @@ export function moveSlotCombobox({ index, moves, selectedMove, showSelection = "
     resultLimit,
     onSelect: (move) => onSelect(move, input),
     renderRow: moveSearchResultRow,
+    groupLabel: (move) => (topMoves.has(move) ? t("label.mostUsedMoves") : localizedTerm("type", move.type)),
   });
   return { element, input, destroy: combobox.destroy };
 }
@@ -640,6 +644,7 @@ export function attachCombobox({
   resultLimit = null,
   onSelect,
   renderRow,
+  groupLabel = null,
 }) {
   let expanded = false;
   const listboxId = ensureListboxId(resultsEl);
@@ -666,8 +671,9 @@ export function attachCombobox({
     const visible = allMatches
       ? visibleSearchResults(allMatches, { limit: resultLimit ?? matches.length, expanded })
       : { matches, canExpand: false };
+    let previousGroup = null;
     resultsEl.replaceChildren(
-      ...visible.matches.map((entry, index) => {
+      ...visible.matches.flatMap((entry, index) => {
         const row = renderRow(entry, (selected) => {
           row.setAttribute("aria-selected", "true");
           input.removeAttribute("aria-activedescendant");
@@ -677,7 +683,16 @@ export function attachCombobox({
         row.id = `${listboxId}-option-${index}`;
         row.setAttribute("role", "option");
         row.setAttribute("aria-selected", "false");
-        return row;
+        // Optional group headings (move pickers: "Most used", then each type). They are
+        // visual only: every row already names its type, and arrow keys skip them.
+        const group = groupLabel?.(entry) ?? null;
+        if (group === null || group === previousGroup) return [row];
+        previousGroup = group;
+        const heading = document.createElement("div");
+        heading.className = "search-results-heading";
+        heading.setAttribute("aria-hidden", "true");
+        heading.textContent = group;
+        return [heading, row];
       }),
     );
     if (visible.canExpand) {

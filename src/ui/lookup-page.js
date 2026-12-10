@@ -4,7 +4,9 @@ import {
   formatUsagePercent,
   localizedEffectText,
   resolvePokemonAbilities,
+  applyScopedUsage,
   resolveChampionsPokemonMoves,
+  sortByGameMoveOrder,
   sortMoves,
   normalizeId,
 } from "../data/catalog.js";
@@ -338,7 +340,7 @@ function renderCatalog() {
   const usage = selectedPokemon?.champions?.usage;
   const abilities = rankByUsage(resolvePokemonAbilities(selectedPokemon, abilityLookup), usage?.abilities);
   const rankedItems = rankObservedUsage(items, usage?.items);
-  selectedMoves = rankByUsage(resolveChampionsPokemonMoves(selectedPokemon, moveLookup), usage?.moves);
+  selectedMoves = sortByGameMoveOrder(applyScopedUsage(resolveChampionsPokemonMoves(selectedPokemon, moveLookup), usage?.moves));
 
   renderSpreads();
   renderAbilities(abilities);

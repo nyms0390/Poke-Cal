@@ -816,6 +816,25 @@ button:disabled {
   font-weight: 600;
 }
 
+/* Group headings inside a picker (move pickers: Most used, then each type). Sticky so the
+   current group stays named while scrolling. */
+.search-results-heading {
+  position: sticky;
+  z-index: 1;
+  top: -6px;
+  margin: 0 -6px;
+  padding: 8px 18px 4px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: var(--type-caption);
+  font-weight: 600;
+}
+
+.search-results-heading:not(:first-child) {
+  margin-top: 4px;
+  border-top: 1px solid var(--line);
+}
+
 .search-results-more {
   width: 100%;
   min-height: 40px;

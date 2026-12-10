@@ -148,6 +148,62 @@ export function filterMoves(moves, { query = "", type = "", category = "", flag 
   });
 }
 
+// The move list order Pokémon Champions appears to use (docs/DECISIONS.md "UI and
+// design"): by type in this order, then Physical, Special, Status, then higher power
+// first (variable power after fixed power), then the newer move (higher number) first.
+export const GAME_TYPE_ORDER = Object.freeze([
+  "Normal", "Grass", "Fire", "Water", "Electric", "Bug", "Flying", "Rock", "Poison",
+  "Ground", "Ice", "Fighting", "Psychic", "Ghost", "Dragon", "Dark", "Steel", "Fairy",
+]);
+const GAME_CATEGORY_ORDER = Object.freeze(["Physical", "Special", "Status"]);
+
+function orderIndex(order, value) {
+  const index = order.indexOf(value);
+  return index === -1 ? order.length : index;
+}
+
+export function compareGameTypeOrder(a, b) {
+  return orderIndex(GAME_TYPE_ORDER, a) - orderIndex(GAME_TYPE_ORDER, b);
+}
+
+export function compareGameMoveOrder(a, b) {
+  const aPower = Number(a.basePower) > 0 ? Number(a.basePower) : 0;
+  const bPower = Number(b.basePower) > 0 ? Number(b.basePower) : 0;
+  return compareGameTypeOrder(a.type, b.type)
+    || orderIndex(GAME_CATEGORY_ORDER, a.category) - orderIndex(GAME_CATEGORY_ORDER, b.category)
+    || bPower - aPower
+    || (Number(b.num) || 0) - (Number(a.num) || 0)
+    || String(a.name ?? "").localeCompare(String(b.name ?? ""));
+}
+
+export function sortByGameMoveOrder(moves) {
+  return [...moves].sort(compareGameMoveOrder);
+}
+
+// The most used moves sortMovesByUsage put at the front of `moves`.
+export function pickerTopMoves(moves, { top = PICKER_TOP_USAGE_MOVES } = {}) {
+  const leading = [];
+  for (const move of moves) {
+    if (leading.length >= top || championsUsageCount(move) <= 0) break;
+    leading.push(move);
+  }
+  return leading;
+}
+
+// How many of a Pokémon's most used moves a move picker lists first.
+export const PICKER_TOP_USAGE_MOVES = 6;
+
+// Moves for a picker: the `top` most used moves first (most used first), then every other
+// move in the game's order, so a move is easy to find by type without its name.
+export function sortMovesByUsage(moves, { top = PICKER_TOP_USAGE_MOVES } = {}) {
+  const used = moves
+    .filter((move) => championsUsageCount(move) > 0)
+    .sort((a, b) => championsUsageCount(b) - championsUsageCount(a) || compareGameMoveOrder(a, b))
+    .slice(0, top);
+  const usedSet = new Set(used);
+  return [...used, ...sortByGameMoveOrder(moves.filter((move) => !usedSet.has(move)))];
+}
+
 const MOVE_SORT_KEYS = new Set(["name", "type", "category", "power", "accuracy", "pp", "effect"]);
 
 export function sortMoves(moves, { key = "", direction = "ascending" } = {}) {
@@ -186,7 +242,9 @@ export function sortMoves(moves, { key = "", direction = "ascending" } = {}) {
 
       const comparison = numericKey
         ? Number(aValue) - Number(bValue)
-        : String(aValue ?? "").localeCompare(String(bValue ?? ""));
+        : key === "type"
+          ? compareGameTypeOrder(aValue, bValue)
+          : String(aValue ?? "").localeCompare(String(bValue ?? ""));
       return comparison * directionMultiplier || a.index - b.index;
     })
     .map(({ move }) => move);

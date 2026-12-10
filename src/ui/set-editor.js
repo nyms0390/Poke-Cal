@@ -21,7 +21,7 @@ import {
   t,
   translateSubtree,
 } from "../i18n.js";
-import { rankByUsage } from "./bootstrap.js";
+import { rankByUsage, rankMovesByUsage } from "./bootstrap.js";
 import {
   STAT_LABELS,
   attachCombobox,
@@ -43,7 +43,6 @@ import { moveConditionDescriptors, moveConditionValue } from "./move-conditions.
 // Champions caps a Pokémon's SP at 66 in total (see SP_TOTAL_LIMIT in the damage engine).
 export const SET_SP_LIMIT = 66;
 const MOVE_SLOTS = [0, 1, 2, 3];
-const MOVE_RESULT_LIMIT = 12;
 
 export const STATUS_OPTIONS = [
   ["", "Healthy"],
@@ -63,7 +62,7 @@ export function statusOptions() {
 /** The moves a set can pick from, most used first. */
 export function setEditorMoves(pokemon, moveLookup) {
   if (!pokemon) return [];
-  return rankByUsage(resolveChampionsPokemonMoves(pokemon, moveLookup), pokemon.champions?.usage?.moves);
+  return rankMovesByUsage(resolveChampionsPokemonMoves(pokemon, moveLookup), pokemon.champions?.usage?.moves);
 }
 
 /** Final stats with stat stages (HP has none). */
@@ -326,7 +325,6 @@ export function mountSetEditor(host, { prefix, getCatalogs, getSetup, onPokemonS
         index,
         moves,
         selectedMove: selected,
-        resultLimit: MOVE_RESULT_LIMIT,
         onSelect: (move, input) => {
           input.value = localizedName(move);
           edit({ kind: "move", index, value: move.id }, { moves: true });

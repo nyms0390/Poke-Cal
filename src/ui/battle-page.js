@@ -73,7 +73,7 @@ import {
   updateActiveTeamSlot,
   urlWithoutConsumedParams,
 } from "./battle-state.js";
-import { catalogLoadedStatus, loadCatalogs, rankByUsage, showStatus } from "./bootstrap.js";
+import { catalogLoadedStatus, loadCatalogs, rankByUsage, rankMovesByUsage, showStatus } from "./bootstrap.js";
 import {
   attachCombobox,
   browserStorage,
@@ -1729,7 +1729,7 @@ function selectedDamageMoves(side) {
 function damageMovesForSide(side) {
   const state = damageState[side];
   if (!state?.pokemon) return [];
-  return rankByUsage(
+  return rankMovesByUsage(
     resolveChampionsPokemonMoves(state.pokemon, moveLookup),
     state.pokemon.champions?.usage?.moves,
   );

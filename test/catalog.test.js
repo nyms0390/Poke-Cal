@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 
 import {
   applyScopedUsage,
@@ -18,7 +19,11 @@ import {
   resolvePokemonAbilities,
   resolvePokemonItems,
   resolvePokemonMoves,
+  GAME_TYPE_ORDER,
+  sortByGameMoveOrder,
   sortMoves,
+  pickerTopMoves,
+  sortMovesByUsage,
   usageForPokemon,
 } from "../src/data/catalog.js";
 
@@ -358,10 +363,11 @@ test("sorts moves by every catalog column without mutating or losing stable orde
     "damage-b",
     "damage-a",
   ]);
+  // Types sort in the game's type order (Normal, Grass, Fire, Water), not alphabetically.
   assert.deepEqual(sortMoves(moves, { key: "type", direction: "ascending" }).map(({ id }) => id), [
-    "damage-a",
-    "status-b",
     "status-a",
+    "status-b",
+    "damage-a",
     "damage-b",
   ]);
   assert.deepEqual(sortMoves(moves, { key: "category", direction: "descending" }).map(({ id }) => id), [
@@ -430,4 +436,44 @@ test("keeps null Accuracy and PP values with displayed-missing values", () => {
         : ["null-accuracy", "valid-accuracy", "valid-pp", "null-pp"],
     );
   }
+});
+
+const webMoves = JSON.parse(readFileSync(new URL("../public/web/moves.json", import.meta.url), "utf8"));
+const webMove = (id) => webMoves.find((move) => move.id === id);
+
+test("sorts moves in the game's order: type, category, power, then newer move first", () => {
+  // GameWith's Champions learnset for Gallade lists these moves in this order.
+  const expected = [
+    "gigaimpact", "megakick", "bodyslam", "slash", "facade", "feint", // Normal physical by power
+    "hyperbeam", "hypervoice", "round", "snore", // Normal special
+    "helpinghand", "psychup", "encore", "painsplit", "protect", "swordsdance", // Normal status, newest first
+    "leafblade", "energyball", "grassknot", // Grass, variable power after fixed
+    "firepunch", "thunderpunch", "xscissor", "aerialace", "stoneedge", "poisonjab", "earthquake", "icepunch",
+    "focuspunch", "closecombat", "sacredsword", "drainpunch", "brickbreak", "upperhand", "lowsweep",
+    "reversal", "lowkick", "aurasphere", "bulkup", // Fighting: ties go to the newer move
+    "zenheadbutt", "expandingforce", "psyshock", "trickroom", // Psychic
+    "shadowsneak", "nightslash", "alluringvoice", "dazzlinggleam", // Ghost, Dark, Fairy
+  ];
+  const moves = expected.map(webMove);
+  assert.ok(moves.every(Boolean), "every fixture move is in the catalog");
+  const shuffled = [...moves].reverse();
+  assert.deepEqual(sortByGameMoveOrder(shuffled).map(({ id }) => id), expected);
+  assert.equal(GAME_TYPE_ORDER.length, 18);
+});
+
+test("move pickers put the top used moves first by usage, then the rest in the game's order", () => {
+  const unused = (id) => ({ ...webMove(id), champions: {} });
+  const withUsage = (id, usageCount) => ({ ...webMove(id), champions: { usageCount } });
+  const moves = [unused("protect"), unused("earthquake"), withUsage("swordsdance", 3), unused("gigaimpact"), withUsage("closecombat", 9)];
+  assert.deepEqual(sortMovesByUsage(moves).map(({ id }) => id), [
+    "closecombat", "swordsdance", "gigaimpact", "protect", "earthquake",
+  ]);
+  // Past the top N, used moves fall back into the game's order.
+  assert.deepEqual(sortMovesByUsage(moves, { top: 1 }).map(({ id }) => id), [
+    "closecombat", "gigaimpact", "protect", "swordsdance", "earthquake",
+  ]);
+  // The picker's "Most used" group is exactly the leading used moves.
+  assert.deepEqual(pickerTopMoves(sortMovesByUsage(moves)).map(({ id }) => id), ["closecombat", "swordsdance"]);
+  assert.deepEqual(pickerTopMoves(sortMovesByUsage(moves, { top: 1 }), { top: 1 }).map(({ id }) => id), ["closecombat"]);
+  assert.deepEqual(pickerTopMoves([unused("protect")]), []);
 });
