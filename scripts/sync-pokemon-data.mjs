@@ -3,9 +3,14 @@ import {
   championsModBaseUrl,
   showdownDataBaseUrl,
 } from "../src/data/champions-data.js";
-import { normalizeId } from "../src/identifiers.js";
 import { applyZhTwNameOverrides } from "../src/locales/zh-tw-name-overrides.js";
-import { POKEAPI_FLAVOR_TEXT_URLS, attachZhEffectText, zhFlavorTextById } from "../src/data/zh-effect-text.js";
+import {
+  POKEAPI_FLAVOR_TEXT_URLS,
+  attachZhEffectText,
+  pokeApiIdFor,
+  pokeApiIds,
+  zhFlavorTextById,
+} from "../src/data/zh-effect-text.js";
 import {
   extractAbilities,
   extractCatalogEntries,
@@ -50,6 +55,7 @@ const MOVE_NAMES_URL =
   "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/move_names.csv";
 const ABILITY_NAMES_URL =
   "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/ability_names.csv";
+const ABILITIES_URL = "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/abilities.csv";
 const ITEMS_URL = "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/items.csv";
 const ITEM_NAMES_URL =
   "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/item_names.csv";
@@ -77,6 +83,7 @@ export async function downloadEverything(fetcher = fetchText, { pin } = {}) {
     speciesNamesCsv,
     moveNamesCsv,
     abilityNamesCsv,
+    abilitiesCsv,
     itemsCsv,
     itemNamesCsv,
     moveFlavorCsv,
@@ -99,6 +106,7 @@ export async function downloadEverything(fetcher = fetchText, { pin } = {}) {
     fetcher(SPECIES_NAMES_URL),
     fetcher(MOVE_NAMES_URL),
     fetcher(ABILITY_NAMES_URL),
+    fetcher(ABILITIES_URL),
     fetcher(ITEMS_URL),
     fetcher(ITEM_NAMES_URL),
     fetcher(POKEAPI_FLAVOR_TEXT_URLS.moves),
@@ -124,7 +132,8 @@ export async function downloadEverything(fetcher = fetchText, { pin } = {}) {
   const aliasesByNumber = parseTraditionalChineseNames(speciesNamesCsv);
   const moveAliasesByNumber = parseLocalizedNamesByNumber(moveNamesCsv);
   const abilityAliasesByNumber = parseLocalizedNamesByNumber(abilityNamesCsv);
-  const itemIdsByIdentifier = parsePokeApiItemIds(itemsCsv);
+  const abilityIdsByIdentifier = pokeApiIds(abilitiesCsv);
+  const itemIdsByIdentifier = pokeApiIds(itemsCsv);
   const itemAliasesByNumber = parseLocalizedNamesByNumber(itemNamesCsv);
 
   // Hand-maintained zh-TW names (src/locales/zh-tw-name-overrides.js) win over PokeAPI. The
@@ -133,9 +142,11 @@ export async function downloadEverything(fetcher = fetchText, { pin } = {}) {
   const catalogs = applyZhTwNameOverrides(applyChampionsData(
     {
       pokemon: buildPokemon(pokedex, learnsets, aliasesByNumber),
-      abilities: attachNumberedAliases(
+      abilities: attachIdentifierAliases(
         extractCatalogEntries(abilities, abilitiesText),
+        abilityIdsByIdentifier,
         abilityAliasesByNumber,
+        "abilities",
       ),
       moves: attachNumberedAliases(extractCatalogEntries(moves, movesText), moveAliasesByNumber),
       items: attachIdentifierAliases(
@@ -150,6 +161,7 @@ export async function downloadEverything(fetcher = fetchText, { pin } = {}) {
     moveTexts: zhFlavorTextById(moveFlavorCsv),
     abilityTexts: zhFlavorTextById(abilityFlavorCsv),
     itemTexts: zhFlavorTextById(itemFlavorCsv),
+    abilityIdsByIdentifier,
     itemIdsByIdentifier,
   });
 }
@@ -224,7 +236,7 @@ function parseTraditionalChineseNames(csv) {
   return names;
 }
 
-function parseLocalizedNamesByNumber(csv) {
+export function parseLocalizedNamesByNumber(csv) {
   const names = new Map();
 
   for (const line of csv.split(/\r?\n/).slice(1)) {
@@ -242,27 +254,14 @@ function parseLocalizedNamesByNumber(csv) {
   return names;
 }
 
-function parsePokeApiItemIds(csv) {
-  const ids = new Map();
-
-  for (const line of csv.split(/\r?\n/).slice(1)) {
-    if (!line) continue;
-    const [idText, identifier] = parseCsvLine(line);
-    const id = Number(idText);
-    if (!Number.isInteger(id) || !identifier) continue;
-    ids.set(normalizeId(identifier), id);
-  }
-
-  return ids;
-}
-
 function attachNumberedAliases(entries, aliasesByNumber) {
   return entries.map((entry) => attachAliases(entry, aliasesByNumber.get(entry.num)));
 }
 
-function attachIdentifierAliases(entries, idsByIdentifier, aliasesByNumber) {
+// Abilities and items match PokeAPI by identifier, not number (see attachZhEffectText).
+export function attachIdentifierAliases(entries, idsByIdentifier, aliasesByNumber, kind = "items") {
   return entries.map((entry) => {
-    const pokeApiId = idsByIdentifier.get(normalizeId(entry.id));
+    const pokeApiId = pokeApiIdFor(entry, idsByIdentifier, (id) => aliasesByNumber.has(id), kind);
     return attachAliases(entry, aliasesByNumber.get(pokeApiId));
   });
 }

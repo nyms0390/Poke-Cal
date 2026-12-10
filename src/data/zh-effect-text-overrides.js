@@ -1,8 +1,9 @@
 // Corrected zh-TW effect text where the official in-game text is wrong for Pokémon Champions
-// (docs/DECISIONS.md "Effect text follows the Champions mod"). Each entry is the official text
-// with only the wrong part changed, in the games' own wording (大幅 for two stages). Add one only
-// when the Champions mod changes something the official text states; a changed chance the text
-// never gives a number for ("有時") still reads right and needs none. Keyed by catalog id.
+// (docs/DECISIONS.md "Effect text follows the Champions mod"), or where PokeAPI has one text for
+// several forms. Each entry is the official text with only the wrong part changed, in the games'
+// own wording (大幅 for two stages). Add one only when the Champions mod changes something the
+// official text states; a changed chance the text never gives a number for ("有時") still reads
+// right and needs none. Keyed by catalog id.
 export const ZH_EFFECT_TEXT_OVERRIDES = {
   moves: {
     // Champions: no freeze chance.
@@ -15,6 +16,10 @@ export const ZH_EFFECT_TEXT_OVERRIDES = {
     toxicthread: "將混有毒的絲吐向對手。使其中毒，進而大幅降低對手的速度。",
   },
   abilities: {
+    // PokeAPI's one Embody Aspect text is the Cornerstone Mask's (Defense); the other masks.
+    embodyaspecthearthflame: "將回憶映於心中，使火灶面具發出光輝，提高自己的攻擊。",
+    embodyaspectteal: "將回憶映於心中，使碧草面具發出光輝，提高自己的速度。",
+    embodyaspectwellspring: "將回憶映於心中，使水井面具發出光輝，提高自己的特防。",
     // Champions: moves also ignore Substitute.
     stalwart: "能無視具有吸引對手招式效果的特性或招式的影響，還可穿透替身進行攻擊。",
     // Champions: hits through protection deal 1/4 damage.

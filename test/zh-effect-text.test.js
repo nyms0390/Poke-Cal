@@ -6,7 +6,8 @@ import {
   attachZhEffectText,
   cleanFlavorText,
   parseCsvRows,
-  pokeApiItemIds,
+  pokeApiIdFor,
+  pokeApiIds,
   zhFlavorTextById,
 } from "../src/data/zh-effect-text.js";
 
@@ -47,7 +48,8 @@ test("attaches the official text, and a corrected one where Champions makes it w
     moveTexts: new Map([[33, "撞擊"], [252, "擊掌"], [573, "有時會讓對手陷入冰凍狀態。"]]),
     abilityTexts: new Map([[9, "靜電"]]),
     itemTexts: new Map([[236, "電氣球"]]),
-    itemIdsByIdentifier: pokeApiItemIds("id,identifier\n236,light-ball\n"),
+    abilityIdsByIdentifier: pokeApiIds("id,identifier\n9,static\n"),
+    itemIdsByIdentifier: pokeApiIds("id,identifier\n236,light-ball\n"),
     overrides: { moves: { freezedry: "對水屬性寶可夢也是效果絕佳。" }, abilities: {}, items: {} },
   });
   assert.equal(result.moves[0].zhTwDesc, "撞擊");
@@ -58,13 +60,38 @@ test("attaches the official text, and a corrected one where Champions makes it w
   assert.equal(result.items[0].zhTwDesc, "電氣球");
 });
 
-test("every corrected zh-TW text names a Champions-changed catalog entry", async () => {
+test("abilities and items match PokeAPI by identifier, with renames and duplicate identifiers", () => {
+  const abilityIds = pokeApiIds("id,identifier\n299,hospitality\n300,minds-eye\n");
+  const itemIds = pokeApiIds("id,identifier\n236,stick\n723,roseli-berry\n2279,roseli-berry\n");
+  const result = attachZhEffectText(
+    {
+      moves: [],
+      // Showdown numbers Hospitality 299 but Mind's Eye 300; the identifier wins either way.
+      abilities: [{ id: "hospitality", num: 300 }],
+      items: [{ id: "leek" }, { id: "roseliberry" }],
+    },
+    {
+      moveTexts: new Map(),
+      abilityTexts: new Map([[299, "款待"], [300, "心眼"]]),
+      itemTexts: new Map([[236, "大蔥說明"], [723, "洛玫果說明"]]),
+      abilityIdsByIdentifier: abilityIds,
+      itemIdsByIdentifier: itemIds,
+      overrides: { moves: {}, abilities: {}, items: {} },
+    },
+  );
+  assert.deepEqual(result.abilities.map((entry) => entry.zhTwDesc), ["款待"]);
+  assert.deepEqual(result.items.map((entry) => entry.zhTwDesc), ["大蔥說明", "洛玫果說明"]);
+  assert.equal(pokeApiIdFor({ id: "roseliberry" }, itemIds), 723);
+  assert.equal(pokeApiIdFor({ id: "roseliberry" }, itemIds, (id) => id === 2279), 2279);
+});
+
+test("every corrected zh-TW text names a catalog entry and is in the committed catalog", async () => {
   const { ZH_EFFECT_TEXT_OVERRIDES } = await import("../src/data/zh-effect-text-overrides.js");
   for (const kind of ["moves", "abilities", "items"]) {
     const catalog = JSON.parse(readFileSync(new URL(`../public/${kind}.json`, import.meta.url), "utf8"));
     for (const [id, text] of Object.entries(ZH_EFFECT_TEXT_OVERRIDES[kind])) {
       const entry = catalog.find((candidate) => candidate.id === id);
-      assert.ok(entry?.champions?.shortDesc || entry?.champions?.desc, `${kind}.${id} has no Champions text`);
+      assert.ok(entry, `${kind}.${id} is not in public/${kind}.json`);
       assert.equal(entry.zhTwDesc, text, `${kind}.${id} in public/${kind}.json`);
     }
   }
