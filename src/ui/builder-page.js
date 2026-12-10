@@ -21,6 +21,7 @@ import {
   bulkCoverage,
   bulkCoverageTable,
   bulkPointMatchups,
+  bulkPointsShortfall,
   coverageRespread,
   generalBulkRecommendation,
   koHitCount,
@@ -1015,6 +1016,39 @@ function bulkRespread(respread) {
   return lead;
 }
 
+// Why a bulk-points panel has no spreads, with the nearest survival tier (bulkPointsShortfall):
+// over the free SP it shows that spread, unappliable; past 32 / 32 SP it says how hard the hit
+// still lands.
+function bulkShortfallContent(scenario) {
+  const shortfall = bulkPointsShortfall(state.user, scenario, {
+    budget: availableBulkSpBudget(state.user.sp),
+  });
+  if (!shortfall) return [emptyText(t("builder.noSurvival"))];
+  if (shortfall.reason === "noKo") return [emptyText(t("builder.shortfallNoKo"))];
+  const stat = localizedTerm("stat", STAT_LABELS[shortfall.defenseStat]);
+  const toKoText = formatKoText(shortfall.koText, getLocale());
+  if (shortfall.reason === "maxedOut") {
+    return [emptyText(t("builder.shortfallMaxed", { stat, value: shortfall.maxPct, ko: toKoText }))];
+  }
+  return [
+    emptyText(t("builder.shortfallOverBudget", {
+      stat,
+      ko: toKoText,
+      extra: shortfall.extraSp,
+      free: shortfall.freeSp,
+    })),
+    spreadChoice({
+      label: t("builder.totalSp", { count: shortfall.totalSp }),
+      stats: [["HP", shortfall.hpSp], [stat, shortfall.defSp]],
+      fromKoText: shortfall.fromKoText,
+      toKoText: shortfall.koText,
+      damageText: t("builder.maxDamage", { value: shortfall.maxPct }),
+      canApply: false,
+      onSelect: () => {},
+    }),
+  ];
+}
+
 function bulkPanelKey({ scenario }) {
   return `bulk:${builderThreatKey(scenario.threat)}:${normalizeId(scenario.move.id)}`;
 }
@@ -1062,7 +1096,7 @@ function bulkMovePanel(
     damage,
     defensive: true,
     covered,
-    emptyMessage: t("builder.noSurvival"),
+    emptyMessage: () => bulkShortfallContent(scenario),
     loadContext: () => bulkMoveContext({
       baselineDamage,
       baselinePoints,
@@ -1606,8 +1640,11 @@ function deletePanelKeysForPokemon(keys, pokemonId) {
   }
 }
 
+// `emptyMessage` is text, or a function returning the nodes to show when there are no choices.
 function renderSpreadChoices(list, choices, emptyMessage) {
-  list.replaceChildren(...(choices.length > 0 ? choices : [emptyText(emptyMessage)]));
+  if (choices.length > 0) list.replaceChildren(...choices);
+  else if (typeof emptyMessage === "function") list.replaceChildren(...emptyMessage());
+  else list.replaceChildren(emptyText(emptyMessage));
 }
 
 function spreadChoice({ label, stats, fromKoText, toKoText, damageText, canApply, onSelect }) {
