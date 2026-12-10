@@ -696,7 +696,7 @@ export const EN_MESSAGES = {
   "battle.shareReplaced": ({ names }) => `It replaced ${names} on a full team.`,
   "battle.shareMissing": "The shared link names Pokémon this calculator doesn't have.",
   "battle.swapSides": "Swap sides",
-  "battle.resetField": "Reset field",
+  "battle.resetAll": "Reset all",
   "battle.viewsLabel": "Battle views",
   "battle.view1v1": "1v1",
   "battle.view2v2": "2v2",

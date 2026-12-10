@@ -66,6 +66,7 @@ import {
   setTeamSlot as setTeamSlotState,
   sideStateForCalc,
   spreadSelectionForState,
+  resetTeamsConditions,
   swapTeamsState,
   TEAM_SIZE,
   updateActiveTeamSlot,
@@ -148,7 +149,7 @@ const elements = {
   trickRoom: document.querySelector("#trick-room"),
   trickRoomToggle: document.querySelector("#trick-room-toggle"),
   swapSides: document.querySelector("#swap-sides"),
-  fieldReset: document.querySelector("#field-reset"),
+  resetAll: document.querySelector("#battle-reset-all"),
   shareLink: document.querySelector("#battle-share-link"),
   shareStatus: document.querySelector("#battle-share-status"),
   ambientField: document.querySelector("#battle-ambient-field"),
@@ -510,7 +511,7 @@ function handleEffectControl(control) {
 }
 
 elements.swapSides.addEventListener("click", swapSides);
-elements.fieldReset.addEventListener("click", resetField);
+elements.resetAll.addEventListener("click", resetAll);
 elements.shareLink.addEventListener("click", copyShareLink);
 elements.teamSelect.addEventListener("input", () => {
   myTeamStore.selectTeam(elements.teamSelect.value);
@@ -1025,11 +1026,19 @@ function reconcileDownloadBoosts() {
   return changed;
 }
 
-// Field conditions only (weather, terrain, Gravity, Trick Room, both side panels); stat stages
-// and Battle state belong to each side and stay.
-function resetField() {
+// "Reset all": the field back to defaults and every team member's battle conditions cleared;
+// Pokémon and sets stay. Abilities that set weather, terrain or stages apply again, as on load.
+function resetAll() {
   fieldState = fieldFromShare(null);
+  teams = resetTeamsConditions(teams);
+  persistTeams();
+  renderActiveTeamSlot("attacker");
+  renderActiveTeamSlot("defender");
+  for (const side of ["attacker", "defender"]) applyAbilityImpliedField(damageState[side]?.ability);
   syncFieldInputs();
+  applyAbilityImpliedStages();
+  syncSideInputs("attacker");
+  syncSideInputs("defender");
   renderDamage();
 }
 
@@ -1290,7 +1299,6 @@ function clearMoveComboboxes(side) {
 
 function renderDamage() {
   persistField();
-  elements.fieldReset.disabled = Object.keys(fieldShare(fieldState)).length === 0;
   const attacker = damageState.attacker;
   const defender = damageState.defender;
   if (!attacker?.pokemon || !defender?.pokemon) {
