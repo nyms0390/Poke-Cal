@@ -698,6 +698,7 @@ export const ZH_TW_MESSAGES = {
   "battle.shareMissing": "分享連結中的寶可夢不在這個計算機的名單內。",
   "battle.swapSides": "交換雙方",
   "battle.resetAll": "全部重設",
+  "battle.resetAllDone": "已全部重設：場地回到預設，雙方的能力階級、異常狀態、HP 和對戰狀態都已清除，寶可夢與配置保留。",
   "battle.viewsLabel": "對戰計算檢視",
   "battle.view1v1": "1v1",
   "battle.view2v2": "2v2",
