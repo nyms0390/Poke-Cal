@@ -1380,14 +1380,18 @@ button:disabled {
 
 .spread-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: 10px;
 }
 
+/* A spread name has no break points, so when it and its share don't fit on one line the share
+   drops to a second line, right-aligned, instead of spilling past the card. */
 .spread-row {
   display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 16px;
+  gap: 4px 12px;
   padding: 12px 14px;
   border: 1px solid var(--line);
   border-radius: var(--radius-control);
@@ -1396,7 +1400,13 @@ button:disabled {
   font-size: var(--text-md);
 }
 
+.spread-row strong {
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+
 .spread-row span {
+  margin-left: auto;
   color: var(--accent);
   font-weight: 600;
   white-space: nowrap;
