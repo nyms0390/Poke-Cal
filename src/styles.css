@@ -1698,6 +1698,7 @@ button:disabled {
   font-size: var(--text-xs);
   font-weight: 700;
   line-height: 1.2;
+  white-space: nowrap;
   text-shadow: 0 1px 1px rgb(0 0 0 / 35%);
   text-transform: uppercase;
   letter-spacing: 0.03em;
@@ -5460,6 +5461,7 @@ textarea:focus-visible {
 
 .battle-set-card .set-summary-text strong {
   font-size: var(--type-section-title);
+  overflow-wrap: break-word;
 }
 
 .battle-set-card .set-summary-edit {
@@ -10163,6 +10165,8 @@ footer a {
 }
 
 .turn-move-pick {
+  min-width: 0;
+  overflow-wrap: break-word;
   color: var(--ink);
   font-family: inherit;
   text-align: left;
@@ -10457,7 +10461,9 @@ main > .turn-editor {
   text-align: right;
 }
 
-@media (max-width: 1100px) {
+/* Four cards in a row need about 300px each for a name, two badges and Edit set side by side;
+   below 1360px (iPad landscape included) each side takes its own row of two cards. */
+@media (max-width: 1359px) {
   .turn-sides {
     grid-template-columns: minmax(0, 1fr);
   }
