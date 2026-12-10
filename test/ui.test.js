@@ -1682,7 +1682,7 @@ test("Battle's Reset all button clears the field and every member's conditions",
   const source = readFileSync(new URL("../src/ui/battle-page.js", import.meta.url), "utf8");
   assert.match(html, /<button id="battle-reset-all" type="button" data-i18n="battle\.resetAll">/);
   assert.match(source, /function resetAll\(\) \{\n  fieldState = fieldFromShare\(null\);\n  teams = resetTeamsConditions\(teams\);\n  persistTeams\(\);/);
-  assert.match(source, /renderDamage\(\);\n  elements\.shareStatus\.textContent = t\("battle\.resetAllDone"\);\n\}/);
+  assert.match(source, /renderDamage\(\);\n  showFadingStatus\(t\("battle\.resetAllDone"\)\);\n\}/);
 });
 
 test("My teams shows blurred example screenshots, with translated alt text", () => {
