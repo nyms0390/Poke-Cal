@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
 import {
   attachCombobox,
@@ -1627,6 +1627,30 @@ test("My teams' member editor ids do not collide with the page's own ids", () =>
   const pageIds = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]));
   assert.ok(editorIds.length > 5);
   assert.deepEqual(editorIds.filter((id) => pageIds.has(id)), []);
+});
+
+test("tournament teams copy as Showdown text with base species and no made-up SPs", () => {
+  const source = readFileSync(new URL("../src/ui/teams-page.js", import.meta.url), "utf8");
+  assert.match(source, /submittedMemberPaste\(submitted, \{ megaForm: false \}\)/);
+  assert.match(source, /pokemon: \(asMegaForm \? megaForm : null\) \?\? species,/);
+  assert.doesNotMatch(source, /submittedMemberPaste[\s\S]{0,1200}sp:/);
+});
+
+test("My teams names the screenshot files it reads", () => {
+  const source = readFileSync(new URL("../src/ui/my-teams-page.js", import.meta.url), "utf8");
+  const html = readFileSync(new URL("../my-teams.html", import.meta.url), "utf8");
+  assert.match(html, /<p id="my-teams-screens-files" class="my-teams-screens-status" data-i18n-skip><\/p>/);
+  assert.match(source, /elements\.screensFiles\.textContent = t\("myTeams\.screensFiles"/);
+});
+
+test("My teams shows blurred example screenshots, with translated alt text", () => {
+  const html = readFileSync(new URL("../my-teams.html", import.meta.url), "utf8");
+  for (const screen of ["abilities", "stats"]) {
+    assert.ok(existsSync(new URL(`../public/images/team-screens-example-${screen}.webp`, import.meta.url)));
+    assert.match(html, new RegExp(`src="\\./public/images/team-screens-example-${screen}\\.webp"[^>]*loading="lazy"[^>]*data-i18n-alt=`));
+  }
+  const i18n = readFileSync(new URL("../src/i18n.js", import.meta.url), "utf8");
+  assert.match(i18n, /const KEYED_ATTRIBUTES = \[[^\]]*"alt"\]/);
 });
 
 test("ability/item name buttons and radio labels meet the 24px target size", () => {

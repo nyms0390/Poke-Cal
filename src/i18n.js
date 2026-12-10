@@ -169,7 +169,7 @@ export function translateSubtree(...elements) {
   }
 }
 
-const KEYED_ATTRIBUTES = ["placeholder", "aria-label", "title", "content"].map((attribute) => ({
+const KEYED_ATTRIBUTES = ["placeholder", "aria-label", "title", "content", "alt"].map((attribute) => ({
   attribute,
   selector: `[data-i18n-${attribute}]`,
   dataKey: `i18n${camelCase(attribute)}`,
