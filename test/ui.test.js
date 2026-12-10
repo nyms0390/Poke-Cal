@@ -1630,35 +1630,49 @@ test("My teams' member editor ids do not collide with the page's own ids", () =>
 });
 
 test("My teams' Save team stays off until the paste has a recognized Pokémon", () => {
-  const source = readFileSync(new URL("../src/ui/my-battlspeamsed-page.js", import.meta.url), "utf8");
+  const source = readFileSync(new URL("../src/ui/my-teams-page.js", import.meta.url), "utf8");
   assert.match(source, /elements\.save\.disabled = recognized === 0;/);
   assert.match(source, /function saveDialog\(\) \{\n  if \(elements\.save\.disabled\) return;/);
   for (const locale of ["en", "zh-tw"]) {
     const text = readFileSync(new URL(`../src/locales/${locale}.js`, import.meta.url), "utf8");
     assert.match(text, /"myTeams\.parseNone":/);
   }
+});
+
 test("Battle saves its field and restores it on load", () => {
+  const source = readFileSync(new URL("../src/ui/battle-page.js", import.meta.url), "utf8");
   assert.match(source, /const FIELD_STORAGE_KEY = "pokecal\.battle\.field\.v1";/);
   assert.match(source, /let fieldState = fieldFromShare\(fieldStore\.read\(\)\.field\);/);
   assert.match(source, /function renderDamage\(\) \{\n(?:  .*\n)*?  persistField\(\);/);
   assert.match(source, /renderDamageShell\(\{ incoming, incomingSet \}\);\n(?:  \/\/.*\n)*  syncFieldInputs\(\);/);
+});
+
 test("Speed Tiers stacks breakpoints at narrow widths and names the Trick Room order", () => {
   const css = readFileSync(new URL("../src/styles.css", import.meta.url), "utf8");
-  const html = readFileSync(new URL("../my-teamspeed.html", import.meta.url), "utf8");
+  const html = readFileSync(new URL("../speed.html", import.meta.url), "utf8");
+  const source = readFileSync(new URL("../src/ui/speed-page.js", import.meta.url), "utf8");
   assert.match(css, /@container workspace \(max-width: 640px\) \{\n  \.speed-axis-header,\n  \.speed-axis-row \{\n    grid-template-columns: 48px minmax\(0, 1fr\);\n    min-width: 0;/);
   assert.match(html, /<p id="speed-axis-order" class="speed-axis-order" hidden><\/p>/);
   assert.match(source, /elements\.axisOrder\.hidden = !options\.trickRoom \|\| mode !== "battle";/);
+});
+
 test("ability/item name buttons and radio labels meet the 24px target size", () => {
+  const css = readFileSync(new URL("../src/styles.css", import.meta.url), "utf8");
   assert.match(css, /\.entry-term \{\n  display: inline;\n  margin: 0;\n  padding: 4px 0;/);
   assert.match(css, /\.radio-option \{\n  min-height: 32px;\n\}/);
   assert.match(css, /  \.inline-toggle,\n  \.radio-option \{\n    min-height: 44px;\n  \}/);
+});
+
 test("tournament teams copy as Showdown text with base species and no made-up SPs", () => {
+  const source = readFileSync(new URL("../src/ui/teams-page.js", import.meta.url), "utf8");
   assert.match(source, /submittedMemberPaste\(submitted, \{ megaForm: false \}\)/);
   assert.match(source, /pokemon: \(asMegaForm \? megaForm : null\) \?\? species,/);
   assert.doesNotMatch(source, /submittedMemberPaste[\s\S]{0,1200}sp:/);
 });
 
 test("My teams names the screenshot files it reads", () => {
+  const source = readFileSync(new URL("../src/ui/my-teams-page.js", import.meta.url), "utf8");
+  const html = readFileSync(new URL("../my-teams.html", import.meta.url), "utf8");
   assert.match(html, /<p id="my-teams-screens-files" class="my-teams-screens-status" data-i18n-skip><\/p>/);
   assert.match(source, /elements\.screensFiles\.textContent = t\("myTeams\.screensFiles"/);
 });
