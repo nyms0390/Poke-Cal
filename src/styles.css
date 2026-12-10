@@ -1190,6 +1190,21 @@ button:disabled {
   scrollbar-color: var(--subtle) var(--surface-soft);
 }
 
+/* On Lookup the Items panel shares a row with NCP sets, so the panel stretches to that row:
+   the list fills the panel instead of stopping at a fixed height above a blank. It asks for no
+   height of its own (flex-basis 0), only a floor, so the neighbor sets the row height. */
+.lookup-build-grid > .catalog-panel:has(> .item-list) {
+  display: flex;
+  flex-direction: column;
+}
+
+.lookup-build-grid .item-list {
+  flex: 1 1 0;
+  align-content: start;
+  min-height: min(320px, 40vh);
+  max-height: none;
+}
+
 .ability-heading,
 .item-heading {
   display: flex;
@@ -4555,6 +4570,23 @@ textarea:focus-visible {
   color: var(--muted);
   font-size: var(--text-xs);
   line-height: 1.35;
+}
+
+/* On wide screens the sidebar is a sticky column one viewport tall; the list takes what the
+   search leaves, so its last rows scroll into view inside the list instead of hiding past the
+   sidebar's bottom edge (a fixed max-height could run past it). */
+@media (min-width: 721px) {
+  .lookup-page .workspace-sidebar {
+    display: flex;
+    flex-direction: column;
+    overflow-y: hidden;
+  }
+
+  .lookup-page .lookup-browse-list {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none;
+  }
 }
 
 .lookup-browse-list {
