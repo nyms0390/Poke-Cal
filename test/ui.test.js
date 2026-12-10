@@ -1644,7 +1644,7 @@ test("Battle saves its field and restores it on load", () => {
   assert.match(source, /renderDamageShell\(\{ incoming, incomingSet \}\);\n(?:  \/\/.*\n)*  syncFieldInputs\(\);/);
 test("Speed Tiers stacks breakpoints at narrow widths and names the Trick Room order", () => {
   const css = readFileSync(new URL("../src/styles.css", import.meta.url), "utf8");
-  const html = readFileSync(new URL("../speed.html", import.meta.url), "utf8");
+  const html = readFileSync(new URL("../my-teamspeed.html", import.meta.url), "utf8");
   assert.match(css, /@container workspace \(max-width: 640px\) \{\n  \.speed-axis-header,\n  \.speed-axis-row \{\n    grid-template-columns: 48px minmax\(0, 1fr\);\n    min-width: 0;/);
   assert.match(html, /<p id="speed-axis-order" class="speed-axis-order" hidden><\/p>/);
   assert.match(source, /elements\.axisOrder\.hidden = !options\.trickRoom \|\| mode !== "battle";/);
@@ -1652,4 +1652,13 @@ test("ability/item name buttons and radio labels meet the 24px target size", () 
   assert.match(css, /\.entry-term \{\n  display: inline;\n  margin: 0;\n  padding: 4px 0;/);
   assert.match(css, /\.radio-option \{\n  min-height: 32px;\n\}/);
   assert.match(css, /  \.inline-toggle,\n  \.radio-option \{\n    min-height: 44px;\n  \}/);
+test("tournament teams copy as Showdown text with base species and no made-up SPs", () => {
+  assert.match(source, /submittedMemberPaste\(submitted, \{ megaForm: false \}\)/);
+  assert.match(source, /pokemon: \(asMegaForm \? megaForm : null\) \?\? species,/);
+  assert.doesNotMatch(source, /submittedMemberPaste[\s\S]{0,1200}sp:/);
+});
+
+test("My teams names the screenshot files it reads", () => {
+  assert.match(html, /<p id="my-teams-screens-files" class="my-teams-screens-status" data-i18n-skip><\/p>/);
+  assert.match(source, /elements\.screensFiles\.textContent = t\("myTeams\.screensFiles"/);
 });

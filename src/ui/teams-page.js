@@ -333,7 +333,7 @@ function renderTeam(team, key, tournament) {
       const links = document.createElement("span");
       links.className = "teams-source-actions";
       links.append(externalLink(team.url, t("teams.openTeamList")));
-      if (team.pokemon.length > 0) links.prepend(saveToMyTeamsButton(team, tournament));
+      if (team.pokemon.length > 0) links.prepend(tournamentTeamActions(team, tournament));
       source.append(spread, links);
       content.append(source);
       const pokemonGrid = document.createElement("div");
@@ -379,22 +379,40 @@ function renderPokemon(submitted) {
   });
 }
 
-// Copies a submitted team into My teams. Limitless publishes no spreads, so the pastes carry
-// none and each member keeps its usage-based default spread when loaded.
-function saveToMyTeamsButton(team, tournament) {
+// A submitted team's actions: copy it as Showdown text, or save it into My teams. Limitless
+// publishes no spreads, so the pastes carry none (no SPs line is made up) and each member keeps
+// its usage-based default spread when loaded.
+function tournamentTeamActions(team, tournament) {
   const wrap = document.createElement("span");
   wrap.className = "teams-save-mine";
+  const status = document.createElement("span");
+  status.className = "teams-save-status";
+  status.setAttribute("role", "status");
+
+  const copy = document.createElement("button");
+  copy.type = "button";
+  copy.className = "team-action";
+  copy.textContent = t("teams.copyShowdown");
+  copy.addEventListener("click", async () => {
+    // Showdown imports a Mega as its base species holding the stone, as Limitless lists it.
+    const text = team.pokemon.map((submitted) => submittedMemberPaste(submitted, { megaForm: false }))
+      .filter(Boolean).join("\n\n");
+    try {
+      await navigator.clipboard.writeText(text);
+      status.textContent = t("teams.copiedShowdown", { count: team.pokemon.length });
+    } catch {
+      status.textContent = t("teams.copyShowdownFailed");
+    }
+  });
+
   const button = document.createElement("button");
   button.type = "button";
   button.className = "team-action";
   button.textContent = t("myTeams.saveTournamentTeam");
-  const status = document.createElement("span");
-  status.className = "teams-save-status";
-  status.setAttribute("role", "status");
   button.addEventListener("click", () => {
     const saved = myTeamStore.createTeam({
       name: [team.playerName, tournament?.name].map((part) => String(part ?? "").trim()).filter(Boolean).join(" · "),
-      members: team.pokemon.map(submittedMemberPaste).filter(Boolean),
+      members: team.pokemon.map((submitted) => submittedMemberPaste(submitted)).filter(Boolean),
     });
     status.replaceChildren();
     const link = document.createElement("a");
@@ -402,11 +420,11 @@ function saveToMyTeamsButton(team, tournament) {
     link.textContent = t("myTeams.savedTournamentTeam", { name: saved.name });
     status.append(link);
   });
-  wrap.append(button, status);
+  wrap.append(copy, button, status);
   return wrap;
 }
 
-function submittedMemberPaste(submitted) {
+function submittedMemberPaste(submitted, { megaForm: asMegaForm = true } = {}) {
   const resolved = resolvePokemon(submitted);
   const catalogName = (value, lookup) => (value ? lookup.get(normalizeId(value))?.name ?? value : "");
   // Limitless lists a Mega as its base species holding the stone; save the Mega form so the
@@ -416,7 +434,7 @@ function submittedMemberPaste(submitted) {
   const megaForm = Object.entries(stone?.megaStone ?? {})
     .find(([base]) => normalizeId(base) === normalizeId(species))?.[1];
   return formatMemberPaste({
-    pokemon: megaForm ?? species,
+    pokemon: (asMegaForm ? megaForm : null) ?? species,
     item: catalogName(submitted.item, catalogs.itemLookup),
     ability: catalogName(submitted.ability, catalogs.abilityLookup),
     nature: submitted.nature ?? "",
