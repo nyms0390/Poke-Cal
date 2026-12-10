@@ -1099,7 +1099,7 @@ test("every page links Matchups right after Builder, and Matchups marks itself c
 });
 
 test("every page orders the nav as the tuning flow: Speed Tiers, Builder, Matchups", () => {
-  for (const page of ["index.html", "moves.html", "battle.html", "builder.html", "matchups.html", "speed.html", "teams.html", "my-teams.html"]) {
+  for (const page of ["index.html", "moves.html", "battle.html", "battle-2v2.html", "builder.html", "matchups.html", "speed.html", "teams.html", "my-teams.html"]) {
     const html = readFileSync(new URL(`../${page}`, import.meta.url), "utf8");
     const nav = html.match(/<nav class="page-nav"[\s\S]*?<\/nav>/)?.[0] ?? "";
     const links = [...nav.matchAll(/<a(?: class="active")? href="([^"]+)"(?: aria-current="page")?>([^<]+)<\/a>/g)]
@@ -1113,6 +1113,24 @@ test("every page orders the nav as the tuning flow: Speed Tiers, Builder, Matchu
       "./matchups.html",
       "./teams.html",
     ], page);
+  }
+});
+
+test("Battle and the 2v2 calculator share one view switch, and Battle stays current in the nav", () => {
+  for (const [page, current] of [["battle.html", "battle"], ["battle-2v2.html", "battle-2v2"]]) {
+    const html = readFileSync(new URL(`../${page}`, import.meta.url), "utf8");
+    assert.match(html, /<h1[^>]*>[^<]*<\/h1>\s*<p class="intro"[^>]*>[^<]*<\/p>\s*<nav class="view-switch"/, page);
+    assert.match(html, new RegExp(`<a href="\\./${current}\\.html" aria-current="page"`), page);
+    assert.match(html, /<a class="active" href="\.\/battle\.html" aria-current="page">Battle Calculator<\/a>/, page);
+  }
+  const turn = readFileSync(new URL("../battle-2v2.html", import.meta.url), "utf8");
+  assert.match(turn, /<script type="module" src="\.\/src\/ui\/battle-2v2-page\.js"><\/script>/);
+  // The field strip and editor are Battle's.
+  assert.match(turn, /class="battle-field-strip"/);
+  assert.match(turn, /data-kind="field-side" data-side="defenderSide" data-key="friendGuard"/);
+  for (const slot of ["ownLeft", "ownRight", "foeLeft", "foeRight"]) {
+    assert.match(turn, new RegExp(`class="turn-slot" data-slot="${slot}"`), slot);
+    assert.match(turn, new RegExp(`id="turn-${slot}-set-editor"`), slot);
   }
 });
 

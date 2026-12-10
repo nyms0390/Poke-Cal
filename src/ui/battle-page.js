@@ -26,11 +26,9 @@ import { ncpSetPaste } from "../data/ncp-data.js";
 import { createSavedSetStore } from "../data/saved-sets.js";
 import { confirmDialog, promptSetName } from "./app-dialog.js";
 import { createStorageStore } from "../data/storage-store.js";
-import { MY_TEAMS_STORAGE_KEY, applyParsedMember, createMyTeamStore, memberSlotFor, parseTeamMembers } from "../data/my-teams.js";
+import { MY_TEAMS_STORAGE_KEY, createMyTeamStore, memberSlotFor, parseTeamMembers } from "../data/my-teams.js";
 import { sameBuild, teamMemberSets } from "../data/team-sets.js";
 import { finalSpeed } from "../engine/speed.js";
-import { commonTeammates } from "../data/pokemon.js";
-import { mountCombinedDamage } from "./battle-combined.js";
 import { readShareHash, shareUrl, urlWithoutHash } from "../data/share-link.js";
 import { CALC_SHARE_KEY, battleFromShare, battleSharePayload, planSharedSlot } from "./battle-share.js";
 import { championsDefaultsForPokemon } from "../data/usage-defaults.js";
@@ -300,10 +298,6 @@ const sheetBar = mountSheetBar({
     { sheet: fieldSheet, labelKey: "sheet.field" },
   ],
 });
-
-// Partners offered on the Combined damage card: common Limitless teammates of the attacker.
-const COMBINED_TEAMMATE_LIMIT = 8;
-const combinedCard = mountCombinedDamage(document.querySelector("#combined-damage"), combinedDamageContext);
 
 initI18n();
 initialize();
@@ -1299,7 +1293,6 @@ function renderDamage() {
     elements.speedSummary.textContent = "";
     elements.damageCount.textContent = "—";
     elements.damageList.replaceChildren();
-    combinedCard.render();
     renderSheetSummaries();
     return;
   }
@@ -1341,96 +1334,6 @@ function renderDamage() {
     }), defenderRows),
   );
   translateSubtree(elements.attackerStatEditor, elements.defenderStatEditor, elements.damageList);
-  combinedCard.render();
-}
-
-// The Combined damage card's view of the page (see mountCombinedDamage in battle-combined.js).
-function combinedDamageContext() {
-  const attacker = damageState.attacker;
-  const defender = damageState.defender;
-  if (!attacker?.pokemon || !defender?.pokemon) return { attacker, defender };
-  return {
-    attacker,
-    defender,
-    attackerMoves: selectedDamageMoves("attacker"),
-    partners: combinedPartners(attacker),
-    partnerMoves: partnerDamageMoves,
-    calculate: calculatePartnerDamage,
-    attackerFirst: (partner, attackerMove, partnerMove) => compareMoveOrder({
-      attacker: { ...attacker, tailwind: Boolean(fieldState.attackerSide?.tailwind) },
-      defender: { ...partner, tailwind: Boolean(fieldState.attackerSide?.tailwind) },
-      attackerMove,
-      defenderMove: partnerMove,
-      trickRoom: fieldState.trickRoom,
-      field: fieldState,
-    }).firstSide !== "defender",
-  };
-}
-
-// The selected My team's members first, then the attacker's common teammates; the attacker's
-// own species and repeats are left out.
-function combinedPartners(attacker) {
-  const seen = new Set([normalizeDamageId(attacker.pokemon.id)]);
-  const partners = [];
-  const team = myTeamStore.selectedTeam();
-  if (team) {
-    parseTeamMembers(team, setPasteCatalogs()).forEach(({ parsed }, index) => {
-      const id = normalizeDamageId(parsed.pokemon?.id);
-      if (!id || seen.has(id)) return;
-      seen.add(id);
-      partners.push({
-        key: `team:${index}`,
-        label: localizedName(parsed.pokemon),
-        group: t("battle.combinedGroupTeam", { team: team.name }),
-        state: applyParsedMember(partnerDefaults(parsed.pokemon), parsed),
-      });
-    });
-  }
-  for (const { pokemon: entry } of commonTeammates(attacker.pokemon, pokemon, { limit: COMBINED_TEAMMATE_LIMIT })) {
-    const id = normalizeDamageId(entry.id);
-    if (seen.has(id)) continue;
-    seen.add(id);
-    partners.push({
-      key: `mate:${id}`,
-      label: localizedName(entry),
-      group: t("battle.combinedGroupMates", { name: localizedName(attacker.pokemon) }),
-      state: partnerDefaults(entry),
-    });
-  }
-  return partners;
-}
-
-function partnerDefaults(entry) {
-  return createSideState(entry, championsDefaultsForPokemon(entry, { abilityLookup, moveLookup, items }));
-}
-
-function partnerDamageMoves(state) {
-  const movesById = new Map(resolveChampionsPokemonMoves(state.pokemon, moveLookup).map((move) => [normalizeDamageId(move.id), move]));
-  return state.selectedMoveIds
-    .map((id, index) => {
-      const move = movesById.get(normalizeDamageId(id));
-      return move ? { move, index } : null;
-    })
-    .filter(Boolean);
-}
-
-// One hit on the defender by `state` (the attacker, with its card's move settings, or a partner
-// on the attacker's side of the field).
-function calculatePartnerDamage(state, move, index) {
-  const input = buildCalcInput({ attacker: state, defender: damageState.defender }, fieldState);
-  const moveOptions = state === damageState.attacker
-    ? moveOptionsForDamage("attacker", index, move)
-    : { ...moveOptionsForSlot(state, index, move), critical: Boolean(state.critMoves?.[index]) };
-  return calculateDamage({
-    attacker: input.attacker,
-    defender: input.defender,
-    move,
-    attackerState: input.attackerState,
-    defenderState: input.defenderState,
-    field: input.field,
-    critical: moveOptions.critical,
-    moveOptions,
-  });
 }
 
 function targetMovedForMove(side, index, move) {
@@ -1878,8 +1781,6 @@ function teamSideLabel(side) {
 
 function renderTeamStrip() {
   if (pokemon.length === 0) return;
-  // The Combined damage card offers the selected team's members as partners.
-  combinedCard.render();
   const savedTeams = myTeamStore.listTeams();
   const team = myTeamStore.selectedTeam();
   const side = teamTargetSide();
