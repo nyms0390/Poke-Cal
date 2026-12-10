@@ -183,6 +183,10 @@ const fixtures = new Map([
     ].join("\n"),
   ],
   [
+    "abilities.csv",
+    ["id,identifier,generation_id,is_main_series", "9,static,3,1"].join("\n"),
+  ],
+  [
     "items.csv",
     [
       "id,identifier,category_id,cost,fling_power,fling_effect_id",
@@ -309,9 +313,9 @@ test("fetches Showdown and the Champions mod at the pinned commit and PokeAPI fr
     assert.ok(url.startsWith(`https://raw.githubusercontent.com/smogon/pokemon-showdown/${commit}/data/`), url);
   }
   const pokeApi = urls.filter((url) => url.includes("/PokeAPI/pokeapi/"));
-  assert.equal(pokeApi.length, 8);
+  assert.equal(pokeApi.length, 9);
   for (const url of pokeApi) assert.ok(url.includes("/PokeAPI/pokeapi/master/"), url);
-  assert.equal(urls.length, 21);
+  assert.equal(urls.length, 22);
 });
 
 test("extracts only slot 0 for Mega forms while retaining all normal slots", () => {

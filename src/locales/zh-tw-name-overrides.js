@@ -17,14 +17,9 @@ export const ZH_TW_NAME_OVERRIDES = {
     rotomfan: "旋轉洛托姆",
     rotommow: "切割洛托姆",
   },
-  abilities: {
-    terashell: "太晶甲殼", // PokeAPI lists 貫穿鑽.
-  },
+  abilities: {},
   moves: {},
-  items: {
-    roseliberry: "洛玫果", // PokeAPI has no zh-Hant name.
-    leek: "大蔥", // PokeAPI has no zh-Hant name.
-  },
+  items: {},
 };
 
 // Returns `catalogs` with overridden names placed first in `aliases`, dropping the PokeAPI

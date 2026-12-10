@@ -320,7 +320,10 @@
     "shortDesc": "This Pokemon receives 1/2 damage from contact moves.",
     "champions": {
       "legal": true
-    }
+    },
+    "aliases": [
+      "波導防護"
+    ]
   },
   {
     "id": "baddreams",
@@ -441,12 +444,12 @@
     "shortDesc": "Active Pokemon without this Ability have their Special Defense multiplied by 0.75.",
     "start": "  {POKEMON}'s Beads of Ruin weakened the Sp. Def of all surrounding Pokémon!",
     "aliases": [
-      "災禍之鼎"
+      "災禍之玉"
     ],
     "champions": {
       "legal": true
     },
-    "zhTwDesc": "在喚來災厄之鼎的力量下，除自己以外的特攻會變弱。"
+    "zhTwDesc": "在喚來災厄之勾玉的力量下，除自己以外的特防會變弱。"
   },
   {
     "id": "beastboost",
@@ -1193,7 +1196,7 @@
     "desc": "This Pokemon's Normal-type moves become Dragon-type moves and have their power multiplied by 1.2. This effect comes after other effects that change a move's type, but before Ion Deluge and Electrify's effects.",
     "shortDesc": "This Pokemon's Normal-type moves become Dragon type and have 1.2× power.",
     "aliases": [
-      "鰻鰻高升"
+      "龍皮膚"
     ],
     "champions": {
       "legal": true
@@ -1313,7 +1316,7 @@
     "desc": "This Pokemon is immune to Ground-type attacks and the effects of Spikes, Toxic Spikes, Sticky Web, and the Arena Trap Ability. The effects of Gravity, Ingrain, Smack Down, Thousand Arrows, and Iron Ball nullify the immunity. Thousand Arrows can hit this Pokemon as if it did not have this Ability. This Pokemon's highest stat is raised by 1 stage if it attacks and knocks out another Pokemon. Stat stage changes are not considered. If multiple stats are tied, Attack, Defense, Special Attack, Special Defense, and Speed are prioritized in that order.",
     "shortDesc": "This Pokemon is immune to Ground; +1 to highest stat if it KOes another Pokemon.",
     "aliases": [
-      "火焰鬃毛"
+      "鰻鰻高升"
     ],
     "champions": {
       "legal": true
@@ -1397,13 +1400,13 @@
     "num": 304,
     "shortDesc": "On switch-in, this Pokemon's Defense is raised by 1 stage.",
     "boost": "  The Cornerstone Mask worn by {POKEMON} shone brilliantly, and {POKEMON}'s Defense rose!",
-    "aliases": [
-      "太晶變形"
-    ],
     "champions": {
       "legal": true
     },
-    "zhTwDesc": "出場時，會吸收周圍的能量，變為太晶形態。"
+    "aliases": [
+      "面影輝映"
+    ],
+    "zhTwDesc": "將回憶映於心中，使礎石面具發出光輝，提高自己的防禦。"
   },
   {
     "id": "embodyaspecthearthflame",
@@ -1420,13 +1423,13 @@
     "num": 303,
     "shortDesc": "On switch-in, this Pokemon's Attack is raised by 1 stage.",
     "boost": "  The Hearthflame Mask worn by {POKEMON} shone brilliantly, and {POKEMON}'s Attack rose!",
-    "aliases": [
-      "面影輝映"
-    ],
     "champions": {
       "legal": true
     },
-    "zhTwDesc": "將回憶映於心中，使礎石面具發出光輝，提高自己的防禦。"
+    "aliases": [
+      "面影輝映"
+    ],
+    "zhTwDesc": "將回憶映於心中，使火灶面具發出光輝，提高自己的攻擊。"
   },
   {
     "id": "embodyaspectteal",
@@ -1443,13 +1446,13 @@
     "num": 301,
     "shortDesc": "On switch-in, this Pokemon's Speed is raised by 1 stage.",
     "boost": "  The Teal Mask worn by {POKEMON} shone brilliantly, and {POKEMON}'s Speed rose!",
-    "aliases": [
-      "款待"
-    ],
     "champions": {
       "legal": true
     },
-    "zhTwDesc": "出場時款待同伴，使其回復少量ＨＰ。"
+    "aliases": [
+      "面影輝映"
+    ],
+    "zhTwDesc": "將回憶映於心中，使碧草面具發出光輝，提高自己的速度。"
   },
   {
     "id": "embodyaspectwellspring",
@@ -1466,13 +1469,13 @@
     "num": 302,
     "shortDesc": "On switch-in, this Pokemon's Special Defense is raised by 1 stage.",
     "boost": "  The Wellspring Mask worn by {POKEMON} shone brilliantly, and {POKEMON}'s Sp. Def rose!",
-    "aliases": [
-      "毒鎖鏈"
-    ],
     "champions": {
       "legal": true
     },
-    "zhTwDesc": "靠著含有毒素的鎖鏈的力量，有時會讓被招式擊中的對手陷入劇毒狀態。"
+    "aliases": [
+      "面影輝映"
+    ],
+    "zhTwDesc": "將回憶映於心中，使水井面具發出光輝，提高自己的特防。"
   },
   {
     "id": "emergencyexit",
@@ -1545,7 +1548,10 @@
     "shortDesc": "This Pokemon's offensive stat is multiplied by 1.5 while using a Fire-type attack.",
     "champions": {
       "legal": true
-    }
+    },
+    "aliases": [
+      "火焰鬃毛"
+    ]
   },
   {
     "id": "flamebody",
@@ -2109,7 +2115,8 @@
     },
     "aliases": [
       "治癒之心"
-    ]
+    ],
+    "zhTwDesc": "有時會治癒同伴的異常狀態。"
   },
   {
     "id": "heatproof",
@@ -2183,7 +2190,7 @@
     "shortDesc": "On switch-in, this Pokemon restores 1/4 of its ally's maximum HP, rounded down.",
     "heal": "  {POKEMON} drank down all the matcha that {SOURCE} made!",
     "aliases": [
-      "心眼"
+      "款待"
     ],
     "champions": {
       "legal": true,
@@ -2192,7 +2199,7 @@
       "usageCount": 168,
       "usagePercent": 1.5703869882220975
     },
-    "zhTwDesc": "一般屬性和格鬥屬性的招式可擊中幽靈屬性的寶可夢。可無視對手閃避率的變化，且命中率不會被降低。"
+    "zhTwDesc": "出場時款待同伴，使其回復少量ＨＰ。"
   },
   {
     "id": "hugepower",
@@ -3128,7 +3135,10 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.009347541596560104
-    }
+    },
+    "aliases": [
+      "超級日光"
+    ]
   },
   {
     "id": "merciless",
@@ -3179,12 +3189,12 @@
     "desc": "This Pokemon can hit Ghost types with Normal- and Fighting-type moves. Prevents other Pokemon from lowering this Pokemon's accuracy stat stage. This Pokemon ignores a target's evasiveness stat stage.",
     "shortDesc": "Fighting, Normal moves hit Ghost. Accuracy can't be lowered, ignores evasiveness.",
     "aliases": [
-      "甘露之蜜"
+      "心眼"
     ],
     "champions": {
       "legal": true
     },
-    "zhTwDesc": "在對戰中首次出場時，會四處散播甜膩的蜜香，降低對手的閃避率。"
+    "zhTwDesc": "一般屬性和格鬥屬性的招式可擊中幽靈屬性的寶可夢。可無視對手閃避率的變化，且命中率不會被降低。"
   },
   {
     "id": "minus",
@@ -3860,7 +3870,7 @@
     "num": 311,
     "shortDesc": "This Pokemon's contact moves ignore a target's protection and deal 1/4 the usual damage.",
     "aliases": [
-      "辣椒噴發"
+      "貫穿鑽"
     ],
     "champions": {
       "legal": true
@@ -3971,11 +3981,12 @@
     "desc": "If this Pokemon is a Pecharunt and poisons or badly poisons a target, the target also becomes confused.",
     "shortDesc": "Pecharunt: If this Pokemon poisons a target, the target also becomes confused.",
     "aliases": [
-      "超級日光"
+      "毒傀儡"
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "因為桃歹郎的招式而陷入中毒狀態的對手同時也會陷入混亂狀態。"
   },
   {
     "id": "poisontouch",
@@ -5465,7 +5476,10 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 3,
       "usagePercent": 0.028042624789680313
-    }
+    },
+    "aliases": [
+      "辣椒噴發"
+    ]
   },
   {
     "id": "stakeout",
@@ -5515,7 +5529,8 @@
     },
     "aliases": [
       "堅毅"
-    ]
+    ],
+    "zhTwDesc": "能無視具有吸引對手招式效果的特性或招式的影響，還可穿透替身進行攻擊。"
   },
   {
     "id": "stamina",
@@ -5834,12 +5849,12 @@
     "shortDesc": "On switch-in, this Pokemon lowers the evasiveness of opponents 1 stage. Once per battle.",
     "start": "  A supersweet aroma is wafting from the syrup covering {POKEMON}!",
     "aliases": [
-      "歸零化境"
+      "甘露之蜜"
     ],
     "champions": {
       "legal": true
     },
-    "zhTwDesc": "太樂巴戈斯變為星晶形態時，蘊藏其身的力量會將天氣和場地的影響全部歸零。"
+    "zhTwDesc": "在對戰中首次出場時，會四處散播甜膩的蜜香，降低對手的閃避率。"
   },
   {
     "id": "supremeoverlord",
@@ -6025,12 +6040,12 @@
     "shortDesc": "Active Pokemon without this Ability have their Attack multiplied by 0.75.",
     "start": "  {POKEMON}'s Tablets of Ruin weakened the Attack of all surrounding Pokémon!",
     "aliases": [
-      "災禍之鼎"
+      "災禍之簡"
     ],
     "champions": {
       "legal": true
     },
-    "zhTwDesc": "在喚來災厄之鼎的力量下，除自己以外的特攻會變弱。"
+    "zhTwDesc": "在喚來災厄之木簡的力量下，除自己以外的攻擊會變弱。"
   },
   {
     "id": "tangledfeet",
@@ -6133,7 +6148,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "蘊藏著所有屬性力量的甲殼會將自身ＨＰ全滿時受到的傷害全都變為效果不好。"
   },
   {
     "id": "terashift",
@@ -6153,12 +6169,12 @@
     "shortDesc": "If this Pokemon is a Terapagos, it transforms into its Terastal Form on entry.",
     "transform": "{POKEMON} transformed!",
     "aliases": [
-      "毒傀儡"
+      "太晶變形"
     ],
     "champions": {
       "legal": true
     },
-    "zhTwDesc": "因為桃歹郎的招式而陷入中毒狀態的對手同時也會陷入混亂狀態。"
+    "zhTwDesc": "出場時，會吸收周圍的能量，變為太晶形態。"
   },
   {
     "id": "teraformzero",
@@ -6174,11 +6190,12 @@
     "num": 309,
     "shortDesc": "Terapagos: Terastallizing ends the effects of weather and terrain. Once per battle.",
     "aliases": [
-      "龍皮膚"
+      "歸零化境"
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "太樂巴戈斯變為星晶形態時，蘊藏其身的力量會將天氣和場地的影響全部歸零。"
   },
   {
     "id": "teravolt",
@@ -6347,7 +6364,8 @@
     },
     "aliases": [
       "中毒激升"
-    ]
+    ],
+    "zhTwDesc": "陷入中毒狀態時，物理招式的威力會提高。"
   },
   {
     "id": "toxicchain",
@@ -6358,12 +6376,12 @@
     "desc": "This Pokemon's attacks have a 30% chance of badly poisoning. This effect comes before a move's inherent secondary effect chance.",
     "shortDesc": "This Pokemon's attacks have a 30% chance of badly poisoning.",
     "aliases": [
-      "太晶甲殼"
+      "毒鎖鏈"
     ],
     "champions": {
       "legal": true
     },
-    "zhTwDesc": "蘊藏著所有屬性力量的甲殼會將自身ＨＰ全滿時受到的傷害全都變為效果不好。"
+    "zhTwDesc": "靠著含有毒素的鎖鏈的力量，有時會讓被招式擊中的對手陷入劇毒狀態。"
   },
   {
     "id": "toxicdebris",
@@ -6598,7 +6616,8 @@
     },
     "aliases": [
       "無形拳"
-    ]
+    ],
+    "zhTwDesc": "只要是接觸到對手的招式，就可以無視對手的防守效果進行攻擊，但傷害會變為4分之1。"
   },
   {
     "id": "vesselofruin",
