@@ -31,7 +31,7 @@ import { sameBuild, teamMemberSets } from "../data/team-sets.js";
 import { finalSpeed } from "../engine/speed.js";
 import { readShareHash, shareUrl, urlWithoutHash } from "../data/share-link.js";
 import { attachShareLinkField, hideShareLink, showShareLink } from "./share-link-field.js";
-import { CALC_SHARE_KEY, battleFromShare, battleSharePayload, planSharedSlot } from "./battle-share.js";
+import { CALC_SHARE_KEY, battleFromShare, battleSharePayload, fieldFromShare, fieldShare, planSharedSlot } from "./battle-share.js";
 import { championsDefaultsForPokemon } from "../data/usage-defaults.js";
 import {
   getLocale,
@@ -98,7 +98,6 @@ import { ambientFieldLabels, mountAmbientFieldControls } from "./field-controls.
 import { mountSetSheet, mountSheetBar } from "./set-sheet.js";
 import {
   applyAmbientFieldControl,
-  createAmbientFieldState,
 } from "./field-state.js";
 import { expandedMoveIndexAfterClick, mostEffectiveMoveIndex } from "./battle-results.js";
 import { teamMemberSprite } from "./my-teams-ui.js";
@@ -232,30 +231,28 @@ let damageState = {
 };
 const moveComboboxCleanups = { attacker: [], defender: [] };
 
-// One field-card panel's worth of side conditions — see battle-state.js's buildCalcInput doc
-// comment for why this combines boost- and screen-type keys.
-function neutralFieldSidePanel() {
-  return {
-    helpingHand: false,
-    tailwind: false,
-    lightScreen: false,
-    reflect: false,
-    auroraVeil: false,
-    friendGuard: false,
-  };
-}
-
 // Module-level field selections (docs/ROADMAP.md P1-01 step 2) — kept separate from damageState so
 // switching either side's Pokémon never resets weather/terrain/format/gravity/Trick Room.
 // attackerSide/defenderSide (P1-02) are keyed by physical field side ("Attacker's side"/
 // "Defender's side" panels), not by calculation direction — buildCalcInput derives both
 // directions' Field objects from these two panels.
-let fieldState = {
-  ...createAmbientFieldState(),
-  trickRoom: false,
-  attackerSide: neutralFieldSidePanel(),
-  defenderSide: neutralFieldSidePanel(),
-};
+// The field is saved (in the share-link shape) so it survives a reload or a jump from another page
+// (docs/DECISIONS.md "Battle keeps its field").
+const FIELD_STORAGE_KEY = "pokecal.battle.field.v1";
+const fieldStore = createStorageStore(browserStorage(), {
+  key: FIELD_STORAGE_KEY,
+  createEmpty: () => ({ version: 1, field: null }),
+  isValid: (value) => value?.version === 1,
+});
+let fieldState = fieldFromShare(fieldStore.read().field);
+let persistedField = JSON.stringify(fieldShare(fieldState));
+
+function persistField() {
+  const stored = JSON.stringify(fieldShare(fieldState));
+  if (stored === persistedField) return;
+  persistedField = stored;
+  fieldStore.write({ version: 1, field: fieldShare(fieldState) });
+}
 const ambientFieldControls = mountAmbientFieldControls(elements.ambientField, {
   namePrefix: "battle",
   onChange: handleAmbientFieldControl,
@@ -348,8 +345,9 @@ async function initialize() {
   removeConsumedUrlParams();
   if (shared) removeShareHash();
   renderDamageShell({ incoming, incomingSet });
+  // The saved field (or the share link's) also sets Trick Room and the side panels.
+  syncFieldInputs();
   if (shared) {
-    syncFieldInputs();
     if (damageState.attacker) persistActiveAttacker(damageState.attacker);
     elements.shareStatus.textContent = sharedMessage;
   }
@@ -1283,6 +1281,7 @@ function clearMoveComboboxes(side) {
 function renderDamage() {
   // The calc changed, so a link copied before no longer matches it.
   hideShareLink(elements.shareUrl);
+  persistField();
   const attacker = damageState.attacker;
   const defender = damageState.defender;
   if (!attacker?.pokemon || !defender?.pokemon) {

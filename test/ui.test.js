@@ -1630,11 +1630,16 @@ test("My teams' member editor ids do not collide with the page's own ids", () =>
 });
 
 test("My teams' Save team stays off until the paste has a recognized Pokémon", () => {
-  const source = readFileSync(new URL("../src/ui/my-teams-page.js", import.meta.url), "utf8");
+  const source = readFileSync(new URL("../src/ui/my-battleams-page.js", import.meta.url), "utf8");
   assert.match(source, /elements\.save\.disabled = recognized === 0;/);
   assert.match(source, /function saveDialog\(\) \{\n  if \(elements\.save\.disabled\) return;/);
   for (const locale of ["en", "zh-tw"]) {
     const text = readFileSync(new URL(`../src/locales/${locale}.js`, import.meta.url), "utf8");
     assert.match(text, /"myTeams\.parseNone":/);
   }
+test("Battle saves its field and restores it on load", () => {
+  assert.match(source, /const FIELD_STORAGE_KEY = "pokecal\.battle\.field\.v1";/);
+  assert.match(source, /let fieldState = fieldFromShare\(fieldStore\.read\(\)\.field\);/);
+  assert.match(source, /function renderDamage\(\) \{\n(?:  .*\n)*?  persistField\(\);/);
+  assert.match(source, /renderDamageShell\(\{ incoming, incomingSet \}\);\n(?:  \/\/.*\n)*  syncFieldInputs\(\);/);
 });
