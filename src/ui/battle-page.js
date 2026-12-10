@@ -30,6 +30,7 @@ import { MY_TEAMS_STORAGE_KEY, createMyTeamStore, memberSlotFor, parseTeamMember
 import { sameBuild, teamMemberSets } from "../data/team-sets.js";
 import { finalSpeed } from "../engine/speed.js";
 import { readShareHash, shareUrl, urlWithoutHash } from "../data/share-link.js";
+import { attachShareLinkField, hideShareLink, showShareLink } from "./share-link-field.js";
 import { CALC_SHARE_KEY, battleFromShare, battleSharePayload, planSharedSlot } from "./battle-share.js";
 import { championsDefaultsForPokemon } from "../data/usage-defaults.js";
 import {
@@ -151,6 +152,7 @@ const elements = {
   swapSides: document.querySelector("#swap-sides"),
   shareLink: document.querySelector("#battle-share-link"),
   shareStatus: document.querySelector("#battle-share-status"),
+  shareUrl: document.querySelector("#battle-share-url"),
   ambientField: document.querySelector("#battle-ambient-field"),
   fieldSideInputs: document.querySelectorAll('input[data-kind="field-side"]'),
   setPaste: document.querySelector("#set-paste"),
@@ -409,17 +411,14 @@ async function copyShareLink() {
     defender: damageState.defender,
     field: fieldState,
   }));
+  showShareLink(elements.shareUrl, url);
   try {
     await navigator.clipboard.writeText(url);
     elements.shareStatus.textContent = t("battle.shareCopied");
   } catch {
-    // No clipboard (insecure context or refused): put the link in the address bar instead.
-    try {
-      globalThis.history?.replaceState(globalThis.history.state, "", url);
-      elements.shareStatus.textContent = t("battle.shareCopyFailed");
-    } catch {
-      elements.shareStatus.textContent = url;
-    }
+    // No clipboard (insecure context or refused): the link stays selected in the field below.
+    elements.shareStatus.textContent = t("battle.shareCopyFailed");
+    elements.shareUrl.focus();
   }
 }
 
@@ -512,6 +511,7 @@ function handleEffectControl(control) {
 
 elements.swapSides.addEventListener("click", swapSides);
 elements.shareLink.addEventListener("click", copyShareLink);
+attachShareLinkField(elements.shareUrl);
 elements.teamSelect.addEventListener("input", () => {
   myTeamStore.selectTeam(elements.teamSelect.value);
   elements.teamStatus.textContent = "";
@@ -1281,6 +1281,8 @@ function clearMoveComboboxes(side) {
 }
 
 function renderDamage() {
+  // The calc changed, so a link copied before no longer matches it.
+  hideShareLink(elements.shareUrl);
   const attacker = damageState.attacker;
   const defender = damageState.defender;
   if (!attacker?.pokemon || !defender?.pokemon) {

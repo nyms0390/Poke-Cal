@@ -1628,3 +1628,13 @@ test("My teams' member editor ids do not collide with the page's own ids", () =>
   assert.ok(editorIds.length > 5);
   assert.deepEqual(editorIds.filter((id) => pageIds.has(id)), []);
 });
+
+test("My teams' Save team stays off until the paste has a recognized Pokémon", () => {
+  const source = readFileSync(new URL("../src/ui/my-teams-page.js", import.meta.url), "utf8");
+  assert.match(source, /elements\.save\.disabled = recognized === 0;/);
+  assert.match(source, /function saveDialog\(\) \{\n  if \(elements\.save\.disabled\) return;/);
+  for (const locale of ["en", "zh-tw"]) {
+    const text = readFileSync(new URL(`../src/locales/${locale}.js`, import.meta.url), "utf8");
+    assert.match(text, /"myTeams\.parseNone":/);
+  }
+});
