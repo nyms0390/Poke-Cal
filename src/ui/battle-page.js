@@ -239,6 +239,8 @@ const moveComboboxCleanups = { attacker: [], defender: [] };
 // The field is saved (in the share-link shape) so it survives a reload or a jump from another page
 // (docs/DECISIONS.md "Battle keeps its field").
 const FIELD_STORAGE_KEY = "pokecal.battle.field.v1";
+const STATUS_VISIBLE_MS = 4000;
+const STATUS_FADE_MS = 600;
 const fieldStore = createStorageStore(browserStorage(), {
   key: FIELD_STORAGE_KEY,
   createEmpty: () => ({ version: 1, field: null }),
@@ -404,6 +406,7 @@ function removeShareHash() {
 
 // Copies a link that restores both active sides and the field (src/ui/battle-share.js).
 async function copyShareLink() {
+  cancelFadingStatus();
   const url = shareUrl(globalThis.location.href, CALC_SHARE_KEY, battleSharePayload({
     attacker: damageState.attacker,
     defender: damageState.defender,
@@ -1040,7 +1043,29 @@ function resetAll() {
   syncSideInputs("attacker");
   syncSideInputs("defender");
   renderDamage();
-  elements.shareStatus.textContent = t("battle.resetAllDone");
+  showFadingStatus(t("battle.resetAllDone"));
+}
+
+// A status line that fades out after a few seconds (Reset all's confirmation). Any later write to
+// the line (Copy link) cancels the fade.
+let fadingStatusTimer = null;
+function showFadingStatus(text) {
+  const status = elements.shareStatus;
+  clearTimeout(fadingStatusTimer);
+  status.classList.remove("fading");
+  status.textContent = text;
+  fadingStatusTimer = setTimeout(() => {
+    status.classList.add("fading");
+    fadingStatusTimer = setTimeout(() => {
+      if (status.textContent === text) status.textContent = "";
+      status.classList.remove("fading");
+    }, STATUS_FADE_MS);
+  }, STATUS_VISIBLE_MS);
+}
+
+function cancelFadingStatus() {
+  clearTimeout(fadingStatusTimer);
+  elements.shareStatus.classList.remove("fading");
 }
 
 function syncFieldInputs() {
