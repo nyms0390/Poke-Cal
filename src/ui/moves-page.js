@@ -2,7 +2,7 @@ import {
   filterMoves,
   formatMoveAccuracy,
   formatMovePower,
-  moveEffect,
+  localizedEffectText,
   sortMoves,
 } from "../data/catalog.js";
 import { MOVE_PROPERTY_FLAGS } from "../data/move-properties.js";
@@ -140,8 +140,15 @@ function renderMoveRow(move) {
     textCell(formatMovePower(move.basePower), "numeric-cell", t("label.power")),
     textCell(formatMoveAccuracy(move.accuracy), "numeric-cell", t("label.accuracy")),
     textCell(String(move.pp ?? "—"), "numeric-cell", "PP"),
-    textCell(moveEffect(move), "effect-cell", t("label.effect")),
+    effectCell(move),
   );
-  if (getLocale() === "zh-TW") row.querySelector(".effect-cell").lang = "en";
   return row;
+}
+
+// The move's effect text in the page language (localizedEffectText), marked with its language.
+function effectCell(move) {
+  const { text, lang } = localizedEffectText(move, getLocale());
+  const cell = textCell(text || "—", "effect-cell", t("label.effect"));
+  if (lang !== document.documentElement.lang) cell.lang = lang;
+  return cell;
 }
