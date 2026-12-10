@@ -47,6 +47,7 @@ import {
   typeBadge,
 } from "./components.js";
 import { abilityTerm, itemTerm } from "./entry-tooltip.js";
+import { buildSheet } from "./build-sheet.js";
 import { lookupBrowseEntries, lookupQueryAfterSelect } from "./lookup-browse.js";
 
 const elements = {
@@ -586,26 +587,28 @@ function renderUsageSpreadRow(spread) {
   return row;
 }
 
-// An NCP set as a set row: ability, nature, item and spread, then its moves. Facts the
-// setdex leaves blank (often the ability) are left out rather than shown as a dash.
+// An NCP set as a set row: its name, the build sheet, then its moves.
 function renderNcpSetCard(set) {
   const itemEntry = set.item ? itemLookup.get(normalizeId(set.item)) : null;
   const abilityEntry = set.ability ? abilityLookup.get(normalizeId(set.ability)) : null;
-  return setRow({
+  // The same build sheet as Battle's set cards: Item | Ability, then Nature and the six SP.
+  const row = setRow({
     className: "ncp-set-row",
     title: set.name,
-    facts: [
-      [t("label.ability"), abilityEntry ? abilityTerm(abilityEntry) : localizedCatalogValue(set.ability, abilityLookup)],
-      [t("label.nature"), set.nature ? natureLabel(set.nature) : ""],
-      [t("label.item"), itemEntry ? itemTerm(itemEntry) : localizedCatalogValue(set.item, itemLookup)],
-      // The spread name repeats the nature ("Quiet:32/0/2/32/0/0"); the Nature row already has it.
-      [t("matchups.spread"), String(set.spreadName ?? "").split(":").pop()],
-    ].filter(([, value]) => value),
     moves: set.moves.map((move) => {
       const entry = moveLookup.get(normalizeId(move));
       return moveChip(entry, { label: localizedCatalogValue(move, moveLookup) });
     }),
   });
+  row.querySelector(".set-row-facts").replaceWith(buildSheet(
+    { item: itemEntry, ability: abilityEntry, nature: set.nature, sp: set.sps },
+    {
+      // A fact the setdex leaves blank (often the ability) shows a dash, not "No ability".
+      item: itemEntry ? "" : localizedCatalogValue(set.item, itemLookup) || "—",
+      ability: abilityEntry ? "" : localizedCatalogValue(set.ability, abilityLookup) || "—",
+    },
+  ));
+  return row;
 }
 
 function renderAbilities(abilities) {

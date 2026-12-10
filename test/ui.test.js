@@ -1545,7 +1545,7 @@ test("Battle set cards, Teams and the shared set editor mark moves with the same
   assert.match(read("src/ui/teams-page.js"), /\[t\("label\.item"\), itemValue\(submitted\.item\)\]/);
   assert.match(read("src/ui/set-editor.js"), /const icon = moveTypeIcon\(selected\)/);
   // Game-style set previews: Battle's set card lists the four moves under its build sheet,
-  // and Teams, Lookup's NCP sets and Matchups' opponent set share the one-row setRow.
+  // and Teams and Matchups' opponent set share the one-row setRow (Lookup's NCP sets add the build sheet).
   assert.match(read("battle.html"), /id="attacker-moves-preview" class="set-move-list battle-set-moves"/);
   for (const page of ["teams-page", "lookup-page", "matchups-page"]) {
     assert.match(read(`src/ui/${page}.js`), /setRow\(\{/);

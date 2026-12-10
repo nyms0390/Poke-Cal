@@ -1856,6 +1856,10 @@ button:disabled {
   gap: 5px;
 }
 
+.set-row-body > .battle-set-build {
+  grid-area: facts;
+}
+
 .set-row-facts {
   display: grid;
   grid-area: facts;
@@ -1920,6 +1924,12 @@ button:disabled {
     display: flex;
     flex-wrap: wrap;
   }
+}
+
+/* NCP sets keep the 2×2 moves of Battle's build-sheet cards at every width; a long name wraps
+   at a space inside its chip. */
+.ncp-set-row .set-row-moves {
+  display: grid;
 }
 
 /* ---------- Battle: layout ---------- */
@@ -5453,6 +5463,11 @@ textarea:focus-visible {
 
 .battle-set-build:empty {
   display: none;
+}
+
+/* Lookup's NCP set cards carry the sheet's container queries themselves. */
+.ncp-set-row .battle-set-build {
+  container: battle-set / inline-size;
 }
 
 .build-facts {
