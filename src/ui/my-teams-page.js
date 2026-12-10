@@ -47,6 +47,7 @@ const elements = {
   paste: document.querySelector("#my-teams-paste"),
   parse: document.querySelector("#my-teams-parse"),
   cancel: document.querySelector("#my-teams-cancel"),
+  save: document.querySelector("#my-teams-save"),
   screensButton: document.querySelector("#my-teams-screens-button"),
   screensInput: document.querySelector("#my-teams-screens-input"),
   screensStatus: document.querySelector("#my-teams-screens-status"),
@@ -336,8 +337,13 @@ function renderParse() {
   const { members } = splitTeamPaste(elements.paste.value);
   const parsed = members.slice(0, TEAM_MEMBER_LIMIT).map((text) => parseSetPaste(text, catalogs));
   const lines = [];
+  const recognized = parsed.filter((entry) => entry.pokemon).length;
+  // A paste with no recognized Pokémon would save a team of "?" cards (docs/DECISIONS.md "My teams").
+  elements.save.disabled = recognized === 0;
   if (members.length === 0) {
     lines.push(["", t("myTeams.parseEmpty")]);
+  } else if (recognized === 0) {
+    lines.push(["warn", t("myTeams.parseNone")]);
   } else {
     const names = parsed.map((entry) => entry.pokemon ? localizedName(entry.pokemon) : "?");
     lines.push(["ok", t("myTeams.parseFound", { count: parsed.length, names: names.join(" · ") })]);
@@ -401,6 +407,7 @@ function screenFieldLabel(field) {
 }
 
 function saveDialog() {
+  if (elements.save.disabled) return;
   const { name: pastedName, members } = splitTeamPaste(elements.paste.value);
   const name = elements.nameInput.value.trim() || pastedName || elements.nameInput.placeholder;
   const kept = members.slice(0, TEAM_MEMBER_LIMIT);
