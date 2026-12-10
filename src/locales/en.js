@@ -328,6 +328,8 @@ export const EN_MESSAGES = {
   "speed.base": "Base",
   "speed.mixed": "mixed",
   "speed.yourTier": "Your Speed tier",
+  "speed.breakpointColumn": "Breakpoint",
+  "speed.trickRoomOrder": "Trick Room: listed fastest to slowest, and the slowest moves first.",
   "speed.unreachable": "Unreachable",
   "speed.likelyPreset": "Ring marks the likely fixed preset when no joint profile is available",
   "speed.likelyProfile": "Ring marks the most-used Limitless nature, ability, and item; Speed SP is estimated separately",

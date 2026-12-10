@@ -4206,6 +4206,48 @@ details.builder-analysis-move > .builder-spread-grid {
   gap: 4px;
 }
 
+.speed-axis-breakpoint-label {
+  display: none;
+}
+
+/* Trick Room note: the axis keeps its fastest-first order (src/ui/speed-page.js). */
+.speed-axis-order {
+  margin: 8px 0 0;
+  color: var(--accent-dark);
+  font-size: var(--type-supporting);
+  font-weight: 600;
+}
+
+/* Narrow results: the breakpoint column moves under the Pokémon, so no part of a row sits
+   off screen in a sideways scroll. Rows with no breakpoint drop the cell. */
+@container workspace (max-width: 640px) {
+  .speed-axis-header,
+  .speed-axis-row {
+    grid-template-columns: 48px minmax(0, 1fr);
+    min-width: 0;
+  }
+
+  .speed-axis-header > :nth-child(3) {
+    display: none;
+  }
+
+  .speed-axis-breakpoints {
+    grid-column: 2;
+    align-items: center;
+  }
+
+  .speed-axis-breakpoints.empty {
+    display: none;
+  }
+
+  .speed-axis-breakpoint-label {
+    display: inline;
+    color: var(--muted);
+    font-size: var(--type-caption);
+    font-weight: 600;
+  }
+}
+
 .speed-breakpoint-choice {
   border: 1px solid var(--line);
   border-radius: var(--radius-badge);

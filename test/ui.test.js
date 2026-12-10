@@ -1608,3 +1608,12 @@ test("My teams' member editor ids do not collide with the page's own ids", () =>
   assert.ok(editorIds.length > 5);
   assert.deepEqual(editorIds.filter((id) => pageIds.has(id)), []);
 });
+
+test("Speed Tiers stacks breakpoints at narrow widths and names the Trick Room order", () => {
+  const css = readFileSync(new URL("../src/styles.css", import.meta.url), "utf8");
+  const html = readFileSync(new URL("../speed.html", import.meta.url), "utf8");
+  const source = readFileSync(new URL("../src/ui/speed-page.js", import.meta.url), "utf8");
+  assert.match(css, /@container workspace \(max-width: 640px\) \{\n  \.speed-axis-header,\n  \.speed-axis-row \{\n    grid-template-columns: 48px minmax\(0, 1fr\);\n    min-width: 0;/);
+  assert.match(html, /<p id="speed-axis-order" class="speed-axis-order" hidden><\/p>/);
+  assert.match(source, /elements\.axisOrder\.hidden = !options\.trickRoom \|\| mode !== "battle";/);
+});

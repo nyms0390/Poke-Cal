@@ -45,6 +45,7 @@ const elements = {
   source: document.querySelector("#speed-source"),
   mode: document.querySelectorAll('input[name="speed-mode"]'),
   trickRoom: document.querySelector("#speed-trick-room"),
+  axisOrder: document.querySelector("#speed-axis-order"),
   sprite: document.querySelector("#speed-sprite"),
   pokemonSearch: document.querySelector("#speed-pokemon-search"),
   pokemonResults: document.querySelector("#speed-pokemon-results"),
@@ -379,6 +380,9 @@ function render() {
   const rows = speedTiers(user, selectedOpponents(), options);
   const breakpoints = new Map(speedBreakpoints(user, rows).map((point) => [point.tierSpeed, point]));
   elements.rowCount.textContent = t("speed.tierCount", { count: rows.length });
+  // The axis always runs fastest to slowest; under Trick Room say that the bottom moves first.
+  elements.axisOrder.hidden = !options.trickRoom || mode !== "battle";
+  elements.axisOrder.textContent = elements.axisOrder.hidden ? "" : t("speed.trickRoomOrder");
   elements.axis.replaceChildren(...rows.map((row) => renderSpeedRow(row, breakpoints.get(row.speed))));
   renderLikelihoodLegend(rows);
   translateSubtree(elements.axis, elements.likelyLegend, elements.manualOpponents);
@@ -550,12 +554,18 @@ function renderBreakpointChoices(point) {
   const choices = document.createElement("div");
   choices.className = "speed-axis-breakpoints";
   if (!point || point.choices.length === 0) {
+    choices.classList.add("empty");
     const label = document.createElement("span");
     label.textContent = point ? t("speed.unreachable") : "—";
     choices.append(label);
     return choices;
   }
 
+  // Names the column when the row stacks it under the Pokémon at narrow widths.
+  const columnLabel = document.createElement("span");
+  columnLabel.className = "speed-axis-breakpoint-label";
+  columnLabel.textContent = t("speed.breakpointColumn");
+  choices.append(columnLabel);
   for (const choice of point.choices) {
     const button = document.createElement("button");
     button.type = "button";
