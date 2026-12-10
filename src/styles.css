@@ -5435,78 +5435,50 @@ textarea:focus-visible {
   margin-top: 4px;
 }
 
-.battle-set-mobile-preview {
-  display: none;
-}
-
-/* Set body in two rows: Nature, Item / Ability, Speed on the left and the four moves as a 2×2
-   grid on the right, then the spread and Battle state chips on one line under both. */
+/* Set body, the same build sheet on both views (build-sheet.js): Item | Ability, the SP strip
+   (Nature and the six SP), the moves, then Battle state chips only when set. */
 .battle-set-body {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
-  align-items: start;
-  gap: 12px 16px;
+  gap: 12px;
+}
+
+.battle-set-build {
+  display: grid;
+  gap: 12px;
   padding-top: 12px;
   border-top: 1px solid var(--line);
 }
 
-.battle-set-facts {
+.battle-set-build:empty {
+  display: none;
+}
+
+.build-facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px 12px;
 }
 
-.battle-set-moves.set-move-list {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.battle-set-extra {
-  display: flex;
-  flex-wrap: wrap;
-  grid-column: 1 / -1;
-  align-items: center;
-  gap: 8px 12px;
-}
-
-.battle-set-extra:not(:has(strong:not(:empty))):not(:has(.battle-field-chip)) {
-  display: none;
-}
-
-.battle-set-spread {
-  color: var(--muted);
-  font-size: var(--type-caption);
-}
-
-.battle-set-spread strong {
-  color: var(--ink);
-  font-size: var(--type-meta);
-  font-variant-numeric: tabular-nums;
-}
-
-.battle-set-facts > div {
+.build-fact {
+  display: grid;
   min-width: 0;
 }
 
-/* Nature takes the full row so its ▲/▼ chips stay on one line beside the name. */
-.battle-set-facts > div:first-child {
-  grid-column: 1 / -1;
-}
-
-.battle-set-facts > div > span {
-  display: block;
+.build-caption {
   color: var(--muted);
   font-size: var(--type-caption);
-}
-
-.battle-set-facts strong {
-  display: block;
-  font-size: var(--text-sm);
   font-weight: 600;
-  overflow-wrap: anywhere;
 }
 
-.battle-set-facts .item-label,
-.turn-slot-meta .item-label {
+.build-value {
+  min-width: 0;
+  font-size: var(--type-meta);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: break-word;
+}
+
+.build-facts .item-label {
   gap: 4px;
   font-size: inherit;
   font-weight: inherit;
@@ -5514,20 +5486,62 @@ textarea:focus-visible {
 }
 
 /* The 24px sprite cell drawn at 16px so it sits inside one text line. */
-.battle-set-facts .item-icon,
-.turn-slot-meta .item-icon {
+.build-facts .item-icon {
   margin: -4px;
   transform: scale(0.6667);
 }
 
-.battle-set-facts #attacker-speed-preview,
-.battle-set-facts #defender-speed-preview {
-  font-variant-numeric: tabular-nums;
+/* Wide card: Nature is the strip's first cell. Narrow card: a line above the six cells. */
+.build-sp {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) repeat(6, minmax(0, 1fr));
+  align-items: center;
+  gap: 6px 0;
+  padding: 8px 12px;
+  border-radius: var(--radius-control);
+  background: var(--canvas);
+}
+
+.build-sp > .build-fact:not(.build-sp-nature) {
+  text-align: center;
+}
+
+.build-sp > .is-zero .build-value {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.build-nature-up {
+  color: var(--danger);
+}
+
+.build-nature-down {
+  color: var(--raise);
 }
 
 @container battle-set (max-width: 520px) {
-  .battle-set-body {
-    grid-template-columns: minmax(0, 1fr);
+  .build-sp {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    padding: 8px 4px;
+  }
+
+  .build-sp-nature {
+    display: flex;
+    grid-column: 1 / -1;
+    align-items: baseline;
+    gap: 6px;
+    padding: 0 8px;
+  }
+}
+
+/* 1v1 shows its four moves in one row; a narrow card puts them 2×2. */
+.battle-set-moves.set-move-list {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@container battle-set (max-width: 520px) {
+  .battle-set-moves.set-move-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -5672,19 +5686,6 @@ textarea:focus-visible {
   .battle-set-card .set-summary-sprite img {
     max-width: 56px;
     max-height: 56px;
-  }
-
-  .battle-set-body {
-    display: none;
-  }
-
-  .battle-set-mobile-preview {
-    display: block;
-    margin: 0;
-    padding-top: 8px;
-    border-top: 1px solid var(--line);
-    color: var(--muted);
-    font-size: var(--text-xs);
   }
 
   .battle-workspace .catalog-panel {
@@ -9995,35 +9996,32 @@ footer a {
   gap: 12px;
 }
 
-/* The card's one grey line under the header: nature, item, final Speed and entry stages. */
-.turn-slot-meta {
-  margin: 0;
-  padding-top: 12px;
-  border-top: 1px solid var(--line);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 12px;
-  color: var(--muted);
-  font-size: var(--type-supporting);
+/* 2v2 moves: the four as 2×2 buttons; the one this slot uses this turn is pressed (teal). */
+.turn-slot-moves.set-move-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
 }
 
-.turn-slot-meta > span {
-  white-space: nowrap;
+.turn-move-pick {
+  color: var(--ink);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
 }
 
-.turn-slot-meta > .turn-slot-entry {
-  flex-basis: 100%;
-  white-space: normal;
+.turn-move-pick:hover {
+  border-color: var(--accent);
 }
 
-.turn-slot-meta:empty {
-  display: none;
+.turn-move-pick[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-dark);
 }
 
-.turn-slot-move select {
-  width: 100%;
-  min-width: 0;
+.turn-move-pick:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .turn-slot-targets {

@@ -86,13 +86,12 @@ import {
   singleTargetToggleButton,
   statEditorRow,
   STAT_LABELS,
-  natureLabel,
   typeBadge,
   moveChip,
   moveTypeIcon,
 } from "./components.js";
 import { watchActiveSet } from "./active-set-sync.js";
-import { abilityTerm, attachEntryTooltip, itemTerm } from "./entry-tooltip.js";
+import { attachEntryTooltip } from "./entry-tooltip.js";
 import { ambientFieldLabels, mountAmbientFieldControls } from "./field-controls.js";
 import { mountSetSheet } from "./set-sheet.js";
 import {
@@ -102,6 +101,7 @@ import { expandedMoveIndexAfterClick, mostEffectiveMoveIndex } from "./battle-re
 import { mountBattleTeamStrip } from "./battle-team-strip.js";
 import { damageBar, primaryType } from "./damage-bar.js";
 import { createFadingStatus } from "./fading-status.js";
+import { buildFacts, spStrip, stateChips } from "./build-sheet.js";
 
 const elements = {
   damageSource: document.querySelector("#damage-source"),
@@ -174,14 +174,9 @@ const fadingStatus = createFadingStatus(elements.shareStatus);
 
 const setPreviews = Object.fromEntries(["attacker", "defender"].map((side) => [side, {
   types: document.querySelector(`#${side}-types-preview`),
-  nature: document.querySelector(`#${side}-nature-preview`),
-  spread: document.querySelector(`#${side}-spread-preview`),
-  ability: document.querySelector(`#${side}-ability-preview`),
-  item: document.querySelector(`#${side}-item-preview`),
-  speed: document.querySelector(`#${side}-speed-preview`),
+  build: document.querySelector(`#${side}-build`),
   moves: document.querySelector(`#${side}-moves-preview`),
   effects: document.querySelector(`#${side}-effects-preview`),
-  mobile: document.querySelector(`#${side}-mobile-preview`),
 }]));
 
 const SP_STATS = STAT_KEYS;
@@ -1799,8 +1794,7 @@ function renderSetPreview(side) {
     preview.types.replaceChildren();
     preview.moves.replaceChildren();
     preview.effects.replaceChildren();
-    for (const key of ["nature", "spread", "ability", "item", "speed"]) preview[key].textContent = "—";
-    preview.mobile.textContent = "";
+    preview.build.replaceChildren();
     return;
   }
 
@@ -1808,32 +1802,11 @@ function renderSetPreview(side) {
   const otherSide = side === "attacker" ? "defender" : "attacker";
   const currentTypes = effectiveSideTypes(state, effectiveSideTypes(damageState[otherSide]) ?? damageState[otherSide]?.pokemon?.types ?? []);
   preview.types.replaceChildren(...(currentTypes ?? state.pokemon.types).map(typeBadge));
-  preview.nature.replaceChildren(natureLabel(state.nature));
-  preview.spread.textContent = `${SP_STATS.map((stat) => state.sp[stat] ?? 0).join("/")} SP`;
-  if (state.ability) preview.ability.replaceChildren(abilityTerm(state.ability));
-  else preview.ability.textContent = t("builder.noAbility");
-  if (state.item) preview.item.replaceChildren(itemTerm(state.item));
-  else preview.item.textContent = t("builder.noItem");
-  const speedContext = finalSpeedContext();
-  const speed = finalSpeed({
-    ...sideStateForCalc(state),
-    tailwind: Boolean(fieldState[`${side}Side`]?.tailwind),
-  }, speedContext.field, speedContext.options);
-  const selectedMoves = selectedDamageMoves(side);
-  preview.speed.textContent = String(speed);
-  preview.mobile.textContent = t("battle.mobileSetPreview", {
-    nature: localizedTerm("nature", state.nature),
-    item: state.item ? localizedName(state.item) : t("builder.noItem"),
-    speed,
-    count: selectedMoves.length,
-  });
-  preview.moves.replaceChildren(...selectedMoves.map(({ move }) => moveChip(move)));
-  preview.effects.replaceChildren(...(effectLists[side]?.summaries() ?? []).map((text) => {
-    const chip = document.createElement("span");
-    chip.className = "battle-field-chip";
-    chip.textContent = text;
-    return chip;
-  }));
+  // The card is a build sheet: only what Edit set changes (item, ability, nature, SP, moves),
+  // then chips for any Battle state that is set.
+  preview.build.replaceChildren(buildFacts(state), spStrip(state));
+  preview.moves.replaceChildren(...selectedDamageMoves(side).map(({ move }) => moveChip(move)));
+  preview.effects.replaceChildren(...stateChips(effectLists[side]?.summaries() ?? []));
 }
 
 function renderSheetSummaries() {

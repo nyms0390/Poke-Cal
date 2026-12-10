@@ -16,18 +16,17 @@ import { turnDamage } from "../engine/combined-damage.js";
 import { effectivePriority } from "../engine/battle-order.js";
 import { calculateDamage } from "../engine/damage.js";
 import { impliedField } from "../engine/modifiers.js";
-import { finalSpeed } from "../engine/speed.js";
 import { initI18n, localizedName, localizedTerm, onLocaleChange, t, translateSubtree } from "../i18n.js";
 import {
   SLOT_KEYS, TURN_SHARE_KEY, allySupport, allyMovesFirst, applyTurnMoves, bystanderAbilities, createTurnStore, entryStages, fieldForHit,
   hitsByTarget, moveTargeting, opposingSide, planHits, sideSlots, slotSide, turnStateFromPayload, turnStatePayload, withAllySupport,
   withEntryStages,
 } from "./battle-2v2-state.js";
-import { applyControl, buildCalcInput, createSideState, resetSideConditions, sideStateForCalc } from "./battle-state.js";
+import { applyControl, buildCalcInput, createSideState, resetSideConditions } from "./battle-state.js";
 import { mountBattleTeamStrip } from "./battle-team-strip.js";
 import { loadCatalogs, showStatus } from "./bootstrap.js";
-import { STAT_LABELS, browserStorage, optionElement, typeBadge } from "./components.js";
-import { itemTerm } from "./entry-tooltip.js";
+import { STAT_LABELS, browserStorage, moveTypeIcon, typeBadge } from "./components.js";
+import { buildFacts, spStrip, stateChips } from "./build-sheet.js";
 import { ambientFieldLabels, mountAmbientFieldControls } from "./field-controls.js";
 import { applyAmbientFieldControl, createAmbientFieldState } from "./field-state.js";
 import { moveOptionsForSlot } from "./move-conditions.js";
@@ -76,8 +75,9 @@ const slotCards = Object.fromEntries(SLOT_KEYS.map((key) => {
   return [key, {
     card,
     stripe: card.querySelector(".battle-set-stripe"),
-    meta: card.querySelector(".turn-slot-meta"),
-    move: card.querySelector('select[data-kind="turn-move"]'),
+    build: card.querySelector(".battle-set-build"),
+    move: card.querySelector(".turn-slot-moves"),
+    state: card.querySelector(".turn-slot-state"),
     targets: card.querySelector(".turn-slot-targets"),
   }];
 }));
@@ -156,8 +156,10 @@ elements.trickRoom.addEventListener("change", () => {
 });
 
 for (const [key, { move, targets }] of Object.entries(slotCards)) {
-  move.addEventListener("change", () => {
-    actions = { ...actions, [key]: { ...actions[key], moveIndex: Number(move.value) } };
+  move.addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-move-index]");
+    if (!button) return;
+    actions = { ...actions, [key]: { ...actions[key], moveIndex: Number(button.dataset.moveIndex) } };
     update();
   });
   targets.addEventListener("change", (event) => {
@@ -488,15 +490,22 @@ function renderSlot(key) {
   slotTypes[key].replaceChildren(...(state?.pokemon?.types ?? []).map(typeBadge));
   stripe.className = `battle-set-stripe type-${primaryType(state)}`;
   card.dataset.type = primaryType(state);
-  const options = [];
+  // The four moves as buttons; tapping one picks it for this turn.
+  const picks = [];
   for (let index = 0; index < 4; index += 1) {
     const entry = moveAt(state, index);
-    if (entry) options.push(optionElement(String(index), localizedName(entry)));
+    if (!entry) continue;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "move-chip turn-move-pick";
+    button.dataset.moveIndex = String(index);
+    button.setAttribute("aria-pressed", String(actions[key]?.moveIndex === index));
+    button.append(moveTypeIcon(entry, { className: "move-chip-type" }), localizedName(entry));
+    picks.push(button);
   }
-  move.replaceChildren(...options);
-  move.value = String(actions[key]?.moveIndex ?? "");
-  move.disabled = options.length === 0;
+  move.replaceChildren(...picks);
   move.setAttribute("aria-label", t("turn.moveFor", { name: state?.pokemon ? localizedName(state.pokemon) : "" }));
+  slotCards[key].build.replaceChildren(...(state?.pokemon ? [buildFacts(state), spStrip(state)] : []));
 
   const targeting = moveTargeting(moveAt(state, actions[key]?.moveIndex));
   const foes = sideSlots(opposingSide(slotSide(key))).filter((slot) => slots[slot]?.pokemon);
@@ -525,46 +534,26 @@ function renderSlot(key) {
     note.textContent = t(targeting === "foes" ? "turn.targetFoes" : targeting === "all" ? "turn.targetAll" : "turn.targetNone");
     targets.replaceChildren(note);
   }
-  renderMeta(key);
+  renderState(key);
 }
 
-// The card's one grey line, as on Battle's phone cards: nature, item, final Speed and the stage
-// changes entry abilities give this slot (Intimidate from a foe, its own Intrepid Sword, …),
-// which the editor's Stage column doesn't show.
-function renderMeta(key) {
-  const { meta } = slotCards[key];
+// Entry-ability stage changes this slot starts the turn with (Intimidate from a foe, its own
+// Intrepid Sword, …), which the build sheet and the editor's Stage column don't show: a chip
+// under the moves only when there are some.
+function renderState(key) {
+  const { state: holder } = slotCards[key];
   const state = slots[key];
   if (!state?.pokemon) {
-    meta.replaceChildren();
+    holder.replaceChildren();
     return;
   }
-  const staged = battleSlots()[key];
   const before = state.stages ?? {};
-  const after = staged?.stages ?? {};
+  const after = battleSlots()[key]?.stages ?? {};
   const changed = Object.keys(STAT_LABELS).filter((stat) => (after[stat] ?? 0) !== (before[stat] ?? 0));
-  const speed = finalSpeed({
-    ...sideStateForCalc(staged),
-    tailwind: Boolean((slotSide(key) === "own" ? field.attackerSide : field.defenderSide)?.tailwind),
-  }, field);
-  const parts = [
-    localizedTerm("nature", state.nature),
-    state.item ? itemTerm(state.item) : t("builder.noItem"),
-    `${t("label.speed")} ${speed}`,
-  ];
-  if (changed.length > 0) {
-    const stages = changed
-      .map((stat) => `${localizedTerm("stat", STAT_LABELS[stat])} ${after[stat] > 0 ? "+" : "−"}${Math.abs(after[stat])}`)
-      .join(" · ");
-    parts.push(t("turn.entryStages", { stages }));
-  }
-  // Each part stays whole, so the line wraps between parts, never inside one; entry stages
-  // take their own line.
-  meta.replaceChildren(...parts.map((part, index) => {
-    const span = document.createElement("span");
-    if (index === 3) span.className = "turn-slot-entry";
-    span.append(part);
-    return span;
-  }));
+  const stages = changed
+    .map((stat) => `${localizedTerm("stat", STAT_LABELS[stat])} ${after[stat] > 0 ? "+" : "−"}${Math.abs(after[stat])}`)
+    .join(" · ");
+  holder.replaceChildren(...stateChips([stages ? t("turn.entryStages", { stages }) : ""]));
 }
 
 function renderField() {
