@@ -1,5 +1,5 @@
-import { entryDescription } from "../data/catalog.js";
-import { localizedName } from "../i18n.js";
+import { entryDescription, localizedEffectText } from "../data/catalog.js";
+import { getLocale, localizedName } from "../i18n.js";
 import { itemLabel } from "./components.js";
 
 // Ability and item details: one shared popup with the entry's full effect text (Champions text
@@ -139,20 +139,19 @@ function ensureTooltip() {
   tooltip.className = "entry-tooltip";
   tooltip.setAttribute("role", "tooltip");
   tooltip.setAttribute("popover", "manual");
-  // The name is already localized; the effect text is English source text.
+  // The name is already localized and the effect text comes in its own language.
   tooltip.dataset.i18nSkip = "";
   title = document.createElement("strong");
   title.className = "entry-tooltip-title";
   body = document.createElement("p");
   body.className = "entry-tooltip-text";
-  body.lang = "en";
   tooltip.append(title, body);
   return tooltip;
 }
 
 function show(anchor) {
   const entry = anchors.get(anchor)?.getEntry();
-  const text = entryDescription(entry);
+  const { text, lang } = localizedEffectText(entry, getLocale(), { long: true });
   if (!entry || !text || !anchor.isConnected) {
     if (anchor === current) hide();
     return;
@@ -161,6 +160,7 @@ function show(anchor) {
   ensureTooltip();
   title.textContent = localizedName(entry);
   body.textContent = text;
+  body.lang = lang;
   // A modal dialog makes everything outside it inert, so the popup joins the anchor's dialog.
   const host = anchor.closest("dialog") ?? document.body;
   if (tooltip.parentElement !== host) {

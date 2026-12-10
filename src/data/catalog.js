@@ -141,6 +141,7 @@ export function filterMoves(moves, { query = "", type = "", category = "", flag 
       move.category,
       entryShortText(move),
       entryLongText(move),
+      move.zhTwDesc,
     ]
       .map(normalizeSearchValue)
       .some((candidate) => candidate.includes(normalizedQuery));
@@ -231,4 +232,13 @@ export function moveEffect(move) {
 // (docs/DECISIONS.md "Effect text follows the Champions mod"). Empty when the catalog has none.
 export function entryDescription(entry) {
   return entryLongText(entry) || entryShortText(entry);
+}
+
+// The effect text to show in `locale`, with its language: zh-TW shows the official in-game text
+// (`zhTwDesc`, which the sync stores only where the Champions mod kept the base effect; see
+// src/data/zh-effect-text.js), else the English text by the rules above. `long` picks
+// entryDescription over entryShortText for the English text.
+export function localizedEffectText(entry, locale, { long = false } = {}) {
+  if (locale === "zh-TW" && entry?.zhTwDesc) return { text: entry.zhTwDesc, lang: "zh-TW" };
+  return { text: long ? entryDescription(entry) : entryShortText(entry), lang: "en" };
 }

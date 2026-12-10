@@ -190,6 +190,28 @@ const fixtures = new Map([
     ].join("\n"),
   ],
   [
+    "move_flavor_text.csv",
+    [
+      "move_id,version_group_id,language_id,flavor_text",
+      '85,25,4,"向對手發出強力電擊攻擊。\n有時會讓對手陷入麻痺狀態。"',
+      "85,25,9,A strong electric blast.",
+    ].join("\n"),
+  ],
+  [
+    "ability_flavor_text.csv",
+    [
+      "ability_id,version_group_id,language_id,flavor_text",
+      "9,25,4,身上帶有靜電，有時會讓接觸到的對手麻痺。",
+    ].join("\n"),
+  ],
+  [
+    "item_flavor_text.csv",
+    [
+      "item_id,version_group_id,language_id,flavor_text",
+      "236,25,4,讓皮卡丘攜帶後，攻擊和特攻就會提高的神奇球。",
+    ].join("\n"),
+  ],
+  [
     "item_names.csv",
     [
       "item_id,local_language_id,name",
@@ -262,6 +284,9 @@ test("downloads Pokémon, item, ability, and move catalogs from source files", a
   assert.equal(data.items[0].champions.legal, false);
   assert.equal("onModifyAtk" in data.items[0], false);
   assert.equal("usage-stats" in data, false);
+  // Official zh-Hant effect text, its line break joined without a space.
+  assert.equal(data.moves[0].zhTwDesc, "向對手發出強力電擊攻擊。有時會讓對手陷入麻痺狀態。");
+  assert.equal(data.items[0].zhTwDesc, "讓皮卡丘攜帶後，攻擊和特攻就會提高的神奇球。");
 });
 
 test("fetches Showdown and the Champions mod at the pinned commit and PokeAPI from master", async () => {
@@ -284,9 +309,9 @@ test("fetches Showdown and the Champions mod at the pinned commit and PokeAPI fr
     assert.ok(url.startsWith(`https://raw.githubusercontent.com/smogon/pokemon-showdown/${commit}/data/`), url);
   }
   const pokeApi = urls.filter((url) => url.includes("/PokeAPI/pokeapi/"));
-  assert.equal(pokeApi.length, 5);
+  assert.equal(pokeApi.length, 8);
   for (const url of pokeApi) assert.ok(url.includes("/PokeAPI/pokeapi/master/"), url);
-  assert.equal(urls.length, 18);
+  assert.equal(urls.length, 21);
 });
 
 test("extracts only slot 0 for Mega forms while retaining all normal slots", () => {

@@ -23,6 +23,7 @@
     "build-accuracy-summary": "node scripts/build-accuracy-summary.mjs",
     "build-web-catalogs": "node scripts/build-web-catalogs.mjs",
     "apply-name-overrides": "node scripts/apply-name-overrides.mjs",
+    "sync-zh-effect-text": "node scripts/sync-zh-effect-text.mjs",
     "validate-data": "node scripts/validate-data.mjs",
     "stage-site": "node scripts/stage-site.mjs",
     "start": "node scripts/serve.mjs",
