@@ -17,6 +17,7 @@ test("the summary counts every damage roll and Speed check", () => {
   const { damage, speed } = ACCURACY_SUMMARY;
   assert.ok(damage.scenarios >= 200);
   assert.equal(damage.groups.reduce((sum, group) => sum + group.scenarios, 0), damage.scenarios);
+  assert.equal(damage.groups.reduce((sum, group) => sum + group.rolls, 0), damage.rolls);
   assert.ok(damage.rolls >= damage.scenarios * 16);
   assert.ok(speed.checks > 0 && speed.groups > 0);
 });

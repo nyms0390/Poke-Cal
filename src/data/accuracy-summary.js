@@ -7,115 +7,143 @@ export const ACCURACY_SUMMARY = {
     "groups": [
       {
         "name": "singles baseline",
-        "scenarios": 12
+        "scenarios": 12,
+        "rolls": 192
       },
       {
         "name": "doubles single target",
-        "scenarios": 12
+        "scenarios": 12,
+        "rolls": 192
       },
       {
         "name": "stat stages",
-        "scenarios": 12
+        "scenarios": 12,
+        "rolls": 192
       },
       {
         "name": "critical hit",
-        "scenarios": 12
+        "scenarios": 12,
+        "rolls": 192
       },
       {
         "name": "burn",
-        "scenarios": 12
+        "scenarios": 12,
+        "rolls": 192
       },
       {
         "name": "spread move in doubles",
-        "scenarios": 12
+        "scenarios": 12,
+        "rolls": 192
       },
       {
         "name": "sun and rain",
-        "scenarios": 12
+        "scenarios": 12,
+        "rolls": 192
       },
       {
         "name": "screens in doubles",
-        "scenarios": 12
+        "scenarios": 12,
+        "rolls": 192
       },
       {
         "name": "screens in singles",
-        "scenarios": 12
+        "scenarios": 12,
+        "rolls": 192
       },
       {
         "name": "Life Orb",
-        "scenarios": 12
+        "scenarios": 12,
+        "rolls": 192
       },
       {
         "name": "Expert Belt",
-        "scenarios": 12
+        "scenarios": 12,
+        "rolls": 192
       },
       {
         "name": "Choice items",
-        "scenarios": 12
+        "scenarios": 12,
+        "rolls": 192
       },
       {
         "name": "Friend Guard",
-        "scenarios": 12
+        "scenarios": 12,
+        "rolls": 192
       },
       {
         "name": "Helping Hand",
-        "scenarios": 12
+        "scenarios": 12,
+        "rolls": 192
       },
       {
         "name": "screens + Friend Guard + Helping Hand",
-        "scenarios": 12
+        "scenarios": 12,
+        "rolls": 192
       },
       {
         "name": "spread + sun + Life Orb",
-        "scenarios": 12
+        "scenarios": 12,
+        "rolls": 192
       },
       {
         "name": "Assault Vest",
-        "scenarios": 12
+        "scenarios": 12,
+        "rolls": 192
       },
       {
         "name": "terrain",
-        "scenarios": 12
+        "scenarios": 12,
+        "rolls": 192
       },
       {
         "name": "resist berries",
-        "scenarios": 12
+        "scenarios": 12,
+        "rolls": 192
       },
       {
         "name": "defensive abilities",
-        "scenarios": 12
+        "scenarios": 12,
+        "rolls": 192
       },
       {
         "name": "immunities",
-        "scenarios": 12
+        "scenarios": 12,
+        "rolls": 192
       },
       {
         "name": "Snow and Sand",
-        "scenarios": 12
+        "scenarios": 12,
+        "rolls": 192
       },
       {
         "name": "attacker abilities",
-        "scenarios": 12
+        "scenarios": 12,
+        "rolls": 192
       },
       {
         "name": "type effectiveness overrides",
-        "scenarios": 4
+        "scenarios": 4,
+        "rolls": 64
       },
       {
         "name": "Parental Bond targeting",
-        "scenarios": 4
+        "scenarios": 4,
+        "rolls": 64
       },
       {
         "name": "move and ability modifiers",
-        "scenarios": 6
+        "scenarios": 6,
+        "rolls": 96
       },
       {
         "name": "Flash Fire and Charge",
-        "scenarios": 6
+        "scenarios": 6,
+        "rolls": 96
       },
       {
         "name": "Metronome item",
-        "scenarios": 3
+        "scenarios": 3,
+        "rolls": 48
       }
     ]
   },

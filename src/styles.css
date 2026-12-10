@@ -675,7 +675,8 @@ input[type="radio"] {
 .damage-copy-button,
 .compare-action,
 .team-action,
-.builder-hp-option-button {
+.builder-hp-option-button,
+.accuracy-groups-toggle {
   min-height: var(--control-height);
   padding: 8px 14px;
   border: 1px solid var(--line);
@@ -707,7 +708,9 @@ input[type="radio"] {
 .team-action:hover:not(:disabled),
 .team-action:focus-visible,
 .builder-hp-option-button:hover:not(:disabled),
-.builder-hp-option-button:focus-visible {
+.builder-hp-option-button:focus-visible,
+.accuracy-groups-toggle:hover,
+.accuracy-groups-toggle:focus-visible {
   border-color: var(--accent);
   outline: none;
   color: var(--accent);
@@ -9499,101 +9502,89 @@ main > .my-teams-editor {
   overflow-wrap: break-word;
 }
 
-/* Accuracy page (accuracy.html): one column of cards under the shared header. */
-.accuracy-page {
-  display: grid;
-  gap: 16px;
-  padding: 24px var(--panel-pad) var(--panel-pad);
-  border: 1px solid var(--line);
-  border-radius: 0 0 var(--radius-card) var(--radius-card);
-  background: var(--surface);
-}
-
-.accuracy-intro h1 {
-  margin: 0 0 2px;
-  font-size: var(--type-page-title);
-  line-height: 1.25;
-}
-
-.accuracy-intro .intro {
-  margin: 0;
-}
-
+/* Accuracy page (accuracy.html): the shared workspace, with the reference in the sidebar and
+   the checks as tables in the results column. */
 .accuracy-stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 36px;
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
 }
 
 .accuracy-stat {
   display: grid;
   gap: 2px;
   margin: 0;
-  padding: 16px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-card);
-  background: var(--surface-soft);
   color: var(--muted);
   font-size: var(--type-supporting);
 }
 
 .accuracy-stat strong {
-  color: var(--accent-dark);
+  color: var(--ink);
   font-size: var(--type-section-title);
   font-variant-numeric: tabular-nums;
 }
 
-.accuracy-rule {
-  margin: 0;
-  color: var(--ink);
+.accuracy-verdict {
+  margin: 0 0 0 auto;
+  padding: 4px 10px;
+  border-radius: var(--radius-control);
+  background: rgb(20 158 97 / 12%);
+  color: var(--success-dark);
+  font-size: var(--type-label);
+  font-weight: 700;
 }
 
 .accuracy-section {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+}
+
+.accuracy-section h2 {
+  margin: 0;
+  font-size: var(--type-subsection-title);
+}
+
+.accuracy-table-wrap {
+  justify-self: stretch;
+  overflow-x: auto;
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
 }
 
-.accuracy-section h2 {
-  margin: 0 0 8px;
-  font-size: var(--type-section-title);
-}
-
-.accuracy-section h3 {
-  margin: 16px 0 6px;
-  font-size: var(--type-subsection-title);
-}
-
-.accuracy-section p {
-  margin: 8px 0 0;
-}
-
-.accuracy-list {
-  display: grid;
-  gap: 6px;
-  margin: 0;
-  padding-left: 1.2em;
-}
-
-.accuracy-table-wrap {
-  overflow-x: auto;
-}
-
 .accuracy-table {
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   font-size: var(--type-supporting);
 }
 
 .accuracy-table th,
 .accuracy-table td {
-  padding: 8px 10px;
+  padding: 9px 12px;
   border-bottom: 1px solid var(--line);
   text-align: left;
+  vertical-align: top;
 }
 
-.accuracy-table th {
+.accuracy-table thead th {
+  background: var(--surface-soft);
   color: var(--muted);
   font-size: var(--type-label);
+  font-weight: 600;
+}
+
+.accuracy-table tbody th {
+  font-weight: 500;
+}
+
+.accuracy-table tbody tr:last-child > * {
+  border-bottom: 0;
 }
 
 .accuracy-table .numeric {
@@ -9601,15 +9592,139 @@ main > .my-teams-editor {
   font-variant-numeric: tabular-nums;
 }
 
+.accuracy-group-col {
+  width: 52%;
+}
+
+.accuracy-mechanic-col {
+  width: 22%;
+}
+
+.accuracy-match {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 6px;
+  background: rgb(20 158 97 / 12%);
+  color: var(--success-dark);
+  font-size: var(--type-caption);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.accuracy-cell-label {
+  display: none;
+}
+
+.accuracy-gaps-link {
+  justify-self: start;
+  font-size: var(--type-supporting);
+}
+
+.accuracy-reference {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  font-size: var(--type-supporting);
+}
+
+.accuracy-reference dt {
+  color: var(--muted);
+  font-size: var(--type-caption);
+}
+
+.accuracy-reference dd {
+  margin: 0;
+  font-weight: 500;
+}
+
 @media (max-width: 720px) {
   .accuracy-page {
-    padding: 4px 4px 12px;
-    border: 0;
-    background: transparent;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
   }
 
-  .accuracy-section {
-    padding: 16px;
+  .accuracy-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    padding: 14px 16px;
+  }
+
+  .accuracy-verdict {
+    justify-self: start;
+    margin: 0;
+  }
+
+  .accuracy-group-col {
+    width: auto;
+  }
+
+  .accuracy-groups-table th,
+  .accuracy-groups-table td {
+    padding-inline: 8px;
+  }
+
+  /* "All match" above says it; the column keeps a check and its spoken name. */
+  .accuracy-match-text,
+  .accuracy-result-col {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .accuracy-groups-toggle {
+    justify-self: stretch;
+  }
+
+  /* Three text columns don't fit a phone: each mechanic becomes a labeled block. */
+  .accuracy-differ-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .accuracy-differ-table,
+  .accuracy-differ-table tbody,
+  .accuracy-differ-table tr,
+  .accuracy-differ-table th,
+  .accuracy-differ-table td {
+    display: block;
+  }
+
+  .accuracy-differ-table tr {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .accuracy-differ-table tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .accuracy-differ-table th,
+  .accuracy-differ-table td {
+    padding: 0;
+    border: 0;
+  }
+
+  .accuracy-differ-table td {
+    margin-top: 4px;
+  }
+
+  .accuracy-cell-label {
+    display: block;
+    color: var(--muted);
+    font-size: var(--type-caption);
+  }
+
+  .accuracy-sidebar {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
   }
 }
 

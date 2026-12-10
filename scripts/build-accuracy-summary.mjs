@@ -17,7 +17,12 @@ async function readJsonFile(path) {
 // Pure: the summary object from the two reference fixtures.
 export function accuracySummary({ damageFixture, speedFixture }) {
   const groups = new Map();
-  for (const entry of damageFixture.cases) groups.set(entry.group, (groups.get(entry.group) ?? 0) + 1);
+  for (const entry of damageFixture.cases) {
+    const group = groups.get(entry.group) ?? { name: entry.group, scenarios: 0, rolls: 0 };
+    group.scenarios += 1;
+    group.rolls += entry.rolls.length;
+    groups.set(entry.group, group);
+  }
   const rolls = damageFixture.cases.reduce((sum, entry) => sum + entry.rolls.length, 0);
   const speedGroups = Object.values(speedFixture.groups);
   return {
@@ -25,7 +30,7 @@ export function accuracySummary({ damageFixture, speedFixture }) {
       reference: damageFixture.reference,
       scenarios: damageFixture.cases.length,
       rolls,
-      groups: [...groups].map(([name, scenarios]) => ({ name, scenarios })),
+      groups: [...groups.values()],
     },
     speed: {
       reference: speedFixture.reference,
