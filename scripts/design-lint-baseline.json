@@ -194,7 +194,6 @@
   "font-size-raw-step | @media (max-width: 700px) .lookup-browse-names small | font-size: var(--text-xs)",
   "font-size-raw-step | @media (max-width: 700px) .lookup-browse-names strong | font-size: var(--text-sm)",
   "font-size-raw-step | @media (max-width: 700px) .lookup-header .page-nav a | font-size: var(--text-sm)",
-  "font-size-raw-step | @media (max-width: 720px) .battle-page-head #swap-sides | font-size: var(--text-sm)",
   "font-size-raw-step | @media (max-width: 720px) .battle-set-mobile-preview | font-size: var(--text-xs)",
   "font-size-raw-step | @media (max-width: 720px) .compare-outcome | font-size: var(--text-xs)",
   "font-size-raw-step | @media (max-width: 720px) .compare-summary-value | font-size: var(--text-lg)",

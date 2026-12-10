@@ -8,6 +8,7 @@ import {
 } from "../data/my-teams.js";
 import { formatSetPaste, parseSetPaste } from "../data/set-paste.js";
 import { readTeamScreens } from "../data/team-screens.js";
+import { TEAM_SHARE_KEY, readShareHash, shareUrl, teamFromShare, teamSharePayload, urlWithoutHash } from "../data/share-link.js";
 import { championsDefaultsForPokemon } from "../data/usage-defaults.js";
 import { formatSetWarning } from "../i18n-formatters.js";
 import { getLocale, initI18n, localizedName, onLocaleChange, t, translateSubtree } from "../i18n.js";
@@ -32,6 +33,7 @@ const elements = {
   add: document.querySelector("#my-teams-add"),
   edit: document.querySelector("#my-teams-edit"),
   copy: document.querySelector("#my-teams-copy"),
+  share: document.querySelector("#my-teams-share"),
   remove: document.querySelector("#my-teams-delete"),
   teamStatus: document.querySelector("#my-teams-status"),
   members: document.querySelector("#my-teams-members"),
@@ -105,6 +107,7 @@ elements.add.addEventListener("click", () => {
   if (team) openMemberEditor(team, team.members.length);
 });
 elements.copy.addEventListener("click", copySelectedTeam);
+elements.share.addEventListener("click", copyTeamLink);
 elements.remove.addEventListener("click", deleteSelectedTeam);
 elements.open.addEventListener("click", () => {
   const team = store.selectedTeam();
@@ -133,6 +136,44 @@ async function initialize() {
   if (!data) return;
   catalogs = data;
   render();
+  openSharedTeam();
+  // A share link pasted into this tab's address bar only changes the hash.
+  globalThis.addEventListener?.("hashchange", openSharedTeam);
+}
+
+// A `#team=` share link opens the New team dialog filled with the shared team, so nothing is
+// saved until the user presses Save team (docs/DECISIONS.md "Share links").
+function openSharedTeam() {
+  const shared = teamFromShare(readShareHash(globalThis.location?.hash, TEAM_SHARE_KEY));
+  if (!shared) return;
+  const next = urlWithoutHash(globalThis.location.href);
+  try {
+    if (next !== null) globalThis.history?.replaceState(globalThis.history.state, "", next);
+  } catch {
+    // Some embedded or file:// contexts refuse history updates.
+  }
+  openDialog(null);
+  elements.nameInput.value = shared.name;
+  elements.paste.value = shared.paste;
+  renderParse();
+  elements.screensStatus.textContent = t("myTeams.sharedOpened");
+}
+
+async function copyTeamLink() {
+  const team = store.selectedTeam();
+  if (!team) return;
+  const url = shareUrl(globalThis.location.href, TEAM_SHARE_KEY, teamSharePayload(team));
+  try {
+    await navigator.clipboard.writeText(url);
+    elements.teamStatus.textContent = t("myTeams.shareCopied", { name: team.name });
+  } catch {
+    try {
+      globalThis.history?.replaceState(globalThis.history.state, "", url);
+      elements.teamStatus.textContent = t("myTeams.shareCopyFailed");
+    } catch {
+      elements.teamStatus.textContent = url;
+    }
+  }
 }
 
 function defaultTeamName(number) {
@@ -170,7 +211,7 @@ function teamListButton(team, selected) {
 }
 
 function renderDetail(team) {
-  for (const control of [elements.edit, elements.copy, elements.remove]) control.disabled = !team;
+  for (const control of [elements.edit, elements.copy, elements.share, elements.remove]) control.disabled = !team;
   elements.add.disabled = !team || team.members.length >= TEAM_MEMBER_LIMIT;
   elements.open.hidden = !team || team.members.length === 0;
   if (!team) {
