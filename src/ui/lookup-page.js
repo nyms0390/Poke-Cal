@@ -4,7 +4,9 @@ import {
   formatUsagePercent,
   localizedEffectText,
   resolvePokemonAbilities,
+  applyScopedUsage,
   resolveChampionsPokemonMoves,
+  sortByGameMoveOrder,
   sortMoves,
   normalizeId,
 } from "../data/catalog.js";
@@ -26,7 +28,7 @@ import {
   toTraditionalChinese,
 } from "../i18n.js";
 import { formatChampionsUsage } from "../i18n-formatters.js";
-import { catalogLoadedStatus, loadCatalogs, rankByUsage, rankMovesByUsage, rankObservedUsage, showStatus } from "./bootstrap.js";
+import { catalogLoadedStatus, loadCatalogs, rankByUsage, rankObservedUsage, showStatus } from "./bootstrap.js";
 import {
   browserStorage,
   FULL_STAT_LABELS,
@@ -338,7 +340,7 @@ function renderCatalog() {
   const usage = selectedPokemon?.champions?.usage;
   const abilities = rankByUsage(resolvePokemonAbilities(selectedPokemon, abilityLookup), usage?.abilities);
   const rankedItems = rankObservedUsage(items, usage?.items);
-  selectedMoves = rankMovesByUsage(resolveChampionsPokemonMoves(selectedPokemon, moveLookup), usage?.moves);
+  selectedMoves = sortByGameMoveOrder(applyScopedUsage(resolveChampionsPokemonMoves(selectedPokemon, moveLookup), usage?.moves));
 
   renderSpreads();
   renderAbilities(abilities);
