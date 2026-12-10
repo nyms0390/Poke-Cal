@@ -148,6 +148,7 @@ const elements = {
   trickRoom: document.querySelector("#trick-room"),
   trickRoomToggle: document.querySelector("#trick-room-toggle"),
   swapSides: document.querySelector("#swap-sides"),
+  fieldReset: document.querySelector("#field-reset"),
   shareLink: document.querySelector("#battle-share-link"),
   shareStatus: document.querySelector("#battle-share-status"),
   ambientField: document.querySelector("#battle-ambient-field"),
@@ -509,6 +510,7 @@ function handleEffectControl(control) {
 }
 
 elements.swapSides.addEventListener("click", swapSides);
+elements.fieldReset.addEventListener("click", resetField);
 elements.shareLink.addEventListener("click", copyShareLink);
 elements.teamSelect.addEventListener("input", () => {
   myTeamStore.selectTeam(elements.teamSelect.value);
@@ -1023,6 +1025,14 @@ function reconcileDownloadBoosts() {
   return changed;
 }
 
+// Field conditions only (weather, terrain, Gravity, Trick Room, both side panels); stat stages
+// and Battle state belong to each side and stay.
+function resetField() {
+  fieldState = fieldFromShare(null);
+  syncFieldInputs();
+  renderDamage();
+}
+
 function syncFieldInputs() {
   ambientFieldControls.sync(fieldState);
   elements.trickRoom.checked = fieldState.trickRoom;
@@ -1280,6 +1290,7 @@ function clearMoveComboboxes(side) {
 
 function renderDamage() {
   persistField();
+  elements.fieldReset.disabled = Object.keys(fieldShare(fieldState)).length === 0;
   const attacker = damageState.attacker;
   const defender = damageState.defender;
   if (!attacker?.pokemon || !defender?.pokemon) {
