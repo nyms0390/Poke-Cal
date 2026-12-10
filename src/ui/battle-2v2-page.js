@@ -6,6 +6,7 @@
 // See docs/DECISIONS.md "2v2 calculator".
 import { applyActiveSet, createActiveSetStore } from "../data/active-set.js";
 import { normalizeId } from "../data/catalog.js";
+import { readShareHash, shareUrl, urlWithoutHash } from "../data/share-link.js";
 import { rankedOpponents } from "../data/matchup-analysis.js";
 import { commonTeammates } from "../data/pokemon.js";
 import { championsDefaultsForPokemon } from "../data/usage-defaults.js";
@@ -13,8 +14,8 @@ import { turnDamage } from "../engine/combined-damage.js";
 import { calculateDamage } from "../engine/damage.js";
 import { initI18n, localizedName, localizedTerm, onLocaleChange, t, translateSubtree } from "../i18n.js";
 import {
-  SLOT_KEYS, allyMovesFirst, createTurnStore, fieldForHit, hitsByTarget, moveTargeting, opposingSide, planHits,
-  sideSlots, slotSide,
+  SLOT_KEYS, TURN_SHARE_KEY, allyMovesFirst, createTurnStore, fieldForHit, hitsByTarget, moveTargeting, opposingSide, planHits,
+  sideSlots, slotSide, turnStateFromPayload, turnStatePayload,
 } from "./battle-2v2-state.js";
 import { applyControl, buildCalcInput, createSideState } from "./battle-state.js";
 import { loadCatalogs, showStatus } from "./bootstrap.js";
@@ -40,6 +41,8 @@ const elements = {
   trickRoomToggle: $("#turn-trick-room-toggle"),
   fieldInputs: [...document.querySelectorAll('#turn-field-editor input[data-kind="field-side"]')],
   fieldChips: $("#turn-field-chips"),
+  shareLink: $("#turn-share-link"),
+  shareStatus: $("#turn-share-status"),
 };
 
 const activeStore = createActiveSetStore(browserStorage());
@@ -141,6 +144,8 @@ for (const [key, { move, targets }] of Object.entries(slotCards)) {
   });
 }
 
+elements.shareLink.addEventListener("click", copyShareLink);
+
 for (const tab of elements.tabs) {
   tab.addEventListener("click", () => {
     shownTurn = tab.dataset.turn;
@@ -161,16 +166,52 @@ initialize();
 async function initialize() {
   catalogs = await loadCatalogs({ onStatus: (message, phase) => showStatus(elements.status, message, { quiet: phase === "loaded" }) });
   if (!catalogs) return;
-  const stored = turnStore.read();
+  // A share link wins over the saved turn, and is then dropped from the address bar.
+  const shared = turnStateFromPayload(readShareHash(globalThis.location?.hash, TURN_SHARE_KEY));
+  const stored = shared ?? turnStore.read();
   if (stored) {
     slots = Object.fromEntries(SLOT_KEYS.map((key) => [key, restoreSlot(stored.slots[key])]));
     actions = stored.actions;
     field = stored.field;
   }
+  if (shared) {
+    removeShareHash();
+    if (SLOT_KEYS.some((key) => stored.slots[key] && !slots[key])) elements.shareStatus.textContent = t("turn.shareMissing");
+  }
+  globalThis.addEventListener?.("hashchange", () => {
+    if (readShareHash(globalThis.location?.hash, TURN_SHARE_KEY)) globalThis.location.reload();
+  });
   fillEmptySlots();
   syncFieldInputs();
   for (const editor of Object.values(editors)) editor.renderOptions();
   update();
+}
+
+function removeShareHash() {
+  const next = urlWithoutHash(globalThis.location?.href ?? "");
+  if (next === null) return;
+  try {
+    globalThis.history?.replaceState(globalThis.history.state, "", next);
+  } catch {
+    // Sandboxed frames can refuse replaceState; the hash is harmless there.
+  }
+}
+
+// Copies a link that restores all four sets, their moves and targets, and the field.
+async function copyShareLink() {
+  const url = shareUrl(globalThis.location.href, TURN_SHARE_KEY, turnStatePayload({ slots, actions, field }));
+  try {
+    await navigator.clipboard.writeText(url);
+    elements.shareStatus.textContent = t("turn.shareCopied");
+  } catch {
+    // No clipboard (insecure context or refused): put the link in the address bar instead.
+    try {
+      globalThis.history?.replaceState(globalThis.history.state, "", url);
+      elements.shareStatus.textContent = t("battle.shareCopyFailed");
+    } catch {
+      elements.shareStatus.textContent = url;
+    }
+  }
 }
 
 function createSide(pokemon) {

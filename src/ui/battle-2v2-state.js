@@ -8,6 +8,8 @@ import { fieldFromShare, fieldShare, sideFromShare, sideShare } from "./battle-s
 
 export const SLOT_KEYS = ["ownLeft", "ownRight", "foeLeft", "foeRight"];
 export const TURN_STORAGE_KEY = "pokecal.battle-2v2.v1";
+// Share links: "#turn=…" (src/data/share-link.js), the same payload as the saved state.
+export const TURN_SHARE_KEY = "turn";
 
 const SIDE_SLOTS = { own: ["ownLeft", "ownRight"], foe: ["foeLeft", "foeRight"] };
 

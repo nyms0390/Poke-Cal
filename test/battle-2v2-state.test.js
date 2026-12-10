@@ -84,3 +84,18 @@ test("the page state round-trips through storage and drops what it can't use", (
   assert.equal(turnStateFromPayload("nope"), null);
   assert.ok(turnStatePayload({ slots: full, actions: {}, field: {} }).slots.foeLeft);
 });
+
+test("a share link carries the same payload as the saved turn", async () => {
+  const { readShareHash, shareUrl } = await import("../src/data/share-link.js");
+  const { TURN_SHARE_KEY } = await import("../src/ui/battle-2v2-state.js");
+  const url = shareUrl("https://example.test/battle-2v2.html?x=1", TURN_SHARE_KEY, turnStatePayload({
+    slots: full,
+    actions: { foeLeft: { moveIndex: 1, target: "ownRight" } },
+    field: { trickRoom: true, attackerSide: {}, defenderSide: {} },
+  }));
+  assert.match(url, /battle-2v2\.html#turn=/);
+  const read = turnStateFromPayload(readShareHash(new URL(url).hash, TURN_SHARE_KEY));
+  assert.equal(read.slots.foeRight.pokemon.id, "d");
+  assert.deepEqual(read.actions.foeLeft, { moveIndex: 1, target: "ownRight" });
+  assert.equal(read.field.trickRoom, true);
+});
