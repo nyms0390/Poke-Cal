@@ -2077,6 +2077,11 @@ button:disabled {
   text-transform: none;
 }
 
+/* The label is the tap target for its radio (WCAG 2.2 target size; 44px on phones below). */
+.radio-option {
+  min-height: 32px;
+}
+
 .inline-toggle {
   display: inline-flex;
   min-height: 40px;
@@ -4255,8 +4260,14 @@ details.builder-analysis-move > .builder-spread-grid {
   .common-build-calculator,
   .teams-source-link,
   .battle-effects-add,
-  .inline-toggle {
+  .inline-toggle,
+  .radio-option {
     min-height: 44px;
+  }
+
+  /* 44px labels already space their rows. */
+  .radio-options {
+    row-gap: 0;
   }
 
   .builder-tool button,
@@ -9430,10 +9441,11 @@ main > .my-teams-editor {
 /* ---------- Ability and item details (src/ui/entry-tooltip.js) ---------- */
 
 /* The name stays text in its row; a dotted underline marks that it has details. */
+/* Inline, so vertical padding grows only the tap area (to at least 24px), not the line. */
 .entry-term {
   display: inline;
   margin: 0;
-  padding: 0;
+  padding: 4px 0;
   border: 0;
   border-radius: 4px;
   background: none;

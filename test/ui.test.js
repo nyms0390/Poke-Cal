@@ -1608,3 +1608,10 @@ test("My teams' member editor ids do not collide with the page's own ids", () =>
   assert.ok(editorIds.length > 5);
   assert.deepEqual(editorIds.filter((id) => pageIds.has(id)), []);
 });
+
+test("ability/item name buttons and radio labels meet the 24px target size", () => {
+  const css = readFileSync(new URL("../src/styles.css", import.meta.url), "utf8");
+  assert.match(css, /\.entry-term \{\n  display: inline;\n  margin: 0;\n  padding: 4px 0;/);
+  assert.match(css, /\.radio-option \{\n  min-height: 32px;\n\}/);
+  assert.match(css, /  \.inline-toggle,\n  \.radio-option \{\n    min-height: 44px;\n  \}/);
+});
