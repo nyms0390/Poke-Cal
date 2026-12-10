@@ -1040,6 +1040,7 @@ function resetAll() {
   syncSideInputs("attacker");
   syncSideInputs("defender");
   renderDamage();
+  elements.shareStatus.textContent = t("battle.resetAllDone");
 }
 
 function syncFieldInputs() {
