@@ -113,6 +113,10 @@ test("Leftovers and Sitrus Berry recovery are included in KO chances", () => {
   // Sitrus (+50 once HP drops to 101 or less) always buys a fourth hit.
   assert.equal(sitrus.ko.text, "guaranteed 4HKO after Sitrus Berry recovery");
   assert.equal(unnerved.ko.text, plain.ko.text);
+  // Exposed for Battle's Combined damage card (src/engine/combined-damage.js).
+  assert.equal(sitrus.pinchHeal, 50);
+  assert.equal(unnerved.pinchHeal, 0);
+  assert.equal(plain.pinchHeal, 0);
 });
 
 test("Snow raises the Defense of Ice types", () => {

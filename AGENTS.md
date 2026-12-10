@@ -66,6 +66,7 @@ Every sync script accepts `--allow-shrink` to skip only the max-shrink check (mi
 - `src/ui/lookup-page.js` — lookup page controller.
 - `src/ui/battle-page.js` — battle calculator page controller.
 - `src/ui/battle-effects.js` / `src/ui/battle-effects-ui.js` — the Battle state effect registry (pure: which effects can apply, type changes in order, `effectStateForCalc` mapping to engine state such as `typesOverride`) and the per-side chip list with its "+ Add" popover. Add a new per-side battle state there, not as another checkbox.
+- `src/ui/battle-combined.js` / `src/engine/combined-damage.js` — Battle's Combined damage card (attacker + partner on one defender) and the pure two-hit sum and one-turn KO chance.
 - `src/ui/battle-state.js` — pure battle-page state helpers (state shape, control updates, calculateDamage input assembly); unit-tested in `test/battle-state.test.js`.
 - `src/ui/builder-page.js` / `src/ui/builder-state.js` — builder controller and pure one-Pokémon state/final-stat helpers.
 - `src/ui/speed-page.js` / `src/data/speed-line.js` — Speed-tier controller and pure ranking/breakpoint calculations.

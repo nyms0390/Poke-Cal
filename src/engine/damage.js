@@ -645,6 +645,9 @@ function calculateDamageUnchecked({
     // Whether the KO chances include healing between uses (Leftovers, Black Sludge, Grassy
     // Terrain, Sitrus Berry), so later uses do not simply add up.
     recovers: Boolean(recovery),
+    // Sitrus Berry heal once a hit leaves the target at half HP or less (0 when it can't apply),
+    // for callers that add hits from several attackers (src/engine/combined-damage.js).
+    pinchHeal: recovery?.pinchHeal ?? 0,
     // For moves that raise the user's stats first (Electro Shot): the stages this hit used.
     ...(chargeBoost.applies ? { attackerStages: attackerState.stages } : {}),
   };
