@@ -17,7 +17,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "既可愛又有個性的盾。攜帶後，不會被對手變更特性。"
   },
   {
     "id": "abomasite",
@@ -42,7 +43,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.009348415443582312
-    }
+    },
+    "zhTwDesc": "讓暴雪王攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "absolite",
@@ -63,7 +65,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "讓阿勃梭魯攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "absolitez",
@@ -88,7 +91,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 24,
       "usagePercent": 0.2243619706459755
-    }
+    },
+    "zhTwDesc": "讓阿勃梭魯攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "absorbbulb",
@@ -109,7 +113,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "只能使用一次的球根。攜帶它的寶可夢如果受到水屬性招式的傷害，特攻就會提高。"
   },
   {
     "id": "adamantcrystal",
@@ -129,7 +134,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "光輝燦爛的大珠子。讓帝牙盧卡攜帶的話，能使之力量高漲並改變形態。"
   },
   {
     "id": "adamantorb",
@@ -151,7 +157,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "讓帝牙盧卡攜帶的話，龍和鋼屬性的招式威力就會提高。散發著光輝的寶珠。"
   },
   {
     "id": "adrenalineorb",
@@ -175,7 +182,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 3,
       "usagePercent": 0.028045246330746936
-    }
+    },
+    "zhTwDesc": "讓寶可夢攜帶後，受到威嚇時速度就會提高。"
   },
   {
     "id": "aerodactylite",
@@ -200,7 +208,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 29,
       "usagePercent": 0.2711040478638871
-    }
+    },
+    "zhTwDesc": "讓化石翼龍攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "aggronite",
@@ -225,7 +234,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 10,
       "usagePercent": 0.09348415443582313
-    }
+    },
+    "zhTwDesc": "讓波士可多拉攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "aguavberry",
@@ -251,7 +261,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "讓寶可夢攜帶後，危機時可以回復ＨＰ。如果討厭這味道就會混亂。"
   },
   {
     "id": "airballoon",
@@ -274,7 +285,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 7,
       "usagePercent": 0.06543890810507619
-    }
+    },
+    "zhTwDesc": "讓寶可夢攜帶後，寶可夢會浮在空中。受到攻擊就會破裂。"
   },
   {
     "id": "alakazite",
@@ -299,7 +311,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 6,
       "usagePercent": 0.05609049266149387
-    }
+    },
+    "zhTwDesc": "讓胡地攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "aloraichiumz",
@@ -342,7 +355,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 8,
       "usagePercent": 0.0747873235486585
-    }
+    },
+    "zhTwDesc": "讓七夕青鳥攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "ampharosite",
@@ -367,7 +381,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 3,
       "usagePercent": 0.028045246330746936
-    }
+    },
+    "zhTwDesc": "讓電龍攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "apicotberry",
@@ -387,7 +402,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "讓寶可夢攜帶後，危機時，自己的特防就會提高。"
   },
   {
     "id": "armorfossil",
@@ -405,7 +421,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "很久以前生活在地上的古代寶可夢的化石。好像是領飾的一部分。"
   },
   {
     "id": "aspearberry",
@@ -424,7 +441,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "讓寶可夢攜帶後，可以治癒冰凍。"
   },
   {
     "id": "assaultvest",
@@ -446,7 +464,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 411,
       "usagePercent": 3.84219874731233
-    }
+    },
+    "zhTwDesc": "會變得富有攻擊性的背心。雖然攜帶後特防會提高，但會無法使出變化招式。"
   },
   {
     "id": "audinite",
@@ -471,7 +490,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 4,
       "usagePercent": 0.03739366177432925
-    }
+    },
+    "zhTwDesc": "讓差不多娃娃攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "auspiciousarmor",
@@ -489,7 +509,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "能讓特定寶可夢進化的神奇鎧甲。秘藏著祝福的情感。"
   },
   {
     "id": "babiriberry",
@@ -512,7 +533,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 3,
       "usagePercent": 0.028045246330746936
-    }
+    },
+    "zhTwDesc": "讓寶可夢攜帶後，在受到效果絕佳的鋼屬性招式攻擊時，能使其威力減弱。"
   },
   {
     "id": "banettite",
@@ -537,7 +559,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.009348415443582312
-    }
+    },
+    "zhTwDesc": "讓詛咒娃娃攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "barbaracite",
@@ -558,7 +581,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "讓龜足巨鎧攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "baxcalibrite",
@@ -583,7 +607,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 25,
       "usagePercent": 0.2337103860895578
-    }
+    },
+    "zhTwDesc": "讓戟脊龍攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "beastball",
@@ -599,7 +624,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "有點與眾不同的球。很難捕捉寶可夢。"
   },
   {
     "id": "beedrillite",
@@ -624,7 +650,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 2,
       "usagePercent": 0.018696830887164624
-    }
+    },
+    "zhTwDesc": "大針蜂攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "belueberry",
@@ -645,7 +672,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "製作用於增進美麗的寶可方塊時使用。在其他地區很少見的樹果。"
   },
   {
     "id": "berry",
@@ -684,7 +712,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "１００％樹果果汁。能讓１隻寶可夢回復２０ＨＰ。"
   },
   {
     "id": "berrysweet",
@@ -702,7 +731,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "莓果形狀的工藝糖果。讓小仙奶攜帶的話，牠會高興得轉圈圈。"
   },
   {
     "id": "berserkgene",
@@ -738,7 +768,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "閃著金光的純金製大珠子。可以在商店高價出售。"
   },
   {
     "id": "bigroot",
@@ -759,7 +790,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "攜帶後，吸取ＨＰ的招式可以比平時回復更多自己的ＨＰ。"
   },
   {
     "id": "bindingband",
@@ -780,7 +812,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.009348415443582312
-    }
+    },
+    "zhTwDesc": "輔助綁緊類招式的束帶。攜帶後，綁緊類招式的威力會變強。"
   },
   {
     "id": "bitterberry",
@@ -814,7 +847,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "破碎後會變得十分鋒利，性質類似玻璃的黑石。某種寶可夢很喜歡它。"
   },
   {
     "id": "blackbelt",
@@ -839,7 +873,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 4,
       "usagePercent": 0.03739366177432925
-    }
+    },
+    "zhTwDesc": "能振作精神的帶子。攜帶後，格鬥屬性的招式威力就會提高。"
   },
   {
     "id": "blackglasses",
@@ -864,7 +899,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 43,
       "usagePercent": 0.40198186407403946
-    }
+    },
+    "zhTwDesc": "看起來很奇怪的眼鏡。攜帶後，惡屬性的招式威力就會提高。"
   },
   {
     "id": "blacksludge",
@@ -885,7 +921,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "攜帶後，毒屬性的寶可夢會緩緩回復ＨＰ。其他屬性的話，ＨＰ則會減少。"
   },
   {
     "id": "blankplate",
@@ -899,7 +936,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "一般屬性的石板。對某種寶可夢使用，可使其獲得一般屬性的力量。"
   },
   {
     "id": "blastoisinite",
@@ -924,7 +962,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 27,
       "usagePercent": 0.25240721697672247
-    }
+    },
+    "zhTwDesc": "讓水箭龜攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "blazikenite",
@@ -949,7 +988,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 24,
       "usagePercent": 0.2243619706459755
-    }
+    },
+    "zhTwDesc": "讓火焰雞攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "blueorb",
@@ -969,7 +1009,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "散發著藍色光輝的寶珠。據說和豐緣地區的傳說有著很深的淵源。"
   },
   {
     "id": "blukberry",
@@ -990,7 +1031,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "製作用於增進美麗的寶可方塊時使用。藍色的果實嘗起來是澀的。"
   },
   {
     "id": "blunderpolicy",
@@ -1008,7 +1050,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "當招式受命中率影響而未能擊中對手時，自己的速度將大幅提高。"
   },
   {
     "id": "boosterenergy",
@@ -1027,7 +1070,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "充滿能量的膠囊。讓有著某種特性的寶可夢攜帶後，其力量將有所強化。"
   },
   {
     "id": "bottlecap",
@@ -1045,7 +1089,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "銀色的美麗王冠。有些人收到它會很高興。"
   },
   {
     "id": "brightpowder",
@@ -1070,7 +1115,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 12,
       "usagePercent": 0.11218098532298774
-    }
+    },
+    "zhTwDesc": "閃閃發光的粉末。攜帶後，光芒會迷惑對手，進而使其招式變得不容易命中。"
   },
   {
     "id": "buggem",
@@ -1089,7 +1135,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "蟲屬性的寶石。攜帶後，蟲屬性招式的威力會僅增強１次。"
   },
   {
     "id": "bugmemory",
@@ -1109,7 +1156,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "裝有蟲屬性資料的記憶碟。特定寶可夢攜帶後，就會產生屬性的變化。"
   },
   {
     "id": "buginiumz",
@@ -1146,7 +1194,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "讓蓋諾賽克特攜帶的卡帶。攜帶後，招式高科技光炮會變為火屬性。"
   },
   {
     "id": "burntberry",
@@ -1191,7 +1240,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 72,
       "usagePercent": 0.6730859119379266
-    }
+    },
+    "zhTwDesc": "噴火駝攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "cellbattery",
@@ -1212,7 +1262,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "只能使用一次的充電電池。攜帶它的寶可夢如果受到電屬性招式的傷害，攻擊就會提高。"
   },
   {
     "id": "chandelurite",
@@ -1237,7 +1288,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 9,
       "usagePercent": 0.08413573899224082
-    }
+    },
+    "zhTwDesc": "讓水晶燈火靈攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "charcoal",
@@ -1262,7 +1314,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 63,
       "usagePercent": 0.5889501729456857
-    }
+    },
+    "zhTwDesc": "燒東西的燃料。攜帶後，火屬性的招式威力就會提高。"
   },
   {
     "id": "charizarditex",
@@ -1287,7 +1340,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 16,
       "usagePercent": 0.149574647097317
-    }
+    },
+    "zhTwDesc": "讓噴火龍攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "charizarditey",
@@ -1312,7 +1366,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 290,
       "usagePercent": 2.711040478638871
-    }
+    },
+    "zhTwDesc": "讓噴火龍攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "chartiberry",
@@ -1335,7 +1390,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 13,
       "usagePercent": 0.12152940076657008
-    }
+    },
+    "zhTwDesc": "讓寶可夢攜帶後，在受到效果絕佳的岩石屬性招式攻擊時，能使其威力減弱。"
   },
   {
     "id": "cheriberry",
@@ -1354,7 +1410,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "讓寶可夢攜帶後，可以治癒麻痺。"
   },
   {
     "id": "cherishball",
@@ -1370,7 +1427,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "作為某種紀念品而特別製造的，頗稀奇的球。"
   },
   {
     "id": "chesnaughtite",
@@ -1395,7 +1453,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 9,
       "usagePercent": 0.08413573899224082
-    }
+    },
+    "zhTwDesc": "讓布里卡隆攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "chestoberry",
@@ -1414,7 +1473,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "讓寶可夢攜帶後，可以治癒睡眠。"
   },
   {
     "id": "chilanberry",
@@ -1433,7 +1493,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "讓寶可夢攜帶後，在受到一般屬性招式攻擊時，能使其威力減弱。"
   },
   {
     "id": "chilldrive",
@@ -1453,7 +1514,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "讓蓋諾賽克特攜帶的卡帶。攜帶後，招式高科技光炮會變為冰屬性。"
   },
   {
     "id": "chimechite",
@@ -1478,7 +1540,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.009348415443582312
-    }
+    },
+    "zhTwDesc": "讓風鈴鈴攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "chippedpot",
@@ -1496,7 +1559,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "可以讓特定的寶可夢進化的神奇茶壺。雖然有缺口，但茶會變得美味。"
   },
   {
     "id": "choiceband",
@@ -1519,7 +1583,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 53,
       "usagePercent": 0.4954660185098626
-    }
+    },
+    "zhTwDesc": "有點講究的頭帶。雖然攜帶後攻擊會提高，但只能使出相同的招式。"
   },
   {
     "id": "choicescarf",
@@ -1541,7 +1606,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 454,
       "usagePercent": 4.24418061138637
-    }
+    },
+    "zhTwDesc": "有點講究的圍巾。雖然攜帶後速度會提高，但只能使出相同的招式。"
   },
   {
     "id": "choicespecs",
@@ -1564,7 +1630,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 91,
       "usagePercent": 0.8507058053659904
-    }
+    },
+    "zhTwDesc": "有點講究的眼鏡。雖然攜帶後特攻會提高，但只能使出相同的招式。"
   },
   {
     "id": "chopleberry",
@@ -1587,7 +1654,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 235,
       "usagePercent": 2.1968776292418437
-    }
+    },
+    "zhTwDesc": "讓寶可夢攜帶後，在受到效果絕佳的格鬥屬性招式攻擊時，能使其威力減弱。"
   },
   {
     "id": "clawfossil",
@@ -1605,7 +1673,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "很久以前棲息在海裡的古代寶可夢的化石。好像是爪子的一部分。"
   },
   {
     "id": "clearamulet",
@@ -1625,7 +1694,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "澄澈晶瑩的墜飾。攜帶後，不會因對手的招式或特性而被降低能力。"
   },
   {
     "id": "clefablite",
@@ -1650,7 +1720,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 10,
       "usagePercent": 0.09348415443582313
-    }
+    },
+    "zhTwDesc": "讓皮可西攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "cloversweet",
@@ -1668,7 +1739,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "四葉草形狀的工藝糖果。讓小仙奶攜帶的話，牠會高興得轉圈圈。"
   },
   {
     "id": "cobaberry",
@@ -1691,7 +1763,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 16,
       "usagePercent": 0.149574647097317
-    }
+    },
+    "zhTwDesc": "讓寶可夢攜帶後，在受到效果絕佳的飛行屬性招式攻擊時，能使其威力減弱。"
   },
   {
     "id": "colburberry",
@@ -1714,7 +1787,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 101,
       "usagePercent": 0.9441899598018135
-    }
+    },
+    "zhTwDesc": "讓寶可夢攜帶後，在受到效果絕佳的惡屬性招式攻擊時，能使其威力減弱。"
   },
   {
     "id": "cornerstonemask",
@@ -1737,7 +1811,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用結晶裝飾的木雕面具。讓厄鬼椪攜帶後，戰鬥時就會有岩石屬性附上其身。"
   },
   {
     "id": "cornnberry",
@@ -1758,7 +1833,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "製作用於增進美麗的寶可方塊時使用。在其他地區很少見的樹果。"
   },
   {
     "id": "coverfossil",
@@ -1776,7 +1852,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "很久以前棲息在海裡的古代寶可夢的化石。好像是後背的一部分。"
   },
   {
     "id": "covertcloak",
@@ -1795,7 +1872,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "能瞞過敵人視線的連帽斗篷。攜帶後，自己的身體會被包覆並隱藏，而不受到招式的追加效果影響。"
   },
   {
     "id": "crabominite",
@@ -1820,7 +1898,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 5,
       "usagePercent": 0.046742077217911564
-    }
+    },
+    "zhTwDesc": "讓好勝毛蟹攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "crackedpot",
@@ -1838,7 +1917,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "可以讓特定的寶可夢進化的神奇茶壺。雖然有裂痕，但茶會變得美味。"
   },
   {
     "id": "crucibellite",
@@ -1878,7 +1958,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "讓寶可夢攜帶後，危機時，行動會僅變快１次。"
   },
   {
     "id": "damprock",
@@ -1899,7 +1980,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 38,
       "usagePercent": 0.3552397868561279
-    }
+    },
+    "zhTwDesc": "攜帶它的寶可夢將天氣變為下雨的話，下雨的時間就會比平時更長。"
   },
   {
     "id": "darkgem",
@@ -1918,7 +2000,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "惡屬性的寶石。攜帶後，惡屬性招式的威力會僅增強１次。"
   },
   {
     "id": "darkmemory",
@@ -1938,7 +2021,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "裝有惡屬性資料的記憶碟。特定寶可夢攜帶後，就會產生屬性的變化。"
   },
   {
     "id": "darkiniumz",
@@ -1976,7 +2060,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "讓達克萊伊攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "dawnstone",
@@ -1995,7 +2080,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "能讓特定寶可夢進化的神奇石頭。像眼眸一般光彩動人。"
   },
   {
     "id": "decidiumz",
@@ -2036,7 +2122,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "讓珍珠貝攜帶後，特防就會提高的鱗片。散發著淡淡的粉紅色光芒。"
   },
   {
     "id": "deepseatooth",
@@ -2059,7 +2146,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "讓珍珠貝攜帶後，特攻就會提高的牙齒。散發著銳利的銀色光芒。"
   },
   {
     "id": "delphoxite",
@@ -2084,7 +2172,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 68,
       "usagePercent": 0.6356922501635972
-    }
+    },
+    "zhTwDesc": "讓妖火紅狐攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "destinyknot",
@@ -2103,7 +2192,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "長長的大紅色細線。攜帶後，陷入著迷狀態時，也能使對手陷入著迷狀態。"
   },
   {
     "id": "diancite",
@@ -2124,7 +2214,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "讓蒂安希攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "diveball",
@@ -2140,7 +2231,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "有點與眾不同的球。能更容易地捉到生活在水中世界的寶可夢。"
   },
   {
     "id": "domefossil",
@@ -2158,7 +2250,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "很久以前棲息在海裡的古代寶可夢的化石。好像是甲殼的一部分。"
   },
   {
     "id": "dousedrive",
@@ -2178,7 +2271,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "讓蓋諾賽克特攜帶的卡帶。攜帶後，招式高科技光炮會變為水屬性。"
   },
   {
     "id": "dracoplate",
@@ -2196,7 +2290,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "龍屬性的石板。攜帶後，龍屬性的招式威力就會增強。"
   },
   {
     "id": "dragalgite",
@@ -2221,7 +2316,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 2,
       "usagePercent": 0.018696830887164624
-    }
+    },
+    "zhTwDesc": "讓毒藻龍攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "dragonfang",
@@ -2249,7 +2345,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 42,
       "usagePercent": 0.3926334486304571
-    }
+    },
+    "zhTwDesc": "堅硬銳利的牙齒。攜帶後，龍屬性的招式威力就會提高。"
   },
   {
     "id": "dragongem",
@@ -2268,7 +2365,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "龍屬性的寶石。攜帶後，龍屬性招式的威力會僅增強１次。"
   },
   {
     "id": "dragonmemory",
@@ -2288,7 +2386,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "裝有龍屬性資料的記憶碟。特定寶可夢攜帶後，就會產生屬性的變化。"
   },
   {
     "id": "dragonscale",
@@ -2309,7 +2408,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "又硬又結實的鱗片。有時龍屬性寶可夢會攜帶著它。"
   },
   {
     "id": "dragoninite",
@@ -2334,7 +2434,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 50,
       "usagePercent": 0.4674207721791156
-    }
+    },
+    "zhTwDesc": "讓快龍攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "dragoniumz",
@@ -2376,7 +2477,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 15,
       "usagePercent": 0.14022623165373468
-    }
+    },
+    "zhTwDesc": "讓老翁龍攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "dreadplate",
@@ -2394,7 +2496,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "惡屬性的石板。攜帶後，惡屬性的招式威力就會增強。"
   },
   {
     "id": "dreamball",
@@ -2413,7 +2516,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "有點與眾不同的球。能更容易地捉到睡眠狀態的寶可夢。"
   },
   {
     "id": "dubiousdisc",
@@ -2431,7 +2535,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "內部儲存了可疑資訊的透明機器。某種寶可夢很喜歡它。"
   },
   {
     "id": "durinberry",
@@ -2452,7 +2557,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "製作用於增進聰明的寶可方塊時使用。在其他地區很少見的樹果。"
   },
   {
     "id": "duskball",
@@ -2468,7 +2574,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "有點與眾不同的球。容易在夜晚或洞窟等陰暗的地方捉到寶可夢。"
   },
   {
     "id": "duskstone",
@@ -2487,7 +2594,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "能讓特定寶可夢進化的神奇石頭。像黑暗一般漆黑。"
   },
   {
     "id": "earthplate",
@@ -2505,7 +2613,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "地面屬性的石板。攜帶後，地面屬性的招式威力就會增強。"
   },
   {
     "id": "eelektrossite",
@@ -2530,7 +2639,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 3,
       "usagePercent": 0.028045246330746936
-    }
+    },
+    "zhTwDesc": "讓麻麻鰻魚王攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "eeviumz",
@@ -2571,7 +2681,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 17,
       "usagePercent": 0.1589230625408993
-    }
+    },
+    "zhTwDesc": "攜帶它的寶可夢如果受到招式的傷害，就能從戰鬥中逃脫，並和同行的其他寶可夢進行替換。"
   },
   {
     "id": "ejectpack",
@@ -2592,7 +2703,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "當攜帶它的寶可夢能力降低時，將自動和同行寶可夢進行替換。"
   },
   {
     "id": "electirizer",
@@ -2610,7 +2722,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "蓄積著龐大電氣能量的箱子。某種寶可夢很喜歡它。"
   },
   {
     "id": "electricgem",
@@ -2629,7 +2742,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "電屬性的寶石。攜帶後，電屬性招式的威力會僅增強１次。"
   },
   {
     "id": "electricmemory",
@@ -2649,7 +2763,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "裝有電屬性資料的記憶碟。特定寶可夢攜帶後，就會產生屬性的變化。"
   },
   {
     "id": "electricseed",
@@ -2674,7 +2789,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 28,
       "usagePercent": 0.26175563242030475
-    }
+    },
+    "zhTwDesc": "讓寶可夢攜帶後，在電氣場地上使用，就會提高防禦。"
   },
   {
     "id": "electriumz",
@@ -2716,7 +2832,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 2,
       "usagePercent": 0.018696830887164624
-    }
+    },
+    "zhTwDesc": "讓炎武王攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "enigmaberry",
@@ -2739,7 +2856,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "讓寶可夢攜帶後，在受到效果絕佳的招式攻擊時，可以回復ＨＰ。"
   },
   {
     "id": "eviolite",
@@ -2759,7 +2877,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "進化的神奇石塊。攜帶後，還能進化的寶可夢的防禦和特防就會提高。"
   },
   {
     "id": "excadrite",
@@ -2784,7 +2903,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 10,
       "usagePercent": 0.09348415443582313
-    }
+    },
+    "zhTwDesc": "讓龍頭地鼠攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "expertbelt",
@@ -2805,7 +2925,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 25,
       "usagePercent": 0.2337103860895578
-    }
+    },
+    "zhTwDesc": "用慣了的黑色帶子。攜帶後，效果絕佳時的招式威力就會少量提高。"
   },
   {
     "id": "fairiumz",
@@ -2844,7 +2965,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 124,
       "usagePercent": 1.1592035150042068
-    }
+    },
+    "zhTwDesc": "被光照到後會微微發光的羽毛。攜帶後，妖精屬性的招式威力就會提高。"
   },
   {
     "id": "fairygem",
@@ -2860,7 +2982,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "妖精屬性的寶石。攜帶後，妖精屬性的招式威力會僅增強１次。"
   },
   {
     "id": "fairymemory",
@@ -2880,7 +3003,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "裝有妖精屬性資料的記憶碟。特定寶可夢攜帶後，就會產生屬性的變化。"
   },
   {
     "id": "falinksite",
@@ -2901,7 +3025,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "讓列陣兵攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "fastball",
@@ -2917,7 +3042,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "有點與眾不同的球。能更容易地捉到逃跑速度很快的寶可夢。"
   },
   {
     "id": "feraligite",
@@ -2942,7 +3068,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 2,
       "usagePercent": 0.018696830887164624
-    }
+    },
+    "zhTwDesc": "讓大力鱷攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "fightinggem",
@@ -2961,7 +3088,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "格鬥屬性的寶石。攜帶後，格鬥屬性招式的威力會僅增強１次。"
   },
   {
     "id": "fightingmemory",
@@ -2981,7 +3109,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "裝有格鬥屬性資料的記憶碟。特定寶可夢攜帶後，就會產生屬性的變化。"
   },
   {
     "id": "fightiniumz",
@@ -3024,7 +3153,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "讓寶可夢攜帶後，危機時可以回復ＨＰ。如果討厭這味道就會混亂。"
   },
   {
     "id": "firegem",
@@ -3043,7 +3173,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "火屬性的寶石。攜帶後，火屬性招式的威力會僅增強１次。"
   },
   {
     "id": "firememory",
@@ -3063,7 +3194,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "裝有火屬性資料的記憶碟。特定寶可夢攜帶後，就會產生屬性的變化。"
   },
   {
     "id": "firestone",
@@ -3082,7 +3214,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "能讓特定寶可夢進化的神奇石頭。看起來是橙黃色的。"
   },
   {
     "id": "firiumz",
@@ -3117,7 +3250,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "格鬥屬性的石板。攜帶後，格鬥屬性的招式威力就會增強。"
   },
   {
     "id": "flameorb",
@@ -3141,7 +3275,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 4,
       "usagePercent": 0.03739366177432925
-    }
+    },
+    "zhTwDesc": "觸碰後會放出熱量的神奇寶珠。攜帶後，在戰鬥時會變成灼傷狀態。"
   },
   {
     "id": "flameplate",
@@ -3159,7 +3294,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "火屬性的石板。攜帶後，火屬性的招式威力就會增強。"
   },
   {
     "id": "floatstone",
@@ -3177,7 +3313,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "非常輕的石頭。攜帶後，寶可夢的體重會變輕。"
   },
   {
     "id": "floettite",
@@ -3202,7 +3339,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 249,
       "usagePercent": 2.327755445451996
-    }
+    },
+    "zhTwDesc": "讓特別的花葉蒂攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "flowersweet",
@@ -3220,7 +3358,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "花朵形狀的工藝糖果。讓小仙奶攜帶的話，牠會高興得轉圈圈。"
   },
   {
     "id": "flyinggem",
@@ -3239,7 +3378,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "飛行屬性的寶石。攜帶後，飛行屬性招式的威力會僅增強１次。"
   },
   {
     "id": "flyingmemory",
@@ -3259,7 +3399,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "裝有飛行屬性資料的記憶碟。特定寶可夢攜帶後，就會產生屬性的變化。"
   },
   {
     "id": "flyiniumz",
@@ -3302,7 +3443,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 2,
       "usagePercent": 0.018696830887164624
-    }
+    },
+    "zhTwDesc": "攜帶後，即便受到可能會導致瀕死的招式，有時也能僅以１ＨＰ撐過去。"
   },
   {
     "id": "focussash",
@@ -3328,7 +3470,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1148,
       "usagePercent": 10.731980929232494
-    }
+    },
+    "zhTwDesc": "攜帶後，在ＨＰ全滿時，即使受到可能導致瀕死的招式攻擊，也能以１ＨＰ撐過１次。"
   },
   {
     "id": "fossilizedbird",
@@ -3346,7 +3489,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "很久以前曾翱翔天際的古代寶可夢的化石碎片。本來面目至今仍是個謎。"
   },
   {
     "id": "fossilizeddino",
@@ -3364,7 +3508,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "很久以前棲息在海裡的古代寶可夢的化石碎片。本來面目至今仍是個謎。"
   },
   {
     "id": "fossilizeddrake",
@@ -3382,7 +3527,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "很久以前棲息在陸地的古代寶可夢的化石碎片。本來面目至今仍是個謎。"
   },
   {
     "id": "fossilizedfish",
@@ -3400,7 +3546,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "很久以前棲息在海裡的古代寶可夢的化石碎片。本來面目至今仍是個謎。"
   },
   {
     "id": "friendball",
@@ -3416,7 +3563,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "有點與眾不同的球。捉到的野生寶可夢會立刻和訓練家變得親密。"
   },
   {
     "id": "froslassite",
@@ -3441,7 +3589,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 223,
       "usagePercent": 2.0846966439188557
-    }
+    },
+    "zhTwDesc": "讓雪妖女攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "fullincense",
@@ -3460,7 +3609,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "有著神奇香氣的薰香。攜帶它的寶可夢行動會比平時更加緩慢。"
   },
   {
     "id": "galaricacuff",
@@ -3478,7 +3628,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用伽勒荳蔻枝編成的手環。幫伽勒爾地區的呆呆獸戴上，牠就會很高興。"
   },
   {
     "id": "galaricawreath",
@@ -3496,7 +3647,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用伽勒荳蔻枝編成的花冠。給伽勒爾地區的呆呆獸戴上它，呆呆獸就會很開心。"
   },
   {
     "id": "galladite",
@@ -3521,7 +3673,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 4,
       "usagePercent": 0.03739366177432925
-    }
+    },
+    "zhTwDesc": "讓艾路雷朵攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "ganlonberry",
@@ -3541,7 +3694,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "讓寶可夢攜帶後，危機時，自己的防禦就會提高。"
   },
   {
     "id": "garchompite",
@@ -3566,7 +3720,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 10,
       "usagePercent": 0.09348415443582313
-    }
+    },
+    "zhTwDesc": "讓烈咬陸鯊攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "garchompitez",
@@ -3591,7 +3746,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 112,
       "usagePercent": 1.047022529681219
-    }
+    },
+    "zhTwDesc": "讓烈咬陸鯊攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "gardevoirite",
@@ -3616,7 +3772,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 105,
       "usagePercent": 0.9815836215761429
-    }
+    },
+    "zhTwDesc": "讓沙奈朵攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "gengarite",
@@ -3641,7 +3798,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 96,
       "usagePercent": 0.897447882583902
-    }
+    },
+    "zhTwDesc": "讓耿鬼攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "ghostgem",
@@ -3660,7 +3818,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "幽靈屬性的寶石。攜帶後，幽靈屬性招式的威力會僅增強１次。"
   },
   {
     "id": "ghostmemory",
@@ -3680,7 +3839,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "裝有幽靈屬性資料的記憶碟。特定寶可夢攜帶後，就會產生屬性的變化。"
   },
   {
     "id": "ghostiumz",
@@ -3722,7 +3882,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 2,
       "usagePercent": 0.018696830887164624
-    }
+    },
+    "zhTwDesc": "讓冰鬼護攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "glimmoranite",
@@ -3747,7 +3908,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 49,
       "usagePercent": 0.4580723567355333
-    }
+    },
+    "zhTwDesc": "讓晶光花攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "goldberry",
@@ -3786,7 +3948,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "金色的美麗王冠。比銀色王冠更珍貴。有些人收到它會很高興。"
   },
   {
     "id": "golisopite",
@@ -3811,7 +3974,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 86,
       "usagePercent": 0.8039637281480789
-    }
+    },
+    "zhTwDesc": "讓具甲武者攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "golurkite",
@@ -3836,7 +4000,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.009348415443582312
-    }
+    },
+    "zhTwDesc": "讓泥偶巨人攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "grassgem",
@@ -3855,7 +4020,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "草屬性的寶石。攜帶後，草屬性招式的威力會僅增強１次。"
   },
   {
     "id": "grassmemory",
@@ -3875,7 +4041,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "裝有草屬性資料的記憶碟。特定寶可夢攜帶後，就會產生屬性的變化。"
   },
   {
     "id": "grassiumz",
@@ -3917,7 +4084,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 184,
       "usagePercent": 1.7201084416191454
-    }
+    },
+    "zhTwDesc": "讓寶可夢攜帶後，在青草場地上使用，就會提高防禦。"
   },
   {
     "id": "greatball",
@@ -3933,7 +4101,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "性能還算不錯的球。比起精靈球更容易捉到寶可夢。"
   },
   {
     "id": "greninjite",
@@ -3959,7 +4128,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 10,
       "usagePercent": 0.09348415443582313
-    }
+    },
+    "zhTwDesc": "讓甲賀忍蛙攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "grepaberry",
@@ -3980,7 +4150,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "如果把它餵給寶可夢，寶可夢會非常容易和訓練家變得友好，但特防的基礎點數會降低。"
   },
   {
     "id": "gripclaw",
@@ -3998,7 +4169,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "攜帶後，綁緊以及緊束等會持續造成傷害的招式的回合數會增加。"
   },
   {
     "id": "griseouscore",
@@ -4018,7 +4190,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "光輝燦爛的大珠子。讓騎拉帝納攜帶的話，能使之力量高漲並改變形態。"
   },
   {
     "id": "griseousorb",
@@ -4043,7 +4216,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "讓騎拉帝納攜帶的話，龍和幽靈屬性的招式威力就會提高。散發著光輝的寶珠。"
   },
   {
     "id": "groundgem",
@@ -4062,7 +4236,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "地面屬性的寶石。攜帶後，地面屬性招式的威力會僅增強１次。"
   },
   {
     "id": "groundmemory",
@@ -4082,7 +4257,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "裝有地面屬性資料的記憶碟。特定寶可夢攜帶後，就會產生屬性的變化。"
   },
   {
     "id": "groundiumz",
@@ -4124,7 +4300,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 15,
       "usagePercent": 0.14022623165373468
-    }
+    },
+    "zhTwDesc": "讓暴鯉龍攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "habanberry",
@@ -4147,7 +4324,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 15,
       "usagePercent": 0.14022623165373468
-    }
+    },
+    "zhTwDesc": "讓寶可夢攜帶後，在受到效果絕佳的龍屬性招式攻擊時，能使其威力減弱。"
   },
   {
     "id": "hardstone",
@@ -4172,7 +4350,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.009348415443582312
-    }
+    },
+    "zhTwDesc": "絕對不會裂開的石頭。攜帶後，岩石屬性的招式威力就會提高。"
   },
   {
     "id": "hawluchanite",
@@ -4197,7 +4376,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 5,
       "usagePercent": 0.046742077217911564
-    }
+    },
+    "zhTwDesc": "讓摔角鷹人攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "healball",
@@ -4213,7 +4393,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "有點溫柔的球。能回復捉到的寶可夢的ＨＰ並治癒異常狀態。"
   },
   {
     "id": "hearthflamemask",
@@ -4236,7 +4417,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用結晶裝飾的木雕面具。讓厄鬼椪攜帶後，戰鬥時就會有火屬性附上其身。"
   },
   {
     "id": "heatrock",
@@ -4253,7 +4435,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "攜帶它的寶可夢讓日照增強的話，晴天的時間就會比平時更長。"
   },
   {
     "id": "heatranite",
@@ -4278,7 +4461,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 66,
       "usagePercent": 0.6169954192764326
-    }
+    },
+    "zhTwDesc": "讓席多藍恩攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "heavyball",
@@ -4294,7 +4478,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "有點與眾不同的球。能更容易地捉到身體沉重的寶可夢。"
   },
   {
     "id": "heavydutyboots",
@@ -4312,7 +4497,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "攜帶後，將不會受腳下的陷阱等所影響。"
   },
   {
     "id": "helixfossil",
@@ -4330,7 +4516,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "很久以前棲息在海裡的古代寶可夢的化石。好像是貝殼的一部分。"
   },
   {
     "id": "heracronite",
@@ -4355,7 +4542,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 4,
       "usagePercent": 0.03739366177432925
-    }
+    },
+    "zhTwDesc": "讓赫拉克羅斯攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "hondewberry",
@@ -4376,7 +4564,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "如果把它餵給寶可夢，寶可夢會非常容易和訓練家變得友好，但特攻的基礎點數會降低。"
   },
   {
     "id": "houndoominite",
@@ -4401,7 +4590,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 3,
       "usagePercent": 0.028045246330746936
-    }
+    },
+    "zhTwDesc": "讓黑魯加攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "iapapaberry",
@@ -4427,7 +4617,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "讓寶可夢攜帶後，危機時可以回復ＨＰ。如果討厭這味道就會混亂。"
   },
   {
     "id": "iceberry",
@@ -4466,7 +4657,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "冰屬性的寶石。攜帶後，冰屬性招式的威力會僅增強１次。"
   },
   {
     "id": "icememory",
@@ -4486,7 +4678,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "裝有冰屬性資料的記憶碟。特定寶可夢攜帶後，就會產生屬性的變化。"
   },
   {
     "id": "icestone",
@@ -4508,7 +4701,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "能讓特定寶可夢進化的神奇石頭。有著雪花般的花紋。"
   },
   {
     "id": "icicleplate",
@@ -4526,7 +4720,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "冰屬性的石板。攜帶後，冰屬性的招式威力就會增強。"
   },
   {
     "id": "iciumz",
@@ -4563,7 +4758,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "攜帶它的寶可夢將天氣變為下雪的話，下雪的時間就會比平時更長。"
   },
   {
     "id": "inciniumz",
@@ -4599,7 +4795,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "蟲屬性的石板。攜帶後，蟲屬性的招式威力就會增強。"
   },
   {
     "id": "ironball",
@@ -4623,7 +4820,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 3,
       "usagePercent": 0.028045246330746936
-    }
+    },
+    "zhTwDesc": "攜帶後，速度會降低。飛行屬性以及飄浮特性的寶可夢會被地面招式擊中。"
   },
   {
     "id": "ironplate",
@@ -4641,7 +4839,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "鋼屬性的石板。攜帶後，鋼屬性的招式威力就會增強。"
   },
   {
     "id": "jabocaberry",
@@ -4661,7 +4860,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "讓寶可夢攜帶後，在受到物理招式攻擊時，也能給予對手傷害。"
   },
   {
     "id": "jawfossil",
@@ -4679,7 +4879,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "很久以前生活在地上的古代寶可夢的化石。好像是很大的顎的一部分。"
   },
   {
     "id": "kangaskhanite",
@@ -4704,7 +4905,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 8,
       "usagePercent": 0.0747873235486585
-    }
+    },
+    "zhTwDesc": "讓袋獸攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "kasibberry",
@@ -4727,7 +4929,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 23,
       "usagePercent": 0.21501355520239318
-    }
+    },
+    "zhTwDesc": "讓寶可夢攜帶後，在受到效果絕佳的幽靈屬性招式攻擊時，能使其威力減弱。"
   },
   {
     "id": "kebiaberry",
@@ -4750,7 +4953,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 4,
       "usagePercent": 0.03739366177432925
-    }
+    },
+    "zhTwDesc": "讓寶可夢攜帶後，在受到效果絕佳的毒屬性招式攻擊時，能使其威力減弱。"
   },
   {
     "id": "keeberry",
@@ -4770,7 +4974,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "讓寶可夢攜帶後，在受到物理招式攻擊時，自己的防禦就會提高。"
   },
   {
     "id": "kelpsyberry",
@@ -4791,7 +4996,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "如果把它餵給寶可夢，寶可夢會非常容易和訓練家變得友好，但攻擊的基礎點數會降低。"
   },
   {
     "id": "kingsrock",
@@ -4815,7 +5021,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 4,
       "usagePercent": 0.03739366177432925
-    }
+    },
+    "zhTwDesc": "攜帶後進行攻擊，並造成傷害時，有時會讓對手畏縮。"
   },
   {
     "id": "kommoniumz",
@@ -4853,7 +5060,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "非常沉重的某種尾巴。攜帶後，行動會比平時更加緩慢。"
   },
   {
     "id": "lansatberry",
@@ -4873,7 +5081,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "讓寶可夢攜帶後，危機時，攻擊會變得容易擊中要害。"
   },
   {
     "id": "latiasite",
@@ -4898,7 +5107,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 26,
       "usagePercent": 0.24305880153314016
-    }
+    },
+    "zhTwDesc": "讓拉帝亞斯攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "latiosite",
@@ -4923,7 +5133,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 10,
       "usagePercent": 0.09348415443582313
-    }
+    },
+    "zhTwDesc": "讓拉帝歐斯攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "laxincense",
@@ -4945,7 +5156,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "攜帶後，薰香的神奇香氣會迷惑對手，其招式會變得不容易命中。"
   },
   {
     "id": "leafstone",
@@ -4967,7 +5179,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "能讓特定寶可夢進化的神奇石頭。上面有著葉子花紋。"
   },
   {
     "id": "leek",
@@ -5018,7 +5231,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 661,
       "usagePercent": 6.179302608207909
-    }
+    },
+    "zhTwDesc": "攜帶後，寶可夢的ＨＰ會在戰鬥期間緩緩回復。"
   },
   {
     "id": "legendplate",
@@ -5033,7 +5247,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "蘊含著萬物之力的石板。對某種寶可夢使用，可使其獲得一切屬性的力量。"
   },
   {
     "id": "leppaberry",
@@ -5053,7 +5268,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "讓寶可夢攜帶後，可以回復１０ＰＰ。"
   },
   {
     "id": "levelball",
@@ -5069,7 +5285,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "有點與眾不同的球。對手的等級比自己的寶可夢低越多，就越容易捉到。"
   },
   {
     "id": "liechiberry",
@@ -5089,7 +5306,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "讓寶可夢攜帶後，危機時，自己的攻擊就會提高。"
   },
   {
     "id": "lifeorb",
@@ -5111,7 +5329,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1088,
       "usagePercent": 10.171076002617555
-    }
+    },
+    "zhTwDesc": "攜帶後，雖然每次攻擊時ＨＰ會少量減少，但招式的威力會提高。"
   },
   {
     "id": "lightball",
@@ -5159,7 +5378,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 2,
       "usagePercent": 0.018696830887164624
-    }
+    },
+    "zhTwDesc": "讓皮卡丘攜帶後，攻擊和特攻就會提高的神奇之球。"
   },
   {
     "id": "lightclay",
@@ -5183,7 +5403,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 110,
       "usagePercent": 1.0283256987940546
-    }
+    },
+    "zhTwDesc": "當攜帶它的寶可夢使出光牆或反射壁時，效果會比平時持續得更久。"
   },
   {
     "id": "loadeddice",
@@ -5202,7 +5423,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "只會滾出好點數的骰子。攜帶後，在使用連續招式時，能以較多的次數進行攻擊。"
   },
   {
     "id": "lopunnite",
@@ -5227,7 +5449,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 2,
       "usagePercent": 0.018696830887164624
-    }
+    },
+    "zhTwDesc": "長耳兔攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "loveball",
@@ -5243,7 +5466,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "有點與眾不同的球。能更容易地捉到與自己的寶可夢性別不同的寶可夢。"
   },
   {
     "id": "lovesweet",
@@ -5261,7 +5485,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "愛心形狀的工藝糖果。讓小仙奶攜帶的話，牠會高興得轉圈圈。"
   },
   {
     "id": "lucarionite",
@@ -5286,7 +5511,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 5,
       "usagePercent": 0.046742077217911564
-    }
+    },
+    "zhTwDesc": "讓路卡利歐攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "lucarionitez",
@@ -5311,7 +5537,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 19,
       "usagePercent": 0.17761989342806395
-    }
+    },
+    "zhTwDesc": "讓路卡利歐攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "luckypunch",
@@ -5335,7 +5562,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "能帶來幸運的拳套。讓吉利蛋攜帶後，招式會變得容易擊中要害。"
   },
   {
     "id": "lumberry",
@@ -5359,7 +5587,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 6,
       "usagePercent": 0.05609049266149387
-    }
+    },
+    "zhTwDesc": "讓寶可夢攜帶後，可以治癒所有異常狀態。"
   },
   {
     "id": "luminousmoss",
@@ -5380,7 +5609,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "只能使用一次的光苔。攜帶它的寶可夢如果受到水屬性招式的傷害，特防就會提高。"
   },
   {
     "id": "lunaliumz",
@@ -5415,7 +5645,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "有點與眾不同的球。能更容易地捉到生活在水中世界的寶可夢。"
   },
   {
     "id": "lustrousglobe",
@@ -5435,7 +5666,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "光輝燦爛的大珠子。讓帕路奇亞攜帶的話，能使之力量高漲並改變形態。"
   },
   {
     "id": "lustrousorb",
@@ -5457,7 +5689,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "讓帕路奇亞攜帶的話，龍和水屬性的招式威力就會提高。散發著美麗光輝的寶珠。"
   },
   {
     "id": "luxuryball",
@@ -5473,7 +5706,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "住起來十分舒適的球。捉到的野生寶可夢會非常容易和訓練家變得友好。"
   },
   {
     "id": "lycaniumz",
@@ -5512,7 +5746,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "又硬又重的鍛鍊器。雖然攜帶後對戰時的速度會降低，但會比平時更容易茁壯成長。"
   },
   {
     "id": "magearnite",
@@ -5535,7 +5770,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "讓瑪機雅娜攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "magmarizer",
@@ -5553,7 +5789,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "蓄積著龐大熔岩能量的箱子。某種寶可夢很喜歡它。"
   },
   {
     "id": "magnet",
@@ -5578,7 +5815,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 16,
       "usagePercent": 0.149574647097317
-    }
+    },
+    "zhTwDesc": "強力的磁鐵。攜帶後，電屬性的招式威力就會提高。"
   },
   {
     "id": "magoberry",
@@ -5604,7 +5842,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "讓寶可夢攜帶後，危機時可以回復ＨＰ。如果討厭這味道就會混亂。"
   },
   {
     "id": "magostberry",
@@ -5625,7 +5864,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "製作用於增進可愛的寶可方塊時使用。在其他地區很少見的樹果。"
   },
   {
     "id": "mail",
@@ -5662,7 +5902,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 5,
       "usagePercent": 0.046742077217911564
-    }
+    },
+    "zhTwDesc": "讓烏賊王攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "maliciousarmor",
@@ -5680,7 +5921,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "能讓特定寶可夢進化的神奇鎧甲。秘藏著詛咒的情感。"
   },
   {
     "id": "manectite",
@@ -5705,7 +5947,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 7,
       "usagePercent": 0.06543890810507619
-    }
+    },
+    "zhTwDesc": "讓雷電獸攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "marangaberry",
@@ -5725,7 +5968,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "讓寶可夢攜帶後，在受到特殊招式攻擊時，自己的特防就會提高。"
   },
   {
     "id": "marshadiumz",
@@ -5759,7 +6003,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "性能最好的球。必定能捉到野生寶可夢。"
   },
   {
     "id": "masterpieceteacup",
@@ -5777,7 +6022,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "能讓特定寶可夢進化的神奇茶碗。雖然有缺口，但茶會變得美味。"
   },
   {
     "id": "mawilite",
@@ -5802,7 +6048,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 15,
       "usagePercent": 0.14022623165373468
-    }
+    },
+    "zhTwDesc": "讓大嘴娃攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "meadowplate",
@@ -5820,7 +6067,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "草屬性的石板。攜帶後，草屬性的招式威力就會增強。"
   },
   {
     "id": "medichamite",
@@ -5845,7 +6093,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.009348415443582312
-    }
+    },
+    "zhTwDesc": "讓恰雷姆攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "meganiumite",
@@ -5870,7 +6119,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 19,
       "usagePercent": 0.17761989342806395
-    }
+    },
+    "zhTwDesc": "讓大竺葵攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "mentalherb",
@@ -5894,7 +6144,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 15,
       "usagePercent": 0.14022623165373468
-    }
+    },
+    "zhTwDesc": "當攜帶它的寶可夢無法自由使出招式時，會僅回復１次。"
   },
   {
     "id": "meowsticite",
@@ -5921,7 +6172,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 8,
       "usagePercent": 0.0747873235486585
-    }
+    },
+    "zhTwDesc": "讓超能妙喵攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "metagrossite",
@@ -5946,7 +6198,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 49,
       "usagePercent": 0.4580723567355333
-    }
+    },
+    "zhTwDesc": "讓巨金怪攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "metalalloy",
@@ -5961,7 +6214,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "能讓特定寶可夢進化的神奇金屬。由許多的層次堆疊而成。"
   },
   {
     "id": "metalcoat",
@@ -5988,7 +6242,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 5,
       "usagePercent": 0.046742077217911564
-    }
+    },
+    "zhTwDesc": "特殊的金屬膜。攜帶後，鋼屬性的招式威力就會提高。"
   },
   {
     "id": "metalpowder",
@@ -6013,7 +6268,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "讓百變怪攜帶後，防禦就會提高的神奇粉末。非常細緻堅硬。"
   },
   {
     "id": "metronome",
@@ -6036,7 +6292,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "攜帶後，連續使出相同招式時，威力就會提高。停止時，威力就會復原。"
   },
   {
     "id": "mewniumz",
@@ -6075,7 +6332,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "讓超夢攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "mewtwonitey",
@@ -6096,7 +6354,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "讓超夢攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "micleberry",
@@ -6119,7 +6378,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "讓寶可夢攜帶後，危機時，招式的命中率會僅提高１次。"
   },
   {
     "id": "mimikiumz",
@@ -6158,7 +6418,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "超能力屬性的石板。攜帶後，超能力屬性的招式威力就會增強。"
   },
   {
     "id": "mintberry",
@@ -6223,7 +6484,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 277,
       "usagePercent": 2.5895110778723005
-    }
+    },
+    "zhTwDesc": "蘊藏生命的種子。攜帶後，草屬性的招式威力就會提高。"
   },
   {
     "id": "mirrorherb",
@@ -6247,7 +6509,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 5,
       "usagePercent": 0.046742077217911564
-    }
+    },
+    "zhTwDesc": "攜帶它的寶可夢將有１次機會，在對手的能力提高時自己也跟著提高能力。"
   },
   {
     "id": "mistyseed",
@@ -6268,7 +6531,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "讓寶可夢攜帶後，在薄霧場地上使用，就會提高特防。"
   },
   {
     "id": "moonball",
@@ -6284,7 +6548,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "有點與眾不同的球。能更容易地捉到使用月之石進化的寶可夢。"
   },
   {
     "id": "moonstone",
@@ -6303,7 +6568,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "能讓特定寶可夢進化的神奇石頭。像夜空一樣深黑。"
   },
   {
     "id": "muscleband",
@@ -6325,7 +6591,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.009348415443582312
-    }
+    },
+    "zhTwDesc": "力如泉湧的頭帶。攜帶後，物理招式的威力就會少量提高。"
   },
   {
     "id": "mysteryberry",
@@ -6371,7 +6638,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 107,
       "usagePercent": 1.0002804524633075
-    }
+    },
+    "zhTwDesc": "水滴形狀的寶石。攜帶後，水屬性的招式威力就會提高。"
   },
   {
     "id": "nanabberry",
@@ -6392,7 +6660,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "製作用於增進可愛的寶可方塊時使用。粉紅色的果實嘗起來是甜的。"
   },
   {
     "id": "nestball",
@@ -6408,7 +6677,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "有點與眾不同的球。捕捉的野生寶可夢越弱，就越容易捉到。"
   },
   {
     "id": "netball",
@@ -6424,7 +6694,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "有點與眾不同的球。能更容易地捉到水屬性和蟲屬性寶可夢。"
   },
   {
     "id": "nevermeltice",
@@ -6449,7 +6720,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 9,
       "usagePercent": 0.08413573899224082
-    }
+    },
+    "zhTwDesc": "隔絕熱的冰。攜帶後，冰屬性的招式威力就會提高。"
   },
   {
     "id": "nomelberry",
@@ -6470,7 +6742,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "製作用於增進強壯的寶可方塊時使用。在其他地區很少見的樹果。"
   },
   {
     "id": "normalgem",
@@ -6492,7 +6765,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 3,
       "usagePercent": 0.028045246330746936
-    }
+    },
+    "zhTwDesc": "一般屬性的寶石。攜帶後，一般屬性招式的威力會僅增強１次。"
   },
   {
     "id": "normaliumz",
@@ -6530,7 +6804,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 115,
       "usagePercent": 1.075067776011966
-    }
+    },
+    "zhTwDesc": "讓寶可夢攜帶後，在受到效果絕佳的火屬性招式攻擊時，能使其威力減弱。"
   },
   {
     "id": "oddincense",
@@ -6549,7 +6824,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "有著神奇香氣的薰香。攜帶後，超能力屬性的招式威力就會提高。"
   },
   {
     "id": "oldamber",
@@ -6567,7 +6843,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "封存著古代寶可夢遺傳基因的琥珀，透著點紅色。"
   },
   {
     "id": "oranberry",
@@ -6590,7 +6867,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 4,
       "usagePercent": 0.03739366177432925
-    }
+    },
+    "zhTwDesc": "讓寶可夢攜帶後，可以回復１０ＨＰ。"
   },
   {
     "id": "ovalstone",
@@ -6608,7 +6886,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "能讓特定寶可夢進化的神奇石頭。像珠子一般圓潤。"
   },
   {
     "id": "pamtreberry",
@@ -6629,7 +6908,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "製作用於增進美麗的寶可方塊時使用。在其他地區很少見的樹果。"
   },
   {
     "id": "parkball",
@@ -6645,7 +6925,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "在夥伴公園裡使用的特殊的球。"
   },
   {
     "id": "passhoberry",
@@ -6668,7 +6949,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 19,
       "usagePercent": 0.17761989342806395
-    }
+    },
+    "zhTwDesc": "讓寶可夢攜帶後，在受到效果絕佳的水屬性招式攻擊時，能使其威力減弱。"
   },
   {
     "id": "payapaberry",
@@ -6687,7 +6969,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "讓寶可夢攜帶後，在受到效果絕佳的超能力屬性招式攻擊時，能使其威力減弱。"
   },
   {
     "id": "peatblock",
@@ -6701,7 +6984,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "質地像是泥土的煤炭塊。乾燥後也能當成燃料使用。某種寶可夢很喜歡它。"
   },
   {
     "id": "pechaberry",
@@ -6720,7 +7004,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "讓寶可夢攜帶後，可以治癒中毒。"
   },
   {
     "id": "persimberry",
@@ -6739,7 +7024,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "讓寶可夢攜帶後，可以治癒混亂。"
   },
   {
     "id": "petayaberry",
@@ -6759,7 +7045,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "讓寶可夢攜帶後，危機時，自己的特攻就會提高。"
   },
   {
     "id": "pidgeotite",
@@ -6784,7 +7071,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 3,
       "usagePercent": 0.028045246330746936
-    }
+    },
+    "zhTwDesc": "讓大比鳥攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "pikaniumz",
@@ -6847,7 +7135,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "製作用於增進強壯的寶可方塊時使用。黃色的果實嘗起來是酸的。"
   },
   {
     "id": "pinkbow",
@@ -6883,7 +7172,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "讓凱羅斯攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "pixieplate",
@@ -6901,7 +7191,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "妖精屬性的石板。攜帶後，妖精屬性的招式威力就會增強。"
   },
   {
     "id": "plumefossil",
@@ -6919,7 +7210,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "據說是鳥寶可夢祖先的古代寶可夢的化石。好像是翅膀的一部分。"
   },
   {
     "id": "poisonbarb",
@@ -6941,7 +7233,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "有毒的小針。攜帶後，毒屬性的招式威力就會提高。"
   },
   {
     "id": "poisongem",
@@ -6960,7 +7253,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "毒屬性的寶石。攜帶後，毒屬性招式的威力會僅增強１次。"
   },
   {
     "id": "poisonmemory",
@@ -6980,7 +7274,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "裝有毒屬性資料的記憶碟。特定寶可夢攜帶後，就會產生屬性的變化。"
   },
   {
     "id": "poisoniumz",
@@ -7013,7 +7308,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用於投向野生寶可夢並將其捕捉的球。它是膠囊樣式的。"
   },
   {
     "id": "polkadotbow",
@@ -7049,7 +7345,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "如果把它餵給寶可夢，寶可夢會非常容易和訓練家變得友好，但ＨＰ的基礎點數會降低。"
   },
   {
     "id": "poweranklet",
@@ -7068,7 +7365,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "雖然攜帶後對戰時的速度會降低，但寶可夢的速度會比平時成長得更高。"
   },
   {
     "id": "powerband",
@@ -7087,7 +7385,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "雖然攜帶後對戰時的速度會降低，但寶可夢的特防會比平時成長得更高。"
   },
   {
     "id": "powerbelt",
@@ -7106,7 +7405,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "雖然攜帶後對戰時的速度會降低，但寶可夢的防禦會比平時成長得更高。"
   },
   {
     "id": "powerbracer",
@@ -7125,7 +7425,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "雖然攜帶後對戰時的速度會降低，但寶可夢的攻擊會比平時成長得更高。"
   },
   {
     "id": "powerherb",
@@ -7144,7 +7445,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "攜帶它的寶可夢將有１次機會，可以在１回合內就發動需要蓄力的招式。"
   },
   {
     "id": "powerlens",
@@ -7163,7 +7465,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "雖然攜帶後對戰時的速度會降低，但寶可夢的特攻會比平時成長得更高。"
   },
   {
     "id": "powerweight",
@@ -7182,7 +7485,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "雖然攜帶後對戰時的速度會降低，但寶可夢的ＨＰ會比平時成長得更高。"
   },
   {
     "id": "premierball",
@@ -7198,7 +7502,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "作為某種紀念品而特別製造的，有點稀奇的球。"
   },
   {
     "id": "prettyfeather",
@@ -7249,7 +7554,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "能讓特定寶可夢進化的神奇鱗片。散發著虹色光輝。"
   },
   {
     "id": "protectivepads",
@@ -7268,7 +7574,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "觸碰要攻擊的對手時，不會受到本應受到的效果。"
   },
   {
     "id": "protector",
@@ -7286,7 +7593,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "某種護具。非常堅硬而且沉重。某種寶可夢很喜歡它。"
   },
   {
     "id": "przcureberry",
@@ -7345,7 +7653,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "超能力屬性的寶石。攜帶後，超能力屬性招式的威力會僅增強１次。"
   },
   {
     "id": "psychicmemory",
@@ -7365,7 +7674,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "裝有超能力屬性資料的記憶碟。特定寶可夢攜帶後，就會產生屬性的變化。"
   },
   {
     "id": "psychicseed",
@@ -7390,7 +7700,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 149,
       "usagePercent": 1.3929139010937646
-    }
+    },
+    "zhTwDesc": "讓寶可夢攜帶後，在精神場地上使用，就會提高特防。"
   },
   {
     "id": "psychiumz",
@@ -7427,7 +7738,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "能保護拳頭的手套。攜帶後，使用到拳頭的招式威力會提高，而且拳擊不會接觸到對手。"
   },
   {
     "id": "pyroarite",
@@ -7452,7 +7764,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 17,
       "usagePercent": 0.1589230625408993
-    }
+    },
+    "zhTwDesc": "讓火炎獅攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "qualotberry",
@@ -7473,7 +7786,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "如果把它餵給寶可夢，寶可夢會非常容易和訓練家變得友好，但防禦的基礎點數會降低。"
   },
   {
     "id": "quickball",
@@ -7489,7 +7803,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "有點與眾不同的球。在戰鬥開始後立刻使用，就會變得容易捉到寶可夢。"
   },
   {
     "id": "quickclaw",
@@ -7515,7 +7830,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 9,
       "usagePercent": 0.08413573899224082
-    }
+    },
+    "zhTwDesc": "又輕又尖銳的爪子。攜帶後，有時能比對手先一步行動。"
   },
   {
     "id": "quickpowder",
@@ -7536,7 +7852,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "讓百變怪攜帶後，速度就會提高的神奇粉末。非常細緻堅硬。"
   },
   {
     "id": "rabutaberry",
@@ -7557,7 +7874,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "製作用於增進聰明的寶可方塊時使用。在其他地區很少見的樹果。"
   },
   {
     "id": "raichunitex",
@@ -7582,7 +7900,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 44,
       "usagePercent": 0.41133027951762174
-    }
+    },
+    "zhTwDesc": "讓雷丘攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "raichunitey",
@@ -7607,7 +7926,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 326,
       "usagePercent": 3.047583434607834
-    }
+    },
+    "zhTwDesc": "讓雷丘攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "rarebone",
@@ -7625,7 +7945,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "在寶可夢考古學上非常貴重的骨頭。可以在商店高價出售。"
   },
   {
     "id": "rawstberry",
@@ -7644,7 +7965,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "讓寶可夢攜帶後，可以治癒灼傷。"
   },
   {
     "id": "razorclaw",
@@ -7663,7 +7985,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "尖銳的爪子。攜帶後，招式會變得容易擊中要害。"
   },
   {
     "id": "razorfang",
@@ -7684,7 +8007,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "尖銳的牙齒。攜帶後，在給予傷害時，有時會讓對手畏縮。"
   },
   {
     "id": "razzberry",
@@ -7705,7 +8029,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "製作用於增進帥氣的寶可方塊時使用。紅色的果實嘗起來是辣的。"
   },
   {
     "id": "reapercloth",
@@ -7723,7 +8048,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "蘊含著驚人的強大靈力的布。某種寶可夢很喜歡它。"
   },
   {
     "id": "redcard",
@@ -7745,7 +8071,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.009348415443582312
-    }
+    },
+    "zhTwDesc": "有著神奇力量的卡片。攜帶後，能讓對自己造成傷害的對手退場。"
   },
   {
     "id": "redorb",
@@ -7765,7 +8092,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "散發著紅色光輝的寶珠。據說和豐緣地區的傳說有著很深的淵源。"
   },
   {
     "id": "repeatball",
@@ -7781,7 +8109,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "有點與眾不同的球。曾經捉到過的寶可夢會變得容易捉到。"
   },
   {
     "id": "ribbonsweet",
@@ -7799,7 +8128,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "蝴蝶結形狀的工藝糖果。讓小仙奶攜帶的話，牠會高興得轉圈圈。"
   },
   {
     "id": "rindoberry",
@@ -7822,7 +8152,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 21,
       "usagePercent": 0.19631672431522856
-    }
+    },
+    "zhTwDesc": "讓寶可夢攜帶後，在受到效果絕佳的草屬性招式攻擊時，能使其威力減弱。"
   },
   {
     "id": "ringtarget",
@@ -7841,7 +8172,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "原本因寶可夢的屬性相剋關係而無效的招式現在會變得能夠擊中自己。"
   },
   {
     "id": "rockgem",
@@ -7860,7 +8192,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "岩石屬性的寶石。攜帶後，岩石屬性招式的威力會僅增強１次。"
   },
   {
     "id": "rockincense",
@@ -7879,7 +8212,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "有著神奇香氣的薰香。攜帶後，岩石屬性的招式威力就會提高。"
   },
   {
     "id": "rockmemory",
@@ -7899,7 +8233,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "裝有岩石屬性資料的記憶碟。特定寶可夢攜帶後，就會產生屬性的變化。"
   },
   {
     "id": "rockiumz",
@@ -7939,7 +8274,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 206,
       "usagePercent": 1.9257735813779566
-    }
+    },
+    "zhTwDesc": "讓寶可夢攜帶後，會對接觸到自己的對手造成傷害。"
   },
   {
     "id": "roomservice",
@@ -7961,7 +8297,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "讓寶可夢攜帶後，當戲法空間成功時，速度會降低。"
   },
   {
     "id": "rootfossil",
@@ -7979,7 +8316,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "很久以前棲息在海裡的古代寶可夢的化石。好像是根的一部分。"
   },
   {
     "id": "roseincense",
@@ -7998,7 +8336,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "有著神奇香氣的薰香。攜帶後，草屬性的招式威力就會提高。"
   },
   {
     "id": "roseliberry",
@@ -8041,7 +8380,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "讓寶可夢攜帶後，在受到特殊招式攻擊時，也能給予對手傷害。"
   },
   {
     "id": "rustedshield",
@@ -8059,7 +8399,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "據說在很久以前，英雄就是用這面盾來擊退災厄。但現在已經生鏽，變得破爛不堪。"
   },
   {
     "id": "rustedsword",
@@ -8077,7 +8418,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "據說在很久以前，英雄就是用這把劍來擊退災厄。但現在已經生鏽，變得破爛不堪。"
   },
   {
     "id": "sablenite",
@@ -8102,7 +8444,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 5,
       "usagePercent": 0.046742077217911564
-    }
+    },
+    "zhTwDesc": "讓勾魂眼攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "sachet",
@@ -8120,7 +8463,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "裝著散發有點濃的香氣的香料的袋子。某種寶可夢很喜歡它。"
   },
   {
     "id": "safariball",
@@ -8136,7 +8480,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "曾在關都地區的狩獵地帶，以及神奧地區的大濕地被使用。是一種特殊的球。"
   },
   {
     "id": "safetygoggles",
@@ -8155,7 +8500,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "不但不會受到沙暴的傷害，還能防止粉末或孢子的影響的護目鏡。"
   },
   {
     "id": "sailfossil",
@@ -8173,7 +8519,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "很久以前生活在地上的古代寶可夢的化石。好像是頭鰭的一部分。"
   },
   {
     "id": "salacberry",
@@ -8193,7 +8540,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "讓寶可夢攜帶後，危機時，自己的速度就會提高。"
   },
   {
     "id": "salamencite",
@@ -8218,7 +8566,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 253,
       "usagePercent": 2.3651491072263253
-    }
+    },
+    "zhTwDesc": "暴飛龍攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "sceptilite",
@@ -8243,7 +8592,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 24,
       "usagePercent": 0.2243619706459755
-    }
+    },
+    "zhTwDesc": "讓蜥蜴王攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "scizorite",
@@ -8268,7 +8618,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 4,
       "usagePercent": 0.03739366177432925
-    }
+    },
+    "zhTwDesc": "讓巨鉗螳螂攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "scolipite",
@@ -8293,7 +8644,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.009348415443582312
-    }
+    },
+    "zhTwDesc": "讓蜈蚣王攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "scopelens",
@@ -8314,7 +8666,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 3,
       "usagePercent": 0.028045246330746936
-    }
+    },
+    "zhTwDesc": "能看見弱點的鏡片。攜帶它的寶可夢的招式會變得容易擊中要害。"
   },
   {
     "id": "scovillainite",
@@ -8339,7 +8692,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 27,
       "usagePercent": 0.25240721697672247
-    }
+    },
+    "zhTwDesc": "讓狠辣椒攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "scraftinite",
@@ -8364,7 +8718,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 8,
       "usagePercent": 0.0747873235486585
-    }
+    },
+    "zhTwDesc": "讓頭巾混混攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "seaincense",
@@ -8386,7 +8741,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "有著神奇香氣的薰香。攜帶後，水屬性的招式威力就會提高。"
   },
   {
     "id": "sharpbeak",
@@ -8411,7 +8767,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 6,
       "usagePercent": 0.05609049266149387
-    }
+    },
+    "zhTwDesc": "又長又尖的鳥嘴。攜帶後，飛行屬性的招式威力就會提高。"
   },
   {
     "id": "sharpedonite",
@@ -8436,7 +8793,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.009348415443582312
-    }
+    },
+    "zhTwDesc": "讓巨牙鯊攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "shedshell",
@@ -8455,7 +8813,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "結實堅硬的空殼。攜帶它的寶可夢必定可以和後備的寶可夢進行替換。"
   },
   {
     "id": "shellbell",
@@ -8478,7 +8837,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 2,
       "usagePercent": 0.018696830887164624
-    }
+    },
+    "zhTwDesc": "當攜帶它的寶可夢攻擊並造成對手傷害時，能回復少量ＨＰ。"
   },
   {
     "id": "shinystone",
@@ -8497,7 +8857,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "能讓特定寶可夢進化的神奇石頭。像光芒一樣耀眼。"
   },
   {
     "id": "shockdrive",
@@ -8517,7 +8878,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "讓蓋諾賽克特攜帶的卡帶。攜帶後，招式高科技光炮會變為電屬性。"
   },
   {
     "id": "shucaberry",
@@ -8540,7 +8902,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 111,
       "usagePercent": 1.0376741142376367
-    }
+    },
+    "zhTwDesc": "讓寶可夢攜帶後，在受到效果絕佳的地面屬性招式攻擊時，能使其威力減弱。"
   },
   {
     "id": "silkscarf",
@@ -8565,7 +8928,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 4,
       "usagePercent": 0.03739366177432925
-    }
+    },
+    "zhTwDesc": "手感不錯的圍巾。攜帶後，一般屬性的招式威力就會提高。"
   },
   {
     "id": "silverpowder",
@@ -8590,7 +8954,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.009348415443582312
-    }
+    },
+    "zhTwDesc": "散發著銀色光輝的粉末。攜帶後，蟲屬性的招式威力就會提高。"
   },
   {
     "id": "sitrusberry",
@@ -8616,7 +8981,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 905,
       "usagePercent": 8.460315976441994
-    }
+    },
+    "zhTwDesc": "讓寶可夢攜帶後，可以回復少量ＨＰ。"
   },
   {
     "id": "skarmorite",
@@ -8641,7 +9007,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 7,
       "usagePercent": 0.06543890810507619
-    }
+    },
+    "zhTwDesc": "讓盔甲鳥攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "skullfossil",
@@ -8659,7 +9026,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "很久以前生活在地上的古代寶可夢的化石。好像是頭部的一部分。"
   },
   {
     "id": "skyplate",
@@ -8677,7 +9045,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "飛行屬性的石板。攜帶後，飛行屬性的招式威力就會增強。"
   },
   {
     "id": "slowbronite",
@@ -8720,7 +9089,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "攜帶它的寶可夢刮起沙暴的話，沙暴的時間就會比平時更長。"
   },
   {
     "id": "snorliumz",
@@ -8759,7 +9129,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "只能使用一次的雪球。攜帶它的寶可夢如果受到冰屬性招式的傷害，攻擊就會提高。"
   },
   {
     "id": "softsand",
@@ -8784,7 +9155,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 4,
       "usagePercent": 0.03739366177432925
-    }
+    },
+    "zhTwDesc": "手感細緻的沙子。攜帶後，地面屬性的招式威力就會提高。"
   },
   {
     "id": "solganiumz",
@@ -8829,7 +9201,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "讓拉帝歐斯或拉帝亞斯攜帶後，超能力和龍屬性的招式威力就會提高的神奇珠子。"
   },
   {
     "id": "spelltag",
@@ -8855,7 +9228,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 4,
       "usagePercent": 0.03739366177432925
-    }
+    },
+    "zhTwDesc": "古怪可怕的咒符。攜帶後，幽靈屬性的招式威力就會提高。"
   },
   {
     "id": "spelonberry",
@@ -8876,7 +9250,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "製作用於增進可愛的寶可方塊時使用。在其他地區很少見的樹果。"
   },
   {
     "id": "splashplate",
@@ -8894,7 +9269,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "水屬性的石板。攜帶後，水屬性的招式威力就會增強。"
   },
   {
     "id": "spookyplate",
@@ -8912,7 +9288,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "幽靈屬性的石板。攜帶後，幽靈屬性的招式威力就會增強。"
   },
   {
     "id": "sportball",
@@ -8928,7 +9305,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "曾在城都地區的捕蟲大賽被使用。是一種特殊的球。"
   },
   {
     "id": "starsweet",
@@ -8946,7 +9324,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "星星形狀的工藝糖果。讓小仙奶攜帶的話，牠會高興得轉圈圈。"
   },
   {
     "id": "staraptite",
@@ -8971,7 +9350,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 208,
       "usagePercent": 1.9444704122651213
-    }
+    },
+    "zhTwDesc": "讓姆克鷹攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "starfberry",
@@ -8991,7 +9371,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "讓寶可夢攜帶後，危機時，某一項能力就會大幅提高。"
   },
   {
     "id": "starminite",
@@ -9016,7 +9397,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 11,
       "usagePercent": 0.10283256987940544
-    }
+    },
+    "zhTwDesc": "讓寶石海星攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "steelgem",
@@ -9035,7 +9417,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "鋼屬性的寶石。攜帶後，鋼屬性招式的威力會僅增強１次。"
   },
   {
     "id": "steelmemory",
@@ -9055,7 +9438,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "裝有鋼屬性資料的記憶碟。特定寶可夢攜帶後，就會產生屬性的變化。"
   },
   {
     "id": "steeliumz",
@@ -9097,7 +9481,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 4,
       "usagePercent": 0.03739366177432925
-    }
+    },
+    "zhTwDesc": "讓大鋼蛇攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "stick",
@@ -9121,7 +9506,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "非常長且堅硬的莖。讓大蔥鴨攜帶後，招式會變得容易擊中要害。"
   },
   {
     "id": "stickybarb",
@@ -9141,7 +9527,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "攜帶後，每回合都會受到傷害。有時也會附著到碰到自己的對手身上。"
   },
   {
     "id": "stoneplate",
@@ -9159,7 +9546,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "岩石屬性的石板。攜帶後，岩石屬性的招式威力就會增強。"
   },
   {
     "id": "strangeball",
@@ -9193,7 +9581,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "草莓形狀的工藝糖果。讓小仙奶攜帶的話，牠會高興得轉圈圈。"
   },
   {
     "id": "sunstone",
@@ -9212,7 +9601,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "能讓特定寶可夢進化的神奇石頭。像太陽一樣赤紅。"
   },
   {
     "id": "swampertite",
@@ -9237,7 +9627,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 71,
       "usagePercent": 0.6637374964943442
-    }
+    },
+    "zhTwDesc": "讓巨沼怪攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "sweetapple",
@@ -9255,7 +9646,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "能讓特定寶可夢進化的神奇蘋果。非常甜。"
   },
   {
     "id": "syrupyapple",
@@ -9273,7 +9665,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "能讓特定寶可夢進化的神奇蘋果。富含蜜汁。"
   },
   {
     "id": "tamatoberry",
@@ -9294,7 +9687,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "如果把它餵給寶可夢，寶可夢會非常容易和訓練家變得友好，但速度的基礎點數會降低。"
   },
   {
     "id": "tangaberry",
@@ -9313,7 +9707,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "讓寶可夢攜帶後，在受到效果絕佳的蟲屬性招式攻擊時，能使其威力減弱。"
   },
   {
     "id": "tapuniumz",
@@ -9352,7 +9747,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "能讓特定寶可夢進化的神奇蘋果。非常酸。"
   },
   {
     "id": "tatsugirinite",
@@ -9381,7 +9777,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 50,
       "usagePercent": 0.4674207721791156
-    }
+    },
+    "zhTwDesc": "讓米立龍攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "terrainextender",
@@ -9402,7 +9799,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.009348415443582312
-    }
+    },
+    "zhTwDesc": "當攜帶它的寶可夢透過招式或特性展開場地時，場地的持續時間會比平時更長。"
   },
   {
     "id": "thickclub",
@@ -9427,7 +9825,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "某種堅硬的骨頭。讓卡拉卡拉或嘎啦嘎啦攜帶後，攻擊就會提高。"
   },
   {
     "id": "throatspray",
@@ -9448,7 +9847,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "使用與聲音有關的招式時，特攻會提高。"
   },
   {
     "id": "thunderstone",
@@ -9470,7 +9870,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "能讓特定寶可夢進化的神奇石頭。上面有著閃電花紋。"
   },
   {
     "id": "timerball",
@@ -9486,7 +9887,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "有點與眾不同的球。回合數花費得越多，就越容易捉到寶可夢。"
   },
   {
     "id": "toxicorb",
@@ -9510,7 +9912,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 12,
       "usagePercent": 0.11218098532298774
-    }
+    },
+    "zhTwDesc": "觸碰後會放出毒的神奇寶珠。攜帶後，在戰鬥時會變成劇毒狀態。"
   },
   {
     "id": "toxicplate",
@@ -9528,7 +9931,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "毒屬性的石板。攜帶後，毒屬性的招式威力就會增強。"
   },
   {
     "id": "tr00",
@@ -9546,7 +9950,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "激烈地跳起戰舞提升氣勢，大幅提高自己的攻擊。"
   },
   {
     "id": "tr01",
@@ -9564,7 +9969,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用整個身體壓住對手進行攻擊。有時會讓對手陷入麻痺狀態。"
   },
   {
     "id": "tr02",
@@ -9582,7 +9988,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "向對手發射強烈火焰進行攻擊。有時會讓對手陷入灼傷狀態。"
   },
   {
     "id": "tr03",
@@ -9600,7 +10007,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "向對手猛烈地噴射大量水流進行攻擊。"
   },
   {
     "id": "tr04",
@@ -9618,7 +10026,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "使用大浪攻擊自己周圍所有的寶可夢。"
   },
   {
     "id": "tr05",
@@ -9636,7 +10045,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "向對手發射冰凍光束進行攻擊。有時會讓對手陷入冰凍狀態。"
   },
   {
     "id": "tr06",
@@ -9654,7 +10064,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "將猛烈的暴風雪吹向對手進行攻擊。有時會讓對手陷入冰凍狀態。"
   },
   {
     "id": "tr07",
@@ -9672,7 +10083,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用力踢對手的腳，讓對手摔倒進行攻擊。對手越重，威力越大。"
   },
   {
     "id": "tr08",
@@ -9690,7 +10102,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "向對手放出強力電流進行攻擊。有時會讓對手陷入麻痺狀態。"
   },
   {
     "id": "tr09",
@@ -9708,7 +10121,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "向對手劈下暴雷進行攻擊。有時會讓對手陷入麻痺狀態。"
   },
   {
     "id": "tr10",
@@ -9726,7 +10140,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用地震的衝擊，攻擊自己周圍所有的寶可夢。"
   },
   {
     "id": "tr11",
@@ -9744,7 +10159,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "向對手發送強大的念力進行攻擊。有時會降低對手的特防。"
   },
   {
     "id": "tr12",
@@ -9762,7 +10178,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "放鬆身體，讓自己變得輕盈以進行高速移動。可大幅提高自己的速度。"
   },
   {
     "id": "tr13",
@@ -9780,7 +10197,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "深呼吸後集中精神。讓自己的攻擊變得容易擊中要害。"
   },
   {
     "id": "tr14",
@@ -9798,7 +10216,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "揮動手指刺激自己的大腦，從全部的招式中隨機選出１招使出。"
   },
   {
     "id": "tr15",
@@ -9816,7 +10235,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用大字形狀的火焰燒盡對手。有時會讓對手陷入灼傷狀態。"
   },
   {
     "id": "tr16",
@@ -9834,7 +10254,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "以驚人的氣勢撲向對手。有時會讓對手畏縮。"
   },
   {
     "id": "tr17",
@@ -9852,7 +10273,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "將頭腦清空，藉由在一瞬間遺忘某些事大幅提高自己的特防。"
   },
   {
     "id": "tr18",
@@ -9870,7 +10292,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "吸取對手的血液進行攻擊。可以回復給予對手傷害的一半ＨＰ。"
   },
   {
     "id": "tr19",
@@ -9888,7 +10311,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用３種光線進行攻擊。有時會讓對手陷入麻痺、灼傷或冰凍的狀態。"
   },
   {
     "id": "tr20",
@@ -9906,7 +10330,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "消耗一些自己的ＨＰ，製造分身。分身將成為自己的替身。"
   },
   {
     "id": "tr21",
@@ -9924,7 +10349,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "竭盡全力進行攻擊。自己的ＨＰ越少，招式的威力越大。"
   },
   {
     "id": "tr22",
@@ -9942,7 +10368,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "向對手投擲污泥進行攻擊。有時會讓對手陷入中毒狀態。"
   },
   {
     "id": "tr23",
@@ -9960,7 +10387,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "將撒菱散布在對手的腳下。讓對手替換出場的寶可夢受到傷害。"
   },
   {
     "id": "tr24",
@@ -9978,7 +10406,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "在２～３回合內瘋狂亂打對手進行攻擊。大鬧一番後自己會陷入混亂。"
   },
   {
     "id": "tr25",
@@ -9996,7 +10425,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "將神奇的念力波實體化後攻擊對手。給予對手物理傷害。"
   },
   {
     "id": "tr26",
@@ -10014,7 +10444,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "即使受到再強烈的攻擊，也一定會剩下１ＨＰ。連續使用時容易失敗。"
   },
   {
     "id": "tr27",
@@ -10032,7 +10463,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "從自己已學會的招式中隨機選出１個使出。只有在睡眠狀態時可以使用。"
   },
   {
     "id": "tr28",
@@ -10050,7 +10482,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用堅硬且華麗的角狠狠地刺進對手進行攻擊。"
   },
   {
     "id": "tr29",
@@ -10068,7 +10501,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "與後備寶可夢進行替換。替換上場的寶可夢，將承接目前寶可夢的能力變化。"
   },
   {
     "id": "tr30",
@@ -10086,7 +10520,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "要求對手再來一次，讓對手連續３次使出最近一次使用的招式。"
   },
   {
     "id": "tr31",
@@ -10104,7 +10539,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "將堅硬的尾巴甩向對手進行攻擊。有時會降低對手的防禦。"
   },
   {
     "id": "tr32",
@@ -10122,7 +10558,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用尖銳的牙齒咬碎對手進行攻擊。有時會降低對手的防禦。"
   },
   {
     "id": "tr33",
@@ -10140,7 +10577,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "投擲一團黑影進行攻擊。有時會降低對手的特防。"
   },
   {
     "id": "tr34",
@@ -10158,7 +10596,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "使用招式的２回合後，向對手發送一團念力進行攻擊。"
   },
   {
     "id": "tr35",
@@ -10176,7 +10615,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "在３回合內大吵大鬧攻擊對手。在此期間誰都無法入眠。"
   },
   {
     "id": "tr36",
@@ -10194,7 +10634,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "將炎熱的氣息吹向對手進行攻擊。有時會讓對手陷入灼傷狀態。"
   },
   {
     "id": "tr37",
@@ -10212,7 +10653,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "激怒對手。在３回合內讓對手只能使出給予傷害的招式。"
   },
   {
     "id": "tr38",
@@ -10230,7 +10672,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "在對手露出空隙時，趁機交換自己和對手的持有物。"
   },
   {
     "id": "tr39",
@@ -10248,7 +10691,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "發揮驚人的力量攻擊對手。自己的攻擊和防禦會降低。"
   },
   {
     "id": "tr40",
@@ -10266,7 +10710,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用超能力將自己和對手的特性互相交換。"
   },
   {
     "id": "tr41",
@@ -10284,7 +10729,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "有時會讓受到攻擊的對手陷入灼傷狀態。且容易擊中要害。"
   },
   {
     "id": "tr42",
@@ -10302,7 +10748,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "製造出震耳欲聾的巨大聲波攻擊對手。"
   },
   {
     "id": "tr43",
@@ -10320,7 +10767,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "釋放全部能量攻擊對手。使用後因為反作用力，自己的特攻會大幅降低。"
   },
   {
     "id": "tr44",
@@ -10338,7 +10786,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "吸取來自宇宙的神秘力量，提高自己的防禦和特防。"
   },
   {
     "id": "tr45",
@@ -10356,7 +10805,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用渾濁的污水攻擊對手。有時會降低對手的命中率。"
   },
   {
     "id": "tr46",
@@ -10374,7 +10824,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "將皮膚變得堅硬如鐵，大幅提高自己的防禦。"
   },
   {
     "id": "tr47",
@@ -10392,7 +10843,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用尖銳的巨爪撕裂對手進行攻擊。"
   },
   {
     "id": "tr48",
@@ -10410,7 +10862,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "將力量集中於體內，增厚肌肉，提高自己的攻擊和防禦。"
   },
   {
     "id": "tr49",
@@ -10428,7 +10881,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "屏氣凝神，提高自己的特攻和特防。"
   },
   {
     "id": "tr50",
@@ -10446,7 +10900,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "如用劍般操控葉子切斬對手進行攻擊。容易擊中要害。"
   },
   {
     "id": "tr51",
@@ -10464,7 +10919,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "激烈地跳起神秘又強而有力的舞蹈。提高自己的攻擊和速度。"
   },
   {
     "id": "tr52",
@@ -10482,7 +10938,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "高速旋轉身體，撞擊對手。速度比對手越慢，威力越大。"
   },
   {
     "id": "tr53",
@@ -10500,7 +10957,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "反守為攻，近身突擊對手。自己的防禦和特防會降低。"
   },
   {
     "id": "tr54",
@@ -10518,7 +10976,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "在對手腳下散布毒菱。讓對手替換出場的寶可夢陷入中毒狀態。"
   },
   {
     "id": "tr55",
@@ -10536,7 +10995,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "將火焰圍繞全身後猛撞對手。自己也會受到不小的傷害。有時會讓對手陷入灼傷狀態。"
   },
   {
     "id": "tr56",
@@ -10554,7 +11014,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "將來自體內深處的波導之力擊向對手。攻擊必定會命中。"
   },
   {
     "id": "tr57",
@@ -10572,7 +11033,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "以帶有毒性的觸手或手臂刺進對手。有時會讓對手陷入中毒狀態。"
   },
   {
     "id": "tr58",
@@ -10590,7 +11052,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "從身體散發出充滿惡意的恐怖氣場。有時會使對手畏縮。"
   },
   {
     "id": "tr59",
@@ -10608,7 +11071,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "從上方砸下外殼堅硬的大種子，攻擊對手。"
   },
   {
     "id": "tr60",
@@ -10626,7 +11090,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "將鐮刀或爪子像剪刀般地交叉，順勢劈開對手。"
   },
   {
     "id": "tr61",
@@ -10644,7 +11109,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "利用振動產生出的音波進行攻擊。有時會降低對手的特防。"
   },
   {
     "id": "tr62",
@@ -10662,7 +11128,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "從張大的口中發射衝擊波攻擊對手。"
   },
   {
     "id": "tr63",
@@ -10680,7 +11147,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "發射如寶石般閃耀的光芒攻擊對手。"
   },
   {
     "id": "tr64",
@@ -10698,7 +11166,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "提高氣勢，釋放全身所有力量。有時會降低對手的特防。"
   },
   {
     "id": "tr65",
@@ -10716,7 +11185,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "發射從大自然匯聚而來的生命力量。有時會降低對手的特防。"
   },
   {
     "id": "tr66",
@@ -10734,7 +11204,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "收起翅膀，低空飛行突擊對手。自己也會受到不小的傷害。"
   },
   {
     "id": "tr67",
@@ -10752,7 +11223,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "向對手腳下釋放出大地之力。有時會降低對手的特防。"
   },
   {
     "id": "tr68",
@@ -10770,7 +11242,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "動歪腦筋，活化大腦。大幅提高自己的特攻。"
   },
   {
     "id": "tr69",
@@ -10788,7 +11261,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "將意念的力量集中在前額進行攻擊。有時會讓對手畏縮。"
   },
   {
     "id": "tr70",
@@ -10806,7 +11280,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "將身體的光芒聚集在一個點後釋放出去。有時會降低對手的特防。"
   },
   {
     "id": "tr71",
@@ -10824,7 +11299,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用尖銳的葉子捲起風暴向對手進行攻擊。使用後因為反作用力，自己的特攻會大幅降低。"
   },
   {
     "id": "tr72",
@@ -10842,7 +11318,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "激烈地揮舞藤蔓或觸手向對手進行攻擊。"
   },
   {
     "id": "tr73",
@@ -10860,7 +11337,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "將骯髒的垃圾丟向對手進行攻擊。有時會讓對手陷入中毒狀態。"
   },
   {
     "id": "tr74",
@@ -10878,7 +11356,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用如同鋼鐵般堅硬的頭部進行攻擊。有時會讓對手畏縮。"
   },
   {
     "id": "tr75",
@@ -10896,7 +11375,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用尖銳的岩石刺進對手進行攻擊。容易擊中要害。"
   },
   {
     "id": "tr76",
@@ -10914,7 +11394,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "在對手周圍撒下無數飄浮的岩石，讓對手替換出場的寶可夢受到傷害。"
   },
   {
     "id": "tr77",
@@ -10932,7 +11413,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用打結的草絆倒對手。對手越重，威力越大。"
   },
   {
     "id": "tr78",
@@ -10950,7 +11432,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用污泥波攻擊自己周圍所有的寶可夢。有時會讓對手陷入中毒狀態。"
   },
   {
     "id": "tr79",
@@ -10968,7 +11451,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用沉重的身體衝撞對手進行攻擊。體重比對手重越多，威力越大。"
   },
   {
     "id": "tr80",
@@ -10986,7 +11470,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用電球攻擊對手。速度比對手快越多，威力越大。"
   },
   {
     "id": "tr81",
@@ -11004,7 +11489,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "利用對手的力量進行攻擊。對手的攻擊越高，給予對手的傷害越大。"
   },
   {
     "id": "tr82",
@@ -11022,7 +11508,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用蓄積的力量攻擊對手。自己的能力提高越多，招式的威力越大。"
   },
   {
     "id": "tr83",
@@ -11040,7 +11527,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用神奇的力量瞬間移動，讓自己和同伴的所在位置互換。"
   },
   {
     "id": "tr84",
@@ -11058,7 +11546,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "向對手噴射滾燙的熱水進行攻擊。有時會讓對手陷入灼傷狀態。"
   },
   {
     "id": "tr85",
@@ -11076,7 +11565,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "激勵自己，提高自己的攻擊和特攻。"
   },
   {
     "id": "tr86",
@@ -11094,7 +11584,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "讓電流圍繞全身，衝撞對手進行攻擊。自己也會受到少許傷害。"
   },
   {
     "id": "tr87",
@@ -11112,7 +11603,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "像鑽頭一樣旋轉身體，猛烈地撞擊對手。容易擊中要害。"
   },
   {
     "id": "tr88",
@@ -11130,7 +11622,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用燃燒的身體重壓對手進行攻擊。體重比對手重越多，威力越大。"
   },
   {
     "id": "tr89",
@@ -11148,7 +11641,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用強烈的風席捲對手進行攻擊。有時會使對手混亂。"
   },
   {
     "id": "tr90",
@@ -11166,7 +11660,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "在和對手嬉鬧的同時進行攻擊。有時會降低對手的攻擊。"
   },
   {
     "id": "tr91",
@@ -11184,7 +11679,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "向對手發射特殊的毒液。陷入中毒狀態的對手攻擊、特攻和速度會降低。"
   },
   {
     "id": "tr92",
@@ -11202,7 +11698,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "發出強烈的閃光，給予對手傷害。"
   },
   {
     "id": "tr93",
@@ -11220,7 +11717,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "旋轉雙臂並打向對手。可不顧對手的能力變化給予傷害。"
   },
   {
     "id": "tr94",
@@ -11238,7 +11736,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "使出全身力量，猛攻對手。"
   },
   {
     "id": "tr95",
@@ -11256,7 +11755,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "受到此招式攻擊的對手，會因為地獄般的痛苦，在２回合內無法使用會發出聲音的招式。"
   },
   {
     "id": "tr96",
@@ -11274,7 +11774,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "對敵人使用時，用會爆炸的花粉團來攻擊。對我方同伴使用時，則給予有回復效果的花粉團。"
   },
   {
     "id": "tr97",
@@ -11292,7 +11793,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "利用精神力量咬住對手進行攻擊。並可破壞光牆和反射壁等。"
   },
   {
     "id": "tr98",
@@ -11310,7 +11812,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用水之力量撞向對手進行攻擊。有時會降低對手的防禦。"
   },
   {
     "id": "tr99",
@@ -11328,7 +11831,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用身體撞向對手進行攻擊。自己的防禦越高，給予對手的傷害越大。"
   },
   {
     "id": "twistedspoon",
@@ -11353,7 +11857,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.009348415443582312
-    }
+    },
+    "zhTwDesc": "注入了念力的湯匙。攜帶後，超能力屬性的招式威力就會提高。"
   },
   {
     "id": "tyranitarite",
@@ -11378,7 +11883,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 146,
       "usagePercent": 1.3648686547630178
-    }
+    },
+    "zhTwDesc": "讓班基拉斯攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "ultraball",
@@ -11394,7 +11900,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "性能非常不錯的球。比起超級球更容易捉到寶可夢。"
   },
   {
     "id": "ultranecroziumz",
@@ -11432,7 +11939,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "能讓特定寶可夢進化的神奇茶碗。雖然有裂痕，但茶會變得美味。"
   },
   {
     "id": "upgrade",
@@ -11450,7 +11958,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "內部儲存了各種資訊的透明機器。西爾佛公司製造。"
   },
   {
     "id": "utilityumbrella",
@@ -11472,7 +11981,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "攜帶它的寶可夢在下雨或日照很強時，不會受到天氣的影響。"
   },
   {
     "id": "venusaurite",
@@ -11497,7 +12007,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 32,
       "usagePercent": 0.299149294194634
-    }
+    },
+    "zhTwDesc": "讓妙蛙花攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "victreebelite",
@@ -11518,7 +12029,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "讓大食花攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "vilevial",
@@ -11557,7 +12069,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "讓寶可夢攜帶後，在受到效果絕佳的電屬性招式攻擊時，能使其威力減弱。"
   },
   {
     "id": "watergem",
@@ -11576,7 +12089,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "水屬性的寶石。攜帶後，水屬性招式的威力會僅增強１次。"
   },
   {
     "id": "watermemory",
@@ -11596,7 +12110,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "裝有水屬性資料的記憶碟。特定寶可夢攜帶後，就會產生屬性的變化。"
   },
   {
     "id": "waterstone",
@@ -11615,7 +12130,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "能讓特定寶可夢進化的神奇石頭。看起來是澄澈的藍色。"
   },
   {
     "id": "wateriumz",
@@ -11653,7 +12169,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "製作用於增進聰明的寶可方塊時使用。在其他地區很少見的樹果。"
   },
   {
     "id": "waveincense",
@@ -11672,7 +12189,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "有著神奇香氣的薰香。攜帶後，水屬性的招式威力就會提高。"
   },
   {
     "id": "weaknesspolicy",
@@ -11697,7 +12215,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 10,
       "usagePercent": 0.09348415443582313
-    }
+    },
+    "zhTwDesc": "被攻擊到弱點時，攻擊和特攻就會分別大幅提高。"
   },
   {
     "id": "wellspringmask",
@@ -11720,7 +12239,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "用結晶裝飾的木雕面具。讓厄鬼椪攜帶後，戰鬥時就會有水屬性附上其身。"
   },
   {
     "id": "wepearberry",
@@ -11741,7 +12261,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "製作用於增進聰明的寶可方塊時使用。綠色的果實嘗起來是苦的。"
   },
   {
     "id": "whippeddream",
@@ -11759,7 +12280,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "鬆鬆軟軟起著泡的，稍微有點甜的奶油。某種寶可夢很喜歡它。"
   },
   {
     "id": "whiteherb",
@@ -11783,7 +12305,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 378,
       "usagePercent": 3.5337010376741143
-    }
+    },
+    "zhTwDesc": "當攜帶它的寶可夢能力降低時，將能回到初始狀態１次。"
   },
   {
     "id": "widelens",
@@ -11805,7 +12328,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 21,
       "usagePercent": 0.19631672431522856
-    }
+    },
+    "zhTwDesc": "會讓物體看起來比較大的鏡片。攜帶後，招式的命中率就會少量提高。"
   },
   {
     "id": "wikiberry",
@@ -11831,7 +12355,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "讓寶可夢攜帶後，危機時可以回復ＨＰ。如果討厭這味道就會混亂。"
   },
   {
     "id": "wiseglasses",
@@ -11853,7 +12378,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 2,
       "usagePercent": 0.018696830887164624
-    }
+    },
+    "zhTwDesc": "裝著很厚鏡片的眼鏡。攜帶後，特殊招式的威力就會少量提高。"
   },
   {
     "id": "yacheberry",
@@ -11872,7 +12398,8 @@
     ],
     "champions": {
       "legal": true
-    }
+    },
+    "zhTwDesc": "讓寶可夢攜帶後，在受到效果絕佳的冰屬性招式攻擊時，能使其威力減弱。"
   },
   {
     "id": "zapplate",
@@ -11890,7 +12417,8 @@
     "isNonstandard": "Past",
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "電屬性的石板。攜帶後，電屬性的招式威力就會增強。"
   },
   {
     "id": "zeraorite",
@@ -11911,7 +12439,8 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "讓捷拉奧拉攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
   {
     "id": "zoomlens",
@@ -11933,7 +12462,8 @@
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
       "usagePercent": 0.009348415443582312
-    }
+    },
+    "zhTwDesc": "當攜帶它的寶可夢比對手行動緩慢時，招式會變得容易命中。"
   },
   {
     "id": "zygardite",
@@ -11954,6 +12484,7 @@
     ],
     "champions": {
       "legal": false
-    }
+    },
+    "zhTwDesc": "讓基格爾德攜帶並在戰鬥時變成完全體形態後，就能進行超級進化的一種神奇超級石。"
   }
 ]
