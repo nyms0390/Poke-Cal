@@ -702,6 +702,8 @@ export const ZH_TW_MESSAGES = {
   "battle.view2v2": "2v2",
   "turn.shareCopied": "已複製連結，開啟後會還原這個回合的四隻配置與場地。",
   "turn.shareMissing": "分享連結中有本計算機沒有的寶可夢，這些位置改用預設。",
+  "turn.helped": ({ move }) => `＋${move}`,
+  "turn.friendGuard": ({ ability, name }) => `${ability}（${name}）：傷害 0.75 倍`,
   "turn.title": "2v2 計算機",
   "turn.intro": "你的兩隻寶可夢對上對手兩隻，計算一個回合。",
   "turn.yourSide": "我方",

@@ -701,6 +701,8 @@ export const EN_MESSAGES = {
   "battle.view2v2": "2v2",
   "turn.shareCopied": "Link copied. It opens this turn with all four sets and the field.",
   "turn.shareMissing": "The shared link names Pokémon this calculator doesn't have; those slots use defaults.",
+  "turn.helped": ({ move }) => `+ ${move}`,
+  "turn.friendGuard": ({ ability, name }) => `${ability} (${name}): 0.75x damage`,
   "turn.title": "2v2 Calculator",
   "turn.intro": "Both of your Pokémon against both of theirs, for one turn.",
   "turn.yourSide": "Your side",

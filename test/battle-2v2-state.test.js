@@ -99,3 +99,16 @@ test("a share link carries the same payload as the saved turn", async () => {
   assert.deepEqual(read.actions.foeLeft, { moveIndex: 1, target: "ownRight" });
   assert.equal(read.field.trickRoom, true);
 });
+
+test("Helping Hand comes from the ally's move and Friend Guard from the target's ally", async () => {
+  const { allySupport, withAllySupport } = await import("../src/ui/battle-2v2-state.js");
+  const slots = { ...full, foeRight: { ...full.foeRight, ability: { id: "friendguard", name: "Friend Guard" } } };
+  const moves = { ownRight: { id: "helpinghand", target: "adjacentAlly", category: "Status" } };
+  assert.deepEqual(allySupport({ slots, moves, attacker: "ownLeft", target: "foeLeft" }), { helpingHand: true, friendGuard: true });
+  assert.deepEqual(allySupport({ slots, moves, attacker: "ownRight", target: "foeRight" }), { helpingHand: false, friendGuard: false });
+  // No ally on the field, no support.
+  assert.deepEqual(allySupport({ slots: { ...slots, ownRight: null, foeRight: null }, moves, attacker: "ownLeft", target: "foeLeft" }),
+    { helpingHand: false, friendGuard: false });
+  const field = withAllySupport({ attackerSide: { helpingHand: true, tailwind: true }, defenderSide: { friendGuard: true } }, { helpingHand: false, friendGuard: false });
+  assert.deepEqual(field, { attackerSide: { helpingHand: false, tailwind: true }, defenderSide: { friendGuard: false } });
+});

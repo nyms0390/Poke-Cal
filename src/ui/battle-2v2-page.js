@@ -14,8 +14,8 @@ import { turnDamage } from "../engine/combined-damage.js";
 import { calculateDamage } from "../engine/damage.js";
 import { initI18n, localizedName, localizedTerm, onLocaleChange, t, translateSubtree } from "../i18n.js";
 import {
-  SLOT_KEYS, TURN_SHARE_KEY, allyMovesFirst, createTurnStore, fieldForHit, hitsByTarget, moveTargeting, opposingSide, planHits,
-  sideSlots, slotSide, turnStateFromPayload, turnStatePayload,
+  SLOT_KEYS, TURN_SHARE_KEY, allySupport, allyMovesFirst, createTurnStore, fieldForHit, hitsByTarget, moveTargeting, opposingSide, planHits,
+  sideSlots, slotSide, turnStateFromPayload, turnStatePayload, withAllySupport,
 } from "./battle-2v2-state.js";
 import { applyControl, buildCalcInput, createSideState } from "./battle-state.js";
 import { loadCatalogs, showStatus } from "./bootstrap.js";
@@ -172,7 +172,9 @@ async function initialize() {
   if (stored) {
     slots = Object.fromEntries(SLOT_KEYS.map((key) => [key, restoreSlot(stored.slots[key])]));
     actions = stored.actions;
-    field = stored.field;
+    // Helping Hand and Friend Guard come from the Pokémon here (allySupport), not the panels.
+    const panel = (side) => ({ ...side, helpingHand: false, friendGuard: false });
+    field = { ...stored.field, attackerSide: panel(stored.field.attackerSide), defenderSide: panel(stored.field.defenderSide) };
   }
   if (shared) {
     removeShareHash();
@@ -287,7 +289,7 @@ function calculateHit(attackerKey, targetKey, spread, index = actions[attackerKe
   if (!move) return null;
   const input = buildCalcInput(
     { attacker, defender: slots[targetKey] },
-    fieldForHit(field, slotSide(attackerKey), slotSide(targetKey)),
+    withAllySupport(fieldForHit(field, slotSide(attackerKey), slotSide(targetKey)), supportFor(attackerKey, targetKey)),
   );
   const moveOptions = { ...moveOptionsForSlot(attacker, index, move), singleTarget: !spread };
   return calculateDamage({
@@ -300,6 +302,11 @@ function calculateHit(attackerKey, targetKey, spread, index = actions[attackerKe
     critical: Boolean(attacker.critMoves?.[index]),
     moveOptions,
   });
+}
+
+function supportFor(attackerKey, targetKey) {
+  const moves = Object.fromEntries(SLOT_KEYS.map((key) => [key, moveAt(slots[key], actions[key]?.moveIndex)]));
+  return allySupport({ slots, moves, attacker: attackerKey, target: targetKey });
 }
 
 // Keeps each slot's chosen move and target valid: a missing move starts on the damaging move
@@ -520,7 +527,7 @@ function targetCard(targetKey, hits, isAlly) {
   ko.textContent = total.koChance === 1 ? t("turn.koSure") : total.koChance > 0 ? t("turn.koChance", { chance: formatChance(total.koChance) }) : t("turn.koNone");
   header.append(ko);
 
-  card.append(damageBar(results, total, target), hitList(results, total, target));
+  card.append(damageBar(results, total, target), hitList(results, total, { ...target, slot: targetKey }));
   return card;
 }
 
@@ -565,6 +572,11 @@ function damageBar(results, total, target) {
   return bar;
 }
 
+function allyOfTarget(targetKey) {
+  const ally = sideSlots(slotSide(targetKey)).find((key) => key !== targetKey);
+  return slots[ally]?.pokemon ? ally : null;
+}
+
 function hitList(results, total, target) {
   const list = document.createElement("ol");
   list.className = "turn-hits";
@@ -580,13 +592,27 @@ function hitList(results, total, target) {
     order.textContent = results.length > 1 ? t(index === 0 ? "turn.first" : "turn.second") : "";
     const label = document.createElement("span");
     label.className = "turn-hit-label";
-    label.textContent = t(spread ? "turn.hitSpread" : "turn.hit", { name: localizedName(state.pokemon), move: localizedName(move) });
+    const helped = supportFor(attacker, target.slot).helpingHand;
+    label.textContent = [
+      t(spread ? "turn.hitSpread" : "turn.hit", { name: localizedName(state.pokemon), move: localizedName(move) }),
+      helped ? t("turn.helped", { move: localizedName(catalogs.moveLookup.get("helpinghand")) || "Helping Hand" }) : "",
+    ].filter(Boolean).join(" ");
     const value = document.createElement("span");
     value.className = "turn-hit-value";
     value.textContent = formatPercent(total.hits[index].minPercent, total.hits[index].maxPercent);
     row.append(swatch, order, label, value);
     list.append(row);
   });
+  const guard = allyOfTarget(target.slot);
+  if (guard && supportFor(results[0].attacker, target.slot).friendGuard) {
+    const note = document.createElement("li");
+    note.className = "turn-hit-note";
+    note.textContent = t("turn.friendGuard", {
+      ability: localizedName(slots[guard].ability),
+      name: localizedName(slots[guard].pokemon),
+    });
+    list.append(note);
+  }
   if (total.healChance > 0) {
     const row = document.createElement("li");
     row.className = "turn-hit-heal";

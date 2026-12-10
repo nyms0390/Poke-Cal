@@ -114,6 +114,34 @@ export function fieldForHit(field, attackerSide, targetSide) {
   return { ...field, attackerSide: panel(attackerSide), defenderSide: panel(targetSide) };
 }
 
+/**
+ * Support that comes from a Pokémon on the field, not from the field panels: Helping Hand when
+ * the attacker's ally picked it this turn, and Friend Guard when the target's ally has it.
+ * `moves` maps slot keys to the move each picked (null for none).
+ */
+export function allySupport({ slots, moves, attacker, target }) {
+  const attackerAlly = allyOf(attacker);
+  const targetAlly = allyOf(target);
+  const present = (key) => Boolean(slots[key]?.pokemon);
+  const id = (value) => String(value ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  return {
+    helpingHand: present(attackerAlly) && id(moves[attackerAlly]?.id) === "helpinghand",
+    friendGuard: present(targetAlly) && targetAlly !== target && id(slots[targetAlly].ability?.id ?? slots[targetAlly].ability?.name) === "friendguard",
+  };
+}
+
+/**
+ * The field for one hit with the support above in place of the panels' own Helping Hand and
+ * Friend Guard (the 2v2 page has no checkboxes for them).
+ */
+export function withAllySupport(hitField, support) {
+  return {
+    ...hitField,
+    attackerSide: { ...hitField.attackerSide, helpingHand: support.helpingHand },
+    defenderSide: { ...hitField.defenderSide, friendGuard: support.friendGuard },
+  };
+}
+
 // ---------- Saved state ----------
 
 export function turnStatePayload({ slots, actions, field }) {

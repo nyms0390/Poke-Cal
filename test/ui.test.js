@@ -1125,9 +1125,11 @@ test("Battle and the 2v2 calculator share one view switch, and Battle stays curr
   }
   const turn = readFileSync(new URL("../battle-2v2.html", import.meta.url), "utf8");
   assert.match(turn, /<script type="module" src="\.\/src\/ui\/battle-2v2-page\.js"><\/script>/);
-  // The field strip and editor are Battle's.
+  // The field strip and editor are Battle's, minus Helping Hand and Friend Guard, which come
+  // from the Pokémon on the field (allySupport).
   assert.match(turn, /class="battle-field-strip"/);
-  assert.match(turn, /data-kind="field-side" data-side="defenderSide" data-key="friendGuard"/);
+  assert.match(turn, /data-kind="field-side" data-side="defenderSide" data-key="reflect"/);
+  assert.doesNotMatch(turn, /data-key="(helpingHand|friendGuard)"/);
   for (const slot of ["ownLeft", "ownRight", "foeLeft", "foeRight"]) {
     assert.match(turn, new RegExp(`class="turn-slot" data-slot="${slot}"`), slot);
     assert.match(turn, new RegExp(`id="turn-${slot}-set-editor"`), slot);

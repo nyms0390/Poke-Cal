@@ -10020,6 +10020,12 @@ main > .turn-editor {
   border-radius: 3px;
 }
 
+.turn-hits li.turn-hit-note {
+  display: block;
+  color: var(--muted);
+  font-size: var(--type-caption);
+}
+
 .turn-hit-heal .turn-hit-swatch {
   background: var(--success);
 }
