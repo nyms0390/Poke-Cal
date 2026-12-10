@@ -2024,11 +2024,6 @@ button:disabled {
   background: var(--surface-soft);
 }
 
-.field-card-actions {
-  display: flex;
-  justify-content: flex-end;
-}
-
 /* Auto-fit: single column in the narrow field card, two columns only when
    the card is wide enough (e.g. stacked mobile layout) — labels never wrap. */
 .field-grid {

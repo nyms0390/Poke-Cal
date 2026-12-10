@@ -1677,12 +1677,11 @@ test("My teams names the screenshot files it reads", () => {
   assert.match(source, /elements\.screensFiles\.textContent = t\("myTeams\.screensFiles"/);
 });
 
-test("Battle's Reset field button clears only the field", () => {
+test("Battle's Reset all button clears the field and every member's conditions", () => {
   const html = readFileSync(new URL("../battle.html", import.meta.url), "utf8");
   const source = readFileSync(new URL("../src/ui/battle-page.js", import.meta.url), "utf8");
-  assert.match(html, /<button id="field-reset" class="team-action" type="button" data-i18n="battle\.resetField">/);
-  assert.match(source, /function resetField\(\) \{\n  fieldState = fieldFromShare\(null\);\n  syncFieldInputs\(\);\n  renderDamage\(\);\n\}/);
-  assert.match(source, /elements\.fieldReset\.disabled = Object\.keys\(fieldShare\(fieldState\)\)\.length === 0;/);
+  assert.match(html, /<button id="battle-reset-all" type="button" data-i18n="battle\.resetAll">/);
+  assert.match(source, /function resetAll\(\) \{\n  fieldState = fieldFromShare\(null\);\n  teams = resetTeamsConditions\(teams\);\n  persistTeams\(\);/);
 });
 
 test("My teams shows blurred example screenshots, with translated alt text", () => {

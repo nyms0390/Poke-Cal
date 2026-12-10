@@ -23,6 +23,27 @@ export function swapTeamsState(teams) {
   return { ...teams, attacker: teams.defender, defender: teams.attacker };
 }
 
+// "Reset all": a side keeps its Pokémon and set (nature, SP, ability, item, moves) and every
+// battle condition goes back to a fresh side's (stat stages, status, HP, Battle state, per-move
+// options, Speed modifier).
+export function resetSideConditions(state) {
+  if (!state?.pokemon) return state;
+  const fresh = createSideState(state.pokemon, {
+    nature: state.nature,
+    sp: state.sp,
+    ability: state.ability,
+    item: state.item,
+    moves: [],
+  });
+  return { ...state, ...fresh, selectedMoveIds: [...state.selectedMoveIds] };
+}
+
+export function resetTeamsConditions(teams) {
+  if (!teams?.attacker || !teams?.defender) return teams;
+  const reset = (team) => ({ ...team, slots: team.slots.map((slot) => slot ? resetSideConditions(slot) : slot) });
+  return { ...teams, attacker: reset(teams.attacker), defender: reset(teams.defender) };
+}
+
 export function setTeamSlot(teams, side, index, state) {
   const team = teams?.[side];
   if (!team || !Number.isInteger(index) || index < 0 || index >= team.slots.length) return teams;
