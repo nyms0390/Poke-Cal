@@ -1630,7 +1630,7 @@ test("My teams' member editor ids do not collide with the page's own ids", () =>
 });
 
 test("My teams' Save team stays off until the paste has a recognized Pokémon", () => {
-  const source = readFileSync(new URL("../src/ui/my-battleams-page.js", import.meta.url), "utf8");
+  const source = readFileSync(new URL("../src/ui/my-battlspeamsed-page.js", import.meta.url), "utf8");
   assert.match(source, /elements\.save\.disabled = recognized === 0;/);
   assert.match(source, /function saveDialog\(\) \{\n  if \(elements\.save\.disabled\) return;/);
   for (const locale of ["en", "zh-tw"]) {
@@ -1642,4 +1642,10 @@ test("Battle saves its field and restores it on load", () => {
   assert.match(source, /let fieldState = fieldFromShare\(fieldStore\.read\(\)\.field\);/);
   assert.match(source, /function renderDamage\(\) \{\n(?:  .*\n)*?  persistField\(\);/);
   assert.match(source, /renderDamageShell\(\{ incoming, incomingSet \}\);\n(?:  \/\/.*\n)*  syncFieldInputs\(\);/);
+test("Speed Tiers stacks breakpoints at narrow widths and names the Trick Room order", () => {
+  const css = readFileSync(new URL("../src/styles.css", import.meta.url), "utf8");
+  const html = readFileSync(new URL("../speed.html", import.meta.url), "utf8");
+  assert.match(css, /@container workspace \(max-width: 640px\) \{\n  \.speed-axis-header,\n  \.speed-axis-row \{\n    grid-template-columns: 48px minmax\(0, 1fr\);\n    min-width: 0;/);
+  assert.match(html, /<p id="speed-axis-order" class="speed-axis-order" hidden><\/p>/);
+  assert.match(source, /elements\.axisOrder\.hidden = !options\.trickRoom \|\| mode !== "battle";/);
 });

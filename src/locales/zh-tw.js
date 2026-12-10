@@ -334,6 +334,8 @@ export const ZH_TW_MESSAGES = {
   "speed.base": "種族值",
   "speed.mixed": "混合",
   "speed.yourTier": "你的速度層級",
+  "speed.breakpointColumn": "臨界點",
+  "speed.trickRoomOrder": "戲法空間：由快到慢排列，最慢的先行動。",
   "speed.unreachable": "無法達成",
   "speed.likelyPreset": "沒有組合資料時，外圈表示推定的固定預設",
   "speed.likelyProfile": "外圈表示最常見的 Limitless 性格、特性與道具組合；速度 SP 另行估算",
