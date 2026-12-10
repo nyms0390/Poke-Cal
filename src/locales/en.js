@@ -253,6 +253,9 @@ export const EN_MESSAGES = {
   "builder.coverageCount": ({ cards, matchups }) =>
     `${cards} ${cards === 1 ? "card" : "cards"} · ${matchups} analyzed ${matchups === 1 ? "move" : "moves"}`,
   "builder.noSurvival": "No better survival tier is reachable by adding SP to the current spread.",
+  "builder.shortfallNoKo": "Five hits can't KO this set already, so there is no higher survival tier to reach.",
+  "builder.shortfallMaxed": ({ stat, value, ko }) => `SP alone can't reach the next survival tier: even 32 HP / 32 ${stat} SP still takes up to ${value}% (${ko}).`,
+  "builder.shortfallOverBudget": ({ stat, ko, extra, free }) => `The next tier (${ko}) needs ${extra} more SP in HP and ${stat}, but only ${free} SP ${free === 1 ? "is" : "are"} free.`,
   "builder.respreadNote": ({ stats }) =>
     `Adding SP reaches no better tier here, but moving SP out of ${stats} survives one more hit from every move:`,
   "builder.totalSp": ({ count }) => `${count} total SP`,
