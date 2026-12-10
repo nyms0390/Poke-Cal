@@ -15,6 +15,7 @@ A compact competitive Pokémon toolkit for Pokémon Champions doubles: lookup, a
 | `/compare.html` | Up to six variants of a set raced against the same opponents |
 | `/teams.html` | Recent Limitless Champions tournament teams |
 | `/my-teams.html` | Your saved teams, loaded into Battle or Matchups in one tap |
+| `/accuracy.html` | How the damage and Speed numbers are checked against `@smogon/calc` |
 
 A read-only Cloudflare Worker MCP with the same engine lives in [`mcp/`](mcp/README.md).
 

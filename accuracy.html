@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f8f5" />
+    <meta name="description" content="How PokéCal checks its damage and Speed numbers against the reference calculator." />
+    <title>PokéCal — Accuracy</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <main id="main-content">
+      <header class="lookup-header">
+        <a class="lookup-brand" href="./index.html" aria-label="PokéCal home" translate="no">Poké<span>Cal</span></a>
+        <nav class="page-nav" aria-label="PokéCal pages">
+          <a href="./index.html">Lookup</a>
+          <a href="./moves.html">Moves</a>
+          <a href="./battle.html">Battle Calculator</a>
+          <a href="./speed.html">Speed Tiers</a>
+          <a href="./builder.html">Builder</a>
+          <a href="./matchups.html">Matchups</a>
+          <a href="./teams.html">Teams</a>
+          <label class="language-switch">
+            <span>Language</span>
+            <select data-language-switch aria-label="Language">
+              <option value="en">English</option>
+              <option value="zh-TW">繁體中文</option>
+            </select>
+          </label>
+        </nav>
+      </header>
+      <article class="accuracy-page">
+        <div class="accuracy-intro">
+          <h1 data-i18n="accuracy.title">Accuracy</h1>
+          <p class="intro" data-i18n="accuracy.intro">How PokéCal checks its damage and Speed numbers against the reference calculator.</p>
+        </div>
+        <section class="accuracy-stats" aria-label="Checks" data-i18n-aria-label="accuracy.statsLabel">
+          <p class="accuracy-stat"><strong id="accuracy-scenarios">—</strong> <span data-i18n="accuracy.statScenarios">damage scenarios</span></p>
+          <p class="accuracy-stat"><strong id="accuracy-rolls">—</strong> <span data-i18n="accuracy.statRolls">damage rolls compared one by one</span></p>
+          <p class="accuracy-stat"><strong id="accuracy-speed">—</strong> <span data-i18n="accuracy.statSpeed">final Speed checks</span></p>
+        </section>
+        <p class="accuracy-rule" data-i18n="accuracy.rule">Every change must match all of them exactly before it can be merged: the required Tests check runs them on every pull request.</p>
+
+        <section class="catalog-panel accuracy-section" aria-labelledby="accuracy-reference-title">
+          <h2 id="accuracy-reference-title" data-i18n="accuracy.referenceTitle">What it's compared with</h2>
+          <ul class="accuracy-list">
+            <li id="accuracy-reference-damage"></li>
+            <li id="accuracy-reference-speed"></li>
+            <li>
+              <span data-i18n="accuracy.referenceData">Pokémon, moves, items and Champions balance changes come from the Pokémon Showdown Champions mod at a pinned commit.</span>
+              <a href="https://github.com/nyms0390/Poke-Cal/blob/main/scripts/showdown-pin.json" data-i18n="accuracy.pinLink">See the commit</a>
+            </li>
+          </ul>
+        </section>
+
+        <section class="catalog-panel accuracy-section" aria-labelledby="accuracy-champions-title">
+          <h2 id="accuracy-champions-title" data-i18n="accuracy.championsTitle">Champions rules the reference doesn't have</h2>
+          <p data-i18n="accuracy.championsBody">@smogon/calc has no Champions-only rules, so those are pinned by focused tests instead.</p>
+          <h3 data-i18n="accuracy.differTitle">Where PokéCal differs from Showdown on purpose</h3>
+          <ul class="accuracy-list">
+            <li data-i18n="accuracy.differCommander">Spread moves aimed at a commanded Dondozo do single-target damage.</li>
+          </ul>
+          <p>
+            <span data-i18n="accuracy.gaps">Mechanics not modeled yet are listed in the calculation notes.</span>
+            <a href="https://github.com/nyms0390/Poke-Cal/blob/main/docs/mechanics.md#mechanics-not-modeled-yet" data-i18n="accuracy.gapsLink">Read the notes</a>
+          </p>
+        </section>
+
+        <section class="catalog-panel accuracy-section" aria-labelledby="accuracy-groups-title">
+          <h2 id="accuracy-groups-title" data-i18n="accuracy.groupsTitle">Damage scenario groups</h2>
+          <div class="accuracy-table-wrap">
+            <table class="accuracy-table">
+              <thead>
+                <tr>
+                  <th scope="col" data-i18n="accuracy.groupColumn">Group</th>
+                  <th scope="col" class="numeric" data-i18n="accuracy.scenarioColumn">Scenarios</th>
+                </tr>
+              </thead>
+              <tbody id="accuracy-groups" lang="en"></tbody>
+            </table>
+          </div>
+        </section>
+      </article>
+
+      <footer>
+        <span id="status" role="status" aria-live="polite" aria-atomic="true"></span>
+        <span data-i18n="accuracy.footer">Reference: @smogon/calc 0.12.0 · Level 50 · 31 IV · 1 SP = 8 EV</span>
+      </footer>
+    </main>
+    <script type="module" src="./src/ui/accuracy-page.js"></script>
+  </body>
+</html>

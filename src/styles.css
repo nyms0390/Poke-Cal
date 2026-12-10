@@ -9475,3 +9475,123 @@ main > .my-teams-editor {
   line-height: 1.45;
   overflow-wrap: break-word;
 }
+
+/* Accuracy page (accuracy.html): one column of cards under the shared header. */
+.accuracy-page {
+  display: grid;
+  gap: 16px;
+  padding: 24px var(--panel-pad) var(--panel-pad);
+  border: 1px solid var(--line);
+  border-radius: 0 0 var(--radius-card) var(--radius-card);
+  background: var(--surface);
+}
+
+.accuracy-intro h1 {
+  margin: 0 0 2px;
+  font-size: var(--type-page-title);
+  line-height: 1.25;
+}
+
+.accuracy-intro .intro {
+  margin: 0;
+}
+
+.accuracy-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.accuracy-stat {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface-soft);
+  color: var(--muted);
+  font-size: var(--type-supporting);
+}
+
+.accuracy-stat strong {
+  color: var(--accent-dark);
+  font-size: var(--type-section-title);
+  font-variant-numeric: tabular-nums;
+}
+
+.accuracy-rule {
+  margin: 0;
+  color: var(--ink);
+}
+
+.accuracy-section {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+
+.accuracy-section h2 {
+  margin: 0 0 8px;
+  font-size: var(--type-section-title);
+}
+
+.accuracy-section h3 {
+  margin: 16px 0 6px;
+  font-size: var(--type-subsection-title);
+}
+
+.accuracy-section p {
+  margin: 8px 0 0;
+}
+
+.accuracy-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+.accuracy-table-wrap {
+  overflow-x: auto;
+}
+
+.accuracy-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--type-supporting);
+}
+
+.accuracy-table th,
+.accuracy-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.accuracy-table th {
+  color: var(--muted);
+  font-size: var(--type-label);
+}
+
+.accuracy-table .numeric {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 720px) {
+  .accuracy-page {
+    padding: 4px 4px 12px;
+    border: 0;
+    background: transparent;
+  }
+
+  .accuracy-section {
+    padding: 16px;
+  }
+}
+
+.accuracy-page a,
+footer a {
+  color: var(--accent-dark);
+  font-weight: 600;
+}
