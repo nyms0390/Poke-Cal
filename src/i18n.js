@@ -77,6 +77,10 @@ export function tFor(requestedLocale, key, params = {}) {
   return typeof message === "function" ? message(params) : message;
 }
 
+export function hasMessage(key) {
+  return Object.hasOwn(EN_MESSAGES, key) || Object.hasOwn(CATALOGS[locale] ?? {}, key);
+}
+
 export function formatNumber(value, requestedLocale = locale, options) {
   return new Intl.NumberFormat(requestedLocale, options).format(value);
 }
@@ -190,9 +194,14 @@ function selfAndDescendants(root, selector) {
 }
 
 function translateTree(root) {
-  for (const element of selfAndDescendants(root, "[data-i18n]")) element.textContent = t(element.dataset.i18n);
+  // A key no catalog has keeps the page's own English copy instead of showing the key.
+  for (const element of selfAndDescendants(root, "[data-i18n]")) {
+    if (hasMessage(element.dataset.i18n)) element.textContent = t(element.dataset.i18n);
+  }
   for (const { attribute, selector, dataKey } of KEYED_ATTRIBUTES) {
-    for (const element of selfAndDescendants(root, selector)) element.setAttribute(attribute, t(element.dataset[dataKey]));
+    for (const element of selfAndDescendants(root, selector)) {
+      if (hasMessage(element.dataset[dataKey])) element.setAttribute(attribute, t(element.dataset[dataKey]));
+    }
   }
   translateUnmarkedCopy(root);
 }

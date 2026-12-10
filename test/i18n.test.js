@@ -188,6 +188,20 @@ test("translateSubtree touches only the given subtree and never third-party cont
   }
 });
 
+test("a key missing from every catalog keeps the page's own copy instead of showing the key", () => {
+  const previous = getLocale();
+  const known = fakeElement({ "aria-label": "Move catalog" }, { i18nAriaLabel: "moves.ariaLabel" });
+  const unknown = fakeElement({ "aria-label": "2v2 Calculator" }, { i18nAriaLabel: "no.such.key" });
+  try {
+    setLocale("en", { persist: false });
+    applyDocumentTranslations(fakeRoot([known, unknown]));
+    assert.equal(unknown.getAttribute("aria-label"), "2v2 Calculator");
+    assert.equal(known.getAttribute("aria-label"), "Move catalog");
+  } finally {
+    setLocale(previous, { persist: false });
+  }
+});
+
 test("formats newer engine notes in zh-TW", () => {
   const move = { id: "snarl", name: "Snarl", aliases: ["大聲咆哮"] };
   assert.equal(formatDamageNote("Immune (item)", "zh-TW"), "因道具免疫");
