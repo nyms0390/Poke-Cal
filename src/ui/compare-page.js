@@ -631,7 +631,8 @@ function renderSummary() {
     const value = element("span", "compare-summary-value");
     if (!ours || !theirs) {
       value.textContent = "—";
-    } else if (isBaseline) {
+    } else if (isBaseline || ours.delta[outcome] === 0) {
+      // No change reads as the plain count; the arrow and delta show only where a count moved.
       value.append(element("strong", "", String(ours.counts[outcome])));
     } else {
       const delta = ours.delta[outcome];

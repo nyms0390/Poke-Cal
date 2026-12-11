@@ -10,6 +10,9 @@
   /* Color tokens */
   --accent: #166a70;
   --accent-dark: #0d5056;
+  /* Large color fills (type stripes, damage bars, the KO race strip) sit one step below full
+     saturation, so they stay quieter than deep teal; text and small badges keep full color. */
+  --quiet-fill: saturate(80%) opacity(78%);
   --accent-soft: rgb(22 106 112 / 11%);
   --accent-ring: rgb(22 106 112 / 18%);
   --ink: #18272b;
@@ -2014,7 +2017,7 @@ button:disabled {
 
 .team-slot.active {
   border-color: var(--accent);
-  background: var(--accent-soft);
+  background: var(--surface-tint);
   box-shadow: 0 0 0 1px var(--accent-ring) inset;
 }
 
@@ -2171,9 +2174,10 @@ button:disabled {
 }
 
 .segmented-tag .radio-option:has(input:checked) {
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-weight: 600;
+  background: var(--surface-tint);
+  color: var(--accent-dark);
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px var(--accent);
 }
 
 .field-side-panel {
@@ -2419,8 +2423,9 @@ button:disabled {
 
 .move-toggle[aria-pressed="true"] {
   border-color: var(--accent);
-  background: var(--accent-soft);
-  color: var(--accent);
+  background: var(--surface-tint);
+  color: var(--accent-dark);
+  font-weight: 700;
 }
 
 .move-toggle:disabled {
@@ -2655,6 +2660,11 @@ button:disabled {
   gap: 8px;
 }
 
+.damage-unsupported {
+  grid-column: 2 / -1;
+  justify-self: end;
+}
+
 /* Type badge, move name and any priority badge on one line. */
 .damage-result-title {
   display: inline-flex;
@@ -2725,6 +2735,13 @@ button:disabled {
   color: var(--muted);
   font-size: var(--type-supporting);
   line-height: 1.45;
+}
+
+/* Who moves first is the turn's result, so it reads as body text; the Speed numbers support it. */
+.damage-result-summary #move-order {
+  color: var(--ink);
+  font-size: var(--type-intro);
+  font-weight: 600;
 }
 
 /* ---------- Responsive ---------- */
@@ -2905,8 +2922,9 @@ button:disabled {
 }
 
 .builder-sort-toggle[aria-pressed="true"] {
-  background: var(--accent);
-  color: white;
+  background: var(--surface-tint);
+  color: var(--accent-dark);
+  font-weight: 700;
 }
 
 .builder-analysis-tabs {
@@ -3878,11 +3896,13 @@ details.builder-analysis-move > .builder-spread-grid {
 
 /* ---------- Speed tiers ---------- */
 
+/* Mode and Trick Room sit together as one group of Speed conditions. */
 .speed-toolbar {
   display: flex;
+  flex-wrap: wrap;
   align-items: end;
-  justify-content: space-between;
-  gap: 16px;
+  justify-content: flex-start;
+  gap: 16px 24px;
   padding: 14px var(--panel-pad);
 }
 
@@ -4050,9 +4070,11 @@ details.builder-analysis-move > .builder-spread-grid {
   border-bottom: 0;
 }
 
+/* Your tier is the page's focus: tint plus a teal bar at the left edge to find it at a glance. */
 .speed-axis-row.user {
   padding-top: 28px;
   background: var(--accent-soft);
+  box-shadow: inset 4px 0 0 var(--accent);
 }
 
 .speed-axis-row > strong {
@@ -4689,6 +4711,15 @@ textarea:focus-visible {
   font-size: 1.45rem;
   line-height: 1.25;
   font-variant-numeric: tabular-nums;
+}
+
+/* The total is a different kind of number from the six stats: a tinted cell with dark teal. */
+.lookup-page .base-stat-total {
+  background: var(--surface-tint);
+}
+
+.lookup-page .base-stat-total strong {
+  color: var(--accent-dark);
 }
 
 .lookup-page .lookup-section,
@@ -5441,6 +5472,7 @@ textarea:focus-visible {
   position: absolute;
   inset: 0 0 auto;
   height: 4px;
+  filter: var(--quiet-fill);
 }
 
 .battle-set-card .set-summary {
@@ -6166,6 +6198,7 @@ textarea:focus-visible {
 .matchups-tabs [role="tab"][aria-selected="true"] {
   border-bottom-color: var(--accent);
   color: var(--accent-dark);
+  font-weight: 700;
 }
 
 .matchups-tabs [role="tab"]:hover {
@@ -6253,13 +6286,14 @@ textarea:focus-visible {
 .matchups-share-bar {
   display: flex;
   gap: 2px;
-  height: 30px;
+  height: 12px;
   overflow: hidden;
   border-radius: 6px;
   background: var(--surface-soft);
 }
 
 .matchups-share-segment {
+  filter: var(--quiet-fill);
   display: grid;
   place-items: center;
   flex-basis: 0;
@@ -6355,6 +6389,8 @@ textarea:focus-visible {
   color: var(--muted);
   font-size: var(--text-sm);
   text-align: right;
+  /* Balanced lines: a two-line note never ends on a lone "(Auto)." */
+  text-wrap: balance;
 }
 
 .matchups-model-note {
@@ -6503,21 +6539,11 @@ textarea:focus-visible {
   background: var(--surface-tint);
   color: var(--accent-dark);
   font-weight: 700;
+  box-shadow: inset 0 0 0 1px var(--accent);
 }
 
-.matchups-outcome-option.loss.selected {
-  background: rgb(194 59 59 / 10%);
-  color: var(--danger);
-}
-
-.matchups-outcome-option.speed.selected {
-  background: rgb(154 103 0 / 11%);
-  color: var(--warning-dark);
-}
-
-.matchups-outcome-option.win.selected {
-  background: rgb(20 158 97 / 10%);
-  color: var(--success-dark);
+.matchups-outcome-option.selected:has(input:focus-visible) {
+  box-shadow: inset 0 0 0 1px var(--accent), 0 0 0 3px var(--accent-ring);
 }
 
 .matchups-outcome-option.selected strong {
@@ -7343,7 +7369,7 @@ textarea:focus-visible {
   }
 
   .matchups-share-bar {
-    height: 26px;
+    height: 12px;
   }
 
   .matchups-share-item {
@@ -7470,11 +7496,12 @@ textarea:focus-visible {
   outline-offset: 1px;
 }
 
+/* Selected option of a segmented switch: the one site-wide selected style (DESIGN.md). */
 .view-switch a[aria-current="page"] {
-  background: var(--surface);
-  box-shadow: var(--shadow-micro), 0 0 0 1px var(--line);
+  background: var(--surface-tint);
   color: var(--accent-dark);
   font-weight: 700;
+  box-shadow: inset 0 0 0 1px var(--accent);
 }
 
 .compare-workspace {
@@ -7977,6 +8004,8 @@ main > .compare-editor {
 .compare-moves {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  /* Move cards share one height (the tallest card's), not the taller set column's. */
+  align-content: start;
   gap: 8px;
   margin: 0;
   padding: 0;
@@ -9242,9 +9271,10 @@ main > .my-teams-editor {
 }
 
 .battle-team-target label:has(input:checked) {
-  background: var(--surface);
-  box-shadow: var(--shadow-micro), 0 0 0 1px var(--line);
+  background: var(--surface-tint);
   color: var(--accent-dark);
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px var(--accent);
 }
 
 .battle-team-target label:has(input:focus-visible) {
@@ -9577,7 +9607,7 @@ main > .my-teams-editor {
 .set-menu-item[aria-pressed="true"] {
   background: var(--surface-tint);
   color: var(--accent-dark);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .set-menu-item[aria-pressed="true"]::before {
@@ -9952,14 +9982,13 @@ main > .my-teams-editor {
   width: 22%;
 }
 
+/* Per-row result: plain green text, so ten matching rows do not repeat a pill; the summary's
+   "All match" pill stays the one badge. */
 .accuracy-match {
   display: inline-block;
-  padding: 1px 8px;
-  border-radius: 6px;
-  background: rgb(20 158 97 / 12%);
   color: var(--success-dark);
-  font-size: var(--type-caption);
-  font-weight: 700;
+  font-size: var(--type-meta);
+  font-weight: 600;
   white-space: nowrap;
 }
 
@@ -10219,8 +10248,9 @@ footer a {
 
 .turn-move-pick[aria-pressed="true"] {
   border-color: var(--accent);
-  background: var(--accent-soft);
+  background: var(--surface-tint);
   color: var(--accent-dark);
+  font-weight: 700;
 }
 
 .turn-move-pick:focus-visible {
@@ -10275,7 +10305,7 @@ footer a {
   border-color: var(--accent);
   background: var(--surface-tint);
   color: var(--accent-dark);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .turn-target-chip.is-fixed {
@@ -10408,6 +10438,7 @@ main > .turn-editor {
   position: absolute;
   top: 0;
   bottom: 0;
+  filter: var(--quiet-fill);
 }
 
 /* The roll range: the last hit's color, hatched over the track. */
@@ -10475,6 +10506,7 @@ main > .turn-editor {
   width: 10px;
   height: 10px;
   border-radius: 3px;
+  filter: var(--quiet-fill);
 }
 
 .turn-hits li.turn-hit-note {
@@ -10542,8 +10574,10 @@ main > .turn-editor {
   }
 
   .turn-switch button[aria-selected="true"] {
-    background: var(--accent);
-    color: var(--surface);
+    background: var(--surface-tint);
+    color: var(--accent-dark);
+    font-weight: 700;
+    box-shadow: inset 0 0 0 1px var(--accent);
   }
 
   .turn-results {

@@ -555,9 +555,18 @@ function renderBreakpointChoices(point) {
   choices.className = "speed-axis-breakpoints";
   if (!point || point.choices.length === 0) {
     choices.classList.add("empty");
+    // A quiet dash, so the few reachable breakpoints stand out; screen readers still hear
+    // "Unreachable" where a breakpoint was searched for.
     const label = document.createElement("span");
-    label.textContent = point ? t("speed.unreachable") : "—";
+    label.textContent = "—";
+    label.setAttribute("aria-hidden", "true");
     choices.append(label);
+    if (point) {
+      const spoken = document.createElement("span");
+      spoken.className = "visually-hidden";
+      spoken.textContent = t("speed.unreachable");
+      choices.append(spoken);
+    }
     return choices;
   }
 

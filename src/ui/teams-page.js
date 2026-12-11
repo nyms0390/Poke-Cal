@@ -273,8 +273,8 @@ function renderTournament(tournament, index) {
     tournament.format ?? archive.format,
     formatDate(tournament.date),
     tournament.players ? t("teams.playerCount", { count: tournament.players }) : "",
-    t("teams.topCutCount", { count: tournament.topCut.length }),
   ].filter(Boolean).join(" · ");
+  // The top-cut count shows once, at the right of the summary.
   const count = document.createElement("strong");
   count.textContent = t("teams.topCutCount", { count: tournament.topCut.length });
   summary.append(summaryText(title, meta), count);
