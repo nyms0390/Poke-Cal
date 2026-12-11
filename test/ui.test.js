@@ -1030,6 +1030,30 @@ test("lookup keeps a compact seven-button sort toolbar on mobile", () => {
   assert.match(styles, /th\[aria-sort="ascending"\] \.move-sort-button/);
 });
 
+// docs/DECISIONS.md "No fixed-height scroll boxes in Lookup's results".
+test("lookup lists end on whole rows instead of a cropped scroll box", () => {
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const source = readFileSync(new URL("../src/ui/lookup-page.js", import.meta.url), "utf8");
+  const styles = readFileSync(new URL("../src/styles.css", import.meta.url), "utf8");
+
+  const wrapRule = styles.match(/\.lookup-page \.move-table-wrap\s*\{([^}]*)\}/)?.[1] ?? "";
+  assert.doesNotMatch(wrapRule, /max-height/);
+  const itemRules = [...styles.matchAll(/(^|\n)[^{}\n]*\.item-list[^{}\n]*\{([^}]*)\}/g)].map((match) => match[2]).join("");
+  assert.doesNotMatch(itemRules, /max-height:\s*(?!none)/);
+
+  for (const id of ["move-list-toggle", "item-list-toggle"]) assert.match(html, new RegExp(`id="${id}"[^>]*aria-expanded="false"`));
+  assert.match(source, /COLLAPSED_MOVE_ROWS = 10/);
+  assert.match(source, /COLLAPSED_ITEMS = 6/);
+
+  // The card layout follows the results column, so tablets beside the sidebar get it too.
+  assert.match(styles, /@container workspace \(max-width: 720px\) \{\s*\.move-table-wrap \{/);
+  assert.match(styles, /@container workspace \(max-width: 680px\) \{\s*\.matchups-outcome-filter \{\s*display: none;/);
+
+  // Build details: two columns that stack on their own; Smogon spreads use the NCP SP strip.
+  assert.equal((html.match(/class="lookup-build-column"/g) ?? []).length, 2);
+  assert.match(source, /row\.append\(spStrip\(parsed\)\)/);
+});
+
 test("standalone moves page keeps the four combined filters and full catalog table", () => {
   const html = readFileSync(new URL("../moves.html", import.meta.url), "utf8");
   const source = readFileSync(new URL("../src/ui/moves-page.js", import.meta.url), "utf8");

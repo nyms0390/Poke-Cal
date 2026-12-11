@@ -168,7 +168,6 @@
   "font-size-raw-step | .speed-opponent-chip, .speed-axis-entry | font-size: var(--text-xs)",
   "font-size-raw-step | .speed-preset-likely-key | font-size: var(--text-xs)",
   "font-size-raw-step | .speed-user-divider | font-size: var(--text-xs)",
-  "font-size-raw-step | .spread-row | font-size: var(--text-md)",
   "font-size-raw-step | .stat-cell-label | font-size: var(--text-sm)",
   "font-size-raw-step | .team-slot button | font-size: var(--text-sm)",
   "font-size-raw-step | .teams-message | font-size: var(--text-sm)",
@@ -194,7 +193,6 @@
   "font-size-raw-step | @media (max-width: 720px) .compare-outcome | font-size: var(--text-xs)",
   "font-size-raw-step | @media (max-width: 720px) .compare-summary-value | font-size: var(--text-lg)",
   "font-size-raw-step | @media (max-width: 720px) .matchups-source | font-size: var(--text-xs)",
-  "font-size-raw-step | @media (max-width: 720px) .move-table td::before | font-size: var(--text-xs)",
   "font-size-raw-step | footer | font-size: var(--text-xs)",
   "font-size-raw-step | input[type=\"search\"], input[type=\"number\"], select, textarea | font-size: var(--text-md)",
   "font-weight | .lookup-brand | font-weight: 800",
@@ -225,6 +223,5 @@
   "wrap-mid-word | .speed-axis-entry.expandable .speed-axis-entry-details | overflow-wrap: anywhere",
   "wrap-mid-word | .teammate-name | overflow-wrap: anywhere",
   "wrap-mid-word | .teams-search-help, .teams-search-status | overflow-wrap: anywhere",
-  "wrap-mid-word | .teams-tournament-title | overflow-wrap: anywhere",
-  "wrap-mid-word | @media (max-width: 720px) .move-table td small, .effect-cell | overflow-wrap: anywhere"
+  "wrap-mid-word | .teams-tournament-title | overflow-wrap: anywhere"
 ]
