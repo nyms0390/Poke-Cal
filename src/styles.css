@@ -9966,14 +9966,13 @@ main > .my-teams-editor {
   width: 22%;
 }
 
+/* Per-row result: plain green text, so ten matching rows do not repeat a pill; the summary's
+   "All match" pill stays the one badge. */
 .accuracy-match {
   display: inline-block;
-  padding: 1px 8px;
-  border-radius: 6px;
-  background: rgb(20 158 97 / 12%);
   color: var(--success-dark);
-  font-size: var(--type-caption);
-  font-weight: 700;
+  font-size: var(--type-meta);
+  font-weight: 600;
   white-space: nowrap;
 }
 
