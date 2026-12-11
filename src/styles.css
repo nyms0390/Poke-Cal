@@ -8004,6 +8004,8 @@ main > .compare-editor {
 .compare-moves {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  /* Move cards share one height (the tallest card's), not the taller set column's. */
+  align-content: start;
   gap: 8px;
   margin: 0;
   padding: 0;
