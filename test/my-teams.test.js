@@ -10,7 +10,9 @@ import {
   formatTeamPaste,
   memberSlotFor,
   parseTeamMembers,
+  readTeamPaste,
   splitTeamPaste,
+  tournamentMemberPaste,
 } from "../src/data/my-teams.js";
 
 function memoryStorage() {
@@ -126,4 +128,51 @@ test("a team saved without a name takes the page's translated default name", () 
   assert.equal(store.createTeam({ members: [PELIPPER] }).name, "隊伍 1");
   assert.equal(store.createTeam({ name: "  ", members: [] }).name, "隊伍 2");
   assert.equal(createMyTeamStore(memoryStorage()).createTeam({}).name, "Team 1");
+});
+
+const PASTE_CATALOGS = {
+  pokemon: [{ id: "pelipper", name: "Pelipper" }, { id: "archaludon", name: "Archaludon" }],
+  abilities: [{ id: "drizzle", name: "Drizzle" }, { id: "stamina", name: "Stamina" }],
+  items: [{ id: "damprock", name: "Damp Rock" }, { id: "lifeorb", name: "Life Orb" }],
+  moves: [{ id: "hurricane", name: "Hurricane" }, { id: "protect", name: "Protect" }, { id: "electroshot", name: "Electro Shot" }],
+};
+
+test("the team dialog saves a paste with a recognized Pokémon, or an empty one, but not junk", () => {
+  const team = readTeamPaste(`=== Rain ===\n\n${PELIPPER}\n\nNotAPokemon\n- Tackle`, PASTE_CATALOGS);
+  assert.equal(team.name, "Rain");
+  assert.equal(team.members.length, 2);
+  assert.equal(team.recognized, 1);
+  assert.equal(team.canSave, true);
+  // Text that names no known Pokémon would save a team of "?" cards.
+  const junk = readTeamPaste("hello there\n\nNotAPokemon", PASTE_CATALOGS);
+  assert.equal(junk.recognized, 0);
+  assert.equal(junk.canSave, false);
+  // An empty paste (a new empty team, or renaming a team whose members were all removed) saves.
+  assert.equal(readTeamPaste("", PASTE_CATALOGS).canSave, true);
+  assert.equal(readTeamPaste("=== Only a name ===", PASTE_CATALOGS).canSave, true);
+  assert.equal(readTeamPaste(formatTeamPaste({ members: [] }), PASTE_CATALOGS).canSave, true);
+  // Blocks past the sixth are counted, not parsed.
+  const many = readTeamPaste(Array.from({ length: 8 }, () => ARCHALUDON).join("\n\n"), PASTE_CATALOGS);
+  assert.equal(many.parsed.length, TEAM_MEMBER_LIMIT);
+  assert.equal(many.recognized, TEAM_MEMBER_LIMIT);
+  assert.equal(many.extra, 2);
+});
+
+test("a tournament member pastes with catalog names, as the Mega form or as Showdown's base species", () => {
+  const lookup = (entries) => new Map(entries.map((entry) => [entry.id, entry]));
+  const lookups = {
+    itemLookup: lookup([{ id: "charizarditey", name: "Charizardite Y", megaStone: { Charizard: "Charizard-Mega-Y" } }]),
+    abilityLookup: lookup([{ id: "blaze", name: "Blaze" }]),
+    moveLookup: lookup([{ id: "heatwave", name: "Heat Wave" }]),
+  };
+  const submitted = { name: "Charizard", item: "charizarditey", ability: "blaze", nature: "Timid", moves: ["heatwave", "Custom Move"] };
+  assert.equal(
+    tournamentMemberPaste(submitted, { species: "Charizard", lookups }),
+    "Charizard-Mega-Y @ Charizardite Y\nAbility: Blaze\nTimid Nature\n- Heat Wave\n- Custom Move",
+  );
+  // Copy as Showdown text: base species holding the stone, and no made-up SPs line.
+  const showdown = tournamentMemberPaste(submitted, { species: "Charizard", lookups, megaForm: false });
+  assert.match(showdown, /^Charizard @ Charizardite Y\n/);
+  assert.doesNotMatch(showdown, /SPs:/);
+  assert.equal(tournamentMemberPaste(null), "");
 });

@@ -1663,11 +1663,11 @@ test("My teams' member editor ids do not collide with the page's own ids", () =>
   assert.deepEqual(editorIds.filter((id) => pageIds.has(id)), []);
 });
 
-test("tournament teams copy as Showdown text with base species and no made-up SPs", () => {
+test("tournament teams copy and save through tournamentMemberPaste", () => {
+  // The paste itself is tested on the pure helper in test/my-teams.test.js.
   const source = readFileSync(new URL("../src/ui/teams-page.js", import.meta.url), "utf8");
   assert.match(source, /submittedMemberPaste\(submitted, \{ megaForm: false \}\)/);
-  assert.match(source, /pokemon: \(asMegaForm \? megaForm : null\) \?\? species,/);
-  assert.doesNotMatch(source, /submittedMemberPaste[\s\S]{0,1200}sp:/);
+  assert.match(source, /return tournamentMemberPaste\(submitted, \{/);
 });
 
 test("My teams names the screenshot files it reads", () => {
@@ -1719,9 +1719,11 @@ test("Battle's Reset all button clears the field and every member's conditions",
   assert.match(source, /renderDamage\(\);\n  showFadingStatus\(t\("battle\.resetAllDone"\)\);\n\}/);
 });
 
-test("My teams' Save team stays off until the paste has a recognized Pokémon", () => {
+test("My teams' Save team follows readTeamPaste's canSave", () => {
+  // The rule itself (junk text blocks Save, an empty paste doesn't) is tested on the pure
+  // helper in test/my-teams.test.js.
   const source = readFileSync(new URL("../src/ui/my-teams-page.js", import.meta.url), "utf8");
-  assert.match(source, /elements\.save\.disabled = recognized === 0;/);
+  assert.match(source, /elements\.save\.disabled = !canSave;/);
   assert.match(source, /function saveDialog\(\) \{\n  if \(elements\.save\.disabled\) return;/);
   for (const locale of ["en", "zh-tw"]) {
     const text = readFileSync(new URL(`../src/locales/${locale}.js`, import.meta.url), "utf8");

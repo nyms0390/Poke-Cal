@@ -1,5 +1,5 @@
 import { loadLimitlessTeamArchive } from "../data/limitless-teams.js";
-import { createMyTeamStore, formatMemberPaste } from "../data/my-teams.js";
+import { createMyTeamStore, tournamentMemberPaste } from "../data/my-teams.js";
 import { archiveRegulations, completeTeamQuery, searchTeamArchive, teamPokemonSuggestions } from "../data/team-search.js";
 import { normalizeId } from "../identifiers.js";
 import { catalogLoadedStatus, loadCatalogs, loadWithRecovery, showStatus } from "./bootstrap.js";
@@ -424,21 +424,12 @@ function tournamentTeamActions(team, tournament) {
   return wrap;
 }
 
-function submittedMemberPaste(submitted, { megaForm: asMegaForm = true } = {}) {
-  const resolved = resolvePokemon(submitted);
-  const catalogName = (value, lookup) => (value ? lookup.get(normalizeId(value))?.name ?? value : "");
-  // Limitless lists a Mega as its base species holding the stone; save the Mega form so the
-  // calculator races the form that battles.
-  const species = resolved?.name ?? submitted?.name ?? "";
-  const stone = submitted.item ? catalogs.itemLookup.get(normalizeId(submitted.item)) : null;
-  const megaForm = Object.entries(stone?.megaStone ?? {})
-    .find(([base]) => normalizeId(base) === normalizeId(species))?.[1];
-  return formatMemberPaste({
-    pokemon: (asMegaForm ? megaForm : null) ?? species,
-    item: catalogName(submitted.item, catalogs.itemLookup),
-    ability: catalogName(submitted.ability, catalogs.abilityLookup),
-    nature: submitted.nature ?? "",
-    moves: (submitted.moves ?? []).map((move) => catalogName(move, catalogs.moveLookup)),
+// See tournamentMemberPaste (src/data/my-teams.js) for the Mega form choice.
+function submittedMemberPaste(submitted, { megaForm = true } = {}) {
+  return tournamentMemberPaste(submitted, {
+    species: resolvePokemon(submitted)?.name ?? submitted?.name ?? "",
+    lookups: catalogs,
+    megaForm,
   });
 }
 
