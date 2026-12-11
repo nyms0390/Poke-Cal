@@ -681,8 +681,7 @@ function renderOverview(summary) {
       const segment = document.createElement("span");
       segment.className = `matchups-share-segment ${className}`;
       segment.style.flexGrow = String(summary.shares[outcome]);
-      // Label a segment only when it is wide enough to hold its percentage.
-      if (summary.shares[outcome] >= 0.07) segment.textContent = percentLabel(summary.shares[outcome]);
+      // The bar shows proportion only; the legend under it carries the percentages.
       return segment;
     }));
   elements.shareLegend.replaceChildren(...OUTCOME_LEGEND.map(({ outcome, labelKey, className }) => {

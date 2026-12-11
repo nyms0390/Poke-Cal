@@ -6278,7 +6278,7 @@ textarea:focus-visible {
 .matchups-share-bar {
   display: flex;
   gap: 2px;
-  height: 30px;
+  height: 12px;
   overflow: hidden;
   border-radius: 6px;
   background: var(--surface-soft);
@@ -7355,7 +7355,7 @@ textarea:focus-visible {
   }
 
   .matchups-share-bar {
-    height: 26px;
+    height: 12px;
   }
 
   .matchups-share-item {
