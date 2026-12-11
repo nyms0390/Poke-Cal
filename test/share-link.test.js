@@ -17,6 +17,8 @@ import {
   fieldFromShare,
   fieldShare,
   planSharedSlot,
+  SIDE_READERS,
+  sanitizeSideState,
   sideFromShare,
   sideShare,
 } from "../src/ui/battle-share.js";
@@ -72,13 +74,13 @@ function sideFor(id, overrides = {}) {
 }
 
 test("a side shares its set and only the state that differs from a fresh side", () => {
-  const shared = sideShare(sideFor("charizard", { stages: { atk: 0, def: 0, spa: 1, spd: 0, spe: 0 }, status: "brn" }));
+  const shared = sideShare(sideFor("charizard", { stages: { atk: 0, def: 0, spa: 1, spd: 0, spe: 0 }, status: "burn" }));
   assert.equal(shared.pokemon, "charizard");
   assert.equal(shared.ability, "blaze");
   assert.equal(shared.item, "charcoal");
   assert.equal(shared.nature, "Timid");
   assert.deepEqual(shared.selectedMoveIds, ["heatwave", "airslash", "protect", ""]);
-  assert.equal(shared.status, "brn");
+  assert.equal(shared.status, "burn");
   assert.equal(shared.stages.spa, 1);
   assert.equal("critMoves" in shared, false);
   assert.equal("currentHpFraction" in shared, false);
@@ -118,6 +120,84 @@ test("a hand-edited side drops unknown keys and clamps or drops bad values", () 
   }
   assert.equal(sideFromShare({ pokemon: "" }), null);
   assert.equal(sideFromShare("charizard"), null);
+});
+
+test("every side key has a reader, and every value the page can set reads back", () => {
+  const fresh = createSideState(null, { nature: "", sp: {}, ability: null, item: null, moves: [] });
+  const passThrough = new Set(["pokemon", "ability", "item", "soaked"]);
+  assert.deepEqual(Object.keys(fresh).filter((key) => !passThrough.has(key) && !Object.hasOwn(SIDE_READERS, key)), []);
+  for (const [key, value] of Object.entries(fresh)) {
+    if (!passThrough.has(key)) assert.deepEqual(SIDE_READERS[key](value), value, key);
+  }
+  const busy = {
+    pokemon: "charizard",
+    nature: "Timid",
+    status: "paralysis",
+    speedMultiplier: 1.5,
+    rivalry: "same",
+    faintedAllyCount: 3,
+    typeEffects: ["soak", "forestscurse"],
+    typeChangeUsed: true,
+    typeChangeType: "Water",
+    selectedHitCounts: [null, 5, null, null],
+    targetMovedOverrides: [true, null, false, null],
+    conditionOverrides: [null, true, null, null],
+    moveOptionsBySlot: [{ hitCount: "3" }, { metronomeUses: "4", allOut: "yes" }, {}, {}],
+  };
+  const stored = sideFromShare(busy);
+  for (const [key, value] of Object.entries(busy)) {
+    if (key !== "pokemon") assert.deepEqual(stored[key], value, key);
+  }
+});
+
+test("a link with values the page can't produce can't break Battle", () => {
+  // Found by review (2026-12-11): each of these threw on every later load once saved.
+  const stored = sideFromShare({
+    pokemon: "charizard",
+    speedMultiplier: 0,
+    typeEffects: ["constructor"],
+    status: "burned",
+    rivalry: "toString",
+    faintedAllyCount: 99,
+    nature: "Bogus",
+    typeChangeType: "__proto__",
+    selectedHitCounts: [0, null, null, null],
+    selectedMoveIds: ["Flamethrower!", "", "", ""],
+    moveOptionsBySlot: [{ hitCount: "3", constructor: "x", bogus: "1", metronomeUses: "lots" }, {}, {}, {}],
+  });
+  for (const key of ["speedMultiplier", "typeEffects", "status", "rivalry", "faintedAllyCount", "nature",
+    "typeChangeType", "selectedHitCounts", "selectedMoveIds"]) {
+    assert.equal(Object.hasOwn(stored, key), false, key);
+  }
+  assert.deepEqual(stored.moveOptionsBySlot, [{ hitCount: "3" }, {}, {}, {}]);
+  assert.equal(sideFromShare({ pokemon: "charizard", typeEffects: ["soak", "soak"] }).typeEffects, undefined);
+  const field = fieldFromShare({ weather: "constructor", terrain: "grassy" });
+  assert.equal(field.weather, "");
+  assert.equal(field.terrain, "Grassy Terrain");
+});
+
+test("a stored side keeps its entries and Commander state, and loses values outside the readers", () => {
+  const saved = {
+    pokemon: { id: "dondozo", name: "Dondozo" },
+    ability: { id: "unaware", name: "Unaware" },
+    item: null,
+    soaked: true,
+    commanded: true,
+    commandedStages: { atk: 2, def: 2, spa: 2, spd: 2, spe: 2 },
+    speedMultiplier: 0,
+    typeEffects: ["constructor"],
+    tailwind: true,
+  };
+  const clean = sanitizeSideState(saved);
+  assert.deepEqual(clean, {
+    pokemon: saved.pokemon,
+    ability: saved.ability,
+    item: null,
+    soaked: true,
+    commanded: true,
+    commandedStages: saved.commandedStages,
+  });
+  assert.equal(sanitizeSideState(null), null);
 });
 
 test("the field shares only what is on and reads back over a neutral field", () => {

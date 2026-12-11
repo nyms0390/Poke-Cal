@@ -1,11 +1,17 @@
 // Battle share links (pure): the two active sides and the field packed into a compact object for
 // src/data/share-link.js, and read back into the stored-state shape that battle-page.js's
 // restoreSideState already accepts. Only keys that differ from a fresh side are written, and only
-// keys a fresh side has, with the same kind of value, are read back, so a hand-edited link can't
-// add state the page doesn't know. See docs/DECISIONS.md "Share links".
+// keys with a reader in SIDE_READERS, holding a value the page can produce (a range or a list of
+// choices per key), are read back, so a hand-edited link can't add state the page doesn't know
+// or break it (a Speed modifier of 0, a type effect named "constructor"). The same readers clean
+// a stored side (`sanitizeSideState`). See docs/DECISIONS.md "Share links".
 
 import { createSideState } from "./battle-state.js";
 import { createAmbientFieldState } from "./field-state.js";
+import { TYPE_EFFECT_IDS } from "./battle-effects.js";
+import { canonicalNature } from "../engine/natures.js";
+import { normalizeTerrain, normalizeWeather } from "../engine/field.js";
+import { TYPE_EFFECTIVENESS } from "../engine/type-chart.js";
 
 export const CALC_SHARE_KEY = "calc";
 
@@ -18,6 +24,8 @@ const ALWAYS_KEYS = new Set(["nature", "sp", "selectedMoveIds"]);
 // Entries are written as ids and resolved by the page; `soaked` is a legacy alias of typeEffects.
 const SKIPPED_KEYS = new Set(["pokemon", "ability", "item", "soaked"]);
 const MAX_STRING = 40;
+const WEATHERS = new Set(["", "SunnyDay", "RainDance", "Sandstorm", "Snowscape"]);
+const TERRAINS = new Set(["", "Electric Terrain", "Grassy Terrain", "Misty Terrain", "Psychic Terrain"]);
 
 function neutralSide() {
   return createSideState(null, { nature: "", sp: {}, ability: null, item: null, moves: [] });
@@ -60,11 +68,6 @@ export function battleSharePayload({ attacker, defender, field }) {
   return { attacker: sideShare(attacker), defender: sideShare(defender), field: fieldShare(field) };
 }
 
-function isPrimitiveLike(value) {
-  return value === null || typeof value === "boolean" || (typeof value === "number" && Number.isFinite(value)) ||
-    (typeof value === "string" && value.length <= MAX_STRING);
-}
-
 function isPlainObject(value) {
   return Boolean(value) && typeof value === "object" && !Array.isArray(value);
 }
@@ -73,47 +76,115 @@ function clamp(value, minimum, maximum) {
   return Math.max(minimum, Math.min(maximum, Math.trunc(value)));
 }
 
-// One shared value, checked against the fresh side's value for the same key; undefined drops it.
-function readValue(key, value, fallback) {
-  if (key === "sp" || key === "stages") {
-    if (!isPlainObject(value)) return undefined;
-    const [minimum, maximum] = key === "sp" ? [0, 32] : [-6, 6];
-    const result = {};
-    for (const stat of Object.keys(value)) {
-      if ((key === "stages" && !(stat in fallback)) || typeof value[stat] !== "number" || !Number.isFinite(value[stat])) continue;
-      if (key === "sp" && !["hp", "atk", "def", "spa", "spd", "spe"].includes(stat)) continue;
-      result[stat] = clamp(value[stat], minimum, maximum);
-    }
-    return result;
+const entryIdIn = (value) => typeof value === "string" && value.length > 0 && value.length <= MAX_STRING;
+const isFiniteNumber = (value) => typeof value === "number" && Number.isFinite(value);
+const boolean = (value) => (typeof value === "boolean" ? value : undefined);
+const oneOf = (choices) => (value) => (choices.includes(value) ? value : undefined);
+const integerIn = (minimum, maximum) => (value) =>
+  (Number.isInteger(value) && value >= minimum && value <= maximum ? value : undefined);
+const nullOr = (read) => (value) => (value === null ? null : read(value));
+// A four-slot list (one entry per move slot); any bad entry drops the whole list.
+const slots = (read) => (value) => {
+  if (!Array.isArray(value) || value.length > 4) return undefined;
+  const result = value.map(read);
+  return result.includes(undefined) ? undefined : result;
+};
+const statsIn = (stats, minimum, maximum) => (value) => {
+  if (!isPlainObject(value)) return undefined;
+  const result = {};
+  for (const stat of stats) {
+    if (Object.hasOwn(value, stat) && isFiniteNumber(value[stat])) result[stat] = clamp(value[stat], minimum, maximum);
   }
-  if (key === "currentHpFraction") {
-    return typeof value === "number" && value > 0 && value <= 1 ? value : undefined;
+  return result;
+};
+const moveId = (value) => (typeof value === "string" && /^[a-z0-9]{0,40}$/.test(value) ? value : undefined);
+// Per-slot move options as move-conditions.js writes them: known keys, short string values.
+const MOVE_OPTION_KEYS = ["hitCount", "targetMoved", "conditionOverride", "faintedAllyCount", "hitsReceived",
+  "stockpileCount", "beatUpPartyCount", "metronomeUses", "allOut"];
+const moveOptions = (value) => {
+  if (!isPlainObject(value)) return undefined;
+  const result = {};
+  for (const key of MOVE_OPTION_KEYS) {
+    if (Object.hasOwn(value, key) && typeof value[key] === "string" && /^(?:\d{1,2}|yes|no)$/.test(value[key])) result[key] = value[key];
   }
-  if (Array.isArray(fallback)) {
-    if (!Array.isArray(value) || value.length > 4) return undefined;
-    const ok = value.every((element) => isPrimitiveLike(element) ||
-      (isPlainObject(element) && Object.values(element).every(isPrimitiveLike)));
-    return ok ? value : undefined;
+  return result;
+};
+
+// Every side key a link or stored state may carry, with the values the page can produce.
+// test/battle-share.test.js fails when createSideState gains a key with no reader here.
+export const SIDE_READERS = {
+  nature: (value) => (value === "" ? "" : canonicalNature(typeof value === "string" ? value : "") ?? undefined),
+  sp: statsIn(["hp", "atk", "def", "spa", "spd", "spe"], 0, 32),
+  stages: statsIn(["atk", "def", "spa", "spd", "spe"], -6, 6),
+  status: oneOf(["", "burn", "poison", "toxic", "paralysis", "sleep", "freeze"]),
+  currentHpFraction: (value) => (isFiniteNumber(value) && value > 0 && value <= 1 ? value : undefined),
+  selectedMoveIds: slots(moveId),
+  selectedHitCounts: slots(nullOr(integerIn(1, 10))),
+  targetMovedOverrides: slots(nullOr(boolean)),
+  critMoves: slots(boolean),
+  conditionOverrides: slots(nullOr(boolean)),
+  moveOptionsBySlot: slots(moveOptions),
+  singleTargetMoves: slots(boolean),
+  allyPlusMinus: boolean,
+  rivalry: oneOf(["off", "same", "opposite"]),
+  switchedIn: boolean,
+  faintedAllyCount: integerIn(0, 5),
+  boosterEnergy: boolean,
+  iceFaceIntact: boolean,
+  disguiseIntact: boolean,
+  slowStartActive: boolean,
+  charged: boolean,
+  flashFireActive: boolean,
+  glaiveRush: boolean,
+  electrified: boolean,
+  smackedDown: boolean,
+  typeEffects: (value) => (Array.isArray(value) && value.length <= TYPE_EFFECT_IDS.length &&
+    value.every((id) => TYPE_EFFECT_IDS.includes(id)) && new Set(value).size === value.length ? value : undefined),
+  itemConsumed: boolean,
+  speedMultiplier: oneOf([0.5, 1, 1.5, 2]),
+  typeChangeUsed: boolean,
+  // Tatsugiri commanding: not on a fresh side, kept in storage only (battle-effects.js).
+  commanded: boolean,
+  commandedStages: statsIn(["atk", "def", "spa", "spd", "spe"], 0, 2),
+  typeChangeType: (value) => (value === "" || (typeof value === "string" && Object.hasOwn(TYPE_EFFECTIVENESS, value)) ? value : undefined),
+};
+
+// One shared value checked by its key's reader; undefined drops it.
+function readValue(key, value) {
+  return Object.hasOwn(SIDE_READERS, key) ? SIDE_READERS[key](value) : undefined;
+}
+
+/**
+ * A stored side with every key that fails its reader dropped (the caller fills those from a
+ * fresh side). `pokemon`, `ability` and `item` pass through for the caller to resolve, and
+ * the legacy `soaked` flag stays when it is a boolean.
+ */
+export function sanitizeSideState(stored) {
+  if (!isPlainObject(stored)) return null;
+  const result = {};
+  for (const key of ["pokemon", "ability", "item"]) {
+    if (Object.hasOwn(stored, key)) result[key] = stored[key];
   }
-  if (fallback === null) return isPrimitiveLike(value) ? value : undefined;
-  if (typeof fallback === "number") return typeof value === "number" && Number.isFinite(value) ? value : undefined;
-  if (typeof fallback === "boolean") return typeof value === "boolean" ? value : undefined;
-  if (typeof fallback === "string") return typeof value === "string" && value.length <= MAX_STRING ? value : undefined;
-  return undefined;
+  if (typeof stored.soaked === "boolean") result.soaked = stored.soaked;
+  for (const key of Object.keys(SIDE_READERS)) {
+    if (!Object.hasOwn(stored, key)) continue;
+    const value = readValue(key, stored[key]);
+    if (value !== undefined) result[key] = value;
+  }
+  return result;
 }
 
 // A shared side as the stored-state shape restoreSideState reads ({ pokemon: { id }, … }), or null.
 export function sideFromShare(shared) {
-  if (!isPlainObject(shared) || typeof shared.pokemon !== "string" || !shared.pokemon) return null;
-  const neutral = neutralSide();
+  if (!isPlainObject(shared) || !entryIdIn(shared.pokemon)) return null;
   const stored = {
     pokemon: { id: shared.pokemon },
-    ability: typeof shared.ability === "string" && shared.ability ? { id: shared.ability } : null,
-    item: typeof shared.item === "string" && shared.item ? { id: shared.item } : null,
+    ability: entryIdIn(shared.ability) ? { id: shared.ability } : null,
+    item: entryIdIn(shared.item) ? { id: shared.item } : null,
   };
-  for (const [key, fallback] of Object.entries(neutral)) {
-    if (SKIPPED_KEYS.has(key) || !(key in shared)) continue;
-    const value = readValue(key, shared[key], fallback);
+  for (const key of Object.keys(SIDE_READERS)) {
+    if (!Object.hasOwn(shared, key)) continue;
+    const value = readValue(key, shared[key]);
     if (value !== undefined) stored[key] = value;
   }
   return stored;
@@ -124,8 +195,8 @@ export function fieldFromShare(shared) {
   const source = isPlainObject(shared) ? shared : {};
   const ambient = createAmbientFieldState({
     format: FORMATS.has(source.format) ? source.format : undefined,
-    weather: typeof source.weather === "string" && source.weather.length <= MAX_STRING ? source.weather : undefined,
-    terrain: typeof source.terrain === "string" && source.terrain.length <= MAX_STRING ? source.terrain : undefined,
+    weather: typeof source.weather === "string" && WEATHERS.has(normalizeWeather(source.weather)) ? normalizeWeather(source.weather) : undefined,
+    terrain: typeof source.terrain === "string" && TERRAINS.has(normalizeTerrain(source.terrain)) ? normalizeTerrain(source.terrain) : undefined,
     gravity: source.gravity === true,
   });
   const field = { ...ambient, trickRoom: source.trickRoom === true };

@@ -35,6 +35,8 @@ const TYPE_EFFECTS = {
   roost: { needsType: "Flying", hidesFlying: true, apply: (current) => current },
 };
 
+export const TYPE_EFFECT_IDS = Object.freeze(Object.keys(TYPE_EFFECTS));
+
 function typeEffect(id) {
   const info = TYPE_EFFECTS[id];
   return {
@@ -135,7 +137,7 @@ export function battleEffect(id) {
 }
 
 export function typeEffectIds(state) {
-  const ids = Array.isArray(state?.typeEffects) ? state.typeEffects.filter((id) => TYPE_EFFECTS[id]) : [];
+  const ids = Array.isArray(state?.typeEffects) ? state.typeEffects.filter((id) => Object.hasOwn(TYPE_EFFECTS, id)) : [];
   // A side soaked through an older Status menu counts as Soak applied first.
   return state?.soaked && !ids.includes("soak") ? ["soak", ...ids] : ids;
 }
