@@ -1051,8 +1051,10 @@ test("lookup lists end on whole rows instead of a cropped scroll box", () => {
   assert.match(styles, /@container workspace \(max-width: 720px\) \{\s*\.move-table-wrap \{/);
   assert.match(styles, /@container workspace \(max-width: 680px\) \{\s*\.matchups-outcome-filter \{\s*display: none;/);
 
-  // Build details: two columns that stack on their own; Smogon spreads use the NCP SP strip.
-  assert.equal((html.match(/class="lookup-build-column"/g) ?? []).length, 2);
+  // Build details: one grid of side-by-side, equal-height panels; Smogon spreads use the NCP SP strip.
+  assert.doesNotMatch(html, /lookup-build-column/);
+  // The move pool comes last, after Build details (owner asked 2026-12-11).
+  assert.ok(html.indexOf('id="move-pool-heading"') > html.indexOf('id="build-details-heading"'));
   assert.match(source, /row\.append\(spStrip\(parsed\)\)/);
 });
 
