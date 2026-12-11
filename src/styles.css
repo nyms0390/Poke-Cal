@@ -677,7 +677,7 @@ input[type="radio"] {
 .team-action,
 .builder-hp-option-button,
 .accuracy-groups-toggle,
-.lookup-moves-toggle {
+.lookup-items-toggle {
   min-height: var(--control-height);
   padding: 8px 14px;
   border: 1px solid var(--line);
@@ -712,8 +712,8 @@ input[type="radio"] {
 .builder-hp-option-button:focus-visible,
 .accuracy-groups-toggle:hover,
 .accuracy-groups-toggle:focus-visible,
-.lookup-moves-toggle:hover,
-.lookup-moves-toggle:focus-visible {
+.lookup-items-toggle:hover,
+.lookup-items-toggle:focus-visible {
   border-color: var(--accent);
   outline: none;
   color: var(--accent);
@@ -4756,15 +4756,15 @@ textarea:focus-visible {
   flex-wrap: wrap;
 }
 
-/* The move pool has no fixed-height box (it cut rows off mid-line): the table shows its first rows
-   whole and "Show all" opens the rest. The wrap still scrolls sideways when a column can't fit. */
+/* The whole move pool shows, like the Moves page's catalog: a fixed-height box cut its rows off
+   mid-line (owner chose every move over a "Show all" cut). The wrap still scrolls sideways when a
+   column can't fit. */
 .lookup-page .move-table-wrap {
   min-width: 0;
   scrollbar-color: var(--subtle) var(--surface-soft);
 }
 
-.lookup-moves-toggle {
-  justify-self: start;
+.lookup-items-toggle {
   margin-top: 12px;
 }
 

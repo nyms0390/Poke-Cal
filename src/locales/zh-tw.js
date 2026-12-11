@@ -68,8 +68,6 @@ export const ZH_TW_MESSAGES = {
   "lookup.noNcpSets": "這隻寶可夢沒有 NCP 配置。",
   "lookup.noItems": "沒有可用的 Champions 道具資料。",
   "lookup.noMoveMatches": "沒有符合目前篩選條件的招式。",
-  "lookup.showAllMoves": ({ count }) => `顯示全部 ${count} 個招式`,
-  "lookup.showFewerMoves": "收合招式",
   "lookup.showAllItems": ({ count }) => `顯示全部 ${count} 個道具`,
   "lookup.showFewerItems": "收合道具",
   "lookup.rating": ({ value }) => `評分 ${value}`,

@@ -1041,8 +1041,10 @@ test("lookup lists end on whole rows instead of a cropped scroll box", () => {
   const itemRules = [...styles.matchAll(/(^|\n)[^{}\n]*\.item-list[^{}\n]*\{([^}]*)\}/g)].map((match) => match[2]).join("");
   assert.doesNotMatch(itemRules, /max-height:\s*(?!none)/);
 
-  for (const id of ["move-list-toggle", "item-list-toggle"]) assert.match(html, new RegExp(`id="${id}"[^>]*aria-expanded="false"`));
-  assert.match(source, /COLLAPSED_MOVE_ROWS = 10/);
+  // The move pool always shows whole (owner chose); Items show 6, then "Show all".
+  assert.doesNotMatch(html, /id="move-list-toggle"/);
+  assert.match(source, /elements\.moveList\.replaceChildren\(\.\.\.moves\.map\(renderMoveRow\)\)/);
+  assert.match(html, /id="item-list-toggle"[^>]*aria-expanded="false"/);
   assert.match(source, /COLLAPSED_ITEMS = 6/);
 
   // The card layout follows the results column, so tablets beside the sidebar get it too.

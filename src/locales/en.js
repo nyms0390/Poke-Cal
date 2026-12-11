@@ -65,8 +65,6 @@ export const EN_MESSAGES = {
   "lookup.noNcpSets": "No NCP sets for this Pokémon.",
   "lookup.noItems": "No Champions item data is available.",
   "lookup.noMoveMatches": "No moves match the current filters.",
-  "lookup.showAllMoves": ({ count }) => `Show all ${count} moves`,
-  "lookup.showFewerMoves": "Show fewer moves",
   "lookup.showAllItems": ({ count }) => `Show all ${count} items`,
   "lookup.showFewerItems": "Show fewer items",
   "lookup.rating": ({ value }) => `Rating ${value}`,

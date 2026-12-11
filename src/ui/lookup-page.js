@@ -88,7 +88,6 @@ const elements = {
   itemListToggle: document.querySelector("#item-list-toggle"),
   moveCount: document.querySelector("#move-count"),
   moveList: document.querySelector("#move-list"),
-  moveListToggle: document.querySelector("#move-list-toggle"),
   moveSortButtons: [...document.querySelectorAll(".move-sort-button")],
   status: document.querySelector("#status"),
 };
@@ -104,11 +103,8 @@ let selectedPokemon = null;
 let selectedFamily = [];
 let selectedMoves = [];
 let moveSort = { key: "", direction: "" };
-// The move pool shows its first rows and opens the rest on demand, so a long learnset doesn't push
-// Build details thousands of pixels down. Sorting sorts the whole pool before the cut.
-const COLLAPSED_MOVE_ROWS = 10;
-let movesExpanded = false;
-// Items do the same: the most used first, the rest behind "Show all".
+// Items show the most used first and the rest behind "Show all"; the move pool always shows whole
+// (owner chose, 2026-12-11).
 const COLLAPSED_ITEMS = 6;
 let itemsExpanded = false;
 let selectedItems = [];
@@ -170,14 +166,6 @@ for (const button of elements.moveSortButtons) {
   });
 }
 
-elements.moveListToggle.addEventListener("click", () => {
-  movesExpanded = !movesExpanded;
-  renderMoveList();
-  translateSubtree(elements.moveList);
-  // Collapsing from far down the pool would leave the page past the move table.
-  if (!movesExpanded) elements.moveListToggle.scrollIntoView({ block: "nearest" });
-});
-
 elements.itemListToggle.addEventListener("click", () => {
   itemsExpanded = !itemsExpanded;
   renderItems();
@@ -226,10 +214,7 @@ function renderBaseStats(entry) {
 }
 
 function selectForm(entry, options = {}) {
-  if (entry !== selectedPokemon) {
-    movesExpanded = false;
-    itemsExpanded = false;
-  }
+  if (entry !== selectedPokemon) itemsExpanded = false;
   selectedPokemon = entry;
   if (options.resetMoveSort !== false) moveSort = { key: "", direction: "" };
   renderSelectedSprite(entry);
@@ -742,18 +727,10 @@ function renderMoveList() {
     cell.textContent = t("lookup.noMoveMatches");
     row.append(cell);
     elements.moveList.replaceChildren(row);
-    elements.moveListToggle.hidden = true;
     return;
   }
 
-  const collapsible = moves.length > COLLAPSED_MOVE_ROWS;
-  const shown = collapsible && !movesExpanded ? moves.slice(0, COLLAPSED_MOVE_ROWS) : moves;
-  elements.moveList.replaceChildren(...shown.map(renderMoveRow));
-  elements.moveListToggle.hidden = !collapsible;
-  elements.moveListToggle.setAttribute("aria-expanded", String(movesExpanded));
-  elements.moveListToggle.textContent = movesExpanded
-    ? t("lookup.showFewerMoves")
-    : t("lookup.showAllMoves", { count: moves.length });
+  elements.moveList.replaceChildren(...moves.map(renderMoveRow));
 }
 
 function updateMoveSortButtons() {
