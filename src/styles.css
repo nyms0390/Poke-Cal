@@ -3890,11 +3890,13 @@ details.builder-analysis-move > .builder-spread-grid {
 
 /* ---------- Speed tiers ---------- */
 
+/* Mode and Trick Room sit together as one group of Speed conditions. */
 .speed-toolbar {
   display: flex;
+  flex-wrap: wrap;
   align-items: end;
-  justify-content: space-between;
-  gap: 16px;
+  justify-content: flex-start;
+  gap: 16px 24px;
   padding: 14px var(--panel-pad);
 }
 
