@@ -6532,21 +6532,6 @@ textarea:focus-visible {
   font-weight: 700;
 }
 
-.matchups-outcome-option.loss.selected {
-  background: rgb(194 59 59 / 10%);
-  color: var(--danger);
-}
-
-.matchups-outcome-option.speed.selected {
-  background: rgb(154 103 0 / 11%);
-  color: var(--warning-dark);
-}
-
-.matchups-outcome-option.win.selected {
-  background: rgb(20 158 97 / 10%);
-  color: var(--success-dark);
-}
-
 .matchups-outcome-option.selected strong {
   background: rgb(255 255 255 / 70%);
   color: inherit;
