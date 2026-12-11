@@ -1941,6 +1941,20 @@ button:disabled {
   }
 }
 
+/* Lookup's cards inside a panel all keep 12px to their edges, the same as the panels themselves:
+   NCP set rows, ability and item cards. Cards in a row keep their own height so a short one
+   doesn't stretch and leave a blank under its text. */
+.lookup-page .ncp-set-row .set-row-body,
+.lookup-page .ability-card,
+.lookup-page .item-card {
+  padding: 12px;
+}
+
+.lookup-page .ability-list,
+.lookup-page .item-list {
+  align-items: start;
+}
+
 /* NCP sets keep the 2×2 moves of Battle's build-sheet cards at every width; a long name wraps
    at a space inside its chip. */
 .ncp-set-row .set-row-moves {
@@ -4457,13 +4471,15 @@ textarea:focus-visible {
   line-height: 1.35;
 }
 
-/* On wide screens the sidebar is a sticky column one viewport tall; the list takes what the
-   search leaves, so its last rows scroll into view inside the list instead of hiding past the
-   sidebar's bottom edge (a fixed max-height could run past it). */
+/* On wide screens the sidebar is a sticky column that ends at the window's bottom edge: lookup-page.js
+   sets --sidebar-offset to the part of the header still in view, which a plain 100vh ignored and so
+   pushed the last rows below the window. The list takes what the search leaves; the sidebar's own
+   20px padding is the space under its last row, as on its other edges. */
 @media (min-width: 721px) {
   .lookup-page .workspace-sidebar {
     display: flex;
     flex-direction: column;
+    max-height: calc(100dvh - var(--sidebar-offset, 0px));
     overflow-y: hidden;
   }
 
@@ -4707,6 +4723,13 @@ textarea:focus-visible {
   grid-column: auto;
 }
 
+/* Each Battle profile card is as tall as its content, so Defensive matchups doesn't stretch to
+   Common build's height and leave a blank under its badges; every card ends 12px below its last
+   row, like the Build details panels. */
+.lookup-page .lookup-profile-grid {
+  align-items: start;
+}
+
 .lookup-page .lookup-panel-grid > .catalog-panel,
 .lookup-page .lookup-build-column > .catalog-panel,
 .lookup-page .lookup-move-panel {
@@ -4736,6 +4759,11 @@ textarea:focus-visible {
 .lookup-page .common-build-fact {
   gap: 8px;
   padding-bottom: 5px;
+}
+
+/* The last row (Moves) ends on the panel's 12px padding like every other Lookup panel. */
+.lookup-page .common-build-fact:last-child {
+  padding-bottom: 0;
 }
 
 .lookup-page .common-build-fact strong {
@@ -5091,6 +5119,13 @@ textarea:focus-visible {
 
   .move-table tr {
     margin-bottom: 12px;
+  }
+
+  .move-table tbody tr:last-child {
+    margin-bottom: 0;
+  }
+
+  .move-table tr {
     border: 1px solid var(--line);
     border-radius: var(--radius-card);
     background: var(--surface);
@@ -5793,6 +5828,13 @@ textarea:focus-visible {
     padding: 16px;
     border: 1px solid var(--line);
     border-radius: var(--radius-card);
+  }
+
+  /* Lookup's move pool is a section like Battle profile and Build details, not a card: its move
+     cards line up with the panels above and below instead of sitting 16px further in. */
+  .lookup-page .workspace-content > .lookup-move-panel {
+    padding: 0;
+    border: 0;
   }
 
   .lookup-page .calculator {

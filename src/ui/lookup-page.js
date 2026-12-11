@@ -118,6 +118,7 @@ elements.search.setAttribute("aria-expanded", "true");
 elements.search.addEventListener("input", () => renderBrowseList());
 elements.search.addEventListener("keydown", handleSearchKeydown);
 elements.results.addEventListener("keydown", handleBrowseKeydown);
+fitSidebarToViewport();
 initialize();
 
 onLocaleChange(() => {
@@ -777,4 +778,26 @@ function effectCell(move) {
   const cell = textCell(text || "—", "effect-cell", t("label.effect"));
   if (lang !== document.documentElement.lang) cell.lang = lang;
   return cell;
+}
+
+// On wide screens the sidebar is a sticky column one viewport tall. At the top of the page it starts
+// below the header, so a plain 100vh ran its bottom (and the list's last rows) past the window. The
+// page tells CSS how much of the header is still in view (--sidebar-offset) so the sidebar ends at
+// the window's bottom edge with its padding below the last row.
+function fitSidebarToViewport() {
+  const sidebar = document.querySelector(".lookup-page .workspace-sidebar");
+  const workspace = sidebar?.parentElement;
+  if (!sidebar || !workspace) return;
+  let frame = 0;
+  const update = () => {
+    frame = 0;
+    const offset = Math.max(0, Math.round(workspace.getBoundingClientRect().top));
+    sidebar.style.setProperty("--sidebar-offset", `${offset}px`);
+  };
+  const schedule = () => {
+    if (!frame) frame = requestAnimationFrame(update);
+  };
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule);
+  update();
 }
