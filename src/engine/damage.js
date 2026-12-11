@@ -353,6 +353,14 @@ function calculateDamageUnchecked({
     const recalculatedKo = moveEffect(moveId).recalculatesFixedDamage
       ? koSummaryForRecalculatedFixedDamage(ctx, firstDistribution[0].damage)
       : null;
+    const fixedRecovery = endureText
+      ? null
+      : defenderRecovery({ defender, defenderState, defenderTypes, defenderMaxHp, defenderCurrentHp, field: effectiveField, suppressDefenderAbility, attackerState, suppressAttackerAbility });
+    let fixedKo = endureText ?? recalculatedKo ??
+      koSummaryForRolls(rolls, defenderCurrentHp, baseDistribution, firstDistribution, fixedRecovery);
+    if (fixedRecovery && !endureText && !recalculatedKo && fixedKo.hits !== 1) {
+      fixedKo = { ...fixedKo, text: `${fixedKo.text} after ${fixedRecovery.labels.join(" and ")} recovery` };
+    }
     return {
       supported: true,
       rolls,
@@ -365,8 +373,7 @@ function calculateDamageUnchecked({
       defenderCurrentHp,
       typeMultiplier,
       critical: effectiveCritical,
-      ko: endureText ?? recalculatedKo ??
-        koSummaryForRolls(rolls, defenderCurrentHp, baseDistribution, firstDistribution),
+      ko: fixedKo,
       notes: [
         "Fixed damage",
         firstHitNote,
@@ -377,6 +384,11 @@ function calculateDamageUnchecked({
         ...teraNotes(attackerState, defenderState),
         attackerTypeChange.note,
       ].filter(Boolean),
+      repeatDistribution: baseDistribution,
+      // Sturdy/Focus Sash cap ("fullHp") or Disguise/Ice Face ("form"); see the main return.
+      firstHitEffects: firstHitOverride !== null ? ["form"] : endureActive ? ["fullHp"] : [],
+      recovers: Boolean(fixedRecovery),
+      pinchHeal: fixedRecovery?.pinchHeal ?? 0,
     };
   }
 
@@ -557,13 +569,16 @@ function calculateDamageUnchecked({
   const stabModifier = Math.round(stab * 4096);
   const orderedFinalModifiers = [...finalModifiers]
     .sort((a, b) => (a.order ?? DEFAULT_FINAL_MODIFIER_ORDER) - (b.order ?? DEFAULT_FINAL_MODIFIER_ORDER));
-  const firstHitFinalChain = chainModifiers(orderedFinalModifiers.map(chainValue));
-  const laterHitFinalChain = chainModifiers(orderedFinalModifiers
-    .filter((modifier) => !modifier.firstHitOnly)
+  // The first hit's final chain with only the first-hit effects in `groups` ("fullHp" for
+  // Multiscale/Shadow Shield, "item" for a resist berry) still active.
+  const finalChainWith = (groups) => chainModifiers(orderedFinalModifiers
+    .filter((modifier) => !modifier.firstHitOnly || groups.includes(modifier.firstHitEffect))
     .map(chainValue));
+  const firstHitFinalChain = chainModifiers(orderedFinalModifiers.map(chainValue));
+  const laterHitFinalChain = finalChainWith([]);
   const firstHitDiffers = firstHitFinalChain !== laterHitFinalChain;
 
-  const damageForHit = (hitPower, roll, hitIndex = 0, firstUse = true) => {
+  const damageForHit = (hitPower, roll, hitIndex = 0, firstChain = firstHitFinalChain) => {
     let hitDamage = baseDamageForPower(hitPower, modifiedAttack, modifiedDefense);
     if (spreadHit) hitDamage = applyModifier(hitDamage, SPREAD_MODIFIER);
     if (perHitDamageModifiers) hitDamage = applyModifier(hitDamage, perHitDamageModifiers[hitIndex] ?? 4096);
@@ -573,7 +588,7 @@ function calculateDamageUnchecked({
     hitDamage = applyModifier(hitDamage, stabModifier);
     hitDamage = Math.floor(hitDamage * typeMultiplier);
     if (burned) hitDamage = Math.floor(hitDamage / 2);
-    hitDamage = applyModifier(hitDamage, firstUse && hitIndex === 0 ? firstHitFinalChain : laterHitFinalChain);
+    hitDamage = applyModifier(hitDamage, hitIndex === 0 ? firstChain : laterHitFinalChain);
     return Math.max(1, hitDamage);
   };
   const damageForRollCount = (roll, hitCount, firstHitDamage = null) => {
@@ -595,14 +610,32 @@ function calculateDamageUnchecked({
     chance,
     distribution: fullMoveDistribution(successiveHits ? hitPowers.slice(0, hits) : hitPowers, hits, damageForHit, options),
   })));
-  const baseRollDistribution = moveDistribution({ firstUse: false });
+  const baseRollDistribution = moveDistribution({ firstChain: laterHitFinalChain });
+  // Which first-hit effects this use triggers, so callers adding hits from several moves
+  // (src/engine/combined-damage.js) know what an earlier hit spent: "fullHp" needs the target
+  // at full HP (Multiscale, Shadow Shield, Sturdy, Focus Sash), "item" is a resist berry and
+  // "form" is Disguise or Ice Face.
+  const hasFirstHitModifier = (group) =>
+    orderedFinalModifiers.some((modifier) => modifier.firstHitOnly && modifier.firstHitEffect === group);
+  const firstHitEffects = [
+    ...(endureActive || hasFirstHitModifier("fullHp") ? ["fullHp"] : []),
+    ...(hasFirstHitModifier("item") ? ["item"] : []),
+    ...(firstHitOverride !== null ? ["form"] : []),
+  ];
+  const distributionWith = (groups) => moveDistribution({
+    firstHitDamage: groups.includes("form") ? firstHitOverride : null,
+    firstHitCap: endureActive && groups.includes("fullHp") ? defenderMaxHp - 1 : null,
+    firstChain: finalChainWith(groups),
+  });
   const firstRollDistribution = firstHitOverride !== null || endureActive || firstHitDiffers
-    ? moveDistribution({
-      firstHitDamage: firstHitOverride,
-      firstHitCap: endureActive ? defenderMaxHp - 1 : null,
-      firstUse: true,
-    })
+    ? distributionWith(firstHitEffects)
     : baseRollDistribution;
+  // With two or more effects, the first hit's damage for each partial set still active
+  // (keys are the groups joined by "+", in firstHitEffects order).
+  const firstHitDistributions = firstHitEffects.length > 1
+    ? Object.fromEntries(effectSubsets(firstHitEffects)
+      .map((groups) => [groups.join("+"), sortedDistribution(distributionWith(groups))]))
+    : null;
   const rolls = hitCounts.min === hitCounts.max && hitCounts.min > 1
     ? firstRollDistribution.map(({ damage }) => damage)
     : hitCounts.min === hitCounts.max
@@ -648,6 +681,8 @@ function calculateDamageUnchecked({
     // Weighted damage of a later use at the same stages, without first-hit effects such as
     // resist berries, Multiscale, Sturdy or Ice Face (equal to `distribution` when none apply).
     repeatDistribution: sortedDistribution(baseRollDistribution),
+    firstHitEffects,
+    ...(firstHitDistributions ? { firstHitDistributions } : {}),
     // Whether the KO chances include healing between uses (Leftovers, Black Sludge, Grassy
     // Terrain, Sitrus Berry), so later uses do not simply add up.
     recovers: Boolean(recovery),
@@ -899,7 +934,16 @@ function mixHitCountDistributions(weighted) {
   return [...totals].map(([damage, chance]) => ({ damage, chance }));
 }
 
-function fullMoveDistribution(hitPowers, hitCount, damageForHit, { firstHitDamage = null, firstHitCap = null, firstUse = true } = {}) {
+// Every non-empty proper subset of `groups`, each in the same order as `groups`.
+function effectSubsets(groups) {
+  const subsets = [];
+  for (let mask = 1; mask < (1 << groups.length) - 1; mask += 1) {
+    subsets.push(groups.filter((_, index) => mask & (1 << index)));
+  }
+  return subsets;
+}
+
+function fullMoveDistribution(hitPowers, hitCount, damageForHit, { firstHitDamage = null, firstHitCap = null, firstChain } = {}) {
   const powers = hitPowers.length > 1
     ? hitPowers
     : Array.from({ length: hitCount }, () => hitPowers[0]);
@@ -907,8 +951,8 @@ function fullMoveDistribution(hitPowers, hitCount, damageForHit, { firstHitDamag
     damage: firstHitDamage !== null && index === 0
       ? firstHitDamage
       : index === 0 && Number.isFinite(firstHitCap)
-        ? Math.min(damageForHit(power, roll, index, firstUse), firstHitCap)
-        : damageForHit(power, roll, index, firstUse),
+        ? Math.min(damageForHit(power, roll, index, firstChain), firstHitCap)
+        : damageForHit(power, roll, index, firstChain),
     chance: 1 / DAMAGE_ROLLS.length,
   }))));
 }

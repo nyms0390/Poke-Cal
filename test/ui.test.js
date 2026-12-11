@@ -1708,7 +1708,19 @@ test("Battle saves its field and restores it on load", () => {
   assert.match(source, /const FIELD_STORAGE_KEY = "pokecal\.battle\.field\.v1";/);
   assert.match(source, /let fieldState = fieldFromShare\(fieldStore\.read\(\)\.field\);/);
   assert.match(source, /function renderDamage\(\) \{\n(?:  .*\n)*?  persistField\(\);/);
-  assert.match(source, /renderDamageShell\(\{ incoming, incomingSet \}\);\n(?:  \/\/.*\n)*  syncFieldInputs\(\);/);
+  assert.match(source, /renderDamageShell\(\{ incoming, incomingSet \}\);\n(?:    \/\/.*\n)*    syncFieldInputs\(\);/);
+});
+
+test("Battle saves a share link's calc only after it renders", () => {
+  // A link that broke the render used to be saved first, so every later load broke too.
+  const source = readFileSync(new URL("../src/ui/battle-page.js", import.meta.url), "utf8");
+  assert.match(source, /function persistField\(\) \{\n  if \(persistenceHeld\) return;/);
+  assert.match(source, /function persistTeams\(\) \{\n  if \(persistenceHeld\) return;/);
+  assert.match(source, /persistenceHeld = Boolean\(shared\);\n  let sharedMessage = shared \? placeSharedBattle\(shared\) : "";/);
+  assert.match(source, /if \(shared && persistenceHeld\) \{\n    persistenceHeld = false;\n    persistTeams\(\);\n    persistField\(\);/);
+  assert.match(source, /const storedState = sanitizeSideState\(savedState\);/);
+  const turn = readFileSync(new URL("../src/ui/battle-2v2-page.js", import.meta.url), "utf8");
+  assert.match(turn, /function update\(\) \{\n  normalizeActions\(\);\n(?:  \/\/.*\n)*  render\(\);\n  turnStore\.write/);
 });
 
 test("Battle's Reset all button clears the field and every member's conditions", () => {

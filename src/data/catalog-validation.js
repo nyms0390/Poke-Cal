@@ -28,6 +28,10 @@ export const DEFAULT_MINIMUMS = Object.freeze({
   itemsWithZhAliases: 350, // 529
   abilities: 250, // 321
   abilitiesWithZhAliases: 230, // 311
+  // Official zh-Hant effect text from PokeAPI (`zhTwDesc`), as of 2026-12: 913 / 310 / 534.
+  movesWithZhDesc: 700,
+  abilitiesWithZhDesc: 230,
+  itemsWithZhDesc: 400,
   teamTournaments: 3, // 10 archived Limitless brackets
   teamCount: 24, // 92 archived top-cut teams
 });
@@ -48,11 +52,28 @@ export const METRIC_GROUPS = Object.freeze({
     "itemsWithZhAliases",
     "abilities",
     "abilitiesWithZhAliases",
+    "movesWithZhDesc",
+    "abilitiesWithZhDesc",
+    "itemsWithZhDesc",
   ],
   limitless: ["legalPokemonWithUsage", "teamTournaments", "teamCount"],
   smogon: ["legalPokemonWithSpreads"],
   ncp: ["legalPokemonWithNcpSets"],
 });
+
+// What scripts/sync-zh-effect-text.mjs checks: the PokeAPI names and effect text it refreshes on
+// the committed catalogs (a subset of the showdown group, which sync-data also fills).
+export const ZH_TEXT_METRICS = Object.freeze([
+  "moves",
+  "movesWithZhAliases",
+  "movesWithZhDesc",
+  "items",
+  "itemsWithZhAliases",
+  "itemsWithZhDesc",
+  "abilities",
+  "abilitiesWithZhAliases",
+  "abilitiesWithZhDesc",
+]);
 
 export const METRIC_NAMES = Object.freeze(Object.keys(DEFAULT_MINIMUMS));
 
@@ -89,6 +110,9 @@ export function computeCatalogMetrics({ pokemon, abilities, moves, items, teams 
     itemsWithZhAliases: countWhere(itemList, hasZhAlias),
     abilities: abilityList?.length ?? null,
     abilitiesWithZhAliases: countWhere(abilityList, hasZhAlias),
+    movesWithZhDesc: countWhere(moveList, hasZhDesc),
+    abilitiesWithZhDesc: countWhere(abilityList, hasZhDesc),
+    itemsWithZhDesc: countWhere(itemList, hasZhDesc),
     teamTournaments: tournaments?.length ?? null,
     teamCount: tournaments
       ? tournaments.reduce(
@@ -177,6 +201,10 @@ function countWhere(entries, predicate) {
 
 function isChampionsLegal(entry) {
   return entry?.champions?.legal === true;
+}
+
+function hasZhDesc(entry) {
+  return typeof entry.zhTwDesc === "string" && CJK_PATTERN.test(entry.zhTwDesc);
 }
 
 function hasZhAlias(entry) {

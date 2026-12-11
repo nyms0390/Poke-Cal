@@ -706,6 +706,7 @@ export const EN_MESSAGES = {
   "battle.shareVs": " vs ",
   "battle.shareReplaced": ({ names }) => `It replaced ${names} on a full team.`,
   "battle.shareMissing": "The shared link names Pokémon this calculator doesn't have.",
+  "battle.shareBroken": "This shared link couldn't be shown, so your saved calc is kept.",
   "battle.swapSides": "Swap sides",
   "battle.resetAll": "Reset all",
   "battle.resetAllDone": "Reset done: field back to defaults, and stat stages, status, HP and Battle state cleared on both sides. Pokémon and sets kept.",

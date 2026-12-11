@@ -12,7 +12,8 @@
 // specific integer (Life Orb 5324, doubles screens 2732, Muscle Band 4505, ...).
 // "damage" modifiers are the final modifiers; their optional `order` follows Showdown's
 // ModifyDamage order and `firstHitOnly` marks effects that end after the first hit
-// (Multiscale, Shadow Shield, resist berries).
+// (Multiscale, Shadow Shield, resist berries), with `firstHitEffect` saying what spends them:
+// "fullHp" (gone once the target is hurt) or "item" (a resist berry, eaten when it triggers).
 //
 // `collectModifiers(ctx)` runs each registry once for the attacker's own ability/item
 // (attackerPerspective: true) and once for the defender's (attackerPerspective: false) —
@@ -207,6 +208,7 @@ for (const [itemId, type] of Object.entries(RESIST_BERRIES)) {
       value: ripen ? 0.25 : 0.5,
       order: 70,
       firstHitOnly: true,
+      firstHitEffect: "item",
       label: ripen ? "Ripen" : ctx.defenderState.item.name,
     };
   };
@@ -341,7 +343,7 @@ export const ABILITY_MODIFIERS = {
       : null,
   multiscale: (ctx) =>
     !ctx.attackerPerspective && Number(ctx.defenderState.currentHpFraction ?? 1) === 1
-      ? { kind: "damage", value: 0.5, order: 30, firstHitOnly: true, label: "Multiscale" }
+      ? { kind: "damage", value: 0.5, order: 30, firstHitOnly: true, firstHitEffect: "fullHp", label: "Multiscale" }
       : null,
   auraguard: (ctx) =>
     !ctx.attackerPerspective && ctx.move.flags?.contact
@@ -349,7 +351,7 @@ export const ABILITY_MODIFIERS = {
       : null,
   shadowshield: (ctx) =>
     !ctx.attackerPerspective && Number(ctx.defenderState.currentHpFraction ?? 1) === 1
-      ? { kind: "damage", value: 0.5, order: 30, firstHitOnly: true, label: "Shadow Shield" }
+      ? { kind: "damage", value: 0.5, order: 30, firstHitOnly: true, firstHitEffect: "fullHp", label: "Shadow Shield" }
       : null,
   thickfat: (ctx) =>
     !ctx.attackerPerspective && (ctx.moveType === "Fire" || ctx.moveType === "Ice")
