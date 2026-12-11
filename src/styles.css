@@ -6896,6 +6896,23 @@ textarea:focus-visible {
   color: var(--muted);
 }
 
+/* Hard counter and hard check: the decisive severity reads as a tinted pill, not only words. */
+.matchups-verdict-label.decisive {
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.matchups-verdict-label.loss.decisive {
+  background: rgb(194 59 59 / 11%);
+  color: var(--danger-dark);
+}
+
+.matchups-verdict-label.win.decisive {
+  background: rgb(20 158 97 / 12%);
+  color: var(--success-dark);
+}
+
 .matchups-detail {
   display: grid;
   gap: 12px;
