@@ -464,8 +464,9 @@ function strongestMove(key, target) {
 
 function update() {
   normalizeActions();
-  turnStore.write({ slots, actions, field });
+  // Saved only after a render succeeds, so a turn that can't render isn't kept for the next load.
   render();
+  turnStore.write({ slots, actions, field });
 }
 
 // ---------- Rendering ----------

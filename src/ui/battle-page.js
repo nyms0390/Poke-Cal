@@ -30,7 +30,7 @@ import { MY_TEAMS_STORAGE_KEY, createMyTeamStore } from "../data/my-teams.js";
 import { finalSpeed } from "../engine/speed.js";
 import { readShareHash, shareUrl, urlWithoutHash } from "../data/share-link.js";
 import { attachShareLinkField, hideShareLink, showShareLink } from "./share-link-field.js";
-import { CALC_SHARE_KEY, battleFromShare, battleSharePayload, fieldFromShare, fieldShare, planSharedSlot } from "./battle-share.js";
+import { CALC_SHARE_KEY, battleFromShare, battleSharePayload, fieldFromShare, fieldShare, planSharedSlot, sanitizeSideState } from "./battle-share.js";
 import { championsDefaultsForPokemon } from "../data/usage-defaults.js";
 import {
   getLocale,
@@ -241,7 +241,12 @@ const fieldStore = createStorageStore(browserStorage(), {
 let fieldState = fieldFromShare(fieldStore.read().field);
 let persistedField = JSON.stringify(fieldShare(fieldState));
 
+// While a share link's calc renders for the first time nothing is saved, so a link that breaks
+// the render can't break every later load too (initialize saves once the render succeeds).
+let persistenceHeld = false;
+
 function persistField() {
+  if (persistenceHeld) return;
   const stored = JSON.stringify(fieldShare(fieldState));
   if (stored === persistedField) return;
   persistedField = stored;
@@ -345,7 +350,10 @@ async function initialize() {
     : null;
   // A share link wins over a `?left=` link or a pending hand-off.
   const shared = battleFromShare(readShareHash(globalThis.location?.hash, CALC_SHARE_KEY));
-  const sharedMessage = shared ? placeSharedBattle(shared) : "";
+  const savedTeams = teams;
+  const savedField = fieldState;
+  persistenceHeld = Boolean(shared);
+  let sharedMessage = shared ? placeSharedBattle(shared) : "";
   const incoming = shared ? null : requestedLeft ?? activePokemon ?? null;
   const incomingSet = incoming && activeEntry.set?.pokemonId === normalizeDamageId(incoming.id)
     ? activeEntry.set
@@ -353,13 +361,28 @@ async function initialize() {
   markActiveSetConsumed(activeEntry.revision);
   removeConsumedUrlParams();
   if (shared) removeShareHash();
-  renderDamageShell({ incoming, incomingSet });
-  // The saved field (or the share link's) also sets Trick Room and the side panels.
-  syncFieldInputs();
-  if (shared) {
-    if (damageState.attacker) persistActiveAttacker(damageState.attacker);
-    elements.shareStatus.textContent = sharedMessage;
+  try {
+    renderDamageShell({ incoming, incomingSet });
+    // The saved field (or the share link's) also sets Trick Room and the side panels.
+    syncFieldInputs();
+  } catch (error) {
+    if (!shared) throw error;
+    // The link's calc can't be shown: keep the saved calc and say so.
+    console.error(error);
+    teams = savedTeams;
+    fieldState = savedField;
+    persistenceHeld = false;
+    sharedMessage = t("battle.shareBroken");
+    renderDamageShell();
+    syncFieldInputs();
   }
+  if (shared && persistenceHeld) {
+    persistenceHeld = false;
+    persistTeams();
+    persistField();
+    if (damageState.attacker) persistActiveAttacker(damageState.attacker);
+  }
+  if (shared) elements.shareStatus.textContent = sharedMessage;
   // A share link pasted into this tab's address bar only changes the hash: read it like a load.
   globalThis.addEventListener?.("hashchange", () => {
     if (readShareHash(globalThis.location?.hash, CALC_SHARE_KEY)) globalThis.location.reload();
@@ -1855,6 +1878,7 @@ function loadStoredTeams() {
 }
 
 function persistTeams() {
+  if (persistenceHeld) return;
   teamStore.write({ version: 1, teams });
 }
 
@@ -1872,7 +1896,10 @@ function restoreTeams(storedTeams) {
   return restored;
 }
 
-function restoreSideState(storedState) {
+// A saved or shared side over a fresh one; keys outside the share-link readers' ranges are
+// dropped (sanitizeSideState), so an old broken save can't keep breaking the page.
+function restoreSideState(savedState) {
+  const storedState = sanitizeSideState(savedState);
   if (!storedState?.pokemon?.id) return null;
   const entry = pokemon.find(({ id }) => normalizeDamageId(id) === normalizeDamageId(storedState.pokemon.id));
   if (!entry) return null;
