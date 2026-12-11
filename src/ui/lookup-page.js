@@ -13,7 +13,7 @@ import {
 import { abilityTypeImmunity } from "../data/ability-immunities.js";
 import { activeSetFromState, createActiveSetStore } from "../data/active-set.js";
 import { commonTeammates, megaFamily } from "../data/pokemon.js";
-import { championsDefaultsForPokemon, topUsageEntry } from "../data/usage-defaults.js";
+import { championsDefaultsForPokemon, parseUsageSpread, topUsageEntry } from "../data/usage-defaults.js";
 import { totalBaseStats } from "../engine/stats.js";
 import { defensiveMatchups } from "../engine/type-chart.js";
 import {
@@ -47,7 +47,7 @@ import {
   typeBadge,
 } from "./components.js";
 import { abilityTerm, itemTerm } from "./entry-tooltip.js";
-import { buildSheet } from "./build-sheet.js";
+import { buildSheet, spStrip } from "./build-sheet.js";
 import { lookupBrowseEntries, lookupQueryAfterSelect } from "./lookup-browse.js";
 
 const elements = {
@@ -85,6 +85,7 @@ const elements = {
   abilityList: document.querySelector("#ability-list"),
   itemCount: document.querySelector("#item-count"),
   itemList: document.querySelector("#item-list"),
+  itemListToggle: document.querySelector("#item-list-toggle"),
   moveCount: document.querySelector("#move-count"),
   moveList: document.querySelector("#move-list"),
   moveSortButtons: [...document.querySelectorAll(".move-sort-button")],
@@ -102,6 +103,11 @@ let selectedPokemon = null;
 let selectedFamily = [];
 let selectedMoves = [];
 let moveSort = { key: "", direction: "" };
+// Items show the most used first and the rest behind "Show all"; the move pool always shows whole
+// (owner chose, 2026-12-11).
+const COLLAPSED_ITEMS = 6;
+let itemsExpanded = false;
+let selectedItems = [];
 let catalogs = null;
 const activeSetStore = createActiveSetStore(browserStorage());
 
@@ -112,6 +118,7 @@ elements.search.setAttribute("aria-expanded", "true");
 elements.search.addEventListener("input", () => renderBrowseList());
 elements.search.addEventListener("keydown", handleSearchKeydown);
 elements.results.addEventListener("keydown", handleBrowseKeydown);
+fitSidebarToViewport();
 initialize();
 
 onLocaleChange(() => {
@@ -160,6 +167,13 @@ for (const button of elements.moveSortButtons) {
   });
 }
 
+elements.itemListToggle.addEventListener("click", () => {
+  itemsExpanded = !itemsExpanded;
+  renderItems();
+  translateSubtree(elements.itemList);
+  if (!itemsExpanded) elements.itemListToggle.scrollIntoView({ block: "nearest" });
+});
+
 function selectPokemon(entry, options = {}) {
   if (!entry) return;
   selectedFamily = megaFamily(pokemon, entry);
@@ -201,6 +215,7 @@ function renderBaseStats(entry) {
 }
 
 function selectForm(entry, options = {}) {
+  if (entry !== selectedPokemon) itemsExpanded = false;
   selectedPokemon = entry;
   if (options.resetMoveSort !== false) moveSort = { key: "", direction: "" };
   renderSelectedSprite(entry);
@@ -573,17 +588,27 @@ function sourceLine(text) {
   return source;
 }
 
+// A Smogon spread as the same SP strip NCP sets show (Nature, then the six SP with the nature's
+// ▲/▼), with its share beside it. A name that isn't Nature:hp/atk/def/spa/spd/spe stays as text.
 function renderUsageSpreadRow(spread) {
   const row = document.createElement("div");
   row.className = "spread-row";
 
-  const name = document.createElement("strong");
-  name.textContent = localizedSpreadName(spread.name);
+  const parsed = parseUsageSpread(spread.name);
+  if (parsed) {
+    row.append(spStrip(parsed));
+  } else {
+    const name = document.createElement("strong");
+    name.className = "spread-row-name";
+    name.textContent = localizedSpreadName(spread.name);
+    row.append(name);
+  }
 
   const usage = document.createElement("span");
+  usage.className = "spread-row-share";
   usage.textContent = Number.isFinite(spread.usagePercent) ? `${spread.usagePercent}%` : "—";
 
-  row.append(name, usage);
+  row.append(usage);
   return row;
 }
 
@@ -646,7 +671,8 @@ function renderAbilities(abilities) {
   );
 }
 
-function renderItems(items) {
+function renderItems(items = selectedItems) {
+  selectedItems = items;
   elements.itemCount.textContent = String(items.length);
 
   if (items.length === 0) {
@@ -654,11 +680,19 @@ function renderItems(items) {
     empty.className = "empty-catalog";
     empty.textContent = t("lookup.noItems");
     elements.itemList.replaceChildren(empty);
+    elements.itemListToggle.hidden = true;
     return;
   }
 
+  const collapsible = items.length > COLLAPSED_ITEMS;
+  const shown = collapsible && !itemsExpanded ? items.slice(0, COLLAPSED_ITEMS) : items;
+  elements.itemListToggle.hidden = !collapsible;
+  elements.itemListToggle.setAttribute("aria-expanded", String(itemsExpanded));
+  elements.itemListToggle.textContent = itemsExpanded
+    ? t("lookup.showFewerItems")
+    : t("lookup.showAllItems", { count: items.length });
   elements.itemList.replaceChildren(
-    ...items.map((item) => {
+    ...shown.map((item) => {
       const card = document.createElement("article");
       card.className = "item-card";
 
@@ -744,4 +778,26 @@ function effectCell(move) {
   const cell = textCell(text || "—", "effect-cell", t("label.effect"));
   if (lang !== document.documentElement.lang) cell.lang = lang;
   return cell;
+}
+
+// On wide screens the sidebar is a sticky column one viewport tall. At the top of the page it starts
+// below the header, so a plain 100vh ran its bottom (and the list's last rows) past the window. The
+// page tells CSS how much of the header is still in view (--sidebar-offset) so the sidebar ends at
+// the window's bottom edge with its padding below the last row.
+function fitSidebarToViewport() {
+  const sidebar = document.querySelector(".lookup-page .workspace-sidebar");
+  const workspace = sidebar?.parentElement;
+  if (!sidebar || !workspace) return;
+  let frame = 0;
+  const update = () => {
+    frame = 0;
+    const offset = Math.max(0, Math.round(workspace.getBoundingClientRect().top));
+    sidebar.style.setProperty("--sidebar-offset", `${offset}px`);
+  };
+  const schedule = () => {
+    if (!frame) frame = requestAnimationFrame(update);
+  };
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule);
+  update();
 }

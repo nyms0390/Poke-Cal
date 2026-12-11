@@ -180,37 +180,42 @@
             </div>
 
             <div class="lookup-panel-grid lookup-build-grid">
-              <section class="catalog-panel" aria-label="Abilities">
-                <div class="panel-heading">
-                  <span>Abilities</span>
-                  <strong id="ability-count">—</strong>
-                </div>
-                <div id="ability-list" class="ability-list"></div>
-              </section>
+              <div class="lookup-build-column">
+                <section class="catalog-panel" aria-label="Abilities">
+                  <div class="panel-heading">
+                    <span>Abilities</span>
+                    <strong id="ability-count">—</strong>
+                  </div>
+                  <div id="ability-list" class="ability-list"></div>
+                </section>
 
-              <section class="catalog-panel lookup-spread-panel" aria-label="Smogon spreads">
-                <div class="panel-heading">
-                  <span>Smogon spreads</span>
-                  <strong id="spread-count">—</strong>
-                </div>
-                <div id="spread-list" class="spread-list"></div>
-              </section>
+                <section class="catalog-panel" aria-label="Items">
+                  <div class="panel-heading">
+                    <span>Items</span>
+                    <strong id="item-count">—</strong>
+                  </div>
+                  <div id="item-list" class="item-list"></div>
+                  <button type="button" id="item-list-toggle" class="lookup-items-toggle" aria-controls="item-list" aria-expanded="false" hidden></button>
+                </section>
+              </div>
 
-              <section class="catalog-panel" aria-label="Items">
-                <div class="panel-heading">
-                  <span>Items</span>
-                  <strong id="item-count">—</strong>
-                </div>
-                <div id="item-list" class="item-list"></div>
-              </section>
+              <div class="lookup-build-column">
+                <section class="catalog-panel lookup-spread-panel" aria-label="Smogon spreads">
+                  <div class="panel-heading">
+                    <span>Smogon spreads</span>
+                    <strong id="spread-count">—</strong>
+                  </div>
+                  <div id="spread-list" class="spread-list"></div>
+                </section>
 
-              <section class="catalog-panel lookup-ncp-panel" aria-label="NCP sets">
-                <div class="panel-heading">
-                  <span>NCP sets</span>
-                  <strong id="ncp-set-count">—</strong>
-                </div>
-                <div id="ncp-set-list" class="ncp-set-list"></div>
-              </section>
+                <section class="catalog-panel lookup-ncp-panel" aria-label="NCP sets">
+                  <div class="panel-heading">
+                    <span>NCP sets</span>
+                    <strong id="ncp-set-count">—</strong>
+                  </div>
+                  <div id="ncp-set-list" class="ncp-set-list"></div>
+                </section>
+              </div>
             </div>
           </section>
         </div>
