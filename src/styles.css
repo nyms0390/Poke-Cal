@@ -6380,6 +6380,8 @@ textarea:focus-visible {
   color: var(--muted);
   font-size: var(--text-sm);
   text-align: right;
+  /* Balanced lines: a two-line note never ends on a lone "(Auto)." */
+  text-wrap: balance;
 }
 
 .matchups-model-note {
