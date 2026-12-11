@@ -4064,9 +4064,11 @@ details.builder-analysis-move > .builder-spread-grid {
   border-bottom: 0;
 }
 
+/* Your tier is the page's focus: tint plus a teal bar at the left edge to find it at a glance. */
 .speed-axis-row.user {
   padding-top: 28px;
   background: var(--accent-soft);
+  box-shadow: inset 4px 0 0 var(--accent);
 }
 
 .speed-axis-row > strong {
