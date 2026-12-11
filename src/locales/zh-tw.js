@@ -252,7 +252,9 @@ export const ZH_TW_MESSAGES = {
   "builder.noItem": "無道具",
   "builder.commanded": "發號施令",
   "builder.remove": ({ name }) => `移除${name}`,
-  "builder.bulkCount": ({ spreads, matchups }) => `${spreads} 組分配 · ${matchups} 個已分析招式`,
+  "builder.bulkCount": ({ possible, covered, unreachable }) =>
+    [[possible, "可達成"], [covered, "已涵蓋"], [unreachable, "無法達成"]]
+      .filter(([count]) => count > 0).map(([count, label]) => `${count} ${label}`).join(" · ") || "0 個招式",
   "builder.breakCount": ({ pokemon, moves }) => `${pokemon} 隻寶可夢 · ${moves} 個招式`,
   "builder.sortBreakpoint": "臨界點優先",
   "builder.sortDefault": "預設順序",

@@ -271,3 +271,10 @@ test("Fickle Beam, Spit Up and Beat Up notes have zh-TW lines", async () => {
   }
   assert.equal(formatDamageNote(notes[2], "zh-TW"), "假設已使用蓄力 2 次");
 });
+
+test("Builder bulk tab summary counts threat cards per coverage section, not exact spreads", () => {
+  const counts = { possible: 2, covered: 7, unreachable: 0 };
+  assert.equal(EN_MESSAGES["builder.bulkCount"](counts), "2 possible · 7 covered");
+  assert.equal(ZH_TW_MESSAGES["builder.bulkCount"](counts), "2 可達成 · 7 已涵蓋");
+  assert.equal(EN_MESSAGES["builder.bulkCount"]({ possible: 0, covered: 0, unreachable: 0 }), "0 moves");
+});
