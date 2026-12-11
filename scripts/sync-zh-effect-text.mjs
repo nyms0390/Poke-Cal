@@ -3,7 +3,9 @@
 // usage overlays until sync-all reruns): the official zh-Hant effect text (src/data/zh-effect-text.js)
 // and the ability and item names in `aliases` (matched by identifier, then
 // src/locales/zh-tw-name-overrides.js on top). Rebuilds public/web and public/mcp-catalogs.
-// Needs raw.githubusercontent.com.
+// Needs raw.githubusercontent.com. Fails closed like the other syncs: the updated catalogs must
+// pass the `ZH_TEXT_METRICS` checks in src/data/catalog-validation.js (minimums, at most 25% shrink
+// versus the committed files) or nothing is written (`--allow-shrink` skips only the shrink check).
 import {
   POKEAPI_FLAVOR_TEXT_URLS,
   attachZhEffectText,
@@ -11,14 +13,15 @@ import {
   zhFlavorTextById,
 } from "../src/data/zh-effect-text.js";
 import { applyZhTwNameOverrides } from "../src/locales/zh-tw-name-overrides.js";
+import { ZH_TEXT_METRICS, assertValidCatalogs } from "../src/data/catalog-validation.js";
 import { buildMcpCatalogs, buildWebCatalogs } from "./build-web-catalogs.mjs";
-import { fetchText, isMainModule, readJson, writeJsonEntries } from "./lib/sync-utils.mjs";
+import { fetchText, hasFlag, isMainModule, readJson, writeJsonEntries } from "./lib/sync-utils.mjs";
 import { attachIdentifierAliases, parseLocalizedNamesByNumber } from "./sync-pokemon-data.mjs";
 
 const directory = new URL("../public/", import.meta.url);
 const CSV_BASE = "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/";
 
-export async function syncZhEffectText({ fetcher = fetchText, source = directory } = {}) {
+export async function syncZhEffectText({ fetcher = fetchText, source = directory, allowShrink = false, minimums } = {}) {
   const [
     moves, abilities, items,
     moveCsv, abilityCsv, itemCsv, abilitiesCsv, itemsCsv, abilityNamesCsv, itemNamesCsv,
@@ -51,6 +54,13 @@ export async function syncZhEffectText({ fetcher = fetchText, source = directory
     abilityIdsByIdentifier,
     itemIdsByIdentifier,
   });
+  assertValidCatalogs(updated, {
+    label: "PokeAPI zh-TW names and effect text",
+    baseline: { moves, abilities, items },
+    metrics: ZH_TEXT_METRICS,
+    allowShrink,
+    ...(minimums ? { minimums } : {}),
+  });
   await writeJsonEntries(source, updated);
   return Object.fromEntries(Object.entries(updated).map(([kind, entries]) =>
     [kind, entries.filter((entry) => entry.zhTwDesc).length]));
@@ -68,7 +78,7 @@ function inOriginalKeyOrder(entry, original) {
 
 if (isMainModule(import.meta.url)) {
   try {
-    const counts = await syncZhEffectText();
+    const counts = await syncZhEffectText({ allowShrink: hasFlag(process.argv.slice(2), "--allow-shrink") });
     await buildWebCatalogs();
     await buildMcpCatalogs();
     console.log(`zh-TW names and effect text: ${counts.moves} moves, ${counts.abilities} abilities, ${counts.items} items with effect text; rebuilt web/MCP catalogs`);

@@ -34,11 +34,11 @@ function syntheticCatalogs({ usage = true, spreads = true, ncp = true, aliases =
       { id: "missingno", name: "MissingNo", aliases: ["Alias"], champions: { legal: false } },
     ],
     moves: [
-      { id: "thunderbolt", aliases: aliases ? ["十萬伏特"] : [], champions: { legal: true } },
+      { id: "thunderbolt", aliases: aliases ? ["十萬伏特"] : [], ...(aliases ? { zhTwDesc: "向對手發出強力電流進行攻擊。" } : {}), champions: { legal: true } },
       { id: "tackle", champions: { legal: false } },
     ],
-    items: [{ id: "lightball", aliases: aliases ? ["電氣球"] : [], champions: { legal: true } }],
-    abilities: [{ id: "static", aliases: aliases ? ["靜電"] : [], champions: { legal: true } }],
+    items: [{ id: "lightball", aliases: aliases ? ["電氣球"] : [], ...(aliases ? { zhTwDesc: "讓皮卡丘攜帶後，攻擊和特攻會提高的神奇之球。" } : {}), champions: { legal: true } }],
+    abilities: [{ id: "static", aliases: aliases ? ["靜電"] : [], ...(aliases ? { zhTwDesc: "身上帶有靜電，有時會讓接觸到的對手麻痺。" } : {}), champions: { legal: true } }],
     teams: { tournaments: [{ topCut: [{}, {}] }, { topCut: [{}] }] },
   };
 }
@@ -60,6 +60,9 @@ test("computes catalog metrics from synthetic catalogs", () => {
     itemsWithZhAliases: 1,
     abilities: 1,
     abilitiesWithZhAliases: 1,
+    movesWithZhDesc: 1,
+    abilitiesWithZhDesc: 1,
+    itemsWithZhDesc: 1,
     teamTournaments: 2,
     teamCount: 3,
   });
