@@ -2942,7 +2942,7 @@ button:disabled {
 .builder-analysis-tab[aria-selected="true"] {
   border-bottom-color: var(--accent);
   background: var(--surface);
-  color: var(--ink);
+  color: var(--accent-dark);
 }
 
 .builder-analysis-tab > span {
@@ -2952,7 +2952,8 @@ button:disabled {
 
 .builder-analysis-tab > strong {
   min-width: 0;
-  color: var(--accent);
+  /* Teal marks only the selected tab, as on the Matchups tabs; the count follows the label. */
+  color: inherit;
   font-size: var(--text-xs);
   font-weight: 600;
   text-align: right;
