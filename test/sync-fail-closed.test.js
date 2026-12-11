@@ -12,6 +12,7 @@ import { updatePublicData as updateNcp } from "../scripts/sync-ncp-spreads.mjs";
 import { updatePublicData as updateLimitless } from "../scripts/sync-limitless-champions-usage.mjs";
 import { updatePublicData as updateSmogon } from "../scripts/sync-champions-spreads.mjs";
 import { syncPokemonData } from "../scripts/sync-pokemon-data.mjs";
+import { syncZhEffectText } from "../scripts/sync-zh-effect-text.mjs";
 import { SMOGON_STATS_URL } from "../src/data/smogon-data.js";
 import { validateDataDirectory } from "../scripts/validate-data.mjs";
 
@@ -212,6 +213,28 @@ test("Limitless earlier-regulation download failure leaves all catalogs untouche
       },
     }), /M-B unavailable/);
     assert.deepEqual(formats, ["M-D", "M-C", "M-B"]);
+    assert.deepEqual(await snapshot(), before);
+  });
+});
+
+test("zh-TW effect text sync refuses header-only PokeAPI CSVs and writes nothing", async () => {
+  // Found by review (2026-12-11): this sync used to write 0 zh names and texts and exit 0.
+  await withCommittedCatalogs(async ({ directory, snapshot }) => {
+    const before = await snapshot();
+    const headers = {
+      move_flavor_text: "move_id,version_group_id,language_id,flavor_text",
+      ability_flavor_text: "ability_id,version_group_id,language_id,flavor_text",
+      item_flavor_text: "item_id,version_group_id,language_id,flavor_text",
+      "abilities.csv": "id,identifier,generation_id,is_main_series",
+      "items.csv": "id,identifier,category_id,cost,fling_power,fling_effect_id",
+      ability_names: "ability_id,local_language_id,name",
+      item_names: "item_id,local_language_id,name",
+    };
+    const fetcher = async (url) => Object.entries(headers).find(([name]) => url.includes(name))?.[1] ?? "";
+    await assert.rejects(
+      syncZhEffectText({ source: directory, fetcher }),
+      /PokeAPI zh-TW names and effect text failed validation; nothing was written[\s\S]*movesWithZhDesc: \d+ is below[\s\S]*itemsWithZhAliases: 0 is below[\s\S]*itemsWithZhDesc: 0 is below[\s\S]*abilitiesWithZhAliases: 0 is below/,
+    );
     assert.deepEqual(await snapshot(), before);
   });
 });
