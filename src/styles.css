@@ -2732,6 +2732,13 @@ button:disabled {
   line-height: 1.45;
 }
 
+/* Who moves first is the turn's result, so it reads as body text; the Speed numbers support it. */
+.damage-result-summary #move-order {
+  color: var(--ink);
+  font-size: var(--type-intro);
+  font-weight: 600;
+}
+
 /* ---------- Responsive ---------- */
 
 @media (max-width: 720px) {
