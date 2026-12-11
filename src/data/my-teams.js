@@ -90,6 +90,45 @@ export function formatMemberPaste({ pokemon, item = "", ability = "", nature = "
   return lines.join("\n");
 }
 
+// A tournament team member (Limitless: names, no spread) as paste text. Limitless lists a Mega as
+// its base species holding the stone: `megaForm: true` saves the Mega form, so the calculator
+// races the form that battles; `false` keeps the base species, as Showdown imports it. Names
+// are written as the catalogs spell them (`lookups`: itemLookup/abilityLookup/moveLookup maps
+// by id), unknown ones as submitted. `species` is the resolved Pokémon name.
+export function tournamentMemberPaste(submitted, { species = submitted?.name ?? "", lookups = {}, megaForm = true } = {}) {
+  if (!submitted) return "";
+  const catalogName = (value, lookup) => (value ? lookup?.get(normalizeId(value))?.name ?? value : "");
+  const stone = submitted.item ? lookups.itemLookup?.get(normalizeId(submitted.item)) : null;
+  const mega = Object.entries(stone?.megaStone ?? {})
+    .find(([base]) => normalizeId(base) === normalizeId(species))?.[1];
+  return formatMemberPaste({
+    pokemon: (megaForm ? mega : null) ?? species,
+    item: catalogName(submitted.item, lookups.itemLookup),
+    ability: catalogName(submitted.ability, lookups.abilityLookup),
+    nature: submitted.nature ?? "",
+    moves: (submitted.moves ?? []).map((move) => catalogName(move, lookups.moveLookup)),
+  });
+}
+
+// What the New/Edit team dialog's paste holds: the team name from a backup header, every
+// member block, the parse of the first six, how many name a known Pokémon, and whether Save
+// is allowed. A paste with text but no recognized Pokémon would save a team of "?" cards
+// (docs/DECISIONS.md "My teams"); an empty paste is fine (a new empty team, or renaming a
+// team whose members were all removed).
+export function readTeamPaste(text, catalogs = {}) {
+  const { name, members } = splitTeamPaste(text);
+  const parsed = members.slice(0, TEAM_MEMBER_LIMIT).map((member) => parseSetPaste(member, catalogs));
+  const recognized = parsed.filter((entry) => entry.pokemon).length;
+  return {
+    name,
+    members,
+    parsed,
+    recognized,
+    extra: Math.max(0, members.length - TEAM_MEMBER_LIMIT),
+    canSave: members.length === 0 || recognized > 0,
+  };
+}
+
 // Each member paste with its parse (parseSetPaste against the page's catalogs).
 export function parseTeamMembers(team, catalogs = {}) {
   return cleanMembers(team?.members).map((text) => ({ text, parsed: parseSetPaste(text, catalogs) }));

@@ -5,9 +5,10 @@ import {
   createMyTeamStore,
   formatTeamPaste,
   parseTeamMembers,
+  readTeamPaste,
   splitTeamPaste,
 } from "../data/my-teams.js";
-import { formatSetPaste, parseSetPaste } from "../data/set-paste.js";
+import { formatSetPaste } from "../data/set-paste.js";
 import { readTeamScreens } from "../data/team-screens.js";
 import { TEAM_SHARE_KEY, readShareHash, shareUrl, teamFromShare, teamSharePayload, urlWithoutHash } from "../data/share-link.js";
 import { championsDefaultsForPokemon } from "../data/usage-defaults.js";
@@ -336,12 +337,9 @@ function openDialog(team) {
 // the parser's warnings (unknown names, SP over 66 is only warned about on the calculator).
 function renderParse() {
   if (!catalogs) return;
-  const { members } = splitTeamPaste(elements.paste.value);
-  const parsed = members.slice(0, TEAM_MEMBER_LIMIT).map((text) => parseSetPaste(text, catalogs));
+  const { members, parsed, recognized, extra, canSave } = readTeamPaste(elements.paste.value, catalogs);
   const lines = [];
-  const recognized = parsed.filter((entry) => entry.pokemon).length;
-  // A paste with no recognized Pokémon would save a team of "?" cards (docs/DECISIONS.md "My teams").
-  elements.save.disabled = recognized === 0;
+  elements.save.disabled = !canSave;
   if (members.length === 0) {
     lines.push(["", t("myTeams.parseEmpty")]);
   } else if (recognized === 0) {
@@ -350,8 +348,8 @@ function renderParse() {
     const names = parsed.map((entry) => entry.pokemon ? localizedName(entry.pokemon) : "?");
     lines.push(["ok", t("myTeams.parseFound", { count: parsed.length, names: names.join(" · ") })]);
   }
-  if (members.length > TEAM_MEMBER_LIMIT) {
-    lines.push(["warn", t("myTeams.parseTooMany", { count: members.length - TEAM_MEMBER_LIMIT })]);
+  if (extra > 0) {
+    lines.push(["warn", t("myTeams.parseTooMany", { count: extra })]);
   }
   for (const entry of parsed) {
     for (const warning of entry.warnings) lines.push(["warn", formatSetWarning(warning, getLocale())]);
