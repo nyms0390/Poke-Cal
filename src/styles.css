@@ -1073,7 +1073,8 @@ button:disabled {
 
 .teammate-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  /* 260px keeps the longest names (Basculegion, Arcanine-Hisui) on one line beside the share. */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
   gap: 4px 16px;
   margin: 0;
   padding: 0;
