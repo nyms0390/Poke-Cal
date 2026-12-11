@@ -4707,6 +4707,15 @@ textarea:focus-visible {
   font-variant-numeric: tabular-nums;
 }
 
+/* The total is a different kind of number from the six stats: a tinted cell with dark teal. */
+.lookup-page .base-stat-total {
+  background: var(--surface-tint);
+}
+
+.lookup-page .base-stat-total strong {
+  color: var(--accent-dark);
+}
+
 .lookup-page .lookup-section,
 .lookup-page .lookup-move-panel {
   min-width: 0;
