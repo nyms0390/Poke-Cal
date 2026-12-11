@@ -10,6 +10,9 @@
   /* Color tokens */
   --accent: #166a70;
   --accent-dark: #0d5056;
+  /* Large color fills (type stripes, damage bars, the KO race strip) sit one step below full
+     saturation, so they stay quieter than deep teal; text and small badges keep full color. */
+  --quiet-fill: saturate(80%) opacity(78%);
   --accent-soft: rgb(22 106 112 / 11%);
   --accent-ring: rgb(22 106 112 / 18%);
   --ink: #18272b;
@@ -5466,6 +5469,7 @@ textarea:focus-visible {
   position: absolute;
   inset: 0 0 auto;
   height: 4px;
+  filter: var(--quiet-fill);
 }
 
 .battle-set-card .set-summary {
@@ -6285,6 +6289,7 @@ textarea:focus-visible {
 }
 
 .matchups-share-segment {
+  filter: var(--quiet-fill);
   display: grid;
   place-items: center;
   flex-basis: 0;
@@ -10421,6 +10426,7 @@ main > .turn-editor {
   position: absolute;
   top: 0;
   bottom: 0;
+  filter: var(--quiet-fill);
 }
 
 /* The roll range: the last hit's color, hatched over the track. */
@@ -10488,6 +10494,7 @@ main > .turn-editor {
   width: 10px;
   height: 10px;
   border-radius: 3px;
+  filter: var(--quiet-fill);
 }
 
 .turn-hits li.turn-hit-note {
