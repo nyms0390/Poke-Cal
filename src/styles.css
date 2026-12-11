@@ -1073,7 +1073,8 @@ button:disabled {
 
 .teammate-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  /* 260px keeps the longest names (Basculegion, Arcanine-Hisui) on one line beside the share. */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
   gap: 4px 16px;
   margin: 0;
   padding: 0;
@@ -2942,7 +2943,7 @@ button:disabled {
 .builder-analysis-tab[aria-selected="true"] {
   border-bottom-color: var(--accent);
   background: var(--surface);
-  color: var(--ink);
+  color: var(--accent-dark);
 }
 
 .builder-analysis-tab > span {
@@ -2952,7 +2953,8 @@ button:disabled {
 
 .builder-analysis-tab > strong {
   min-width: 0;
-  color: var(--accent);
+  /* Teal marks only the selected tab, as on the Matchups tabs; the count follows the label. */
+  color: inherit;
   font-size: var(--text-xs);
   font-weight: 600;
   text-align: right;
@@ -6894,6 +6896,23 @@ textarea:focus-visible {
 
 .matchups-verdict-label.stalemate {
   color: var(--muted);
+}
+
+/* Hard counter and hard check: the decisive severity reads as a tinted pill, not only words. */
+.matchups-verdict-label.decisive {
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.matchups-verdict-label.loss.decisive {
+  background: rgb(194 59 59 / 11%);
+  color: var(--danger-dark);
+}
+
+.matchups-verdict-label.win.decisive {
+  background: rgb(20 158 97 / 12%);
+  color: var(--success-dark);
 }
 
 .matchups-detail {

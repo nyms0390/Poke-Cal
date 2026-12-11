@@ -875,6 +875,8 @@ function resultBadge(row) {
   const badge = document.createElement("span");
   const { outcome, decisive } = row.result;
   badge.className = `matchups-verdict-label ${outcome}`;
+  // Hard counter and hard check are a severity above Beats you and You win: a tinted pill.
+  if (decisive && (outcome === "loss" || outcome === "win")) badge.classList.add("decisive");
   if (outcome === "loss") {
     badge.textContent = t(decisive ? "matchups.hardCounter" : "matchups.beatsYou");
   } else if (outcome === "win") {

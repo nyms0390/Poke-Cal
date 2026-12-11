@@ -249,7 +249,10 @@ export const EN_MESSAGES = {
   "builder.noItem": "No item",
   "builder.commanded": "Commanded",
   "builder.remove": ({ name }) => `Remove ${name}`,
-  "builder.bulkCount": ({ spreads, matchups }) => `${spreads} spreads · ${matchups} analyzed moves`,
+  // Bulk tab summary: how many threat cards land in each coverage section shown below it.
+  "builder.bulkCount": ({ possible, covered, unreachable }) =>
+    [[possible, "possible"], [covered, "covered"], [unreachable, "unreachable"]]
+      .filter(([count]) => count > 0).map(([count, label]) => `${count} ${label}`).join(" · ") || "0 moves",
   "builder.breakCount": ({ pokemon, moves }) => `${pokemon} Pokémon · ${moves} moves`,
   "builder.sortBreakpoint": "Breakpoint priority",
   "builder.sortDefault": "Default order",

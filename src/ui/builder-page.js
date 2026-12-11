@@ -644,14 +644,14 @@ function renderBulkPoints(inputs) {
   );
 }
 
+// The tab names the outcome the panel explains: threat cards per coverage section, not the raw
+// count of exact spreads (0 whenever the SP budget is already spent).
 function renderBulkCount(results) {
-  const matchupCount = results.reduce((total, { matchups }) => total + matchups.length, 0);
-  const spreadCount = results.reduce((total, { matchups }) =>
-    total + matchups.reduce((sum, { points }) => sum + points.length, 0), 0);
-  elements.bulkCount.textContent = t("builder.bulkCount", {
-    spreads: spreadCount,
-    matchups: matchupCount,
-  });
+  const counts = { possible: 0, covered: 0, unreachable: 0 };
+  for (const { matchups, coverage } of results) {
+    if (matchups.length > 0 && coverage) counts[coverage.status] += 1;
+  }
+  elements.bulkCount.textContent = t("builder.bulkCount", counts);
 }
 
 // One threat's defensive matchups and coverage, memoized by the bulk context and threat.
