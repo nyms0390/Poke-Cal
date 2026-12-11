@@ -2655,6 +2655,11 @@ button:disabled {
   gap: 8px;
 }
 
+.damage-unsupported {
+  grid-column: 2 / -1;
+  justify-self: end;
+}
+
 /* Type badge, move name and any priority badge on one line. */
 .damage-result-title {
   display: inline-flex;

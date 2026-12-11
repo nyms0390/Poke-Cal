@@ -1641,13 +1641,18 @@ function renderDamageCard(move, sourceSide, selected, calcInput, moveOptions = {
   if (move.type) name.append(typeBadge(move.type));
   name.append(localizedName(move));
 
-  const percent = document.createElement("span");
-  percent.className = "damage-percent";
-  percent.textContent = damageResult.supported
-    ? `${damageResult.minPercent}–${damageResult.maxPercent}%`
-    : t("battle.unsupported");
-  heading.append(name, percent);
-  if (damageResult.supported) heading.append(koPill(damageResult.ko));
+  if (damageResult.supported) {
+    const percent = document.createElement("span");
+    percent.className = "damage-percent";
+    percent.textContent = `${damageResult.minPercent}–${damageResult.maxPercent}%`;
+    heading.append(name, percent, koPill(damageResult.ko));
+  } else {
+    // Unsupported reads as a grey pill in the KO pill system, not a bold damage figure.
+    const pill = document.createElement("span");
+    pill.className = "turn-ko is-none damage-unsupported";
+    pill.textContent = t("battle.unsupported");
+    heading.append(name, pill);
+  }
 
   const priority = Number(move.priority ?? 0);
   if (priority !== 0) {
