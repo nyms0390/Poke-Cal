@@ -1056,8 +1056,7 @@ button:disabled {
   gap: 12px;
 }
 
-.lookup-panel-grid > .catalog-panel,
-.lookup-build-column > .catalog-panel {
+.lookup-panel-grid > .catalog-panel {
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-micro);
@@ -1184,16 +1183,6 @@ button:disabled {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   gap: 12px;
-}
-
-/* Lookup's build details are two columns (Abilities over Items, Smogon spreads over NCP sets) that
-   stack on their own, so a short panel never stretches to a tall neighbor's row and leaves a blank.
-   The columns may end at different heights; that beats a blank inside a card. */
-.lookup-build-column {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  min-width: 0;
 }
 
 .ability-heading,
@@ -1942,17 +1931,12 @@ button:disabled {
 }
 
 /* Lookup's cards inside a panel all keep 12px to their edges, the same as the panels themselves:
-   NCP set rows, ability and item cards. Cards in a row keep their own height so a short one
-   doesn't stretch and leave a blank under its text. */
+   NCP set rows, ability and item cards. Side-by-side cards share their row's height (owner asked
+   for equal-height blocks, 2026-12-11). */
 .lookup-page .ncp-set-row .set-row-body,
 .lookup-page .ability-card,
 .lookup-page .item-card {
   padding: 12px;
-}
-
-.lookup-page .ability-list,
-.lookup-page .item-list {
-  align-items: start;
 }
 
 /* NCP sets keep the 2×2 moves of Battle's build-sheet cards at every width; a long name wraps
@@ -4723,21 +4707,14 @@ textarea:focus-visible {
   grid-column: auto;
 }
 
-/* Each Battle profile card is as tall as its content, so Defensive matchups doesn't stretch to
-   Common build's height and leave a blank under its badges; every card ends 12px below its last
-   row, like the Build details panels. */
-.lookup-page .lookup-profile-grid {
-  align-items: start;
-}
+
 
 .lookup-page .lookup-panel-grid > .catalog-panel,
-.lookup-page .lookup-build-column > .catalog-panel,
 .lookup-page .lookup-move-panel {
   box-shadow: none;
 }
 
-.lookup-page .lookup-panel-grid > .catalog-panel,
-.lookup-page .lookup-build-column > .catalog-panel {
+.lookup-page .lookup-panel-grid > .catalog-panel {
   padding: 12px;
 }
 
