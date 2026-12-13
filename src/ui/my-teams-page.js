@@ -1,4 +1,4 @@
-import { attachShareLinkField, hideShareLink, showShareLink } from "./share-link-field.js";
+import { attachShareLinkField, copyLinkToClipboard, hideShareLink, showShareLink } from "./share-link-field.js";
 import {
   TEAM_MEMBER_LIMIT,
   applyParsedMember,
@@ -149,8 +149,8 @@ async function initialize() {
 
 // A `#team=` share link opens the New team dialog filled with the shared team, so nothing is
 // saved until the user presses Save team (docs/DECISIONS.md "Share links").
-function openSharedTeam() {
-  const shared = teamFromShare(readShareHash(globalThis.location?.hash, TEAM_SHARE_KEY));
+async function openSharedTeam() {
+  const shared = teamFromShare(await readShareHash(globalThis.location?.hash, TEAM_SHARE_KEY));
   if (!shared) return;
   const next = urlWithoutHash(globalThis.location.href);
   try {
@@ -169,11 +169,11 @@ async function copyTeamLink() {
   const team = store.selectedTeam();
   if (!team) return;
   const url = shareUrl(globalThis.location.href, TEAM_SHARE_KEY, teamSharePayload(team));
-  showShareLink(elements.shareUrl, url);
-  try {
-    await navigator.clipboard.writeText(url);
+  const copied = copyLinkToClipboard(url);
+  showShareLink(elements.shareUrl, await url);
+  if (await copied) {
     elements.teamStatus.textContent = t("myTeams.shareCopied", { name: team.name });
-  } catch {
+  } else {
     // No clipboard (insecure context or refused): the link stays selected in the field below.
     elements.teamStatus.textContent = t("myTeams.shareCopyFailed");
     elements.shareUrl.focus();

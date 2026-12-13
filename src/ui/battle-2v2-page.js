@@ -8,7 +8,7 @@ import { activeSetFromState, applyActiveSet, createActiveSetStore } from "../dat
 import { MY_TEAMS_STORAGE_KEY, applyParsedMember, createMyTeamStore } from "../data/my-teams.js";
 import { formatSetPaste } from "../data/set-paste.js";
 import { normalizeId } from "../data/catalog.js";
-import { readShareHash, shareUrl, urlWithoutHash } from "../data/share-link.js";
+import { hasShareHash, readShareHash, shareUrl, urlWithoutHash } from "../data/share-link.js";
 import { rankedOpponents } from "../data/matchup-analysis.js";
 import { commonTeammates } from "../data/pokemon.js";
 import { championsDefaultsForPokemon } from "../data/usage-defaults.js";
@@ -32,6 +32,7 @@ import { applyAmbientFieldControl, createAmbientFieldState } from "./field-state
 import { moveOptionsForSlot } from "./move-conditions.js";
 import { damageBar, primaryType } from "./damage-bar.js";
 import { createFadingStatus } from "./fading-status.js";
+import { copyLinkToClipboard } from "./share-link-field.js";
 import { mountSetEditor } from "./set-editor.js";
 import { mountSetSheet } from "./set-sheet.js";
 
@@ -246,7 +247,7 @@ async function initialize() {
   catalogs = await loadCatalogs({ onStatus: (message, phase) => showStatus(elements.status, message, { quiet: phase === "loaded" }) });
   if (!catalogs) return;
   // A share link wins over the saved turn, and is then dropped from the address bar.
-  const shared = turnStateFromPayload(readShareHash(globalThis.location?.hash, TURN_SHARE_KEY));
+  const shared = turnStateFromPayload(await readShareHash(globalThis.location?.hash, TURN_SHARE_KEY));
   const stored = shared ?? turnStore.read();
   if (stored) {
     slots = Object.fromEntries(SLOT_KEYS.map((key) => [key, restoreSlot(stored.slots[key])]));
@@ -260,7 +261,7 @@ async function initialize() {
     if (SLOT_KEYS.some((key) => stored.slots[key] && !slots[key])) elements.shareStatus.textContent = t("turn.shareMissing");
   }
   globalThis.addEventListener?.("hashchange", () => {
-    if (readShareHash(globalThis.location?.hash, TURN_SHARE_KEY)) globalThis.location.reload();
+    if (hasShareHash(globalThis.location?.hash, TURN_SHARE_KEY)) globalThis.location.reload();
   });
   fillEmptySlots();
   syncFieldInputs();
@@ -282,11 +283,12 @@ function removeShareHash() {
 // Copies a link that restores all four sets, their moves and targets, and the field.
 async function copyShareLink() {
   fadingStatus.cancel();
-  const url = shareUrl(globalThis.location.href, TURN_SHARE_KEY, turnStatePayload({ slots, actions, field }));
-  try {
-    await navigator.clipboard.writeText(url);
+  const pending = shareUrl(globalThis.location.href, TURN_SHARE_KEY, turnStatePayload({ slots, actions, field }));
+  const copied = copyLinkToClipboard(pending);
+  const url = await pending;
+  if (await copied) {
     elements.shareStatus.textContent = t("turn.shareCopied");
-  } catch {
+  } else {
     // No clipboard (insecure context or refused): put the link in the address bar instead.
     try {
       globalThis.history?.replaceState(globalThis.history.state, "", url);
