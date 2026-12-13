@@ -28,8 +28,8 @@ import { confirmDialog, promptSetName } from "./app-dialog.js";
 import { createStorageStore } from "../data/storage-store.js";
 import { MY_TEAMS_STORAGE_KEY, createMyTeamStore } from "../data/my-teams.js";
 import { finalSpeed } from "../engine/speed.js";
-import { readShareHash, shareUrl, urlWithoutHash } from "../data/share-link.js";
-import { attachShareLinkField, hideShareLink, showShareLink } from "./share-link-field.js";
+import { hasShareHash, readShareHash, shareUrl, urlWithoutHash } from "../data/share-link.js";
+import { attachShareLinkField, copyLinkToClipboard, hideShareLink, showShareLink } from "./share-link-field.js";
 import { CALC_SHARE_KEY, battleFromShare, battleSharePayload, fieldFromShare, fieldShare, planSharedSlot, sanitizeSideState } from "./battle-share.js";
 import { championsDefaultsForPokemon } from "../data/usage-defaults.js";
 import {
@@ -349,7 +349,7 @@ async function initialize() {
     ? findPokemon(activeEntry.set.pokemonId)
     : null;
   // A share link wins over a `?left=` link or a pending hand-off.
-  const shared = battleFromShare(readShareHash(globalThis.location?.hash, CALC_SHARE_KEY));
+  const shared = battleFromShare(await readShareHash(globalThis.location?.hash, CALC_SHARE_KEY));
   const savedTeams = teams;
   const savedField = fieldState;
   persistenceHeld = Boolean(shared);
@@ -385,7 +385,7 @@ async function initialize() {
   if (shared) elements.shareStatus.textContent = sharedMessage;
   // A share link pasted into this tab's address bar only changes the hash: read it like a load.
   globalThis.addEventListener?.("hashchange", () => {
-    if (readShareHash(globalThis.location?.hash, CALC_SHARE_KEY)) globalThis.location.reload();
+    if (hasShareHash(globalThis.location?.hash, CALC_SHARE_KEY)) globalThis.location.reload();
   });
   renderTeamStrip();
   // Back from My teams, or an edit in another tab, refreshes the strip.
@@ -442,11 +442,11 @@ async function copyShareLink() {
     defender: damageState.defender,
     field: fieldState,
   }));
-  showShareLink(elements.shareUrl, url);
-  try {
-    await navigator.clipboard.writeText(url);
+  const copied = copyLinkToClipboard(url);
+  showShareLink(elements.shareUrl, await url);
+  if (await copied) {
     elements.shareStatus.textContent = t("battle.shareCopied");
-  } catch {
+  } else {
     // No clipboard (insecure context or refused): the link stays selected in the field below.
     elements.shareStatus.textContent = t("battle.shareCopyFailed");
     elements.shareUrl.focus();

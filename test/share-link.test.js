@@ -3,8 +3,13 @@ import test from "node:test";
 
 import {
   MAX_SHARE_HASH_LENGTH,
+  MAX_SHARE_JSON_BYTES,
+  SHARE_KEY_ALIASES,
+  decodeAnySharePayload,
   decodeSharePayload,
+  encodeCompactSharePayload,
   encodeSharePayload,
+  hasShareHash,
   readShareHash,
   shareUrl,
   teamFromShare,
@@ -38,14 +43,82 @@ test("broken or oversized share text decodes to null", () => {
   assert.equal(decodeSharePayload("A".repeat(MAX_SHARE_HASH_LENGTH + 1)), null);
 });
 
-test("readShareHash needs the key and the current version", () => {
-  const url = shareUrl("https://example.test/Poke-Cal/battle.html?left=pikachu#old", "calc", { a: 1 });
+test("readShareHash needs the key and the current version", async () => {
+  const url = await shareUrl("https://example.test/Poke-Cal/battle.html?left=pikachu#old", "calc", { a: 1 });
   const parsed = new URL(url);
   assert.equal(parsed.search, "");
-  assert.deepEqual(readShareHash(parsed.hash, "calc"), { v: 1, a: 1 });
-  assert.equal(readShareHash(parsed.hash, "team"), null);
-  assert.equal(readShareHash(`#calc=${encodeSharePayload({ v: 2, a: 1 })}`, "calc"), null);
-  assert.equal(readShareHash("", "calc"), null);
+  assert.match(parsed.hash, /^#calc=2\.[A-Za-z0-9_-]+$/);
+  assert.deepEqual(await readShareHash(parsed.hash, "calc"), { v: 1, a: 1 });
+  assert.equal(await readShareHash(parsed.hash, "team"), null);
+  assert.equal(await readShareHash(`#calc=${encodeSharePayload({ v: 2, a: 1 })}`, "calc"), null);
+  assert.equal(await readShareHash(`#calc=${await encodeCompactSharePayload({ v: 2, a: 1 })}`, "calc"), null);
+  assert.equal(await readShareHash("", "calc"), null);
+  assert.equal(hasShareHash(parsed.hash, "calc"), true);
+  assert.equal(hasShareHash(parsed.hash, "team"), false);
+  assert.equal(hasShareHash("#calc=", "calc"), false);
+});
+
+test("links made before compact links still open", async () => {
+  // A link copied on 2026-12-10, before compact links: plain base64url JSON.
+  const payload = { v: 1, attacker: { pokemon: "incineroar", sp: { hp: 32, atk: 2 }, selectedMoveIds: ["fakeout"] }, field: { trickRoom: true } };
+  const old = `#calc=${encodeSharePayload(payload)}`;
+  assert.match(old, /^#calc=eyJ/);
+  assert.deepEqual(await readShareHash(old, "calc"), payload);
+});
+
+test("compact links round-trip every aliased key, Chinese text included, and are shorter", async () => {
+  const value = Object.fromEntries(Object.keys(SHARE_KEY_ALIASES).map((key, index) => [key, { [key]: [index, null, "雨"] }]));
+  const compact = await encodeCompactSharePayload(value);
+  assert.match(compact, /^2\.[A-Za-z0-9_-]+$/);
+  assert.deepEqual(await decodeAnySharePayload(compact), value);
+  assert.ok(compact.length < encodeSharePayload(value).length / 2);
+  // Keys that look like codes, or start with the escape, read back as written.
+  const tricky = { a: 1, "~a": 2, "~~": 3, attacker: { s: 4, sp: 5 } };
+  assert.deepEqual(await decodeAnySharePayload(await encodeCompactSharePayload(tricky)), tricky);
+});
+
+test("compact key codes are unique and never collide with a long key", () => {
+  const codes = Object.values(SHARE_KEY_ALIASES);
+  assert.equal(new Set(codes).size, codes.length);
+  for (const code of codes) assert.equal(Object.hasOwn(SHARE_KEY_ALIASES, code), false, code);
+  // Every side key the Battle readers accept has a code, so new keys get one too.
+  for (const key of Object.keys(SIDE_READERS)) assert.ok(Object.hasOwn(SHARE_KEY_ALIASES, key), key);
+});
+
+test("broken or oversized compact text decodes to null", async () => {
+  assert.equal(await decodeAnySharePayload("2."), null);
+  assert.equal(await decodeAnySharePayload("2.not base64!"), null);
+  assert.equal(await decodeAnySharePayload("2.AAAA"), null);
+  assert.equal(await decodeAnySharePayload(`2.${"A".repeat(MAX_SHARE_HASH_LENGTH)}`), null);
+  // A small link that would inflate past the cap (a zip bomb) is refused.
+  const bomb = await encodeCompactSharePayload({ v: 1, name: "x".repeat(MAX_SHARE_JSON_BYTES + 10) });
+  assert.ok(bomb.length < 1000);
+  assert.equal(await decodeAnySharePayload(bomb), null);
+});
+
+test("a real Battle calc link is less than half as long as the first links", async () => {
+  const attacker = sideFor("incineroar", { nature: "Careful", sp: { hp: 32, atk: 2, def: 10, spa: 0, spd: 22, spe: 0 },
+    ability: { id: "intimidate" }, item: { id: "sitrusberry" }, selectedMoveIds: ["fakeout", "flareblitz", "partingshot", "knockoff"] });
+  const defender = sideFor("garchomp", { nature: "Jolly", sp: { hp: 2, atk: 32, def: 0, spa: 0, spd: 0, spe: 32 },
+    ability: { id: "roughskin" }, item: { id: "choicescarf" }, selectedMoveIds: ["earthquake", "rockslide", "dragonclaw", "protect"],
+    stages: { atk: -1, def: 0, spa: 0, spd: 0, spe: 0 } });
+  const payload = battleSharePayload({ attacker, defender, field: { weather: "SunnyDay", attackerSide: { tailwind: true } } });
+  const compact = await shareUrl("https://example.test/battle.html", "calc", payload);
+  const plain = `https://example.test/battle.html#calc=${encodeSharePayload({ v: 1, ...payload })}`;
+  assert.ok(compact.length * 2 < plain.length, `${compact.length} vs ${plain.length}`);
+  assert.deepEqual(battleFromShare(await readShareHash(new URL(compact).hash, "calc")), battleFromShare({ v: 1, ...payload }));
+});
+
+test("browsers without CompressionStream still write and read plain links", async () => {
+  const saved = globalThis.CompressionStream;
+  globalThis.CompressionStream = undefined;
+  try {
+    const text = await encodeCompactSharePayload({ v: 1, a: 1 });
+    assert.match(text, /^eyJ/);
+    assert.deepEqual(await decodeAnySharePayload(text), { v: 1, a: 1 });
+  } finally {
+    globalThis.CompressionStream = saved;
+  }
 });
 
 test("urlWithoutHash drops only the hash", () => {
