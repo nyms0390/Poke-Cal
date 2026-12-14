@@ -14,11 +14,11 @@
   },
   "dependencies": {
     "@modelcontextprotocol/server": "2.4.0",
-    "agents": "0.35.0",
+    "agents": "0.36.0",
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "wrangler": "4.171.0"
+    "wrangler": "4.173.1"
   },
   "overrides": {
     "ws": "8.23.1"
