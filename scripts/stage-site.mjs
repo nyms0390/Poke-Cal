@@ -1,6 +1,8 @@
 // Stages the browser site for GitHub Pages into _site/ (or --out <dir>): the HTML pages,
-// src/, the slim catalogs in public/web/, public/icons/, public/images/, and the screenshot
-// reader's name font in public/fonts/. Tests, docs, MCP, scripts, agent skills, and the full public/*.json catalogs are
+// src/, the slim catalogs in public/web/, public/icons/, public/images/, the screenshot
+// reader's name font in public/fonts/, and the offline app: manifest.webmanifest, its icons in
+// public/app/, and sw.js, the service worker built from src/service-worker.js with this deploy's
+// version and the list of every staged file to precache. Tests, docs, MCP, scripts, agent skills, and the full public/*.json catalogs are
 // deliberately not published.
 import { execFileSync } from "node:child_process";
 import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
@@ -36,6 +38,32 @@ function siteVersion(root) {
   }
 }
 
+const SERVICE_WORKER_SOURCE = join("src", "service-worker.js");
+const SERVICE_WORKER_VERSION = 'const VERSION = "dev";';
+const SERVICE_WORKER_PRECACHE = "const PRECACHE = [];";
+
+// The service worker for one deploy: its cache name follows the version, and it precaches
+// every file in the list (paths relative to the site root).
+export function buildServiceWorker(source, { version, files }) {
+  if (!source.includes(SERVICE_WORKER_VERSION) || !source.includes(SERVICE_WORKER_PRECACHE)) {
+    throw new Error(`${SERVICE_WORKER_SOURCE} lost its VERSION or PRECACHE placeholder.`);
+  }
+  return source
+    .replace(SERVICE_WORKER_VERSION, `const VERSION = ${JSON.stringify(version)};`)
+    .replace(SERVICE_WORKER_PRECACHE, `const PRECACHE = ${JSON.stringify(files, null, 2)};`);
+}
+
+async function siteFiles(directory, prefix = "") {
+  const entries = await readdir(directory, { withFileTypes: true });
+  const nested = await Promise.all(entries.map((entry) => {
+    const relativePath = prefix ? `${prefix}/${entry.name}` : entry.name;
+    if (entry.name.startsWith(".")) return [];
+    if (entry.isDirectory()) return siteFiles(join(directory, entry.name), relativePath);
+    return [relativePath];
+  }));
+  return nested.flat();
+}
+
 async function jsFiles(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
   const nested = await Promise.all(entries.map((entry) => {
@@ -58,7 +86,11 @@ export async function stageSite({ root = repositoryRoot, out = join(root, "_site
   }
 
   const skipHidden = (source) => !basename(source).startsWith(".");
-  await cp(join(root, "src"), join(outDirectory, "src"), { recursive: true, filter: skipHidden });
+  const serviceWorkerSource = resolve(root, SERVICE_WORKER_SOURCE);
+  await cp(join(root, "src"), join(outDirectory, "src"), {
+    recursive: true,
+    filter: (source) => skipHidden(source) && resolve(source) !== serviceWorkerSource,
+  });
   for (const file of await jsFiles(join(outDirectory, "src"))) {
     await writeFile(file, versionSpecifiers(await readFile(file, "utf8"), version));
   }
@@ -82,6 +114,18 @@ export async function stageSite({ root = repositoryRoot, out = join(root, "_site
       join(outDirectory, "public", "web", `${name}.json`),
     );
   }
+  // The offline app's manifest and icons.
+  await cp(join(root, "manifest.webmanifest"), join(outDirectory, "manifest.webmanifest"));
+  await cp(join(root, "public", "app"), join(outDirectory, "public", "app"), {
+    recursive: true,
+    filter: skipHidden,
+  });
+  // Last, so the precache list holds every other staged file (sw.js itself is not precached).
+  const files = (await siteFiles(outDirectory)).sort();
+  await writeFile(
+    join(outDirectory, "sw.js"),
+    buildServiceWorker(await readFile(serviceWorkerSource, "utf8"), { version, files }),
+  );
   // Serve files as-is (no Jekyll processing on GitHub Pages).
   await writeFile(join(outDirectory, ".nojekyll"), "");
 
@@ -93,7 +137,7 @@ if (isMainModule(import.meta.url)) {
     const { out, pages } = await stageSite({
       out: argumentValue(process.argv.slice(2), "--out") ?? join(repositoryRoot, "_site"),
     });
-    console.log(`Staged ${pages.length} pages, src/, public/icons/, public/images/, and public/web/ into ${out}`);
+    console.log(`Staged ${pages.length} pages, src/, public/, the manifest and sw.js into ${out}`);
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;

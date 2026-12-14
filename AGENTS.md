@@ -40,7 +40,7 @@ npm run sync-ncp-spreads       # overlay NCP curated Champions sets (needs only 
 npm run sync-all               # all four syncs in order, then build-web-catalogs
 npm run build-web-catalogs     # derive slim public/web/*.json and MCP public/mcp-catalogs/*.json from public/*.json (run after any sync)
 npm run validate-data          # check public/*.json metrics; add -- --baseline <dir> for the shrink check
-npm run stage-site             # stage the GitHub Pages site into _site/ (pages, src/, public/icons, public/web)
+npm run stage-site             # stage the GitHub Pages site into _site/ (pages, src/, public/icons, public/web, manifest, sw.js); SERVE_ROOT=_site npm start tries the offline app
 npm run bump-showdown          # move scripts/showdown-pin.json to the latest Showdown master (-- --commit <sha> / --ref <branch>)
 ```
 

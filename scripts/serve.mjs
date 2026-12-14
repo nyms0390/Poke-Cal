@@ -21,7 +21,9 @@ export const CONTENT_TYPES = Object.freeze({
   ".png": "image/png",
   ".svg": "image/svg+xml",
   ".txt": "text/plain; charset=utf-8",
+  ".webmanifest": "application/manifest+json; charset=utf-8",
   ".webp": "image/webp",
+  ".woff2": "font/woff2",
 });
 
 // Resolves a request pathname to a file path inside `root`, or returns an HTTP status code.

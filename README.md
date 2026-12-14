@@ -29,7 +29,7 @@ npm start   # http://127.0.0.1:4173 (PORT and SERVE_ROOT change the port and roo
 npm test    # app test suite, including the design lint
 ```
 
-Generated catalogs in `public/` are committed and refreshed weekly by GitHub Actions, so you only sync data to refresh it sooner. Pushes to `main` deploy the site to GitHub Pages and the MCP to Cloudflare.
+Generated catalogs in `public/` are committed and refreshed weekly by GitHub Actions, so you only sync data to refresh it sooner. Pushes to `main` deploy the site to GitHub Pages and the MCP to Cloudflare. The site installs as an offline app (Add to Home Screen on iPhone and iPad, Install in Chrome and Edge) and picks up new data on its next online launch.
 
 ## Docs
 
