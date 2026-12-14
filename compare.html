@@ -6,6 +6,10 @@
     <meta name="theme-color" content="#f7f8f5" />
     <meta name="description" content="Compare Champions set variants against the same common opponents." />
     <title>PokéCal — Compare sets</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./public/app/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="./public/app/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="PokéCal" />
     <link rel="stylesheet" href="./src/styles.css" />
   </head>
   <body>
@@ -99,5 +103,6 @@
       <footer><span id="status" role="status" aria-live="polite" aria-atomic="true">Loading Pokémon data…</span><span data-i18n="matchups.footer">Limitless usage · Smogon ladder spreads · Level 50 · 1 SP = 8 EV</span></footer>
     </main>
     <script type="module" src="./src/ui/compare-page.js"></script>
+    <script type="module" src="./src/ui/offline-app.js"></script>
   </body>
 </html>

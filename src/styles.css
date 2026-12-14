@@ -5046,6 +5046,69 @@ textarea:focus-visible {
   }
 }
 
+/* ---------- Offline app notice (shared by all routes) ---------- */
+/* One line under the header: "new version ready · Reload", or iOS's Add to Home Screen hint. */
+
+.app-notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0;
+  padding: 4px 4px 4px 16px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.app-notice[hidden] {
+  display: none;
+}
+
+.app-notice-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 8px 0;
+  color: var(--ink);
+  font-size: var(--type-supporting);
+  line-height: 1.45;
+}
+
+.app-notice-action,
+.app-notice-close {
+  flex: none;
+  min-height: 44px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--accent-dark);
+  font-size: var(--type-label);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.app-notice-action {
+  padding: 8px 16px;
+}
+
+.app-notice-close {
+  min-width: 44px;
+  color: var(--muted);
+  font-size: var(--type-section-title);
+  line-height: 1;
+}
+
+.app-notice-action:hover,
+.app-notice-close:hover {
+  background: var(--accent-soft);
+}
+
+.app-notice-action:focus-visible,
+.app-notice-close:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
 /* ---------- Shared workspace ---------- */
 /* A sticky input sidebar beside the results. At phone widths the sidebar moves into the set
    sheet (see "Set sheet") and a summary card takes its place above the results. */
