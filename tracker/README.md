@@ -2,10 +2,10 @@
 
 ## In this repo
 
-Imported from the prototype folder in `~/Documents/PokéCal-review-trial/prototype/`. Recordings, frame dumps and `out*/` folders are not in git (see `.gitignore`); the videos stay in the trial folder. Paths:
+Imported from the prototype folder in `~/Documents/poke-cal-review-trial/prototype/`. Recordings, frame dumps and `out*/` folders are not in git (see `.gitignore`); the videos stay in the trial folder on the Mac, and the rest of that folder is in the private repo `nyms0390/poke-cal-review-trial`. Paths:
 
 - Catalogs: `lexicon.mjs` reads `public/web/*.json` from the checkout holding `tracker/` (`parse.mjs --repo <dir>` overrides).
-- Trial data: `POKECAL_TRIAL_DIR` (default `~/Documents/PokéCal-review-trial`) for `run-fast.sh`'s default video; `POKECAL_IPAD_VIDEO` (default `~/Desktop/1030_2005.mov`) for `run.sh`. Paths below like `../ladder-1/` and `../floette/` mean that trial folder.
+- Trial data: `POKECAL_TRIAL_DIR` (default `~/Documents/poke-cal-review-trial`) for `run-fast.sh`'s default video; `POKECAL_IPAD_VIDEO` (default `~/Desktop/1030_2005.mov`) for `run.sh`. Paths below like `../ladder-1/` and `../floette/` mean that trial folder.
 - `fixtures/`: saved fasttrack `ocr.jsonl` with the `turn-log.jsonl` the parser produced from it, for offline checks:
   - `live-1/`: the real live match (AirPlay display capture), plus `turn-log.before-fixes.jsonl`.
   - `ipad-ladder-1/`: `run-fast.sh` on the iPad recording 1030_2005.mov (scored against the built-in ladder-1 truth; `compare.md`).
