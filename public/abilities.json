@@ -14,8 +14,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 344,
-      "usagePercent": 3.2155543092166763
+      "usageCount": 355,
+      "usagePercent": 3.0880306193458593
     },
     "zhTwDesc": "與自身同屬性的招式威力會提高。"
   },
@@ -40,8 +40,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 9,
-      "usagePercent": 0.08412787436904094
+      "usageCount": 6,
+      "usagePercent": 0.052192066805845504
     },
     "zhTwDesc": "一般屬性的招式會變為飛行屬性。威力會少量提高。"
   },
@@ -75,8 +75,9 @@
     "aliases": [
       "氣閘"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "所有天氣的影響都會消失。"
   },
@@ -96,8 +97,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.01869508319312021
+      "usageCount": 1,
+      "usagePercent": 0.008698677800974252
     },
     "zhTwDesc": "如果在最後使出招式，招式的威力就會變強。"
   },
@@ -122,7 +123,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 3,
-      "usagePercent": 0.028042624789680313
+      "usagePercent": 0.026096033402922752
     },
     "zhTwDesc": "要害被擊中時會大發雷霆。攻擊力會提高到最大。"
   },
@@ -137,8 +138,9 @@
     "aliases": [
       "憤怒甲殼"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "ＨＰ因對手的攻擊降到一半時，會因憤怒而降低防禦和特防，但攻擊、特攻和速度會提高。"
   },
@@ -164,8 +166,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 3,
-      "usagePercent": 0.028042624789680313
+      "usageCount": 1,
+      "usagePercent": 0.008698677800974252
     },
     "zhTwDesc": "察覺對手持有的危險招式。"
   },
@@ -192,8 +194,9 @@
     "aliases": [
       "沙穴"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "在戰鬥中讓對手無法逃走。"
   },
@@ -215,8 +218,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 261,
-      "usagePercent": 2.4397083567021873
+      "usageCount": 292,
+      "usagePercent": 2.5400139178844814
     },
     "zhTwDesc": "包覆著頭部的神秘尾巴使對手無法對我方使出先制招式。"
   },
@@ -238,8 +241,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 3,
-      "usagePercent": 0.028042624789680313
+      "usageCount": 4,
+      "usagePercent": 0.03479471120389701
     },
     "zhTwDesc": "可防住向自己和同伴發出的心靈攻擊。"
   },
@@ -261,8 +264,9 @@
     "aliases": [
       "人馬一體"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "兼具蕾冠王的緊張感和雪暴馬的蒼白嘶鳴這２種特性。"
   },
@@ -284,8 +288,9 @@
     "aliases": [
       "人馬一體"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "兼具蕾冠王的緊張感和靈幽馬的漆黑嘶鳴這２種特性。"
   },
@@ -303,8 +308,9 @@
     "aliases": [
       "氣場破壞"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "讓氣場的效果逆轉，並降低威力。"
   },
@@ -318,12 +324,12 @@
     "rating": 3.5,
     "num": 319,
     "shortDesc": "This Pokemon receives 1/2 damage from contact moves.",
-    "champions": {
-      "legal": true
-    },
     "aliases": [
       "波導防護"
-    ]
+    ],
+    "champions": {
+      "legal": true
+    }
   },
   {
     "id": "baddreams",
@@ -347,8 +353,9 @@
     "aliases": [
       "夢魘"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "給予陷入睡眠狀態的對手傷害。"
   },
@@ -362,8 +369,9 @@
     "aliases": [
       "撿球"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "當寶可夢沒有攜帶道具時，會撿回第１個投出後捕捉失敗的精靈球。"
   },
@@ -378,8 +386,9 @@
     "aliases": [
       "蓄電池"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "會提高我方的特殊招式的威力。"
   },
@@ -430,8 +439,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 5,
-      "usagePercent": 0.046737707982800525
+      "usageCount": 12,
+      "usagePercent": 0.10438413361169101
     },
     "zhTwDesc": "打倒對手時，與訓練家的牽絆會加深，自己的攻擊、特攻和速度會提高。"
   },
@@ -446,8 +455,9 @@
     "aliases": [
       "災禍之玉"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "在喚來災厄之勾玉的力量下，除自己以外的特防會變弱。"
   },
@@ -462,8 +472,9 @@
     "aliases": [
       "異獸提升"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "打倒對手的時候，會提高自己最高的那項能力。"
   },
@@ -482,8 +493,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 3,
-      "usagePercent": 0.028042624789680313
+      "usageCount": 2,
+      "usagePercent": 0.017397355601948505
     },
     "zhTwDesc": "ＨＰ因對手的攻擊降到一半時，特攻會提高。"
   },
@@ -504,7 +515,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 3,
-      "usagePercent": 0.028042624789680313
+      "usagePercent": 0.026096033402922752
     },
     "zhTwDesc": "不會受到降低防禦的效果影響。"
   },
@@ -529,8 +540,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 337,
-      "usagePercent": 3.1501215180407556
+      "usageCount": 336,
+      "usagePercent": 2.9227557411273484
     },
     "zhTwDesc": "ＨＰ減少的時候，火屬性的招式威力會提高。"
   },
@@ -550,8 +561,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 11,
-      "usagePercent": 0.10282295756216114
+      "usageCount": 9,
+      "usagePercent": 0.07828810020876827
     },
     "zhTwDesc": "可防住對手的球和彈類的招式。"
   },
@@ -585,8 +596,9 @@
     "aliases": [
       "蒼白嘶鳴"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "打倒對手時會用冰冷的聲音嘶鳴並提高攻擊。"
   },
@@ -608,8 +620,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 131,
-      "usagePercent": 1.2245279491493737
+      "usageCount": 110,
+      "usagePercent": 0.9568545581071677
     },
     "zhTwDesc": "天氣為晴朗時，速度會提高。"
   },
@@ -629,8 +641,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 77,
-      "usagePercent": 0.7197607029351281
+      "usageCount": 145,
+      "usagePercent": 1.2613082811412666
     },
     "zhTwDesc": "不會因對手的招式或特性而被降低能力。"
   },
@@ -650,8 +662,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 31,
-      "usagePercent": 0.28977378949336324
+      "usageCount": 21,
+      "usagePercent": 0.18267223382045927
     },
     "zhTwDesc": "任何天氣的影響都會消失。"
   },
@@ -693,8 +705,9 @@
     "aliases": [
       "絕對睡眠"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "總是半夢半醒的狀態，絕對不會醒來。可在睡著的狀況下進行攻擊。"
   },
@@ -713,17 +726,18 @@
     "num": 279,
     "desc": "If this Pokemon is a Tatsugiri and a Dondozo is an active ally, this Pokemon goes into the Dondozo's mouth. The Dondozo has its Attack, Special Attack, Speed, Defense, and Special Defense raised by 2 stages. During the effect, the Dondozo cannot be switched out, this Pokemon cannot select an action, and attacks targeted at this Pokemon will be avoided but it will still take indirect damage. If this Pokemon faints during the effect, a Pokemon can be switched in as a replacement but the Dondozo remains unable to be switched out. If the Dondozo faints during the effect, this Pokemon regains the ability to select an action.",
     "shortDesc": "If ally is Dondozo: this Pokemon cannot act or be hit, +2 to all Dondozo's stats.",
+    "champions": {
+      "desc": "If this Pokemon is a Tatsugiri and a Dondozo is an active ally, this Pokemon goes into the Dondozo's mouth. The Dondozo has its Attack, Special Attack, Speed, Defense, and Special Defense raised by 2 stages. During the effect, the Dondozo cannot be switched out, this Pokemon cannot select an action, and attacks targeted at this Pokemon will be redirected to the Dondozo, but it will still take indirect damage. If this Pokemon faints during the effect, a Pokemon can be switched in as a replacement but the Dondozo remains unable to be switched out. If the Dondozo faints during the effect, this Pokemon regains the ability to select an action.",
+      "legal": true,
+      "source": "Limitless",
+      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
+      "usageCount": 72,
+      "usagePercent": 0.6263048016701461
+    },
     "activate": "  {POKEMON} was swallowed by {TARGET} and became {TARGET}'s commander!",
     "aliases": [
       "發號施令"
     ],
-    "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 39,
-      "usagePercent": 0.36455412226584405
-    },
     "zhTwDesc": "出場時，若我方有吃吼霸，便會進入吃吼霸的口中，從那裡發號施令。"
   },
   {
@@ -741,8 +755,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 205,
-      "usagePercent": 1.9162460272948216
+      "usageCount": 131,
+      "usagePercent": 1.139526791927627
     },
     "zhTwDesc": "被對手降低能力時，特攻會大幅提高。"
   },
@@ -761,8 +775,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 21,
-      "usagePercent": 0.1962983735277622
+      "usageCount": 19,
+      "usagePercent": 0.16527487821851078
     },
     "zhTwDesc": "因為擁有複眼，會提高招式的命中率。"
   },
@@ -788,8 +802,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 17,
-      "usagePercent": 0.1589082071415218
+      "usageCount": 12,
+      "usagePercent": 0.10438413361169101
     },
     "zhTwDesc": "能力的變化會逆轉，原本提高時會降低，原本降低時會提高。"
   },
@@ -823,8 +837,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 3,
-      "usagePercent": 0.028042624789680313
+      "usageCount": 8,
+      "usagePercent": 0.06958942240779402
     },
     "zhTwDesc": "出場時，會複製同伴的能力變化。"
   },
@@ -839,8 +853,9 @@
     "aliases": [
       "棉絮"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "受到攻擊時會撒下棉絮，降低除自己以外的所有寶可夢的速度。"
   },
@@ -860,8 +875,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.009347541596560104
+      "usageCount": 2,
+      "usagePercent": 0.017397355601948505
     },
     "zhTwDesc": "食用樹果後，會在下一回合結束時從胃裡取出，以１次為限再次食用。"
   },
@@ -880,7 +895,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
-      "usagePercent": 0.009347541596560104
+      "usagePercent": 0.008698677800974252
     },
     "zhTwDesc": "出場時，會從貝殼撒藥，將我方的能力變化復原。"
   },
@@ -899,8 +914,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 270,
-      "usagePercent": 2.523836231071228
+      "usageCount": 325,
+      "usagePercent": 2.8270702853166316
     },
     "zhTwDesc": "受到攻擊時，有時會把對手的招式變為定身法狀態。"
   },
@@ -927,7 +942,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
-      "usagePercent": 0.009347541596560104
+      "usagePercent": 0.008698677800974252
     },
     "zhTwDesc": "有時會讓接觸到自己的對手陷入著迷狀態。"
   },
@@ -961,8 +976,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 21,
-      "usagePercent": 0.1962983735277622
+      "usageCount": 18,
+      "usagePercent": 0.15657620041753653
     },
     "zhTwDesc": "透過把周圍都弄濕，使誰都無法使用自爆等爆炸類的招式。"
   },
@@ -977,8 +992,9 @@
     "aliases": [
       "舞者"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "當有誰使出跳舞招式時，自己也能接著使出跳舞招式。"
   },
@@ -995,8 +1011,9 @@
     "aliases": [
       "暗黑氣場"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "全體的惡屬性招式變強。"
   },
@@ -1013,8 +1030,9 @@
     "aliases": [
       "不屈之盾"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "在戰鬥中首次出場時，防禦會提高。"
   },
@@ -1032,8 +1050,9 @@
     "aliases": [
       "鮮艷之軀"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "讓對手嚇一跳，使其無法對我方使出先制招式。"
   },
@@ -1050,8 +1069,9 @@
     "aliases": [
       "軟弱"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "ＨＰ降到一半以下時，會變得軟弱而使得攻擊和特攻減半。"
   },
@@ -1070,8 +1090,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 427,
-      "usagePercent": 3.9914002617311652
+      "usageCount": 403,
+      "usagePercent": 3.5055671537926236
     },
     "zhTwDesc": "被對手降低能力時，攻擊會大幅提高。"
   },
@@ -1086,8 +1106,9 @@
     "aliases": [
       "德爾塔氣流"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "變為令飛行屬性的弱點消失的天氣。"
   },
@@ -1102,8 +1123,9 @@
     "aliases": [
       "終結之地"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "變為讓水屬性攻擊失效的天氣。"
   },
@@ -1139,7 +1161,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 7,
-      "usagePercent": 0.06543279117592073
+      "usagePercent": 0.06089074460681977
     },
     "zhTwDesc": "用畫皮覆蓋住身體，可防住１次攻擊。"
   },
@@ -1159,7 +1181,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
-      "usagePercent": 0.009347541596560104
+      "usagePercent": 0.008698677800974252
     },
     "zhTwDesc": "比較對手的防禦和特防，根據較低的那項能力相應地提高自己的攻擊或特攻。"
   },
@@ -1179,8 +1201,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 128,
-      "usagePercent": 1.1964853243596933
+      "usageCount": 291,
+      "usagePercent": 2.531315240083507
     },
     "zhTwDesc": "龍屬性的招式威力會提高。"
   },
@@ -1216,8 +1238,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 236,
-      "usagePercent": 2.2060198167881846
+      "usageCount": 205,
+      "usagePercent": 1.7832289491997215
     },
     "zhTwDesc": "出場時，會將天氣變為下雨。"
   },
@@ -1236,7 +1258,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 66,
-      "usagePercent": 0.616937745372967
+      "usagePercent": 0.5741127348643006
     },
     "zhTwDesc": "出場時，會將天氣變為晴朗。"
   },
@@ -1263,7 +1285,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 5,
-      "usagePercent": 0.046737707982800525
+      "usagePercent": 0.043493389004871263
     },
     "zhTwDesc": "下雨天氣時和受到水屬性的招式攻擊時，ＨＰ會回復。晴朗天氣時和受到火屬性的招式攻擊時，ＨＰ會減少。"
   },
@@ -1296,11 +1318,7 @@
       "食土"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.01869508319312021
+      "legal": true
     },
     "zhTwDesc": "受到地面屬性的招式攻擊時，不會受到傷害，而是會回復。"
   },
@@ -1359,8 +1377,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.01869508319312021
+      "usageCount": 1,
+      "usagePercent": 0.008698677800974252
     },
     "zhTwDesc": "出場時，會布下電氣場地。"
   },
@@ -1380,8 +1398,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.009347541596560104
+      "usageCount": 3,
+      "usagePercent": 0.026096033402922752
     },
     "zhTwDesc": "受到傷害時，會變成充電狀態。"
   },
@@ -1398,14 +1416,15 @@
     "name": "Embody Aspect (Cornerstone)",
     "rating": 3.5,
     "num": 304,
-    "shortDesc": "On switch-in, this Pokemon's Defense is raised by 1 stage.",
+    "shortDesc": "Terastallized Cornerstone Mask Ogerpon: On switch-in, Defense is raised by 1 stage.",
     "boost": "  The Cornerstone Mask worn by {POKEMON} shone brilliantly, and {POKEMON}'s Defense rose!",
-    "champions": {
-      "legal": true
-    },
     "aliases": [
       "面影輝映"
     ],
+    "isNonstandard": "Unobtainable",
+    "champions": {
+      "legal": false
+    },
     "zhTwDesc": "將回憶映於心中，使礎石面具發出光輝，提高自己的防禦。"
   },
   {
@@ -1421,14 +1440,15 @@
     "name": "Embody Aspect (Hearthflame)",
     "rating": 3.5,
     "num": 303,
-    "shortDesc": "On switch-in, this Pokemon's Attack is raised by 1 stage.",
+    "shortDesc": "Terastallized Hearthflame Mask Ogerpon: On switch-in, Attack is raised by 1 stage.",
     "boost": "  The Hearthflame Mask worn by {POKEMON} shone brilliantly, and {POKEMON}'s Attack rose!",
-    "champions": {
-      "legal": true
-    },
     "aliases": [
       "面影輝映"
     ],
+    "isNonstandard": "Unobtainable",
+    "champions": {
+      "legal": false
+    },
     "zhTwDesc": "將回憶映於心中，使火灶面具發出光輝，提高自己的攻擊。"
   },
   {
@@ -1444,14 +1464,15 @@
     "name": "Embody Aspect (Teal)",
     "rating": 3.5,
     "num": 301,
-    "shortDesc": "On switch-in, this Pokemon's Speed is raised by 1 stage.",
+    "shortDesc": "Terastallized Teal Mask Ogerpon: On switch-in, Speed is raised by 1 stage.",
     "boost": "  The Teal Mask worn by {POKEMON} shone brilliantly, and {POKEMON}'s Speed rose!",
-    "champions": {
-      "legal": true
-    },
     "aliases": [
       "面影輝映"
     ],
+    "isNonstandard": "Unobtainable",
+    "champions": {
+      "legal": false
+    },
     "zhTwDesc": "將回憶映於心中，使碧草面具發出光輝，提高自己的速度。"
   },
   {
@@ -1467,14 +1488,15 @@
     "name": "Embody Aspect (Wellspring)",
     "rating": 3.5,
     "num": 302,
-    "shortDesc": "On switch-in, this Pokemon's Special Defense is raised by 1 stage.",
+    "shortDesc": "Terastallized Wellspring Mask Ogerpon: On switch-in, Special Defense is raised by 1 stage.",
     "boost": "  The Wellspring Mask worn by {POKEMON} shone brilliantly, and {POKEMON}'s Sp. Def rose!",
-    "champions": {
-      "legal": true
-    },
     "aliases": [
       "面影輝映"
     ],
+    "isNonstandard": "Unobtainable",
+    "champions": {
+      "legal": false
+    },
     "zhTwDesc": "將回憶映於心中，使水井面具發出光輝，提高自己的特防。"
   },
   {
@@ -1492,8 +1514,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 86,
-      "usagePercent": 0.8038885773041691
+      "usageCount": 84,
+      "usagePercent": 0.7306889352818371
     },
     "zhTwDesc": "ＨＰ減到一半時，為了避開危險，會退回同行隊伍裡面。"
   },
@@ -1515,7 +1537,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 7,
-      "usagePercent": 0.06543279117592073
+      "usagePercent": 0.06089074460681977
     },
     "zhTwDesc": "全體的妖精屬性招式變強。"
   },
@@ -1546,12 +1568,12 @@
     "rating": 3.5,
     "num": 316,
     "shortDesc": "This Pokemon's offensive stat is multiplied by 1.5 while using a Fire-type attack.",
-    "champions": {
-      "legal": true
-    },
     "aliases": [
       "火焰鬃毛"
-    ]
+    ],
+    "champions": {
+      "legal": true
+    }
   },
   {
     "id": "flamebody",
@@ -1574,8 +1596,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 125,
-      "usagePercent": 1.1684426995700132
+      "usageCount": 77,
+      "usagePercent": 0.6697981906750173
     },
     "zhTwDesc": "有時會讓接觸到自己的對手陷入灼傷狀態。"
   },
@@ -1591,14 +1613,17 @@
     "aliases": [
       "受熱激升"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "陷入灼傷狀態時，特殊招式的威力會提高。"
   },
   {
     "id": "flashfire",
-    "condition": {},
+    "condition": {
+      "inherit": true
+    },
     "flags": {
       "breakable": 1
     },
@@ -1621,8 +1646,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 331,
-      "usagePercent": 3.094036268461395
+      "usageCount": 560,
+      "usagePercent": 4.871259568545581
     },
     "zhTwDesc": "受到火屬性的招式攻擊時，吸收火焰，讓自己使出的火屬性招式變強。"
   },
@@ -1653,8 +1678,9 @@
     "aliases": [
       "花之禮"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "天氣為晴朗時，自己和同伴的攻擊和特防能力會提高。"
   },
@@ -1676,8 +1702,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 245,
-      "usagePercent": 2.2901476911572254
+      "usageCount": 235,
+      "usagePercent": 2.044189283228949
     },
     "zhTwDesc": "我方的草屬性寶可夢能力不會降低。也不會陷入異常狀態。"
   },
@@ -1720,11 +1746,7 @@
       "陰晴不定"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.009347541596560104
+      "legal": true
     },
     "zhTwDesc": "在天氣的影響下，會變成水屬性、火屬性或冰屬性之中的一種。"
   },
@@ -1765,8 +1787,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 19,
-      "usagePercent": 0.17760329033464198
+      "usageCount": 16,
+      "usagePercent": 0.13917884481558804
     },
     "zhTwDesc": "可以減少我方受到的傷害。"
   },
@@ -1789,8 +1811,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 3,
-      "usagePercent": 0.028042624789680313
+      "usageCount": 7,
+      "usagePercent": 0.06089074460681977
     },
     "zhTwDesc": "出場時，可以察覺對手的持有物。"
   },
@@ -1804,8 +1826,9 @@
     "aliases": [
       "金屬防護"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "不會因對手的招式或特性而被降低能力。"
   },
@@ -1827,7 +1850,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 3,
-      "usagePercent": 0.028042624789680313
+      "usagePercent": 0.026096033402922752
     },
     "zhTwDesc": "對手的物理招式造成的傷害會減半。"
   },
@@ -1848,8 +1871,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 22,
-      "usagePercent": 0.2056459151243223
+      "usageCount": 33,
+      "usagePercent": 0.2870563674321503
     },
     "zhTwDesc": "ＨＰ全滿時，可以搶先在對手之前使出飛行屬性的招式。"
   },
@@ -1866,8 +1889,9 @@
     "aliases": [
       "電氣皮膚"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "一般屬性的招式會變為電屬性。威力會少量提高。"
   },
@@ -1903,8 +1927,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 232,
-      "usagePercent": 2.168629650401944
+      "usageCount": 192,
+      "usagePercent": 1.6701461377870561
     },
     "zhTwDesc": "既不氧化又堅韌的黃金之軀不會受到對手的變化類招式攻擊。"
   },
@@ -1935,8 +1959,9 @@
     "aliases": [
       "一猩一意"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "攻擊雖然會提高，但只能使出最初選擇的招式。"
   },
@@ -1972,8 +1997,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 835,
-      "usagePercent": 7.8051972331276875
+      "usageCount": 1016,
+      "usagePercent": 8.83785664578984
     },
     "zhTwDesc": "出場時，會布下青草場地。"
   },
@@ -1988,8 +2013,9 @@
     "aliases": [
       "漆黑嘶鳴"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "打倒對手時會用恐怖的聲音嘶鳴並提高特攻。"
   },
@@ -2027,8 +2053,9 @@
     "aliases": [
       "一口飛彈"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "衝浪或潛水時會叼來獵物。當受到傷害時，會吐出獵物攻擊對手。"
   },
@@ -2048,8 +2075,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.01869508319312021
+      "usageCount": 8,
+      "usagePercent": 0.06958942240779402
     },
     "zhTwDesc": "陷入異常狀態時，會拿出毅力，攻擊會提高。"
   },
@@ -2066,8 +2093,9 @@
     "aliases": [
       "強子引擎"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "出場時，會布下電氣場地。在電氣場地時，會因為未來的機關而使特攻升高。"
   },
@@ -2106,8 +2134,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 3,
-      "usagePercent": 0.028042624789680313
+      "usageCount": 4,
+      "usagePercent": 0.03479471120389701
     },
     "gen6": {
       "desc": "30% chance each of this Pokemon's adjacent allies has its non-volatile status condition cured at the end of each turn.",
@@ -2161,7 +2189,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 3,
-      "usagePercent": 0.028042624789680313
+      "usagePercent": 0.026096033402922752
     },
     "zhTwDesc": "自己的重量會變為２倍。"
   },
@@ -2175,8 +2203,9 @@
     "aliases": [
       "採蜜"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "戰鬥結束時，有時候會撿來甜甜蜜。"
   },
@@ -2196,8 +2225,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 168,
-      "usagePercent": 1.5703869882220975
+      "usageCount": 117,
+      "usagePercent": 1.0177453027139876
     },
     "zhTwDesc": "出場時款待同伴，使其回復少量ＨＰ。"
   },
@@ -2217,7 +2246,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
-      "usagePercent": 0.009347541596560104
+      "usagePercent": 0.008698677800974252
     },
     "zhTwDesc": "物理攻擊的威力會變為２倍。"
   },
@@ -2241,7 +2270,11 @@
       "飽了又餓"
     ],
     "champions": {
-      "legal": true
+      "legal": true,
+      "source": "Limitless",
+      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
+      "usageCount": 1,
+      "usagePercent": 0.008698677800974252
     },
     "zhTwDesc": "在每個回合結束時，會在滿腹花紋和空腹花紋之間交替改變樣子。"
   },
@@ -2300,8 +2333,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 23,
-      "usagePercent": 0.21499345672088244
+      "usageCount": 24,
+      "usagePercent": 0.20876826722338201
     },
     "zhTwDesc": "因為擁有以力量為傲的鉗子，不會被對手降低攻擊。"
   },
@@ -2324,8 +2357,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 15,
-      "usagePercent": 0.14021312394840157
+      "usageCount": 24,
+      "usagePercent": 0.20876826722338201
     },
     "zhTwDesc": "天氣為下雪時，會漸漸回復ＨＰ。"
   },
@@ -2355,8 +2388,9 @@
     "aliases": [
       "結凍頭"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "頭部的冰會代替自己承受物理攻擊，但是樣子會改變。下雪時，冰會回復原狀。"
   },
@@ -2372,8 +2406,9 @@
     "aliases": [
       "冰鱗粉"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "得到冰鱗粉的守護，受到的特殊攻擊傷害會減半。"
   },
@@ -2398,8 +2433,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.009347541596560104
+      "usageCount": 2,
+      "usagePercent": 0.017397355601948505
     },
     "zhTwDesc": "透過讓周圍變亮，命中率不會被降低。"
   },
@@ -2425,8 +2460,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 8,
-      "usagePercent": 0.07478033277248083
+      "usageCount": 12,
+      "usagePercent": 0.10438413361169101
     },
     "zhTwDesc": "假扮成同行隊伍中的最後一隻寶可夢出場，迷惑對手。"
   },
@@ -2447,7 +2482,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
-      "usagePercent": 0.009347541596560104
+      "usagePercent": 0.008698677800974252
     },
     "zhTwDesc": "因為體內擁有免疫能力，不會陷入中毒狀態。"
   },
@@ -2472,7 +2507,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 2,
-      "usagePercent": 0.01869508319312021
+      "usagePercent": 0.017397355601948505
     },
     "zhTwDesc": "變身為當前面對的寶可夢。"
   },
@@ -2500,7 +2535,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 14,
-      "usagePercent": 0.13086558235184145
+      "usagePercent": 0.12178148921363954
     },
     "zhTwDesc": "可穿透對手的屏障或替身進行攻擊。"
   },
@@ -2543,8 +2578,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 85,
-      "usagePercent": 0.7945410357076089
+      "usageCount": 79,
+      "usagePercent": 0.6871955462769659
     },
     "zhTwDesc": "靠著經過鍛鍊的精神，不會因對手的攻擊而畏縮。面對威嚇也不會動搖。"
   },
@@ -2561,11 +2596,7 @@
       "不眠"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.009347541596560104
+      "legal": true
     },
     "zhTwDesc": "因為有著睡不著的體質，所以不會陷入睡眠狀態。"
   },
@@ -2598,8 +2629,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 989,
-      "usagePercent": 9.244718638997943
+      "usageCount": 889,
+      "usagePercent": 7.7331245650661105
     },
     "zhTwDesc": "出場時威嚇對手，使其退縮，從而降低對手的攻擊。"
   },
@@ -2616,8 +2647,9 @@
     "aliases": [
       "不撓之劍"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "在戰鬥中首次出場時，攻擊會提高。"
   },
@@ -2634,8 +2666,9 @@
     "aliases": [
       "鐵刺"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "用鐵刺給予接觸到自己的對手傷害。"
   },
@@ -2655,8 +2688,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 21,
-      "usagePercent": 0.1962983735277622
+      "usageCount": 20,
+      "usagePercent": 0.17397355601948505
     },
     "zhTwDesc": "使用到拳頭的招式威力會提高。"
   },
@@ -2674,8 +2707,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 49,
-      "usagePercent": 0.45802953823144515
+      "usageCount": 62,
+      "usagePercent": 0.5393180236604036
     },
     "zhTwDesc": "受到惡屬性的招式攻擊時，因為正義感，攻擊會提高。"
   },
@@ -2700,8 +2733,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.009347541596560104
+      "usageCount": 6,
+      "usagePercent": 0.052192066805845504
     },
     "zhTwDesc": "靠著銳利的目光，命中率不會被降低。"
   },
@@ -2746,8 +2779,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 12,
-      "usagePercent": 0.11217049915872125
+      "usageCount": 11,
+      "usagePercent": 0.09568545581071677
     },
     "zhTwDesc": "天氣為晴朗時，不會陷入異常狀態。"
   },
@@ -2779,8 +2812,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 142,
-      "usagePercent": 1.327350906711535
+      "usageCount": 204,
+      "usagePercent": 1.7745302713987474
     },
     "zhTwDesc": "從地面浮起，從而不會受到地面屬性招式的攻擊。"
   },
@@ -2804,7 +2837,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 11,
-      "usagePercent": 0.10282295756216114
+      "usagePercent": 0.09568545581071677
     },
     "zhTwDesc": "每次出場戰鬥時，變為與自己使出的招式相同的屬性１次。"
   },
@@ -2852,8 +2885,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 374,
-      "usagePercent": 3.4959805571134788
+      "usageCount": 391,
+      "usagePercent": 3.4011830201809325
     },
     "zhTwDesc": "將電屬性的招式吸引到自己身上，不但不會受到傷害，反而會提高特攻。"
   },
@@ -2873,8 +2906,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 3,
-      "usagePercent": 0.028042624789680313
+      "usageCount": 5,
+      "usagePercent": 0.043493389004871263
     },
     "zhTwDesc": "因為身體柔軟，不會陷入麻痺狀態。"
   },
@@ -2893,8 +2926,9 @@
     "aliases": [
       "甩不掉的氣味"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "被對手接觸到時，甩不掉的氣味會沾染給對手。"
   },
@@ -2933,8 +2967,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 199,
-      "usagePercent": 1.8601607777154607
+      "usageCount": 309,
+      "usagePercent": 2.6878914405010437
     },
     "zhTwDesc": "所有的聲音招式都變為水屬性。"
   },
@@ -2949,11 +2983,7 @@
       "遠隔"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.009347541596560104
+      "legal": true
     },
     "zhTwDesc": "可以不接觸對手就使出所有的招式。"
   },
@@ -2979,8 +3009,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 18,
-      "usagePercent": 0.16825574873808188
+      "usageCount": 16,
+      "usagePercent": 0.13917884481558804
     },
     "zhTwDesc": "可不受到由對手使出的變化類招式所影響，並將其反彈。"
   },
@@ -3004,7 +3034,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 3,
-      "usagePercent": 0.028042624789680313
+      "usagePercent": 0.026096033402922752
     },
     "zhTwDesc": "不會受到攻擊以外的傷害。"
   },
@@ -3024,7 +3054,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 4,
-      "usagePercent": 0.03739016638624042
+      "usagePercent": 0.03479471120389701
     },
     "zhTwDesc": "奪走被自己招式擊中的對手的道具。"
   },
@@ -3044,8 +3074,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 7,
-      "usagePercent": 0.06543279117592073
+      "usageCount": 9,
+      "usagePercent": 0.07828810020876827
     },
     "zhTwDesc": "將熾熱的熔岩覆蓋在身上，不會陷入冰凍狀態。"
   },
@@ -3076,8 +3106,9 @@
     "aliases": [
       "磁力"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "用磁力吸住鋼屬性的寶可夢，使其無法逃走。"
   },
@@ -3098,8 +3129,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.01869508319312021
+      "usageCount": 4,
+      "usagePercent": 0.03479471120389701
     },
     "zhTwDesc": "陷入異常狀態時，神奇鱗片會發生反應，防禦會提高。"
   },
@@ -3116,7 +3147,11 @@
       "超級發射器"
     ],
     "champions": {
-      "legal": true
+      "legal": true,
+      "source": "Limitless",
+      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
+      "usageCount": 1,
+      "usagePercent": 0.008698677800974252
     },
     "zhTwDesc": "波動和波導類招式的威力會提高。"
   },
@@ -3129,16 +3164,16 @@
     "rating": 3,
     "num": 315,
     "shortDesc": "This Pokemon's moves are used as if the effects of Sun were active.",
+    "aliases": [
+      "超級日光"
+    ],
     "champions": {
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.009347541596560104
-    },
-    "aliases": [
-      "超級日光"
-    ]
+      "usageCount": 2,
+      "usagePercent": 0.017397355601948505
+    }
   },
   {
     "id": "merciless",
@@ -3154,8 +3189,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.009347541596560104
+      "usageCount": 2,
+      "usagePercent": 0.017397355601948505
     },
     "zhTwDesc": "攻擊中毒狀態的對手時，必定會擊中要害。"
   },
@@ -3191,8 +3226,9 @@
     "aliases": [
       "心眼"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "一般屬性和格鬥屬性的招式可擊中幽靈屬性的寶可夢。可無視對手閃避率的變化，且命中率不會被降低。"
   },
@@ -3238,8 +3274,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 24,
-      "usagePercent": 0.2243409983174425
+      "usageCount": 20,
+      "usagePercent": 0.17397355601948505
     },
     "zhTwDesc": "只反彈自己受到的能力降低效果。"
   },
@@ -3253,8 +3289,9 @@
     "aliases": [
       "薄霧製造者"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "出場時，會布下薄霧場地。"
   },
@@ -3289,8 +3326,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 14,
-      "usagePercent": 0.13086558235184145
+      "usageCount": 17,
+      "usagePercent": 0.14787752261656228
     },
     "zhTwDesc": "可不受特性影響，向對手使出招式。"
   },
@@ -3315,8 +3352,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 21,
-      "usagePercent": 0.1962983735277622
+      "usageCount": 20,
+      "usagePercent": 0.17397355601948505
     },
     "zhTwDesc": "每一回合，能力中的某項會大幅提高，相對地某項會降低。"
   },
@@ -3334,7 +3371,11 @@
       "電氣引擎"
     ],
     "champions": {
-      "legal": true
+      "legal": true,
+      "source": "Limitless",
+      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
+      "usageCount": 1,
+      "usagePercent": 0.008698677800974252
     },
     "zhTwDesc": "受到電屬性的招式攻擊時，不但不會受到傷害，反而速度會提高。"
   },
@@ -3364,11 +3405,7 @@
       "自信過度"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 6,
-      "usagePercent": 0.056085249579360626
+      "legal": true
     },
     "zhTwDesc": "如果打倒對手，會充滿自信並提高攻擊。"
   },
@@ -3388,8 +3425,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 31,
-      "usagePercent": 0.28977378949336324
+      "usageCount": 25,
+      "usagePercent": 0.21746694502435632
     },
     "zhTwDesc": "ＨＰ全滿時，受到的傷害會變少。"
   },
@@ -3419,8 +3456,9 @@
     "aliases": [
       "多屬性"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "自己的屬性會依持有的石板而改變。"
   },
@@ -3453,7 +3491,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 2,
-      "usagePercent": 0.01869508319312021
+      "usagePercent": 0.017397355601948505
     },
     "zhTwDesc": "被對手接觸到時，會將對手變成木乃伊。"
   },
@@ -3469,8 +3507,9 @@
     "aliases": [
       "菌絲之力"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "使出變化類招式時，行動一定會變緩慢，但不會受到對手特性的干擾。"
   },
@@ -3490,7 +3529,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 10,
-      "usagePercent": 0.09347541596560105
+      "usagePercent": 0.08698677800974253
     },
     "zhTwDesc": "異常狀態會在離場後治癒。"
   },
@@ -3505,8 +3544,9 @@
     "aliases": [
       "腦核之力"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "可進一步提升效果絕佳招式的威力。"
   },
@@ -3534,8 +3574,9 @@
     "aliases": [
       "化學變化氣體"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "當場上有特性是化學變化氣體的寶可夢時，所有寶可夢的特性效果都會消失或無法發動。"
   },
@@ -3566,8 +3607,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 8,
-      "usagePercent": 0.07478033277248083
+      "usageCount": 13,
+      "usagePercent": 0.11308281141266527
     },
     "zhTwDesc": "由於無防守戰術，雙方使出的招式都必定會擊中。"
   },
@@ -3591,8 +3632,9 @@
     "aliases": [
       "一般皮膚"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "無論是什麼屬性的招式，全部都會變為一般屬性。威力會少量提高。"
   },
@@ -3621,8 +3663,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 34,
-      "usagePercent": 0.3178164142830436
+      "usageCount": 39,
+      "usagePercent": 0.33924843423799583
     },
     "zhTwDesc": "感覺遲鈍，不會陷入著迷和被挑釁狀態。面對威嚇也不會動搖。"
   },
@@ -3656,8 +3698,9 @@
     "aliases": [
       "緋紅脈動"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "出場時，會將天氣變為晴朗。日照很強時，會因為古代的脈動而使攻擊升高。"
   },
@@ -3709,8 +3752,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 38,
-      "usagePercent": 0.35520658066928396
+      "usageCount": 51,
+      "usagePercent": 0.44363256784968685
     },
     "zhTwDesc": "ＨＰ減少的時候，草屬性的招式威力會提高。"
   },
@@ -3736,7 +3779,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 2,
-      "usagePercent": 0.01869508319312021
+      "usagePercent": 0.017397355601948505
     },
     "zhTwDesc": "因為我行我素，不會陷入混亂狀態。面對威嚇也不會動搖。"
   },
@@ -3779,8 +3822,9 @@
     "aliases": [
       "粉彩護幕"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "自己和我方同伴都不會陷入中毒的異常狀態。"
   },
@@ -3796,8 +3840,9 @@
     "aliases": [
       "滅亡之軀"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "在受到接觸類招式攻擊時，３個回合後雙方都會陷入瀕死。替換寶可夢後效果就會消失。"
   },
@@ -3830,8 +3875,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.01869508319312021
+      "usageCount": 4,
+      "usagePercent": 0.03479471120389701
     },
     "zhTwDesc": "盜取接觸到自己的對手的道具。"
   },
@@ -3897,8 +3942,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 135,
-      "usagePercent": 1.261918115535614
+      "usageCount": 113,
+      "usagePercent": 0.9829505915100906
     },
     "zhTwDesc": "一般屬性的招式會變為妖精屬性。威力會少量提高。"
   },
@@ -3940,7 +3985,11 @@
       "毒療"
     ],
     "champions": {
-      "legal": true
+      "legal": true,
+      "source": "Limitless",
+      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
+      "usageCount": 1,
+      "usagePercent": 0.008698677800974252
     },
     "zhTwDesc": "陷入中毒狀態時，ＨＰ不會減少，反而會漸漸增加。"
   },
@@ -3983,8 +4032,9 @@
     "aliases": [
       "毒傀儡"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "因為桃歹郎的招式而陷入中毒狀態的對手同時也會陷入混亂狀態。"
   },
@@ -4003,8 +4053,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 43,
-      "usagePercent": 0.40194428865208454
+      "usageCount": 40,
+      "usagePercent": 0.3479471120389701
     },
     "zhTwDesc": "有時僅是接觸就能讓對手中毒。"
   },
@@ -4029,8 +4079,9 @@
     "aliases": [
       "群聚變形"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "ＨＰ變為一半時，細胞們會趕來支援，變為完全體形態。"
   },
@@ -4057,8 +4108,9 @@
     "aliases": [
       "化學之力"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "繼承被打倒的同伴的特性，變為相同的特性。"
   },
@@ -4074,8 +4126,9 @@
     "aliases": [
       "能量點"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "只要站在旁邊，招式的威力就會提高。"
   },
@@ -4098,8 +4151,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 409,
-      "usagePercent": 3.8231445129930828
+      "usageCount": 477,
+      "usagePercent": 4.149269311064718
     },
     "zhTwDesc": "可以搶先使出變化類招式。"
   },
@@ -4130,7 +4183,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 14,
-      "usagePercent": 0.13086558235184145
+      "usagePercent": 0.12178148921363954
     },
     "zhTwDesc": "給予對手壓迫感，大量減少其使用招式的ＰＰ。"
   },
@@ -4145,8 +4198,9 @@
     "aliases": [
       "始源之海"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "變為讓火屬性攻擊失效的天氣。"
   },
@@ -4160,8 +4214,9 @@
     "aliases": [
       "稜鏡裝甲"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "受到效果絕佳的攻擊時，可減弱其威力。"
   },
@@ -4176,8 +4231,9 @@
     "aliases": [
       "螺旋尾鰭"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "能無視具有吸引對手招式效果的特性或招式的影響。"
   },
@@ -4200,8 +4256,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 25,
-      "usagePercent": 0.2336885399140026
+      "usageCount": 19,
+      "usagePercent": 0.16527487821851078
     },
     "zhTwDesc": "每次出場戰鬥時，變為與自己使出的招式相同的屬性１次。"
   },
@@ -4235,8 +4291,9 @@
     "aliases": [
       "古代活性"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "攜帶著驅勁能量或天氣為晴朗時，數值最高的能力會提高。"
   },
@@ -4254,8 +4311,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 255,
-      "usagePercent": 2.3836231071228267
+      "usageCount": 211,
+      "usagePercent": 1.8354210160055673
     },
     "zhTwDesc": "出場時，會布下精神場地。"
   },
@@ -4277,8 +4334,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.01869508319312021
+      "usageCount": 1,
+      "usagePercent": 0.008698677800974252
     },
     "zhTwDesc": "聲音招式的威力會提高。受到聲音招式的傷害會減半。"
   },
@@ -4297,8 +4354,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 7,
-      "usagePercent": 0.06543279117592073
+      "usageCount": 6,
+      "usagePercent": 0.052192066805845504
     },
     "zhTwDesc": "因瑜伽的力量，物理攻擊的威力會變為２倍。"
   },
@@ -4352,8 +4409,9 @@
     "aliases": [
       "夸克充能"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "攜帶著驅勁能量或在電氣場地時，數值最高的能力會提高。"
   },
@@ -4375,8 +4433,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 21,
-      "usagePercent": 0.1962983735277622
+      "usageCount": 23,
+      "usagePercent": 0.2000695894224078
     },
     "zhTwDesc": "向對手施加威懾力，使其無法對我方使出先制招式。"
   },
@@ -4415,8 +4473,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.01869508319312021
+      "usageCount": 5,
+      "usagePercent": 0.043493389004871263
     },
     "zhTwDesc": "陷入異常狀態時，速度會提高。"
   },
@@ -4438,8 +4496,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 23,
-      "usagePercent": 0.21499345672088244
+      "usageCount": 24,
+      "usagePercent": 0.20876826722338201
     },
     "zhTwDesc": "天氣為下雨時，會漸漸回復ＨＰ。"
   },
@@ -4459,7 +4517,11 @@
       "膽怯"
     ],
     "champions": {
-      "legal": true
+      "legal": true,
+      "source": "Limitless",
+      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
+      "usageCount": 1,
+      "usagePercent": 0.008698677800974252
     },
     "zhTwDesc": "受到惡屬性、幽靈屬性和蟲屬性的招式攻擊，或受到威嚇時，會因膽怯而使得速度提高。"
   },
@@ -4508,7 +4570,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
-      "usagePercent": 0.009347541596560104
+      "usagePercent": 0.008698677800974252
     },
     "zhTwDesc": "繼承被打倒的同伴的特性，變為相同的特性。"
   },
@@ -4528,8 +4590,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 4,
-      "usagePercent": 0.03739016638624042
+      "usageCount": 3,
+      "usagePercent": 0.026096033402922752
     },
     "zhTwDesc": "會讓自己因反作用力而受傷的招式威力會提高。"
   },
@@ -4554,8 +4616,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.01869508319312021
+      "usageCount": 1,
+      "usagePercent": 0.008698677800974252
     },
     "zhTwDesc": "一般屬性的招式會變為冰屬性。威力會少量提高。"
   },
@@ -4573,8 +4635,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 43,
-      "usagePercent": 0.40194428865208454
+      "usageCount": 29,
+      "usagePercent": 0.2522616562282533
     },
     "zhTwDesc": "退回同行隊伍後，ＨＰ會少量回復。"
   },
@@ -4630,8 +4692,9 @@
     "aliases": [
       "ＡＲ系統"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "根據持有的記憶碟，自己的屬性會改變。"
   },
@@ -4654,8 +4717,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 121,
-      "usagePercent": 1.1310525331837729
+      "usageCount": 80,
+      "usagePercent": 0.6958942240779402
     },
     "zhTwDesc": "即使使出會受反作用力傷害的招式，ＨＰ也不會減少。"
   },
@@ -4671,8 +4734,9 @@
     "aliases": [
       "搬岩"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "岩石屬性的招式威力會提高。"
   },
@@ -4700,8 +4764,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 374,
-      "usagePercent": 3.4959805571134788
+      "usageCount": 369,
+      "usagePercent": 3.209812108559499
     },
     "zhTwDesc": "受到攻擊時，用粗糙的皮膚弄傷接觸到自己的對手。"
   },
@@ -4738,8 +4802,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.009347541596560104
+      "usageCount": 2,
+      "usagePercent": 0.017397355601948505
     },
     "zhTwDesc": "天氣為沙暴時，岩石屬性、地面屬性和鋼屬性招式的威力會提高。"
   },
@@ -4758,8 +4822,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 142,
-      "usagePercent": 1.327350906711535
+      "usageCount": 126,
+      "usagePercent": 1.0960334029227559
     },
     "zhTwDesc": "天氣為沙暴時，速度會提高。"
   },
@@ -4795,8 +4859,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 174,
-      "usagePercent": 1.6264722378014584
+      "usageCount": 156,
+      "usagePercent": 1.3569937369519833
     },
     "zhTwDesc": "出場時，會把天氣變為沙暴。"
   },
@@ -4818,8 +4882,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 8,
-      "usagePercent": 0.07478033277248083
+      "usageCount": 6,
+      "usagePercent": 0.052192066805845504
     },
     "zhTwDesc": "在沙暴中閃避率會提高。"
   },
@@ -4838,11 +4902,7 @@
       "食草"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.01869508319312021
+      "legal": true
     },
     "zhTwDesc": "受到草屬性的招式攻擊時，不但不會受到傷害，反而攻擊會提高。"
   },
@@ -4868,8 +4928,9 @@
     "aliases": [
       "魚群"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "ＨＰ多的時候會聚起來變強。ＨＰ剩餘量變少時，群體會分崩離析。"
   },
@@ -4893,8 +4954,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 29,
-      "usagePercent": 0.271078706300243
+      "usageCount": 43,
+      "usagePercent": 0.3740431454418929
     },
     "zhTwDesc": "一般屬性和格鬥屬性的招式可擊中幽靈屬性的寶可夢。面對威嚇也不會動搖。"
   },
@@ -4912,8 +4973,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.01869508319312021
+      "usageCount": 1,
+      "usagePercent": 0.008698677800974252
     },
     "zhTwDesc": "出場時，敵方和我方的光牆、反射壁和極光幕的效果會消失。"
   },
@@ -4931,8 +4992,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.01869508319312021
+      "usageCount": 1,
+      "usagePercent": 0.008698677800974252
     },
     "zhTwDesc": "受到攻擊時，會將腳下變成青草場地。"
   },
@@ -4951,8 +5012,9 @@
     "aliases": [
       "天恩"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "受到上天保佑，容易出現招式的追加效果。"
   },
@@ -4966,8 +5028,9 @@
     "aliases": [
       "幻影防守"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "ＨＰ全滿時，受到的傷害會變少。"
   },
@@ -5001,8 +5064,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 6,
-      "usagePercent": 0.056085249579360626
+      "usageCount": 5,
+      "usagePercent": 0.043493389004871263
     },
     "zhTwDesc": "踩住對手的影子使其無法逃走或替換。"
   },
@@ -5021,8 +5084,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 15,
-      "usagePercent": 0.14021312394840157
+      "usageCount": 20,
+      "usagePercent": 0.17397355601948505
     },
     "zhTwDesc": "切斬對手的招式威力會提高。"
   },
@@ -5069,8 +5132,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 4,
-      "usagePercent": 0.03739016638624042
+      "usageCount": 5,
+      "usagePercent": 0.043493389004871263
     },
     "zhTwDesc": "招式會失去追加效果，但可以用更高的威力使出招式。"
   },
@@ -5091,8 +5154,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 6,
-      "usagePercent": 0.056085249579360626
+      "usageCount": 7,
+      "usagePercent": 0.06089074460681977
     },
     "zhTwDesc": "被堅硬的殼保護著，對手的攻擊不會擊中要害。"
   },
@@ -5129,7 +5192,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
-      "usagePercent": 0.009347541596560104
+      "usagePercent": 0.008698677800974252
     },
     "zhTwDesc": "被鱗粉守護著，不會受到招式的追加效果影響。"
   },
@@ -5155,8 +5218,9 @@
     "aliases": [
       "界限盾殼"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "ＨＰ變為一半時，殼會壞掉，變得更有攻擊性。"
   },
@@ -5209,7 +5273,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
-      "usagePercent": 0.009347541596560104
+      "usagePercent": 0.008698677800974252
     },
     "zhTwDesc": "使用連續招式時，每回都能以最多次數進行攻擊。"
   },
@@ -5238,8 +5302,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 6,
-      "usagePercent": 0.056085249579360626
+      "usageCount": 11,
+      "usagePercent": 0.09568545581071677
     },
     "zhTwDesc": "在５回合內，攻擊和速度會減半。"
   },
@@ -5261,7 +5325,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 3,
-      "usagePercent": 0.028042624789680313
+      "usagePercent": 0.026096033402922752
     },
     "zhTwDesc": "天氣為下雪時，速度會提高。"
   },
@@ -5279,8 +5343,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 7,
-      "usagePercent": 0.06543279117592073
+      "usageCount": 10,
+      "usagePercent": 0.08698677800974253
     },
     "zhTwDesc": "擊中要害時，威力會進一步提高。"
   },
@@ -5306,8 +5370,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 39,
-      "usagePercent": 0.36455412226584405
+      "usageCount": 50,
+      "usagePercent": 0.43493389004871263
     },
     "zhTwDesc": "天氣為下雪時，閃避率會提高。"
   },
@@ -5328,8 +5392,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 83,
-      "usagePercent": 0.7758459525144887
+      "usageCount": 148,
+      "usagePercent": 1.2874043145441894
     },
     "zhTwDesc": "出場時，會將天氣變為下雪。"
   },
@@ -5352,8 +5416,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 46,
-      "usagePercent": 0.4299869134417649
+      "usageCount": 37,
+      "usagePercent": 0.32185107863604734
     },
     "zhTwDesc": "天氣為晴朗時特攻會提高，但每回合ＨＰ會減少。"
   },
@@ -5373,8 +5437,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 83,
-      "usagePercent": 0.7758459525144887
+      "usageCount": 88,
+      "usagePercent": 0.7654836464857342
     },
     "zhTwDesc": "受到效果絕佳的攻擊時，可減弱其威力。"
   },
@@ -5389,8 +5453,9 @@
     "aliases": [
       "魂心"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "每當場上有寶可夢陷入瀕死狀態時，特攻就會提高。"
   },
@@ -5419,14 +5484,14 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 33,
-      "usagePercent": 0.3084688726864835
+      "usageCount": 20,
+      "usagePercent": 0.17397355601948505
     },
     "zhTwDesc": "透過遮蔽聲音，不受到聲音招式的攻擊。"
   },
   {
     "id": "specialorder",
-    "isNonstandard": "Future",
+    "isNonstandard": null,
     "flags": {},
     "name": "Special Order",
     "rating": 4,
@@ -5437,7 +5502,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
-      "usagePercent": 0.009347541596560104
+      "usagePercent": 0.008698677800974252
     }
   },
   {
@@ -5457,8 +5522,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 42,
-      "usagePercent": 0.3925967470555244
+      "usageCount": 32,
+      "usagePercent": 0.2783576896311761
     },
     "zhTwDesc": "每一回合速度會變快。"
   },
@@ -5470,16 +5535,16 @@
     "rating": 3,
     "num": 318,
     "shortDesc": "If this Pokemon is hit by an attack, the attacker becomes burned.",
+    "aliases": [
+      "辣椒噴發"
+    ],
     "champions": {
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 3,
-      "usagePercent": 0.028042624789680313
-    },
-    "aliases": [
-      "辣椒噴發"
-    ]
+      "usageCount": 2,
+      "usagePercent": 0.017397355601948505
+    }
   },
   {
     "id": "stakeout",
@@ -5546,8 +5611,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 188,
-      "usagePercent": 1.7573378201532996
+      "usageCount": 172,
+      "usagePercent": 1.4961725817675715
     },
     "zhTwDesc": "受到攻擊時，防禦會提高。"
   },
@@ -5579,8 +5644,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 8,
-      "usagePercent": 0.07478033277248083
+      "usageCount": 4,
+      "usagePercent": 0.03479471120389701
     },
     "zhTwDesc": "若使出攻擊招式，會變為刀劍形態，若使出招式「王者盾牌」，會變為盾牌形態。"
   },
@@ -5605,8 +5670,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 6,
-      "usagePercent": 0.056085249579360626
+      "usageCount": 4,
+      "usagePercent": 0.03479471120389701
     },
     "zhTwDesc": "身上帶有靜電，有時會令接觸到的對手麻痺。"
   },
@@ -5624,8 +5689,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 7,
-      "usagePercent": 0.06543279117592073
+      "usageCount": 2,
+      "usagePercent": 0.017397355601948505
     },
     "zhTwDesc": "每次畏縮時，不屈之心就會燃起，速度也會提高。"
   },
@@ -5640,8 +5705,9 @@
     "aliases": [
       "蒸汽機"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "受到水屬性或火屬性招式攻擊時，速度會極大幅提高。"
   },
@@ -5657,8 +5723,9 @@
     "aliases": [
       "鋼能力者"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "鋼屬性的招式威力會提高。"
   },
@@ -5679,7 +5746,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
-      "usagePercent": 0.009347541596560104
+      "usagePercent": 0.008698677800974252
     },
     "zhTwDesc": "我方的鋼屬性攻擊威力會提高。"
   },
@@ -5748,8 +5815,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 23,
-      "usagePercent": 0.21499345672088244
+      "usageCount": 39,
+      "usagePercent": 0.33924843423799583
     },
     "zhTwDesc": "將水屬性的招式引到自己身上，不但不會受到傷害，反而會提高特攻。"
   },
@@ -5770,7 +5837,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
-      "usagePercent": 0.009347541596560104
+      "usagePercent": 0.008698677800974252
     },
     "zhTwDesc": "顎部強壯，會提高啃咬類招式的威力。"
   },
@@ -5797,8 +5864,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 28,
-      "usagePercent": 0.2617311647036829
+      "usageCount": 22,
+      "usagePercent": 0.19137091162143355
     },
     "zhTwDesc": "在ＨＰ全滿時受到招式攻擊不會被一擊打倒。一擊必殺的招式也沒有效果。"
   },
@@ -5835,8 +5902,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 6,
-      "usagePercent": 0.056085249579360626
+      "usageCount": 5,
+      "usagePercent": 0.043493389004871263
     },
     "zhTwDesc": "因為非常幸運，容易擊中對手的要害。"
   },
@@ -5874,7 +5941,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
-      "usagePercent": 0.009347541596560104
+      "usagePercent": 0.008698677800974252
     },
     "zhTwDesc": "出場時，先前每有１隻同伴被打倒，攻擊和特攻就會提高少許。"
   },
@@ -5914,8 +5981,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.01869508319312021
+      "usageCount": 3,
+      "usagePercent": 0.026096033402922752
     },
     "zhTwDesc": "ＨＰ減少的時候，蟲屬性的招式威力會提高。"
   },
@@ -5937,8 +6004,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 4,
-      "usagePercent": 0.03739016638624042
+      "usageCount": 3,
+      "usagePercent": 0.026096033402922752
     },
     "zhTwDesc": "自己和我方的寶可夢不會陷入睡眠狀態。"
   },
@@ -5960,8 +6027,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 57,
-      "usagePercent": 0.532809871003926
+      "usageCount": 59,
+      "usagePercent": 0.5132219902574808
     },
     "zhTwDesc": "天氣為下雨時，速度會提高。"
   },
@@ -5976,8 +6043,9 @@
     "aliases": [
       "災禍之劍"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "在喚來災厄之劍的力量下，除自己以外的防禦會變弱。"
   },
@@ -6000,11 +6068,7 @@
       "共生"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.009347541596560104
+      "legal": true
     },
     "zhTwDesc": "同伴使用道具時，會把自己持有的道具交給同伴。"
   },
@@ -6026,8 +6090,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 24,
-      "usagePercent": 0.2243409983174425
+      "usageCount": 21,
+      "usagePercent": 0.18267223382045927
     },
     "zhTwDesc": "將自己的中毒、麻痺或灼傷狀態傳染給對手。"
   },
@@ -6042,8 +6106,9 @@
     "aliases": [
       "災禍之簡"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "在喚來災厄之木簡的力量下，除自己以外的攻擊會變弱。"
   },
@@ -6075,8 +6140,9 @@
     "aliases": [
       "捲髮"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "對手用攻擊接觸到自己時，降低此對手的速度。"
   },
@@ -6100,8 +6166,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 21,
-      "usagePercent": 0.1962983735277622
+      "usageCount": 23,
+      "usagePercent": 0.2000695894224078
     },
     "zhTwDesc": "可讓威力低的招式提高威力來進行攻擊。"
   },
@@ -6122,8 +6188,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 6,
-      "usagePercent": 0.056085249579360626
+      "usageCount": 3,
+      "usagePercent": 0.026096033402922752
     },
     "zhTwDesc": "預測我方的攻擊，並閃避其招式。"
   },
@@ -6146,8 +6212,9 @@
     "aliases": [
       "太晶甲殼"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "蘊藏著所有屬性力量的甲殼會將自身ＨＰ全滿時受到的傷害全都變為效果不好。"
   },
@@ -6171,8 +6238,9 @@
     "aliases": [
       "太晶變形"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "出場時，會吸收周圍的能量，變為太晶形態。"
   },
@@ -6192,8 +6260,9 @@
     "aliases": [
       "歸零化境"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "太樂巴戈斯變為星晶形態時，蘊藏其身的力量會將天氣和場地的影響全部歸零。"
   },
@@ -6224,8 +6293,9 @@
     "aliases": [
       "兆級電壓"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "可以不受對手特性的干擾，向對手使出招式。"
   },
@@ -6246,8 +6316,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 22,
-      "usagePercent": 0.2056459151243223
+      "usageCount": 18,
+      "usagePercent": 0.15657620041753653
     },
     "zhTwDesc": "受到火屬性的招式攻擊時，攻擊會提高。不會陷入灼傷狀態。"
   },
@@ -6279,7 +6349,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 10,
-      "usagePercent": 0.09347541596560105
+      "usagePercent": 0.08698677800974253
     },
     "zhTwDesc": "被厚厚的脂肪保護著，能夠讓火屬性和冰屬性招式的傷害減半。"
   },
@@ -6293,8 +6363,9 @@
     "aliases": [
       "有色眼鏡"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "可將效果不好的招式以正常的威力使出。"
   },
@@ -6319,8 +6390,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 65,
-      "usagePercent": 0.6075902037764068
+      "usageCount": 59,
+      "usagePercent": 0.5132219902574808
     },
     "zhTwDesc": "ＨＰ減少的時候，水屬性的招式威力會提高。"
   },
@@ -6339,8 +6410,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 16,
-      "usagePercent": 0.14956066554496167
+      "usageCount": 17,
+      "usagePercent": 0.14787752261656228
     },
     "zhTwDesc": "接觸到對手的招式威力會提高。"
   },
@@ -6359,8 +6430,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 11,
-      "usagePercent": 0.10282295756216114
+      "usageCount": 23,
+      "usagePercent": 0.2000695894224078
     },
     "aliases": [
       "中毒激升"
@@ -6378,8 +6449,9 @@
     "aliases": [
       "毒鎖鏈"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "靠著含有毒素的鎖鏈的力量，有時會讓被招式擊中的對手陷入劇毒狀態。"
   },
@@ -6397,8 +6469,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 80,
-      "usagePercent": 0.7478033277248084
+      "usageCount": 90,
+      "usagePercent": 0.7828810020876826
     },
     "zhTwDesc": "因物理招式受到傷害時，會在對手腳下散布毒菱。"
   },
@@ -6441,8 +6513,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 75,
-      "usagePercent": 0.7010656197420079
+      "usageCount": 55,
+      "usagePercent": 0.47842727905358384
     },
     "zhTwDesc": "出場時，複製對手的特性，變為與之相同的特性。"
   },
@@ -6465,8 +6537,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 115,
-      "usagePercent": 1.0749672836044122
+      "usageCount": 236,
+      "usagePercent": 2.0528879610299233
     },
     "zhTwDesc": "電屬性的招式威力會提高。"
   },
@@ -6480,8 +6552,9 @@
     "aliases": [
       "先行治療"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "可以搶先使出回復招式。"
   },
@@ -6501,8 +6574,9 @@
     "aliases": [
       "懶惰"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "如果使出招式，下一回合就需要休息。"
   },
@@ -6533,8 +6607,9 @@
     "aliases": [
       "渦輪火焰"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "可以不受對手特性的干擾，向對手使出招式。"
   },
@@ -6555,8 +6630,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 56,
-      "usagePercent": 0.5234623294073658
+      "usageCount": 78,
+      "usagePercent": 0.6784968684759917
     },
     "zhTwDesc": "可無視對手能力的變化，進行攻擊。"
   },
@@ -6576,8 +6651,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 574,
-      "usagePercent": 5.3654888764255
+      "usageCount": 677,
+      "usagePercent": 5.889004871259568
     },
     "zhTwDesc": "失去所持有的道具時，速度會提高。"
   },
@@ -6598,8 +6673,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 53,
-      "usagePercent": 0.49541970461768553
+      "usageCount": 51,
+      "usagePercent": 0.44363256784968685
     },
     "zhTwDesc": "讓對手感到緊張，無法吃樹果。"
   },
@@ -6630,8 +6705,9 @@
     "aliases": [
       "災禍之鼎"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "在喚來災厄之鼎的力量下，除自己以外的特攻會變弱。"
   },
@@ -6646,8 +6722,9 @@
     "aliases": [
       "勝利之星"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "自己和同伴的命中率會提高。"
   },
@@ -6689,8 +6766,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 11,
-      "usagePercent": 0.10282295756216114
+      "usageCount": 8,
+      "usagePercent": 0.06958942240779402
     },
     "zhTwDesc": "受到電屬性的招式攻擊時，不會受到傷害，而是會回復。"
   },
@@ -6713,8 +6790,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 9,
-      "usagePercent": 0.08412787436904094
+      "usageCount": 4,
+      "usagePercent": 0.03479471120389701
     },
     "zhTwDesc": "與使用接觸類招式攻擊自己的寶可夢互換特性。"
   },
@@ -6736,7 +6813,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 3,
-      "usagePercent": 0.028042624789680313
+      "usagePercent": 0.026096033402922752
     },
     "zhTwDesc": "受到水屬性的招式攻擊時，不會受到傷害，而是會回復。"
   },
@@ -6759,8 +6836,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 5,
-      "usagePercent": 0.046737707982800525
+      "usageCount": 8,
+      "usagePercent": 0.06958942240779402
     },
     "zhTwDesc": "降低自己受到的火屬性招式的威力。不會灼傷。"
   },
@@ -6778,8 +6855,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.009347541596560104
+      "usageCount": 3,
+      "usagePercent": 0.026096033402922752
     },
     "zhTwDesc": "受到水屬性的招式攻擊時，防禦會大幅提高。"
   },
@@ -6796,7 +6873,11 @@
       "水幕"
     ],
     "champions": {
-      "legal": true
+      "legal": true,
+      "source": "Limitless",
+      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
+      "usageCount": 4,
+      "usagePercent": 0.03479471120389701
     },
     "zhTwDesc": "將水幕裹在身上，不會陷入灼傷狀態。"
   },
@@ -6819,8 +6900,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 31,
-      "usagePercent": 0.28977378949336324
+      "usageCount": 32,
+      "usagePercent": 0.2783576896311761
     },
     "zhTwDesc": "因物理招式受到傷害時，防禦會降低，速度會大幅提高。"
   },
@@ -6837,8 +6918,9 @@
     "aliases": [
       "焦香之軀"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "受到火屬性的招式攻擊時，不但不會受到傷害，反而防禦會大幅提高。"
   },
@@ -6870,8 +6952,9 @@
     "aliases": [
       "躍躍欲逃"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "ＨＰ變為一半時，會慌慌張張逃走，退回同行隊伍裡面。"
   },
@@ -6888,8 +6971,9 @@
     "aliases": [
       "風力發電"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "受到風的招式攻擊時，會變成充電狀態。"
   },
@@ -6906,8 +6990,9 @@
     "aliases": [
       "乘風"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "吹起順風或受到風的招式攻擊時，不但不會受到傷害，反而攻擊會提高。"
   },
@@ -6933,8 +7018,9 @@
     "aliases": [
       "神奇守護"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "不可思議的力量，只有效果絕佳的招式才會擊中自己。"
   },
@@ -6952,8 +7038,9 @@
     "aliases": [
       "奇跡皮膚"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "不易受到變化類招式攻擊的身體。"
   },
@@ -6985,8 +7072,9 @@
     "aliases": [
       "達摩模式"
     ],
+    "isNonstandard": "Unobtainable",
     "champions": {
-      "legal": true
+      "legal": false
     },
     "zhTwDesc": "ＨＰ變為一半以下時，樣子會改變。"
   },
@@ -7013,8 +7101,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 7,
-      "usagePercent": 0.06543279117592073
+      "usageCount": 10,
+      "usagePercent": 0.08698677800974253
     },
     "zhTwDesc": "離場後會變為全能形態。"
   }
