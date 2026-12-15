@@ -38,11 +38,7 @@
       "暴雪王進化石"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.009348415443582312
+      "legal": true
     },
     "zhTwDesc": "讓暴雪王攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -89,8 +85,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 24,
-      "usagePercent": 0.2243619706459755
+      "usageCount": 12,
+      "usagePercent": 0.10438413361169101
     },
     "zhTwDesc": "讓阿勃梭魯攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -180,8 +176,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 3,
-      "usagePercent": 0.028045246330746936
+      "usageCount": 9,
+      "usagePercent": 0.07828810020876827
     },
     "zhTwDesc": "讓寶可夢攜帶後，受到威嚇時速度就會提高。"
   },
@@ -207,7 +203,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 29,
-      "usagePercent": 0.2711040478638871
+      "usagePercent": 0.2522616562282533
     },
     "zhTwDesc": "讓化石翼龍攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -233,7 +229,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 10,
-      "usagePercent": 0.09348415443582313
+      "usagePercent": 0.08698677800974253
     },
     "zhTwDesc": "讓波士可多拉攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -283,8 +279,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 7,
-      "usagePercent": 0.06543890810507619
+      "usageCount": 4,
+      "usagePercent": 0.03479471120389701
     },
     "zhTwDesc": "讓寶可夢攜帶後，寶可夢會浮在空中。受到攻擊就會破裂。"
   },
@@ -309,8 +305,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 6,
-      "usagePercent": 0.05609049266149387
+      "usageCount": 1,
+      "usagePercent": 0.008698677800974252
     },
     "zhTwDesc": "讓胡地攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -353,8 +349,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 8,
-      "usagePercent": 0.0747873235486585
+      "usageCount": 11,
+      "usagePercent": 0.09568545581071677
     },
     "zhTwDesc": "讓七夕青鳥攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -379,8 +375,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 3,
-      "usagePercent": 0.028045246330746936
+      "usageCount": 1,
+      "usagePercent": 0.008698677800974252
     },
     "zhTwDesc": "讓電龍攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -462,8 +458,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 411,
-      "usagePercent": 3.84219874731233
+      "usageCount": 910,
+      "usagePercent": 7.91579679888657
     },
     "zhTwDesc": "會變得富有攻擊性的背心。雖然攜帶後特防會提高，但會無法使出變化招式。"
   },
@@ -489,7 +485,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 4,
-      "usagePercent": 0.03739366177432925
+      "usagePercent": 0.03479471120389701
     },
     "zhTwDesc": "讓差不多娃娃攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -531,8 +527,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 3,
-      "usagePercent": 0.028045246330746936
+      "usageCount": 4,
+      "usagePercent": 0.03479471120389701
     },
     "zhTwDesc": "讓寶可夢攜帶後，在受到效果絕佳的鋼屬性招式攻擊時，能使其威力減弱。"
   },
@@ -557,8 +553,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.009348415443582312
+      "usageCount": 2,
+      "usagePercent": 0.017397355601948505
     },
     "zhTwDesc": "讓詛咒娃娃攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -580,7 +576,11 @@
       "龜足巨鎧進化石"
     ],
     "champions": {
-      "legal": true
+      "legal": true,
+      "source": "Limitless",
+      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
+      "usageCount": 1,
+      "usagePercent": 0.008698677800974252
     },
     "zhTwDesc": "讓龜足巨鎧攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -605,8 +605,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 25,
-      "usagePercent": 0.2337103860895578
+      "usageCount": 21,
+      "usagePercent": 0.18267223382045927
     },
     "zhTwDesc": "讓戟脊龍攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -648,8 +648,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.018696830887164624
+      "usageCount": 6,
+      "usagePercent": 0.052192066805845504
     },
     "zhTwDesc": "大針蜂攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -789,7 +789,11 @@
       "大根莖"
     ],
     "champions": {
-      "legal": true
+      "legal": true,
+      "source": "Limitless",
+      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
+      "usageCount": 1,
+      "usagePercent": 0.008698677800974252
     },
     "zhTwDesc": "攜帶後，吸取ＨＰ的招式可以比平時回復更多自己的ＨＰ。"
   },
@@ -811,7 +815,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
-      "usagePercent": 0.009348415443582312
+      "usagePercent": 0.008698677800974252
     },
     "zhTwDesc": "輔助綁緊類招式的束帶。攜帶後，綁緊類招式的威力會變強。"
   },
@@ -871,8 +875,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 4,
-      "usagePercent": 0.03739366177432925
+      "usageCount": 2,
+      "usagePercent": 0.017397355601948505
     },
     "zhTwDesc": "能振作精神的帶子。攜帶後，格鬥屬性的招式威力就會提高。"
   },
@@ -897,8 +901,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 43,
-      "usagePercent": 0.40198186407403946
+      "usageCount": 37,
+      "usagePercent": 0.32185107863604734
     },
     "zhTwDesc": "看起來很奇怪的眼鏡。攜帶後，惡屬性的招式威力就會提高。"
   },
@@ -960,8 +964,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 27,
-      "usagePercent": 0.25240721697672247
+      "usageCount": 31,
+      "usagePercent": 0.2696590118302018
     },
     "zhTwDesc": "讓水箭龜攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -986,8 +990,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 24,
-      "usagePercent": 0.2243619706459755
+      "usageCount": 21,
+      "usagePercent": 0.18267223382045927
     },
     "zhTwDesc": "讓火焰雞攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -1113,8 +1117,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 12,
-      "usagePercent": 0.11218098532298774
+      "usageCount": 8,
+      "usagePercent": 0.06958942240779402
     },
     "zhTwDesc": "閃閃發光的粉末。攜帶後，光芒會迷惑對手，進而使其招式變得不容易命中。"
   },
@@ -1238,8 +1242,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 72,
-      "usagePercent": 0.6730859119379266
+      "usageCount": 87,
+      "usagePercent": 0.75678496868476
     },
     "zhTwDesc": "噴火駝攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -1286,8 +1290,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 9,
-      "usagePercent": 0.08413573899224082
+      "usageCount": 11,
+      "usagePercent": 0.09568545581071677
     },
     "zhTwDesc": "讓水晶燈火靈攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -1312,8 +1316,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 63,
-      "usagePercent": 0.5889501729456857
+      "usageCount": 52,
+      "usagePercent": 0.4523312456506611
     },
     "zhTwDesc": "燒東西的燃料。攜帶後，火屬性的招式威力就會提高。"
   },
@@ -1338,8 +1342,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 16,
-      "usagePercent": 0.149574647097317
+      "usageCount": 12,
+      "usagePercent": 0.10438413361169101
     },
     "zhTwDesc": "讓噴火龍攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -1364,8 +1368,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 290,
-      "usagePercent": 2.711040478638871
+      "usageCount": 295,
+      "usagePercent": 2.5661099512874044
     },
     "zhTwDesc": "讓噴火龍攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -1388,8 +1392,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 13,
-      "usagePercent": 0.12152940076657008
+      "usageCount": 12,
+      "usagePercent": 0.10438413361169101
     },
     "zhTwDesc": "讓寶可夢攜帶後，在受到效果絕佳的岩石屬性招式攻擊時，能使其威力減弱。"
   },
@@ -1451,8 +1455,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 9,
-      "usagePercent": 0.08413573899224082
+      "usageCount": 7,
+      "usagePercent": 0.06089074460681977
     },
     "zhTwDesc": "讓布里卡隆攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -1535,11 +1539,7 @@
       "風鈴鈴進化石"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.009348415443582312
+      "legal": true
     },
     "zhTwDesc": "讓風鈴鈴攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -1581,8 +1581,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 53,
-      "usagePercent": 0.4954660185098626
+      "usageCount": 126,
+      "usagePercent": 1.0960334029227559
     },
     "zhTwDesc": "有點講究的頭帶。雖然攜帶後攻擊會提高，但只能使出相同的招式。"
   },
@@ -1604,8 +1604,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 454,
-      "usagePercent": 4.24418061138637
+      "usageCount": 452,
+      "usagePercent": 3.9318023660403623
     },
     "zhTwDesc": "有點講究的圍巾。雖然攜帶後速度會提高，但只能使出相同的招式。"
   },
@@ -1628,8 +1628,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 91,
-      "usagePercent": 0.8507058053659904
+      "usageCount": 199,
+      "usagePercent": 1.731036882393876
     },
     "zhTwDesc": "有點講究的眼鏡。雖然攜帶後特攻會提高，但只能使出相同的招式。"
   },
@@ -1652,8 +1652,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 235,
-      "usagePercent": 2.1968776292418437
+      "usageCount": 165,
+      "usagePercent": 1.4352818371607516
     },
     "zhTwDesc": "讓寶可夢攜帶後，在受到效果絕佳的格鬥屬性招式攻擊時，能使其威力減弱。"
   },
@@ -1718,8 +1718,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 10,
-      "usagePercent": 0.09348415443582313
+      "usageCount": 6,
+      "usagePercent": 0.052192066805845504
     },
     "zhTwDesc": "讓皮可西攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -1761,8 +1761,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 16,
-      "usagePercent": 0.149574647097317
+      "usageCount": 13,
+      "usagePercent": 0.11308281141266527
     },
     "zhTwDesc": "讓寶可夢攜帶後，在受到效果絕佳的飛行屬性招式攻擊時，能使其威力減弱。"
   },
@@ -1785,8 +1785,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 101,
-      "usagePercent": 0.9441899598018135
+      "usageCount": 63,
+      "usagePercent": 0.5480167014613779
     },
     "zhTwDesc": "讓寶可夢攜帶後，在受到效果絕佳的惡屬性招式攻擊時，能使其威力減弱。"
   },
@@ -1897,7 +1897,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 5,
-      "usagePercent": 0.046742077217911564
+      "usagePercent": 0.043493389004871263
     },
     "zhTwDesc": "讓好勝毛蟹攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -1978,8 +1978,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 38,
-      "usagePercent": 0.3552397868561279
+      "usageCount": 39,
+      "usagePercent": 0.33924843423799583
     },
     "zhTwDesc": "攜帶它的寶可夢將天氣變為下雨的話，下雨的時間就會比平時更長。"
   },
@@ -2170,8 +2170,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 68,
-      "usagePercent": 0.6356922501635972
+      "usageCount": 59,
+      "usagePercent": 0.5132219902574808
     },
     "zhTwDesc": "讓妖火紅狐攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -2314,8 +2314,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.018696830887164624
+      "usageCount": 1,
+      "usagePercent": 0.008698677800974252
     },
     "zhTwDesc": "讓毒藻龍攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -2343,8 +2343,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 42,
-      "usagePercent": 0.3926334486304571
+      "usageCount": 87,
+      "usagePercent": 0.75678496868476
     },
     "zhTwDesc": "堅硬銳利的牙齒。攜帶後，龍屬性的招式威力就會提高。"
   },
@@ -2432,8 +2432,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 50,
-      "usagePercent": 0.4674207721791156
+      "usageCount": 42,
+      "usagePercent": 0.36534446764091855
     },
     "zhTwDesc": "讓快龍攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -2475,8 +2475,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 15,
-      "usagePercent": 0.14022623165373468
+      "usageCount": 7,
+      "usagePercent": 0.06089074460681977
     },
     "zhTwDesc": "讓老翁龍攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -2638,7 +2638,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 3,
-      "usagePercent": 0.028045246330746936
+      "usagePercent": 0.026096033402922752
     },
     "zhTwDesc": "讓麻麻鰻魚王攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -2679,8 +2679,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 17,
-      "usagePercent": 0.1589230625408993
+      "usageCount": 15,
+      "usagePercent": 0.1304801670146138
     },
     "zhTwDesc": "攜帶它的寶可夢如果受到招式的傷害，就能從戰鬥中逃脫，並和同行的其他寶可夢進行替換。"
   },
@@ -2787,8 +2787,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 28,
-      "usagePercent": 0.26175563242030475
+      "usageCount": 27,
+      "usagePercent": 0.23486430062630478
     },
     "zhTwDesc": "讓寶可夢攜帶後，在電氣場地上使用，就會提高防禦。"
   },
@@ -2830,8 +2830,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.018696830887164624
+      "usageCount": 3,
+      "usagePercent": 0.026096033402922752
     },
     "zhTwDesc": "讓炎武王攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -2901,8 +2901,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 10,
-      "usagePercent": 0.09348415443582313
+      "usageCount": 9,
+      "usagePercent": 0.07828810020876827
     },
     "zhTwDesc": "讓龍頭地鼠攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -2923,8 +2923,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 25,
-      "usagePercent": 0.2337103860895578
+      "usageCount": 16,
+      "usagePercent": 0.13917884481558804
     },
     "zhTwDesc": "用慣了的黑色帶子。攜帶後，效果絕佳時的招式威力就會少量提高。"
   },
@@ -2963,8 +2963,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 124,
-      "usagePercent": 1.1592035150042068
+      "usageCount": 94,
+      "usagePercent": 0.8176757132915796
     },
     "zhTwDesc": "被光照到後會微微發光的羽毛。攜帶後，妖精屬性的招式威力就會提高。"
   },
@@ -3067,7 +3067,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 2,
-      "usagePercent": 0.018696830887164624
+      "usagePercent": 0.017397355601948505
     },
     "zhTwDesc": "讓大力鱷攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -3273,8 +3273,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 4,
-      "usagePercent": 0.03739366177432925
+      "usageCount": 13,
+      "usagePercent": 0.11308281141266527
     },
     "zhTwDesc": "觸碰後會放出熱量的神奇寶珠。攜帶後，在戰鬥時會變成灼傷狀態。"
   },
@@ -3337,8 +3337,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 249,
-      "usagePercent": 2.327755445451996
+      "usageCount": 240,
+      "usagePercent": 2.0876826722338206
     },
     "zhTwDesc": "讓特別的花葉蒂攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -3442,7 +3442,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 2,
-      "usagePercent": 0.018696830887164624
+      "usagePercent": 0.017397355601948505
     },
     "zhTwDesc": "攜帶後，即便受到可能會導致瀕死的招式，有時也能僅以１ＨＰ撐過去。"
   },
@@ -3468,8 +3468,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1148,
-      "usagePercent": 10.731980929232494
+      "usageCount": 1189,
+      "usagePercent": 10.342727905358386
     },
     "zhTwDesc": "攜帶後，在ＨＰ全滿時，即使受到可能導致瀕死的招式攻擊，也能以１ＨＰ撐過１次。"
   },
@@ -3587,8 +3587,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 223,
-      "usagePercent": 2.0846966439188557
+      "usageCount": 282,
+      "usagePercent": 2.4530271398747394
     },
     "zhTwDesc": "讓雪妖女攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -3671,8 +3671,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 4,
-      "usagePercent": 0.03739366177432925
+      "usageCount": 3,
+      "usagePercent": 0.026096033402922752
     },
     "zhTwDesc": "讓艾路雷朵攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -3719,7 +3719,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 10,
-      "usagePercent": 0.09348415443582313
+      "usagePercent": 0.08698677800974253
     },
     "zhTwDesc": "讓烈咬陸鯊攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -3744,8 +3744,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 112,
-      "usagePercent": 1.047022529681219
+      "usageCount": 120,
+      "usagePercent": 1.0438413361169103
     },
     "zhTwDesc": "讓烈咬陸鯊攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -3770,8 +3770,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 105,
-      "usagePercent": 0.9815836215761429
+      "usageCount": 78,
+      "usagePercent": 0.6784968684759917
     },
     "zhTwDesc": "讓沙奈朵攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -3796,8 +3796,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 96,
-      "usagePercent": 0.897447882583902
+      "usageCount": 99,
+      "usagePercent": 0.8611691022964509
     },
     "zhTwDesc": "讓耿鬼攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -3880,8 +3880,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.018696830887164624
+      "usageCount": 4,
+      "usagePercent": 0.03479471120389701
     },
     "zhTwDesc": "讓冰鬼護攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -3906,8 +3906,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 49,
-      "usagePercent": 0.4580723567355333
+      "usageCount": 57,
+      "usagePercent": 0.4958246346555324
     },
     "zhTwDesc": "讓晶光花攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -3972,8 +3972,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 86,
-      "usagePercent": 0.8039637281480789
+      "usageCount": 84,
+      "usagePercent": 0.7306889352818371
     },
     "zhTwDesc": "讓具甲武者攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -3998,8 +3998,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.009348415443582312
+      "usageCount": 2,
+      "usagePercent": 0.017397355601948505
     },
     "zhTwDesc": "讓泥偶巨人攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -4082,8 +4082,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 184,
-      "usagePercent": 1.7201084416191454
+      "usageCount": 286,
+      "usagePercent": 2.4878218510786363
     },
     "zhTwDesc": "讓寶可夢攜帶後，在青草場地上使用，就會提高防禦。"
   },
@@ -4126,8 +4126,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 10,
-      "usagePercent": 0.09348415443582313
+      "usageCount": 8,
+      "usagePercent": 0.06958942240779402
     },
     "zhTwDesc": "讓甲賀忍蛙攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -4298,8 +4298,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 15,
-      "usagePercent": 0.14022623165373468
+      "usageCount": 13,
+      "usagePercent": 0.11308281141266527
     },
     "zhTwDesc": "讓暴鯉龍攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -4322,8 +4322,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 15,
-      "usagePercent": 0.14022623165373468
+      "usageCount": 22,
+      "usagePercent": 0.19137091162143355
     },
     "zhTwDesc": "讓寶可夢攜帶後，在受到效果絕佳的龍屬性招式攻擊時，能使其威力減弱。"
   },
@@ -4349,7 +4349,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
-      "usagePercent": 0.009348415443582312
+      "usagePercent": 0.008698677800974252
     },
     "zhTwDesc": "絕對不會裂開的石頭。攜帶後，岩石屬性的招式威力就會提高。"
   },
@@ -4375,7 +4375,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 5,
-      "usagePercent": 0.046742077217911564
+      "usagePercent": 0.043493389004871263
     },
     "zhTwDesc": "讓摔角鷹人攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -4459,8 +4459,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 66,
-      "usagePercent": 0.6169954192764326
+      "usageCount": 112,
+      "usagePercent": 0.9742519137091163
     },
     "zhTwDesc": "讓席多藍恩攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -4540,8 +4540,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 4,
-      "usagePercent": 0.03739366177432925
+      "usageCount": 1,
+      "usagePercent": 0.008698677800974252
     },
     "zhTwDesc": "讓赫拉克羅斯攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -4589,7 +4589,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 3,
-      "usagePercent": 0.028045246330746936
+      "usagePercent": 0.026096033402922752
     },
     "zhTwDesc": "讓黑魯加攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -4818,8 +4818,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 3,
-      "usagePercent": 0.028045246330746936
+      "usageCount": 6,
+      "usagePercent": 0.052192066805845504
     },
     "zhTwDesc": "攜帶後，速度會降低。飛行屬性以及飄浮特性的寶可夢會被地面招式擊中。"
   },
@@ -4903,8 +4903,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 8,
-      "usagePercent": 0.0747873235486585
+      "usageCount": 9,
+      "usagePercent": 0.07828810020876827
     },
     "zhTwDesc": "讓袋獸攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -4927,8 +4927,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 23,
-      "usagePercent": 0.21501355520239318
+      "usageCount": 14,
+      "usagePercent": 0.12178148921363954
     },
     "zhTwDesc": "讓寶可夢攜帶後，在受到效果絕佳的幽靈屬性招式攻擊時，能使其威力減弱。"
   },
@@ -4952,7 +4952,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 4,
-      "usagePercent": 0.03739366177432925
+      "usagePercent": 0.03479471120389701
     },
     "zhTwDesc": "讓寶可夢攜帶後，在受到效果絕佳的毒屬性招式攻擊時，能使其威力減弱。"
   },
@@ -5019,8 +5019,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 4,
-      "usagePercent": 0.03739366177432925
+      "usageCount": 5,
+      "usagePercent": 0.043493389004871263
     },
     "zhTwDesc": "攜帶後進行攻擊，並造成傷害時，有時會讓對手畏縮。"
   },
@@ -5105,8 +5105,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 26,
-      "usagePercent": 0.24305880153314016
+      "usageCount": 55,
+      "usagePercent": 0.47842727905358384
     },
     "zhTwDesc": "讓拉帝亞斯攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -5131,8 +5131,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 10,
-      "usagePercent": 0.09348415443582313
+      "usageCount": 17,
+      "usagePercent": 0.14787752261656228
     },
     "zhTwDesc": "讓拉帝歐斯攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -5198,16 +5198,16 @@
     "gen": 8,
     "isNonstandard": null,
     "shortDesc": "If held by a Farfetch’d or Sirfetch’d, its critical hit ratio is raised by 2 stages.",
+    "aliases": [
+      "大蔥"
+    ],
     "champions": {
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.018696830887164624
+      "usageCount": 1,
+      "usagePercent": 0.008698677800974252
     },
-    "aliases": [
-      "大蔥"
-    ],
     "zhTwDesc": "非常長且堅硬的莖。讓大蔥鴨攜帶後，招式會變得容易擊中要害。"
   },
   {
@@ -5230,8 +5230,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 661,
-      "usagePercent": 6.179302608207909
+      "usageCount": 630,
+      "usagePercent": 5.480167014613778
     },
     "zhTwDesc": "攜帶後，寶可夢的ＨＰ會在戰鬥期間緩緩回復。"
   },
@@ -5328,8 +5328,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1088,
-      "usagePercent": 10.171076002617555
+      "usageCount": 1051,
+      "usagePercent": 9.142310368823939
     },
     "zhTwDesc": "攜帶後，雖然每次攻擊時ＨＰ會少量減少，但招式的威力會提高。"
   },
@@ -5378,7 +5378,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 2,
-      "usagePercent": 0.018696830887164624
+      "usagePercent": 0.017397355601948505
     },
     "zhTwDesc": "讓皮卡丘攜帶後，攻擊和特攻就會提高的神奇之球。"
   },
@@ -5402,8 +5402,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 110,
-      "usagePercent": 1.0283256987940546
+      "usageCount": 165,
+      "usagePercent": 1.4352818371607516
     },
     "zhTwDesc": "當攜帶它的寶可夢使出光牆或反射壁時，效果會比平時持續得更久。"
   },
@@ -5448,8 +5448,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.018696830887164624
+      "usageCount": 4,
+      "usagePercent": 0.03479471120389701
     },
     "zhTwDesc": "長耳兔攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -5511,7 +5511,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 5,
-      "usagePercent": 0.046742077217911564
+      "usagePercent": 0.043493389004871263
     },
     "zhTwDesc": "讓路卡利歐攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -5536,8 +5536,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 19,
-      "usagePercent": 0.17761989342806395
+      "usageCount": 18,
+      "usagePercent": 0.15657620041753653
     },
     "zhTwDesc": "讓路卡利歐攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -5586,8 +5586,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 6,
-      "usagePercent": 0.05609049266149387
+      "usageCount": 8,
+      "usagePercent": 0.06958942240779402
     },
     "zhTwDesc": "讓寶可夢攜帶後，可以治癒所有異常狀態。"
   },
@@ -5814,8 +5814,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 16,
-      "usagePercent": 0.149574647097317
+      "usageCount": 30,
+      "usagePercent": 0.2609603340292276
     },
     "zhTwDesc": "強力的磁鐵。攜帶後，電屬性的招式威力就會提高。"
   },
@@ -5901,8 +5901,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 5,
-      "usagePercent": 0.046742077217911564
+      "usageCount": 3,
+      "usagePercent": 0.026096033402922752
     },
     "zhTwDesc": "讓烏賊王攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -5946,8 +5946,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 7,
-      "usagePercent": 0.06543890810507619
+      "usageCount": 2,
+      "usagePercent": 0.017397355601948505
     },
     "zhTwDesc": "讓雷電獸攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -6047,8 +6047,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 15,
-      "usagePercent": 0.14022623165373468
+      "usageCount": 20,
+      "usagePercent": 0.17397355601948505
     },
     "zhTwDesc": "讓大嘴娃攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -6093,7 +6093,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
-      "usagePercent": 0.009348415443582312
+      "usagePercent": 0.008698677800974252
     },
     "zhTwDesc": "讓恰雷姆攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -6118,8 +6118,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 19,
-      "usagePercent": 0.17761989342806395
+      "usageCount": 31,
+      "usagePercent": 0.2696590118302018
     },
     "zhTwDesc": "讓大竺葵攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -6143,8 +6143,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 15,
-      "usagePercent": 0.14022623165373468
+      "usageCount": 12,
+      "usagePercent": 0.10438413361169101
     },
     "zhTwDesc": "當攜帶它的寶可夢無法自由使出招式時，會僅回復１次。"
   },
@@ -6171,8 +6171,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 8,
-      "usagePercent": 0.0747873235486585
+      "usageCount": 4,
+      "usagePercent": 0.03479471120389701
     },
     "zhTwDesc": "讓超能妙喵攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -6197,8 +6197,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 49,
-      "usagePercent": 0.4580723567355333
+      "usageCount": 72,
+      "usagePercent": 0.6263048016701461
     },
     "zhTwDesc": "讓巨金怪攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -6241,8 +6241,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 5,
-      "usagePercent": 0.046742077217911564
+      "usageCount": 8,
+      "usagePercent": 0.06958942240779402
     },
     "zhTwDesc": "特殊的金屬膜。攜帶後，鋼屬性的招式威力就會提高。"
   },
@@ -6483,8 +6483,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 277,
-      "usagePercent": 2.5895110778723005
+      "usageCount": 162,
+      "usagePercent": 1.4091858037578289
     },
     "zhTwDesc": "蘊藏生命的種子。攜帶後，草屬性的招式威力就會提高。"
   },
@@ -6508,8 +6508,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 5,
-      "usagePercent": 0.046742077217911564
+      "usageCount": 14,
+      "usagePercent": 0.12178148921363954
     },
     "zhTwDesc": "攜帶它的寶可夢將有１次機會，在對手的能力提高時自己也跟著提高能力。"
   },
@@ -6590,8 +6590,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.009348415443582312
+      "usageCount": 2,
+      "usagePercent": 0.017397355601948505
     },
     "zhTwDesc": "力如泉湧的頭帶。攜帶後，物理招式的威力就會少量提高。"
   },
@@ -6637,8 +6637,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 107,
-      "usagePercent": 1.0002804524633075
+      "usageCount": 95,
+      "usagePercent": 0.8263743910925538
     },
     "zhTwDesc": "水滴形狀的寶石。攜帶後，水屬性的招式威力就會提高。"
   },
@@ -6719,8 +6719,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 9,
-      "usagePercent": 0.08413573899224082
+      "usageCount": 7,
+      "usagePercent": 0.06089074460681977
     },
     "zhTwDesc": "隔絕熱的冰。攜帶後，冰屬性的招式威力就會提高。"
   },
@@ -6761,11 +6761,7 @@
       "一般寶石"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 3,
-      "usagePercent": 0.028045246330746936
+      "legal": true
     },
     "zhTwDesc": "一般屬性的寶石。攜帶後，一般屬性招式的威力會僅增強１次。"
   },
@@ -6803,8 +6799,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 115,
-      "usagePercent": 1.075067776011966
+      "usageCount": 103,
+      "usagePercent": 0.8959638135003479
     },
     "zhTwDesc": "讓寶可夢攜帶後，在受到效果絕佳的火屬性招式攻擊時，能使其威力減弱。"
   },
@@ -6866,8 +6862,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 4,
-      "usagePercent": 0.03739366177432925
+      "usageCount": 3,
+      "usagePercent": 0.026096033402922752
     },
     "zhTwDesc": "讓寶可夢攜帶後，可以回復１０ＨＰ。"
   },
@@ -6948,8 +6944,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 19,
-      "usagePercent": 0.17761989342806395
+      "usageCount": 18,
+      "usagePercent": 0.15657620041753653
     },
     "zhTwDesc": "讓寶可夢攜帶後，在受到效果絕佳的水屬性招式攻擊時，能使其威力減弱。"
   },
@@ -7070,8 +7066,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 3,
-      "usagePercent": 0.028045246330746936
+      "usageCount": 5,
+      "usagePercent": 0.043493389004871263
     },
     "zhTwDesc": "讓大比鳥攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -7699,8 +7695,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 149,
-      "usagePercent": 1.3929139010937646
+      "usageCount": 129,
+      "usagePercent": 1.1221294363256786
     },
     "zhTwDesc": "讓寶可夢攜帶後，在精神場地上使用，就會提高特防。"
   },
@@ -7763,8 +7759,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 17,
-      "usagePercent": 0.1589230625408993
+      "usageCount": 9,
+      "usagePercent": 0.07828810020876827
     },
     "zhTwDesc": "讓火炎獅攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -7829,8 +7825,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 9,
-      "usagePercent": 0.08413573899224082
+      "usageCount": 7,
+      "usagePercent": 0.06089074460681977
     },
     "zhTwDesc": "又輕又尖銳的爪子。攜帶後，有時能比對手先一步行動。"
   },
@@ -7899,8 +7895,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 44,
-      "usagePercent": 0.41133027951762174
+      "usageCount": 45,
+      "usagePercent": 0.3914405010438413
     },
     "zhTwDesc": "讓雷丘攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -7925,8 +7921,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 326,
-      "usagePercent": 3.047583434607834
+      "usageCount": 351,
+      "usagePercent": 3.0532359081419624
     },
     "zhTwDesc": "讓雷丘攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -8067,11 +8063,7 @@
       "紅牌"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.009348415443582312
+      "legal": true
     },
     "zhTwDesc": "有著神奇力量的卡片。攜帶後，能讓對自己造成傷害的對手退場。"
   },
@@ -8151,8 +8143,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 21,
-      "usagePercent": 0.19631672431522856
+      "usageCount": 24,
+      "usagePercent": 0.20876826722338201
     },
     "zhTwDesc": "讓寶可夢攜帶後，在受到效果絕佳的草屬性招式攻擊時，能使其威力減弱。"
   },
@@ -8273,8 +8265,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 206,
-      "usagePercent": 1.9257735813779566
+      "usageCount": 168,
+      "usagePercent": 1.4613778705636742
     },
     "zhTwDesc": "讓寶可夢攜帶後，會對接觸到自己的對手造成傷害。"
   },
@@ -8352,16 +8344,16 @@
     "num": 686,
     "gen": 6,
     "shortDesc": "Halves damage taken from a supereffective Fairy-type attack. Single use.",
+    "aliases": [
+      "洛玫果"
+    ],
     "champions": {
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 12,
-      "usagePercent": 0.11218098532298774
+      "usageCount": 9,
+      "usagePercent": 0.07828810020876827
     },
-    "aliases": [
-      "洛玫果"
-    ],
     "zhTwDesc": "讓寶可夢攜帶後，在受到效果絕佳的妖精屬性招式攻擊時，能使其威力減弱。"
   },
   {
@@ -8445,7 +8437,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 5,
-      "usagePercent": 0.046742077217911564
+      "usagePercent": 0.043493389004871263
     },
     "zhTwDesc": "讓勾魂眼攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -8566,8 +8558,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 253,
-      "usagePercent": 2.3651491072263253
+      "usageCount": 242,
+      "usagePercent": 2.105080027835769
     },
     "zhTwDesc": "暴飛龍攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -8592,8 +8584,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 24,
-      "usagePercent": 0.2243619706459755
+      "usageCount": 23,
+      "usagePercent": 0.2000695894224078
     },
     "zhTwDesc": "讓蜥蜴王攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -8618,8 +8610,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 4,
-      "usagePercent": 0.03739366177432925
+      "usageCount": 6,
+      "usagePercent": 0.052192066805845504
     },
     "zhTwDesc": "讓巨鉗螳螂攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -8645,7 +8637,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
-      "usagePercent": 0.009348415443582312
+      "usagePercent": 0.008698677800974252
     },
     "zhTwDesc": "讓蜈蚣王攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -8666,8 +8658,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 3,
-      "usagePercent": 0.028045246330746936
+      "usageCount": 6,
+      "usagePercent": 0.052192066805845504
     },
     "zhTwDesc": "能看見弱點的鏡片。攜帶它的寶可夢的招式會變得容易擊中要害。"
   },
@@ -8692,8 +8684,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 27,
-      "usagePercent": 0.25240721697672247
+      "usageCount": 24,
+      "usagePercent": 0.20876826722338201
     },
     "zhTwDesc": "讓狠辣椒攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -8718,8 +8710,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 8,
-      "usagePercent": 0.0747873235486585
+      "usageCount": 9,
+      "usagePercent": 0.07828810020876827
     },
     "zhTwDesc": "讓頭巾混混攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -8767,8 +8759,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 6,
-      "usagePercent": 0.05609049266149387
+      "usageCount": 8,
+      "usagePercent": 0.06958942240779402
     },
     "zhTwDesc": "又長又尖的鳥嘴。攜帶後，飛行屬性的招式威力就會提高。"
   },
@@ -8790,11 +8782,7 @@
       "巨牙鯊進化石"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.009348415443582312
+      "legal": true
     },
     "zhTwDesc": "讓巨牙鯊攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -8837,8 +8825,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.018696830887164624
+      "usageCount": 3,
+      "usagePercent": 0.026096033402922752
     },
     "zhTwDesc": "當攜帶它的寶可夢攻擊並造成對手傷害時，能回復少量ＨＰ。"
   },
@@ -8902,8 +8890,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 111,
-      "usagePercent": 1.0376741142376367
+      "usageCount": 268,
+      "usagePercent": 2.3312456506610997
     },
     "zhTwDesc": "讓寶可夢攜帶後，在受到效果絕佳的地面屬性招式攻擊時，能使其威力減弱。"
   },
@@ -8928,8 +8916,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 4,
-      "usagePercent": 0.03739366177432925
+      "usageCount": 6,
+      "usagePercent": 0.052192066805845504
     },
     "zhTwDesc": "手感不錯的圍巾。攜帶後，一般屬性的招式威力就會提高。"
   },
@@ -8951,11 +8939,7 @@
       "銀粉"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.009348415443582312
+      "legal": true
     },
     "zhTwDesc": "散發著銀色光輝的粉末。攜帶後，蟲屬性的招式威力就會提高。"
   },
@@ -8981,8 +8965,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 905,
-      "usagePercent": 8.460315976441994
+      "usageCount": 870,
+      "usagePercent": 7.5678496868476
     },
     "zhTwDesc": "讓寶可夢攜帶後，可以回復少量ＨＰ。"
   },
@@ -9007,8 +8991,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 7,
-      "usagePercent": 0.06543890810507619
+      "usageCount": 6,
+      "usagePercent": 0.052192066805845504
     },
     "zhTwDesc": "讓盔甲鳥攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -9069,8 +9053,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 6,
-      "usagePercent": 0.05609049266149387
+      "usageCount": 4,
+      "usagePercent": 0.03479471120389701
     },
     "aliases": [
       "呆殼獸進化石"
@@ -9091,7 +9075,11 @@
       "沙沙岩石"
     ],
     "champions": {
-      "legal": true
+      "legal": true,
+      "source": "Limitless",
+      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
+      "usageCount": 1,
+      "usagePercent": 0.008698677800974252
     },
     "zhTwDesc": "攜帶它的寶可夢刮起沙暴的話，沙暴的時間就會比平時更長。"
   },
@@ -9156,8 +9144,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 4,
-      "usagePercent": 0.03739366177432925
+      "usageCount": 3,
+      "usagePercent": 0.026096033402922752
     },
     "zhTwDesc": "手感細緻的沙子。攜帶後，地面屬性的招式威力就會提高。"
   },
@@ -9229,8 +9217,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 4,
-      "usagePercent": 0.03739366177432925
+      "usageCount": 5,
+      "usagePercent": 0.043493389004871263
     },
     "zhTwDesc": "古怪可怕的咒符。攜帶後，幽靈屬性的招式威力就會提高。"
   },
@@ -9351,8 +9339,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 208,
-      "usagePercent": 1.9444704122651213
+      "usageCount": 180,
+      "usagePercent": 1.5657620041753653
     },
     "zhTwDesc": "讓姆克鷹攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -9399,7 +9387,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 11,
-      "usagePercent": 0.10283256987940544
+      "usagePercent": 0.09568545581071677
     },
     "zhTwDesc": "讓寶石海星攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -9482,8 +9470,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 4,
-      "usagePercent": 0.03739366177432925
+      "usageCount": 3,
+      "usagePercent": 0.026096033402922752
     },
     "zhTwDesc": "讓大鋼蛇攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -9628,8 +9616,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 71,
-      "usagePercent": 0.6637374964943442
+      "usageCount": 59,
+      "usagePercent": 0.5132219902574808
     },
     "zhTwDesc": "讓巨沼怪攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -9778,8 +9766,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 50,
-      "usagePercent": 0.4674207721791156
+      "usageCount": 91,
+      "usagePercent": 0.7915796798886569
     },
     "zhTwDesc": "讓米立龍攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -9800,8 +9788,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.009348415443582312
+      "usageCount": 2,
+      "usagePercent": 0.017397355601948505
     },
     "zhTwDesc": "當攜帶它的寶可夢透過招式或特性展開場地時，場地的持續時間會比平時更長。"
   },
@@ -9913,8 +9901,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 12,
-      "usagePercent": 0.11218098532298774
+      "usageCount": 25,
+      "usagePercent": 0.21746694502435632
     },
     "zhTwDesc": "觸碰後會放出毒的神奇寶珠。攜帶後，在戰鬥時會變成劇毒狀態。"
   },
@@ -11858,8 +11846,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.009348415443582312
+      "usageCount": 3,
+      "usagePercent": 0.026096033402922752
     },
     "zhTwDesc": "注入了念力的湯匙。攜帶後，超能力屬性的招式威力就會提高。"
   },
@@ -11884,8 +11872,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 146,
-      "usagePercent": 1.3648686547630178
+      "usageCount": 132,
+      "usagePercent": 1.1482254697286012
     },
     "zhTwDesc": "讓班基拉斯攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -12008,8 +11996,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 32,
-      "usagePercent": 0.299149294194634
+      "usageCount": 28,
+      "usagePercent": 0.2435629784272791
     },
     "zhTwDesc": "讓妙蛙花攜帶後，在戰鬥時就能進行超級進化的一種神奇超級石。"
   },
@@ -12071,7 +12059,11 @@
       "燭木果"
     ],
     "champions": {
-      "legal": true
+      "legal": true,
+      "source": "Limitless",
+      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
+      "usageCount": 2,
+      "usagePercent": 0.017397355601948505
     },
     "zhTwDesc": "讓寶可夢攜帶後，在受到效果絕佳的電屬性招式攻擊時，能使其威力減弱。"
   },
@@ -12216,8 +12208,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 10,
-      "usagePercent": 0.09348415443582313
+      "usageCount": 25,
+      "usagePercent": 0.21746694502435632
     },
     "zhTwDesc": "被攻擊到弱點時，攻擊和特攻就會分別大幅提高。"
   },
@@ -12306,8 +12298,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 378,
-      "usagePercent": 3.5337010376741143
+      "usageCount": 392,
+      "usagePercent": 3.409881697981907
     },
     "zhTwDesc": "當攜帶它的寶可夢能力降低時，將能回到初始狀態１次。"
   },
@@ -12329,8 +12321,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 21,
-      "usagePercent": 0.19631672431522856
+      "usageCount": 28,
+      "usagePercent": 0.2435629784272791
     },
     "zhTwDesc": "會讓物體看起來比較大的鏡片。攜帶後，招式的命中率就會少量提高。"
   },
@@ -12379,8 +12371,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.018696830887164624
+      "usageCount": 1,
+      "usagePercent": 0.008698677800974252
     },
     "zhTwDesc": "裝著很厚鏡片的眼鏡。攜帶後，特殊招式的威力就會少量提高。"
   },
@@ -12400,7 +12392,11 @@
       "番荔果"
     ],
     "champions": {
-      "legal": true
+      "legal": true,
+      "source": "Limitless",
+      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
+      "usageCount": 2,
+      "usagePercent": 0.017397355601948505
     },
     "zhTwDesc": "讓寶可夢攜帶後，在受到效果絕佳的冰屬性招式攻擊時，能使其威力減弱。"
   },
@@ -12464,7 +12460,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
-      "usagePercent": 0.009348415443582312
+      "usagePercent": 0.008698677800974252
     },
     "zhTwDesc": "當攜帶它的寶可夢比對手行動緩慢時，招式會變得容易命中。"
   },
