@@ -36,7 +36,7 @@ const REQUEST_DELAY_MS = 1000;
 // Pokémon Champions VGC started with the 2026 season; later seasons are tried and skipped
 // while their calendar page does not exist yet.
 const FIRST_CHAMPIONS_SEASON = 2026;
-const USER_AGENT = "PokéCal data sync (Teams archive; one request at a time)";
+const USER_AGENT = "Mozilla/5.0 (compatible; team-archive-sync; one request at a time)";
 export const VICTORY_ROAD_MINIMUMS = Object.freeze({ teamTournaments: 3, teamCount: 24 });
 
 export function seasonCalendarUrls(now = new Date()) {
@@ -79,8 +79,10 @@ export async function downloadVictoryRoadTeams({
   eventUrls.push(...parseCircuitIndex(await fetchHtml(`${VICTORY_ROAD_CIRCUIT}/`)).map((page) => ({ page, kind: "circuit" })));
   await pause();
 
+  // Calendars of neighbouring seasons link to the same events (Worlds, Internationals).
+  const uniqueUrls = [...new Map(eventUrls.map((entry) => [entry.page, entry])).values()];
   const events = [];
-  for (const { page, kind } of eventUrls) {
+  for (const { page, kind } of uniqueUrls) {
     const archived = known.get(page);
     if (archived) {
       // Results of a finished event do not change; reuse its rows (and pastes) as archived.

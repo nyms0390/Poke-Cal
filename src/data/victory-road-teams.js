@@ -167,8 +167,9 @@ export function buildVictoryRoadTeamArchive(events = [], pastesById = new Map(),
     .sort((a, b) => dateValue(b.date) - dateValue(a.date) || String(a.id).localeCompare(String(b.id)));
   const countsByFormat = new Map();
   const tournaments = [];
+  const seen = new Set();
   for (const event of ordered) {
-    if ((countsByFormat.get(event.format) ?? 0) >= limit) continue;
+    if (seen.has(event.id) || (countsByFormat.get(event.format) ?? 0) >= limit) continue;
     const topCut = event.topCut.map((row) => ({
       playerId: null,
       playerName: row.playerName || "—",
@@ -195,6 +196,7 @@ export function buildVictoryRoadTeamArchive(events = [], pastesById = new Map(),
       url: event.url,
       topCut,
     });
+    seen.add(event.id);
     countsByFormat.set(event.format, (countsByFormat.get(event.format) ?? 0) + 1);
   }
   return {

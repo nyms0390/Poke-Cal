@@ -136,6 +136,7 @@ test("builds the archive newest first, capped per regulation, skipping events wi
   assert.equal(third.url, LAS_VEGAS);
 
   assert.deepEqual(buildVictoryRoadTeamArchive([vegas], new Map()).tournaments, []);
+  assert.equal(buildVictoryRoadTeamArchive([vegas, vegas], pastes).tournaments.length, 1);
   const older = { ...vegas, id: "vr-older", date: "2026-11-01" };
   assert.deepEqual(
     buildVictoryRoadTeamArchive([older, vegas], pastes, { limit: 1 }).tournaments.map(({ id }) => id),
@@ -175,7 +176,8 @@ function fakeSite(overrides = {}) {
   const requests = [];
   const pages = {
     "https://victoryroad.pro/2027-season-calendar/": `<a href="${LAS_VEGAS}">LV</a><a href="${ATLANTA}">ATL</a>`,
-    "https://victoryroad.pro/2026-season-calendar/": "",
+    // The previous season's calendar links to the same event again (as with Worlds).
+    "https://victoryroad.pro/2026-season-calendar/": `<a href="${LAS_VEGAS}">LV</a>`,
     "https://circuit.victoryroad.pro/": '<a href="/tournament/vr-dec26">Results</a>',
     [LAS_VEGAS]: fixture("event-las-vegas.html"),
     [ATLANTA]: fixture("event-upcoming.html"),
@@ -205,6 +207,7 @@ test("downloads events and pastes, and reuses archived events on the next run", 
   assert.deepEqual(archive.tournaments.map(({ id }) => id), ["vr-circuit-vr-dec26", "vr-2027-las-vegas"]);
   assert.equal(archive.tournaments[1].topCut[0].pokemon.length, 3);
   assert.deepEqual(archive.tournaments[1].topCut[1].pokemon, []);
+  assert.equal(site.requests.filter((url) => url === LAS_VEGAS).length, 1);
   assert.equal(site.requests.filter((url) => url.includes("/api/paste/")).length, 4);
 
   const rerun = fakeSite();
