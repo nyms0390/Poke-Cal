@@ -18,7 +18,7 @@ import {
 } from "../../src/data/strategy-analysis.js";
 
 import { entryShortText } from "../../src/data/catalog.js";
-import { ABILITY_TAG_DESCRIPTIONS, ITEM_TAG_DESCRIPTIONS, abilityTags, itemTags } from "../../src/data/effect-tags.js";
+import { ABILITY_TAG_DESCRIPTIONS, ITEM_TAG_DESCRIPTIONS, MOVE_TAG_DESCRIPTIONS, abilityTags, itemTags, moveTags } from "../../src/data/effect-tags.js";
 import { TYPE_EFFECTIVENESS, defensiveMatchups } from "../../src/engine/type-chart.js";
 import { normalizeId } from "../../src/identifiers.js";
 import { survivalChance } from "../../src/engine/damage.js";
@@ -147,6 +147,7 @@ const searchMovesSchema = z.object({
   maxPriority: z.number().int().min(-7).max(5).optional(),
   spread: z.boolean().optional().describe("true: only moves that hit both foes or all adjacent Pokémon; false: only moves that do not."),
   learnedBy: optionalText("Only moves this Champions-legal Pokémon learns: name, ID or zh-TW name"),
+  tag: tagFilter(MOVE_TAG_DESCRIPTIONS),
   legalOnly,
   sortBy: z.enum(["usage", "name", "power", "priority"]).default("usage").describe("usage (default: legal and most used first), name, power or priority (highest first)."),
   limit: searchLimit, offset: searchOffset,
@@ -273,7 +274,7 @@ export function registerTools(server, context) {
     search_moves: {
       schema: searchMovesSchema,
       handler: (input) => searchMoves(context, input),
-      description: "Filter Pokémon Champions moves (legal only by default) by type, category, power, priority, spread targeting, or a Pokémon's learnset, sorted by usage, name, power or priority. Returns one page of compact entries and the total match count.",
+      description: "Filter Pokémon Champions moves (legal only by default) by type, category, power, priority, spread targeting, effect tag (e.g. speed-control, pivot, stage-lower, redirection, protection, contact, sound), or a Pokémon's learnset, sorted by usage, name, power or priority. Returns one page of compact entries with their tags, and the total match count.",
     },
     list_items: {
       schema: listItemsSchema,
@@ -388,7 +389,7 @@ function lookupMoves(context, value, count) {
   const matches = rankMatches(context.moves, normalize(value), { includeDescription: true });
   if (!matches.length) throw new Error(`Unknown move query: ${truncateForMessage(value)}`);
   return matches.slice(0, count).map((entry) => ({
-    id: entry.id, name: entry.name, zhTw: zhTwName(entry), type: entry.type, category: entry.category, basePower: entry.basePower ?? null, accuracy: entry.accuracy ?? null, priority: entry.priority ?? 0, target: entry.target ?? null, shortDesc: entryShortText(entry), champions: { legal: entry.champions?.legal ?? false, tier: entry.champions?.tier ?? null },
+    id: entry.id, name: entry.name, zhTw: zhTwName(entry), type: entry.type, category: entry.category, basePower: entry.basePower ?? null, accuracy: entry.accuracy ?? null, priority: entry.priority ?? 0, target: entry.target ?? null, tags: moveTags(entry), shortDesc: entryShortText(entry), champions: { legal: entry.champions?.legal ?? false, tier: entry.champions?.tier ?? null },
   }));
 }
 
@@ -503,6 +504,7 @@ function searchMoves(context, input) {
     if (input.minPriority !== undefined && priority < input.minPriority) return false;
     if (input.maxPriority !== undefined && priority > input.maxPriority) return false;
     if (input.spread !== undefined && SPREAD_TARGETS.has(entry.target) !== input.spread) return false;
+    if (input.tag && !moveTags(entry).includes(input.tag)) return false;
     return true;
   });
   const { sortBy } = input;
@@ -511,7 +513,7 @@ function searchMoves(context, input) {
       : sortBy === "power" ? (left, right) => (right.basePower ?? 0) - (left.basePower ?? 0) || byUsageThenName(left, right)
         : (left, right) => (right.priority ?? 0) - (left.priority ?? 0) || byUsageThenName(left, right));
   return page(matches, input, (entry) => ({
-    id: entry.id, name: entry.name, zhTw: zhTwName(entry), type: entry.type, category: entry.category, basePower: entry.basePower ?? null, accuracy: entry.accuracy ?? null, priority: entry.priority ?? 0, target: entry.target ?? null, champions: championsSummary(entry),
+    id: entry.id, name: entry.name, zhTw: zhTwName(entry), type: entry.type, category: entry.category, basePower: entry.basePower ?? null, accuracy: entry.accuracy ?? null, priority: entry.priority ?? 0, target: entry.target ?? null, tags: moveTags(entry), champions: championsSummary(entry),
   }));
 }
 

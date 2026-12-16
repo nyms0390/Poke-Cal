@@ -7,8 +7,11 @@ import {
   ABILITY_TAG_DESCRIPTIONS,
   ITEM_TAGS,
   ITEM_TAG_DESCRIPTIONS,
+  MOVE_TAG_DESCRIPTIONS,
+  MOVE_TAG_OVERRIDES,
   abilityTags,
   itemTags,
+  moveTags,
 } from "../src/data/effect-tags.js";
 import {
   ABILITY_MODIFIERS,
@@ -58,5 +61,24 @@ test("damage tags agree with the damage engine's ability and item modifiers", ()
   for (const id of Object.keys(ITEM_MODIFIERS).filter((id) => legalItems.has(id))) {
     const tags = itemTags(items.find((entry) => entry.id === id));
     assert.ok(tags.includes("damage-boost") || tags.includes("defensive"), `${id}: ${tags}`);
+  }
+});
+
+test("move tags come from the move data", () => {
+  const moves = catalog("moves");
+  const tagsOf = (id) => moveTags(moves.find((entry) => entry.id === id));
+  assert.deepEqual(tagsOf("icywind"), ["spread", "wind", "stat-stage", "stage-lower", "speed-control"]);
+  assert.deepEqual(tagsOf("fakeout"), ["priority", "contact", "flinch"]);
+  assert.deepEqual(tagsOf("closecombat"), ["contact", "self-drop"]);
+  assert.deepEqual(tagsOf("uturn"), ["contact", "pivot"]);
+  assert.deepEqual(tagsOf("followme"), ["priority", "redirection"]);
+  assert.deepEqual(tagsOf("tailwind"), ["wind", "speed-control", "field"]);
+  assert.deepEqual(tagsOf("protect"), ["priority", "protection"]);
+  assert.deepEqual(tagsOf("seismictoss"), ["contact", "fixed-damage"]);
+  assert.deepEqual(tagsOf("partingshot"), ["sound", "stat-stage", "stage-lower", "pivot"]);
+  const ids = new Set(moves.map(({ id }) => id));
+  for (const [id, tags] of Object.entries(MOVE_TAG_OVERRIDES)) {
+    assert.ok(ids.has(id), `move ${id}`);
+    for (const tag of tags) assert.ok(tag in MOVE_TAG_DESCRIPTIONS, `${id}: ${tag}`);
   }
 });

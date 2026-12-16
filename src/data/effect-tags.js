@@ -1,4 +1,4 @@
-// Hand-curated effect tags for Champions-legal abilities and held items, so tools can answer
+// Effect tags: hand-curated for Champions-legal abilities and held items, derived for moves (below), so tools can answer
 // "abilities that trigger when hit" or "damage-boosting items" without reading every effect
 // text. Showdown has no such categories; these were drafted from the Showdown event handlers each
 // entry defines (onDamagingHit → on-hit, onModifySpe → speed, ...) and checked against the effect
@@ -149,4 +149,124 @@ export function itemTags(entry) {
     ...(ITEM_TAGS[id] ?? []),
   ];
   return tags.length ? [...new Set(tags)] : ["other"];
+}
+
+// Move tags are derived from Showdown's move data (flags, targets, secondary effects, boosts),
+// so new moves are tagged without curation. MOVE_TAG_OVERRIDES adds what the data only has in
+// event handlers (e.g. Parting Shot's stat drops).
+export const MOVE_TAG_DESCRIPTIONS = Object.freeze({
+  priority: "Positive priority",
+  spread: "Hits both foes or all adjacent Pokémon",
+  contact: "Makes contact",
+  sound: "Sound move",
+  punch: "Punch move (Iron Fist)",
+  bite: "Bite move (Strong Jaw)",
+  slicing: "Slicing move (Sharpness)",
+  pulse: "Pulse move (Mega Launcher)",
+  bullet: "Ball or bomb move (Bulletproof)",
+  wind: "Wind move (Wind Rider, Wind Power)",
+  dance: "Dance move (Dancer)",
+  powder: "Powder move (Grass types and Overcoat are immune)",
+  protection: "Protects the user or its side (Protect, Wide Guard)",
+  recoil: "User takes recoil, crash damage or faints",
+  drain: "Heals the user by a share of the damage dealt",
+  recovery: "Restores HP",
+  "stat-stage": "Changes or resets stat stages (includes stage-raise and stage-lower)",
+  "stage-raise": "Raises the user's or an ally's stat stages",
+  "stage-lower": "Lowers the target's stat stages",
+  "self-drop": "Lowers the user's own stat stages (Close Combat, Draco Meteor)",
+  status: "Inflicts a status condition or confusion",
+  flinch: "Can make the target flinch",
+  "speed-control": "Changes Speed or turn order (Tailwind, Trick Room, Icy Wind)",
+  weather: "Sets weather",
+  terrain: "Sets terrain",
+  field: "Sets a side or field condition (screens, Tailwind, hazards, Trick Room)",
+  pivot: "User switches out after using it",
+  "force-switch": "Forces the target to switch out",
+  redirection: "Draws moves to the user (Follow Me, Rage Powder)",
+  ally: "Targets the user's ally or side",
+  "multi-hit": "Hits more than once",
+  "high-crit": "Raised critical-hit ratio or always crits",
+  ohko: "One-hit KO",
+  "fixed-damage": "Fixed damage, ignoring stats",
+  "two-turn": "Charges for a turn first",
+  recharge: "User must recharge next turn",
+  disruption: "Limits the target's move choices (Taunt, Encore, Disable)",
+  trapping: "Stops the target from switching out",
+  "ability-change": "Changes or suppresses an ability",
+  "type-change": "Changes a Pokémon's type",
+  item: "Swaps, removes or restores held items",
+  other: "None of the above",
+});
+
+export const MOVE_TAG_OVERRIDES = Object.freeze({
+  partingshot: ["stage-lower"],
+  octolock: ["stage-lower", "trapping"],
+  bellydrum: ["stage-raise"], stockpile: ["stage-raise"], stuffcheeks: ["stage-raise"], decorate: ["stage-raise", "ally"],
+  tidyup: ["stage-raise", "speed-control"], psychup: ["stage-raise"],
+  afteryou: ["speed-control", "ally"], quash: ["speed-control", "disruption"], speedswap: ["speed-control"], allyswitch: ["ally"],
+  superfang: ["fixed-damage"], finalgambit: ["fixed-damage"], endeavor: ["fixed-damage"], ruination: ["fixed-damage"],
+  taunt: ["disruption"], encore: ["disruption"], disable: ["disruption"], torment: ["disruption"], imprison: ["disruption"], spite: ["disruption"],
+  block: ["trapping"], meanlook: ["trapping"], fairylock: ["trapping"],
+  skillswap: ["ability-change"], roleplay: ["ability-change"], entrainment: ["ability-change"], simplebeam: ["ability-change"],
+  worryseed: ["ability-change"], gastroacid: ["ability-change"], doodle: ["ability-change"],
+  soak: ["type-change"], forestscurse: ["type-change"], trickortreat: ["type-change"], reflecttype: ["type-change"],
+  conversion: ["type-change"], conversion2: ["type-change"], electrify: ["type-change"], magicpowder: ["type-change"],
+  trick: ["item"], switcheroo: ["item"], recycle: ["item"], knockoff: ["item"], covet: ["item"], thief: ["item"], incinerate: ["item"],
+  aquaring: ["recovery"], ingrain: ["recovery", "trapping"], painsplit: ["recovery"],
+  substitute: ["protection"], defog: ["field"], courtchange: ["field"], haze: ["stat-stage"], clearsmog: ["stat-stage"],
+  yawn: ["status"], attract: ["status"], triattack: ["status"],
+  spiritshackle: ["trapping"], leechseed: ["drain"], focusenergy: ["high-crit"],
+});
+
+const FOE_TARGETS = new Set(["normal", "allAdjacentFoes", "allAdjacent", "any", "adjacentFoe", "randomNormal", "foeSide"]);
+const ALLY_TARGETS = new Set(["adjacentAlly", "adjacentAllyOrSelf", "allies", "allySide"]);
+const SELF_TARGETS = new Set(["self", "adjacentAllyOrSelf", "allies", "allySide"]);
+const FLAG_TAGS = ["contact", "sound", "punch", "bite", "slicing", "pulse", "bullet", "wind", "dance", "powder"];
+
+/** Tags for a move catalog entry, derived from its data. */
+export function moveTags(move) {
+  if (!move) return ["other"];
+  const tags = new Set();
+  const flags = move.flags ?? {};
+  const secondaries = [...(move.secondary ? [move.secondary] : []), ...(move.secondaries ?? [])];
+  const signs = (boosts) => Object.values(boosts ?? {});
+  const selfBoosts = [
+    ...(SELF_TARGETS.has(move.target) || ALLY_TARGETS.has(move.target) ? [move.boosts] : []),
+    move.self?.boosts, move.selfBoost?.boosts, ...secondaries.map((effect) => effect.self?.boosts),
+  ].filter(Boolean);
+  const targetBoosts = [...(FOE_TARGETS.has(move.target) ? [move.boosts] : []), ...secondaries.map((effect) => effect.boosts)].filter(Boolean);
+  const touchesSpeed = [...selfBoosts, ...targetBoosts].some((boosts) => "spe" in boosts);
+
+  if ((move.priority ?? 0) > 0) tags.add("priority");
+  if (move.target === "allAdjacent" || move.target === "allAdjacentFoes") tags.add("spread");
+  for (const flag of FLAG_TAGS) if (flags[flag]) tags.add(flag);
+  if (move.stallingMove || ["wideguard", "quickguard", "craftyshield", "matblock"].includes(move.sideCondition)) tags.add("protection");
+  if (move.recoil || move.mindBlownRecoil || move.hasCrashDamage || move.selfdestruct) tags.add("recoil");
+  if (move.drain) tags.add("drain");
+  if (Array.isArray(move.heal) || (flags.heal && move.category === "Status")) tags.add("recovery");
+  if (selfBoosts.some((boosts) => signs(boosts).some((value) => value > 0))) tags.add("stage-raise");
+  if (targetBoosts.some((boosts) => signs(boosts).some((value) => value < 0))) tags.add("stage-lower");
+  if (move.category !== "Status" && [move.self?.boosts, move.selfBoost?.boosts].some((boosts) => signs(boosts).some((value) => value < 0))) tags.add("self-drop");
+  if (move.status || secondaries.some((effect) => effect.status || effect.volatileStatus === "confusion") || move.volatileStatus === "confusion") tags.add("status");
+  if (secondaries.some((effect) => effect.volatileStatus === "flinch")) tags.add("flinch");
+  if (touchesSpeed || move.sideCondition === "tailwind" || move.pseudoWeather === "trickroom") tags.add("speed-control");
+  if (move.weather) tags.add("weather");
+  if (move.terrain) tags.add("terrain");
+  if ((move.sideCondition && !tags.has("protection")) || move.pseudoWeather) tags.add("field");
+  if (move.selfSwitch) tags.add("pivot");
+  if (move.volatileStatus === "partiallytrapped") tags.add("trapping");
+  if (move.forceSwitch) tags.add("force-switch");
+  if (["followme", "ragepowder", "spotlight"].includes(move.volatileStatus)) tags.add("redirection");
+  if (ALLY_TARGETS.has(move.target) && !["allySide"].includes(move.target) || move.target === "allySide" && move.category === "Status" && !tags.has("protection") && !tags.has("field")) tags.add("ally");
+  if (move.multihit) tags.add("multi-hit");
+  if ((move.critRatio ?? 1) > 1 || move.willCrit) tags.add("high-crit");
+  if (move.ohko) tags.add("ohko");
+  if (move.category !== "Status" && (typeof move.damage === "number" || move.damage === "level")) tags.add("fixed-damage");
+  if (flags.charge) tags.add("two-turn");
+  if (flags.recharge) tags.add("recharge");
+  for (const tag of MOVE_TAG_OVERRIDES[move.id] ?? []) tags.add(tag);
+  if (tags.has("stage-raise") || tags.has("stage-lower")) tags.add("stat-stage");
+  const ordered = Object.keys(MOVE_TAG_DESCRIPTIONS).filter((tag) => tags.has(tag));
+  return ordered.length ? ordered : ["other"];
 }

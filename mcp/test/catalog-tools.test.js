@@ -82,6 +82,10 @@ test("search_moves filters by type, category, power, priority, spread and learns
   assert.deepEqual(ids(await callTool(server, "search_moves", { type: "Fire", minPower: 40 })), ["ember"]);
   assert.deepEqual(ids(await callTool(server, "search_moves", { learnedBy: "Blazer" })), ["fakeout", "ember"]);
   assert.deepEqual(ids(await callTool(server, "search_moves", { query: "adjacent" })), ["earthquake"]);
+  assert.deepEqual(ids(await callTool(server, "search_moves", { tag: "priority" })), ["fakeout"]);
+  assert.deepEqual(ids(await callTool(server, "search_moves", { tag: "spread", legalOnly: false })), ["earthquake", "oldquake"]);
+  assert.deepEqual((await callTool(server, "lookup_move", { query: "Fake Out" }))[0].tags, ["priority"]);
+  await assert.rejects(() => callTool(server, "search_moves", { tag: "sparkly" }), /tag/);
   await assert.rejects(() => callTool(server, "search_moves", { learnedBy: "Banned" }), /not legal/);
   await assert.rejects(() => callTool(server, "search_moves", { category: "magic" }), /Unknown category/);
 });
