@@ -37,7 +37,7 @@ const ids = (result) => result.results.map(({ id }) => id);
 
 test("lookup_ability and lookup_item return text, zh-TW names and legality", async () => {
   const [ability] = await callTool(server, "lookup_ability", { query: "威嚇" });
-  assert.deepEqual(ability, { id: "intimidate", name: "Intimidate", zhTw: "威嚇", tags: ["switch-in", "stat-change"], shortDesc: "Lowers foes' Attack.", champions: { legal: true, usagePercent: null } });
+  assert.deepEqual(ability, { id: "intimidate", name: "Intimidate", zhTw: "威嚇", tags: ["switch-in", "stat-stage", "stage-lower"], shortDesc: "Lowers foes' Attack.", champions: { legal: true, usagePercent: null } });
   const [berry] = await callTool(server, "lookup_item", { query: "文柚果" });
   assert.equal(berry.id, "sitrusberry");
   assert.deepEqual(berry.tags, ["berry", "recovery"]);

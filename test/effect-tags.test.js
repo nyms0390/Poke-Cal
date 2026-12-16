@@ -10,6 +10,12 @@ import {
   abilityTags,
   itemTags,
 } from "../src/data/effect-tags.js";
+import {
+  ABILITY_MODIFIERS,
+  ITEM_MODIFIERS,
+  MOVE_FLAG_POWER_ABILITIES,
+  TYPE_POWER_ABILITIES,
+} from "../src/engine/modifiers.js";
 
 const catalog = (name) => JSON.parse(readFileSync(new URL(`../public/${name}.json`, import.meta.url), "utf8"));
 const abilities = catalog("abilities");
@@ -36,4 +42,21 @@ test("Mega Stones and Berries are tagged from the catalog, untagged entries are 
   assert.deepEqual(itemTags(byId(items, "kingsrock")), ["other"]);
   assert.deepEqual(abilityTags(byId(abilities, "roughskin")), ["on-hit"]);
   assert.deepEqual(abilityTags(byId(abilities, "pressure")), ["other"]);
+});
+
+test("damage tags agree with the damage engine's ability and item modifiers", () => {
+  const legalIds = (entries) => new Set(entries.filter(({ champions }) => champions?.legal === true).map(({ id }) => id));
+  const legalAbilities = legalIds(abilities);
+  const legalItems = legalIds(items);
+  // Modifiers that only lower this Pokémon's own damage or raise damage it takes.
+  const penalties = new Set(["slowstart", "dryskin"]);
+  const abilityIds = [ABILITY_MODIFIERS, TYPE_POWER_ABILITIES, MOVE_FLAG_POWER_ABILITIES].flatMap(Object.keys);
+  for (const id of abilityIds.filter((id) => legalAbilities.has(id) && !penalties.has(id))) {
+    const tags = abilityTags({ id });
+    assert.ok(tags.includes("damage-boost") || tags.includes("damage-reduction"), `${id}: ${tags}`);
+  }
+  for (const id of Object.keys(ITEM_MODIFIERS).filter((id) => legalItems.has(id))) {
+    const tags = itemTags(items.find((entry) => entry.id === id));
+    assert.ok(tags.includes("damage-boost") || tags.includes("defensive"), `${id}: ${tags}`);
+  }
 });

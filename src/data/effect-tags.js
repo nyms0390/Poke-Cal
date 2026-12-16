@@ -3,7 +3,10 @@
 // text. Showdown has no such categories; these were drafted from the Showdown event handlers each
 // entry defines (onDamagingHit → on-hit, onModifySpe → speed, ...) and checked against the effect
 // text. An entry can have several tags. Mega Stones and Berries are tagged from the catalog
-// (`megaStone`, `isBerry`), so they are not listed here. Entries with no tag here get `other`.
+// (`megaStone`, `isBerry`), and type-boosting items and resist Berries from the damage engine's own
+// tables (src/engine/modifiers.js), so they are not listed here. test/effect-tags.test.js checks
+// the damage tags against the engine's ability and item modifiers. Entries with no tag get `other`.
+import { RESIST_BERRIES, TYPE_BOOSTING_ITEMS } from "../engine/modifiers.js";
 
 export const ABILITY_TAG_DESCRIPTIONS = Object.freeze({
   "on-hit": "Activates when this Pokémon is hit by (or targeted with) a move",
@@ -17,7 +20,10 @@ export const ABILITY_TAG_DESCRIPTIONS = Object.freeze({
   priority: "Changes or blocks move priority",
   weather: "Sets weather or works with it",
   terrain: "Sets terrain or works with it",
-  "stat-change": "Raises, lowers, copies or blocks stat stages",
+  "stat-stage": "Changes, copies or blocks stat stages (any of the three below)",
+  "stage-raise": "Raises or copies stat stages of this Pokémon or its ally",
+  "stage-lower": "Lowers the stat stages of other Pokémon",
+  "stage-guard": "Blocks, ignores, resets or reverses stat stage changes",
   status: "Inflicts, prevents, cures or benefits from status conditions",
   recovery: "Restores HP",
   item: "Interacts with held items",
@@ -38,7 +44,9 @@ export const ITEM_TAG_DESCRIPTIONS = Object.freeze({
   "on-hit": "Activates when the holder is hit",
   recovery: "Restores HP",
   speed: "Changes Speed or turn order",
-  "stat-change": "Raises, copies or restores stat stages",
+  "stat-stage": "Changes, copies or restores stat stages (either of the two below)",
+  "stage-raise": "Raises or copies the holder's stat stages",
+  "stage-guard": "Restores the holder's lowered stat stages",
   status: "Cures or inflicts status conditions",
   "field-extender": "Makes the holder's weather, terrain or screens last 8 turns",
   weather: "Works with weather",
@@ -49,10 +57,15 @@ export const ITEM_TAG_DESCRIPTIONS = Object.freeze({
   other: "None of the above",
 });
 
+// `stat-stage` is added to every entry with a stage-raise, stage-lower or stage-guard tag.
 const tagTable = (groups) => {
   const table = {};
   for (const [tag, ids] of Object.entries(groups)) {
     for (const id of ids.trim().split(/\s+/)) (table[id] ??= []).push(tag);
+  }
+  for (const tags of Object.values(table)) {
+    const at = tags.findIndex((tag) => tag.startsWith("stage-"));
+    if (at >= 0) tags.splice(at, 0, "stat-stage");
   }
   return Object.freeze(table);
 };
@@ -84,11 +97,12 @@ export const ABILITY_TAGS = tagTable({
   weather: `chlorophyll cloudnine drizzle drought dryskin forecast harvest hydration icebody leafguard megasol
     raindish sandforce sandrush sandspit sandstream sandveil slushrush snowcloak snowwarning solarpower swiftswim`,
   terrain: "electricsurge grassysurge grasspelt mimicry psychicsurge seedsower surgesurfer",
-  "stat-change": `angerpoint battlebond berserk bigpecks clearbody competitive contrary costar curiousmedicine defiant
-    download eelevate flowerveil gooey guarddog hypercutter illuminate innerfocus intimidate justified keeneye
-    lightningrod mirrorarmor moody motordrive moxie oblivious opportunist owntempo rattled sapsipper scrappy simple
-    specialorder speedboost stamina steadfast stormdrain supersweetsyrup thermalexchange unaware watercompaction
-    weakarmor whitesmoke`,
+  "stage-raise": `angerpoint battlebond berserk competitive costar defiant download eelevate guarddog justified
+    lightningrod moody motordrive moxie opportunist rattled sapsipper simple specialorder speedboost stamina steadfast
+    stormdrain thermalexchange watercompaction weakarmor`,
+  "stage-lower": "gooey intimidate mirrorarmor supersweetsyrup",
+  "stage-guard": `bigpecks clearbody contrary curiousmedicine flowerveil guarddog hypercutter illuminate innerfocus
+    keeneye mirrorarmor oblivious owntempo scrappy unaware whitesmoke`,
   status: `aromaveil corrosion cutecharm earlybird effectspore flamebody flowerveil guts healer hydration immunity
     insomnia leafguard limber magmaarmor marvelscale merciless naturalcure oblivious owntempo poisonheal poisonpoint
     poisontouch purifyingsalt quickfeet shedskin spicyspray static sweetveil synchronize thermalexchange toxicboost
@@ -102,23 +116,14 @@ export const ABILITY_TAGS = tagTable({
 });
 
 export const ITEM_TAGS = tagTable({
-  "resist-berry": `babiriberry chartiberry chilanberry chopleberry cobaberry colburberry habanberry kasibberry
-    kebiaberry occaberry passhoberry payapaberry rindoberry roseliberry shucaberry tangaberry wacanberry yacheberry`,
   choice: "choiceband choicescarf choicespecs",
-  "damage-boost": `blackbelt blackglasses charcoal choiceband choicespecs dragonfang expertbelt fairyfeather hardstone
-    lifeorb lightball magnet metalcoat metronome miracleseed muscleband mysticwater nevermeltice normalgem poisonbarb
-    sharpbeak silkscarf silverpowder softsand spelltag twistedspoon wiseglasses`,
-  "type-boost": `blackbelt blackglasses charcoal dragonfang fairyfeather hardstone magnet metalcoat miracleseed
-    mysticwater nevermeltice poisonbarb sharpbeak silkscarf silverpowder softsand spelltag twistedspoon`,
-  defensive: `airballoon assaultvest babiriberry brightpowder chartiberry chilanberry chopleberry cobaberry colburberry
-    electricseed focusband focussash grassyseed habanberry kasibberry kebiaberry mistyseed occaberry passhoberry
-    payapaberry psychicseed rindoberry roseliberry shucaberry tangaberry wacanberry yacheberry`,
-  "on-hit": `airballoon babiriberry chartiberry chilanberry chopleberry cobaberry colburberry ejectbutton focusband
-    focussash habanberry kasibberry kebiaberry occaberry passhoberry payapaberry redcard rindoberry rockyhelmet
-    roseliberry shucaberry tangaberry wacanberry weaknesspolicy yacheberry`,
+  "damage-boost": "choiceband choicespecs expertbelt lifeorb lightball metronome muscleband normalgem wiseglasses",
+  defensive: "airballoon assaultvest brightpowder electricseed focusband focussash grassyseed mistyseed psychicseed",
+  "on-hit": "airballoon ejectbutton focusband focussash redcard rockyhelmet weaknesspolicy",
   recovery: "bigroot leftovers oranberry shellbell sitrusberry",
   speed: "adrenalineorb choicescarf ironball quickclaw",
-  "stat-change": "adrenalineorb electricseed grassyseed mirrorherb mistyseed psychicseed weaknesspolicy whiteherb",
+  "stage-raise": "adrenalineorb electricseed grassyseed mirrorherb mistyseed psychicseed weaknesspolicy",
+  "stage-guard": "whiteherb",
   status: "aspearberry cheriberry chestoberry flameorb lumberry mentalherb pechaberry persimberry rawstberry toxicorb",
   "field-extender": "damprock heatrock icyrock lightclay smoothrock terrainextender",
   weather: "damprock heatrock icyrock smoothrock",
@@ -135,6 +140,13 @@ export function abilityTags(entry) {
 
 /** Tags for an item catalog entry; Mega Stones and Berries come from the catalog fields. */
 export function itemTags(entry) {
-  const tags = [...(entry?.megaStone ? ["mega-stone"] : []), ...(entry?.isBerry ? ["berry"] : []), ...(ITEM_TAGS[entry?.id] ?? [])];
+  const id = entry?.id;
+  const tags = [
+    ...(entry?.megaStone ? ["mega-stone"] : []),
+    ...(entry?.isBerry ? ["berry"] : []),
+    ...(id in RESIST_BERRIES ? ["resist-berry", "defensive", "on-hit"] : []),
+    ...(id in TYPE_BOOSTING_ITEMS ? ["type-boost", "damage-boost"] : []),
+    ...(ITEM_TAGS[id] ?? []),
+  ];
   return tags.length ? [...new Set(tags)] : ["other"];
 }
