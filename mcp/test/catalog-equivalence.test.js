@@ -77,6 +77,30 @@ test("lookup tools return identical results from the minified catalogs", async (
   assert.equal(succeeded, queries.length + moveQueries.length);
 });
 
+test("catalog query tools return identical results from the minified catalogs", async () => {
+  const calls = [
+    ...["intimidate", "威嚇", "speed", "weather"].map((query) => ["lookup_ability", { query, limit: 10 }]),
+    ...["sitrus", "文柚果", "mega", "choice", "damage"].map((query) => ["lookup_item", { query, limit: 10 }]),
+    ["search_pokemon", { limit: 50 }],
+    ["search_pokemon", { legalOnly: false, sortBy: "spe", limit: 50, offset: 100 }],
+    ["search_pokemon", { types: ["Fire"], minBaseStats: { spe: 90 }, sortBy: "spe" }],
+    ["search_pokemon", { ability: "Intimidate", maxBaseStats: { spe: 60 } }],
+    ["search_pokemon", { learnsMove: ["Fake Out", "Protect"], limit: 50 }],
+    ["search_pokemon", { learnsMove: ["Trick Room"], legalOnly: false, limit: 50 }],
+    ["search_pokemon", { query: "mega", sortBy: "total", limit: 50 }],
+    ["search_moves", { limit: 50 }],
+    ["search_moves", { minPriority: 1, legalOnly: false, limit: 50 }],
+    ["search_moves", { spread: true, category: "Special", sortBy: "power" }],
+    ["search_moves", { learnedBy: "incineroar", limit: 50 }],
+    ["search_moves", { learnedBy: "mewtwo" }],
+    ["search_moves", { query: "raises", type: "Psychic" }],
+    ["list_items", {}],
+    ["list_items", { kind: "mega-stone", legalOnly: false }],
+    ["type_matchup", { pokemon: "garchomp" }],
+  ];
+  assert.equal(await assertSameOutputs(calls), calls.length - 1);
+});
+
 test("speed comparisons are identical with the minified catalogs", async () => {
   const calls = [];
   pokemonIds.forEach((left, index) => {

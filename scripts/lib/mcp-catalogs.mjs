@@ -16,8 +16,8 @@ export const MCP_CATALOG_DIRECTORY = "mcp-catalogs";
 const UNUSED_METADATA_KEYS = ["num", "contestType", "isNonstandard", "zMove", "maxMove", "spritenum", "rating", "zhTwDesc"];
 // The Worker reads Champions legality, tier, and aggregate usage (for search ranking and the
 // lookup summaries), and get_sets/speed_tiers read per-Pokémon usage and NCP sets; source
-// labels/URLs, spread and NCP metadata, and ability/item overlay descriptions are browser-only
-// (slimMove keeps the move text lookup_move shows).
+// labels/URLs and spread and NCP metadata are browser-only (slimDescribedEntry keeps the
+// Champions text the lookup tools show).
 const CHAMPIONS_KEYS = ["legal", "tier", "usageCount", "usagePercent"];
 // Per-Pokémon usage lists keep the entries get_sets returns (topUsageList); defaults only read
 // the top one. Smogon spreads and Speed groups stay whole because speed_tiers matches them by nature, and Speed
@@ -28,9 +28,9 @@ const USAGE_ENTRY_KEYS = ["id", "name", "usagePercent"];
 export function deriveMcpCatalogs({ pokemon, moves, abilities, items }) {
   return {
     pokemon: pokemon.map(slimPokemon),
-    moves: moves.map(slimMove),
-    abilities: abilities.map((entry) => slimNamedEntry(entry)),
-    items: items.map((entry) => slimNamedEntry(entry)),
+    moves: moves.map(slimDescribedEntry),
+    abilities: abilities.map(slimDescribedEntry),
+    items: items.map(slimDescribedEntry),
   };
 }
 
@@ -38,18 +38,22 @@ export function serializeMcpCatalog(value) {
   return `${JSON.stringify(value)}\n`;
 }
 
-// Learnsets (`moves`) are only used for default moves, which the strategy tools discard.
+// Learnsets (`moves`) are kept only for Champions-legal Pokémon: search_pokemon's learnsMove
+// filter and search_moves' learnedBy filter read them and only ever match legal Pokémon.
+// Keeping every learnset would roughly double the cold-start catalog size.
 function slimPokemon(entry) {
-  const { moves: _learnset, champions, ...rest } = entry;
+  const { moves: learnset, champions, ...rest } = entry;
   const result = withoutKeys(rest, UNUSED_METADATA_KEYS);
+  if (champions?.legal === true && learnset?.length) result.moves = learnset;
   if (champions !== undefined) result.champions = slimChampions(champions, { usage: true });
   return result;
 }
 
-// lookup_move returns and searches `entryShortText` (catalog.js): the Champions short text, then
-// the base short text, then the Champions long text, then the base long text. Only the field it
-// picks, plus the base `shortDesc`, is kept.
-function slimMove(entry) {
+// lookup_move, lookup_ability and lookup_item return `entryShortText` (catalog.js): the
+// Champions short text, then the base short text, then the Champions long text, then the base
+// long text. Only the field it picks, plus the base `shortDesc`, is kept, with the aliases
+// (zh-TW names) the lookups search and return.
+function slimDescribedEntry(entry) {
   const { champions, ...rest } = stripGenerationHistory(entry);
   const hasShortText = Boolean(rest.shortDesc || champions?.shortDesc);
   const dropped = hasShortText || champions?.desc
@@ -61,15 +65,6 @@ function slimMove(entry) {
     if (champions?.shortDesc) result.champions.shortDesc = champions.shortDesc;
     else if (champions?.desc && !hasShortText) result.champions.desc = champions.desc;
   }
-  return result;
-}
-
-// Abilities and items are resolved by id/name and read for engine data and usage ranking; no
-// tool searches or returns their descriptions or aliases.
-function slimNamedEntry(entry) {
-  const { champions, ...rest } = stripGenerationHistory(entry);
-  const result = withoutKeys(rest, [...UNUSED_METADATA_KEYS, "desc", "shortDesc", "aliases"]);
-  if (champions !== undefined) result.champions = slimChampions(champions);
   return result;
 }
 

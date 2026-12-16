@@ -19,14 +19,28 @@ Production deploys are automatic once the repository has two Actions secrets: `C
 
 The `MCP_RATE_LIMITER` binding in `wrangler.jsonc` allows 120 requests per 60 seconds per `CF-Connecting-IP` under rate-limit `namespace_id` `"20261"`. The id only needs to be unique among the rate-limit namespaces in the owner's Cloudflare account; Workers sharing an id share one counter. A non-OPTIONS `/mcp` request without `CF-Connecting-IP` (Cloudflare and `wrangler dev` always set it) gets 400 instead of sharing one fallback bucket.
 
+Python's default `urllib` User-Agent (`Python-urllib/3.x`) gets HTTP 403 from Cloudflare's bot protection before the request reaches the Worker, so it looks like the server is down. Send any other User-Agent (for example `pokecal-client/1.0`); curl, Node and the MCP SDKs are not affected. The block comes from Cloudflare in front of the Worker, not from the Worker code, so only a Cloudflare setting can lift it.
+
 This repository does not include an account ID, zone ID, custom domain, or a deployment token; CI reads them from the Actions secrets above. The Worker serves the MCP endpoint at `https://<worker-subdomain>.workers.dev/mcp` after deployment; configure that URL in an MCP-capable agent.
 
 ## Tools
 
-Nine read-only tools are registered:
+Fifteen read-only tools are registered.
+
+Catalog lookups and searches (every result carries the zh-TW name as `zhTw`, and `champions.legal`):
 
 - `lookup_pokemon({query, limit})` — matching species with IDs, names, types, base stats, abilities, and concise Champions availability/usage.
 - `lookup_move({query, limit})` — matching moves with type, category, power, accuracy, priority, target, description, and Champions legality.
+- `lookup_ability({query, limit})` / `lookup_item({query, limit})` — matching abilities or held items by name, ID, zh-TW name or effect text, with the effect text; items add `kind` (`mega-stone`, `berry`, `other`) and a Mega Stone's `megaForm`.
+- `search_pokemon({query, types, ability, learnsMove, minBaseStats, maxBaseStats, legalOnly, sortBy, limit, offset})` — the Champions roster filtered by type, ability, moves learned (up to four) and inclusive base-stat bounds (including `total`), sorted by usage (default), name or a base stat. With no filters it pages through the whole legal roster.
+- `search_moves({query, type, category, minPower, minPriority, maxPriority, spread, learnedBy, legalOnly, sortBy, limit, offset})` — moves filtered by type, category, power, priority, spread targeting, or one Pokémon's Champions learnset, sorted by usage (default), name, power or priority.
+- `list_items({kind, legalOnly, limit, offset})` — every held item, or one kind, most used first, without effect text (all 178 legal items fit on one page).
+- `type_matchup({attackingType} | {defendingTypes} | {pokemon})` — the type chart as multiplier buckets: one attacking type against each single type, or every attacking type against one or two defending types (4×, 2×, 1×, 0.5×, 0.25×, 0×). Move exceptions (Freeze-Dry, Flying Press, Thousand Arrows), abilities, items and Tera are not applied; `calculate_damage`'s `typeEffectiveness` is authoritative for a real matchup.
+
+The searches return one page, `{total, offset, results}`, instead of a full table, so a client can answer "fast Fire types" or "who learns Fake Out" without loading the roster into its context. `legalOnly` defaults to `true`. Learnsets are kept for Champions-legal Pokémon only, so `learnsMove` and `learnedBy` only match or accept legal Pokémon.
+
+Calculations:
+
 - `get_sets({pokemon})` — what a Pokémon runs: its 12 most used abilities, items, moves, natures, and teammates on Limitless, its Smogon ladder SP spreads, and NCP curated sets, each with a Showdown paste the other tools accept.
 - `compare_speed(...)` — resolved final Speed and acting order with spreads, modifiers, weather/terrain, and Trick Room.
 - `speed_tiers(...)` — Speed Tiers for one set: its final Speed against the 10–50 most used Pokémon (default 20, Mega forms included), each opponent's likely and fastest Speed set (presets, NCP sets, Limitless profiles; every set with `includeAllSets`), who moves first, Trick Room, Tailwind, paralysis, stages, and active Speed abilities, plus the SP and nature needed to outspeed each faster tier outside Trick Room.
@@ -52,7 +66,7 @@ All free-text inputs (names, spreads, abilities, items, and search queries) are 
 | `*Status` | `paralysis`, `burn`, `poison`, `toxic`, `sleep`, `freeze` | `par`/`paralyzed`, `brn`/`burned`, `psn`/`poisoned`, `tox`/`badly poisoned`, `slp`/`asleep`, `frz`/`frozen`; `none` or empty for healthy |
 | `targetType`, `*TeraType` | The 18 types (`Normal` … `Fairy`) | Any capitalisation, e.g. `fire`, `FIRE` |
 
-Stat stages are integers from −6 to 6, HP fractions are in (0, 1], `limit` is 1–10, `moveOptions.hitCount` is 1–10, `speed_tiers` `count` is 10, 20, 30, 40, or 50, `bulk_points` `budget` is 0–66, and set pastes are at most 1,000 characters.
+Stat stages are integers from −6 to 6, HP fractions are in (0, 1], `limit` is 1–10 for the lookups, 1–50 for `search_pokemon`/`search_moves` and 1–200 for `list_items`, `moveOptions.hitCount` is 1–10, `speed_tiers` `count` is 10, 20, 30, 40, or 50, `bulk_points` `budget` is 0–66, and set pastes are at most 1,000 characters.
 
 ### Champions legality
 
@@ -68,4 +82,4 @@ Pokémon Champions doubles is the default format. Results are deterministic and 
 - NCP (Nimbasa City Post) — curated Champions sets.
 - PokeAPI — Traditional Chinese aliases only.
 
-The Worker reads the generated `../public/mcp-catalogs/pokemon.json`, `moves.json`, `abilities.json`, and `items.json` through the Cloudflare `ASSETS` binding and caches parsed catalogs per Worker isolate. These are minified copies of the full `public/*.json` catalogs that keep every entry (so non-Champions-legal lookups still work) but drop fields the Worker never reads, cutting about 6.0 MB to 1.6 MB. Per-Pokémon usage keeps only what `get_sets` and `speed_tiers` return (the 12 most used entries of each list, the Speed profiles Speed Tiers can show, Smogon spreads, and NCP sets), which costs about 3 ms more cold JSON parse than the lookup-only catalogs did. Regenerate them with `npm run build-web-catalogs` from the repository root after any data sync. No user model token is required by PokéCal, and agent callers' AI-provider tokens are never sent to this service.
+The Worker reads the generated `../public/mcp-catalogs/pokemon.json`, `moves.json`, `abilities.json`, and `items.json` through the Cloudflare `ASSETS` binding and caches parsed catalogs per Worker isolate. These are minified copies of the full `public/*.json` catalogs that keep every entry (so non-Champions-legal lookups still work) but drop fields the Worker never reads, cutting about 6.0 MB to 2.2 MB (learnsets of Champions-legal Pokémon are about 0.3 MB of that; ability and item text and zh-TW names about 0.1 MB). Per-Pokémon usage keeps only what `get_sets` and `speed_tiers` return (the 12 most used entries of each list, the Speed profiles Speed Tiers can show, Smogon spreads, and NCP sets), which costs about 3 ms more cold JSON parse than the lookup-only catalogs did. Regenerate them with `npm run build-web-catalogs` from the repository root after any data sync. No user model token is required by PokéCal, and agent callers' AI-provider tokens are never sent to this service.

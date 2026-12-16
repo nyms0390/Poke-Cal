@@ -18,7 +18,8 @@ import {
 } from "../../src/data/strategy-analysis.js";
 
 import { entryShortText } from "../../src/data/catalog.js";
-import { TYPE_EFFECTIVENESS } from "../../src/engine/type-chart.js";
+import { TYPE_EFFECTIVENESS, defensiveMatchups } from "../../src/engine/type-chart.js";
+import { normalizeId } from "../../src/identifiers.js";
 import { survivalChance } from "../../src/engine/damage.js";
 
 // Free-text inputs are bounded so a caller cannot make the Worker parse, search, or echo
@@ -105,6 +106,58 @@ const stage = () => z.number().int().min(-6).max(6).optional();
 
 const limit = z.number().int().min(1).max(10).default(5);
 const query = z.string().trim().min(1).max(TEXT_MAX);
+const lookupSchema = z.object({ query, limit });
+
+// Filtered searches return one page of matches plus the total, so a client can enumerate the
+// Champions roster without a full-table dump.
+export const SEARCH_LIMIT_MAX = 50;
+const searchLimit = z.number().int().min(1).max(SEARCH_LIMIT_MAX).default(20).describe(`Results per page, 1–${SEARCH_LIMIT_MAX} (default 20).`);
+const searchOffset = z.number().int().min(0).max(5000).default(0).describe("Matches to skip, for the next page (default 0).");
+const legalOnly = z.boolean().default(true).describe("Only Champions-legal entries (default true).");
+const searchQuery = query.optional().describe(`Name, ID or zh-TW name substring (max ${TEXT_MAX} characters).`);
+const STAT_KEYS = ["hp", "atk", "def", "spa", "spd", "spe"];
+const baseStatBounds = (label) => z.object({
+  ...Object.fromEntries(STAT_KEYS.map((key) => [key, z.number().int().min(1).max(255).optional()])),
+  total: z.number().int().min(1).max(1000).optional(),
+}).optional().describe(`${label} base stats (hp, atk, def, spa, spd, spe, total), inclusive.`);
+const CATEGORY_ALIASES = { Physical: ["physical", "phys"], Special: ["special", "spec"], Status: ["status", "other"] };
+const SPREAD_TARGETS = new Set(["allAdjacentFoes", "allAdjacent"]);
+const ITEM_KINDS = ["mega-stone", "berry", "other"];
+const searchPokemonSchema = z.object({
+  query: searchQuery,
+  types: z.array(pokemonType("types")).min(1).max(2).optional().describe("Pokémon that have every listed type (1 or 2)."),
+  ability: optionalText("Pokémon that can have this ability: name, ID or zh-TW name"),
+  learnsMove: z.array(text().min(1)).min(1).max(4).optional().describe("Pokémon that learn every listed move (names, IDs or zh-TW names; max 4). Only Champions-legal Pokémon carry learnsets, so this always returns legal Pokémon only."),
+  minBaseStats: baseStatBounds("Minimum"),
+  maxBaseStats: baseStatBounds("Maximum"),
+  legalOnly,
+  sortBy: z.enum(["usage", "name", ...STAT_KEYS, "total"]).default("usage").describe("usage (default: legal and most used first), name, or a base stat / total (highest first)."),
+  limit: searchLimit, offset: searchOffset,
+});
+const searchMovesSchema = z.object({
+  query: z.string().trim().min(1).max(TEXT_MAX).optional().describe(`Name, ID, zh-TW name or effect text substring (max ${TEXT_MAX} characters).`),
+  type: pokemonType("type"),
+  category: aliasedEnum("category", CATEGORY_ALIASES),
+  minPower: z.number().int().min(1).max(300).optional(),
+  minPriority: z.number().int().min(-7).max(5).optional().describe("Lowest move priority, e.g. 1 for priority moves."),
+  maxPriority: z.number().int().min(-7).max(5).optional(),
+  spread: z.boolean().optional().describe("true: only moves that hit both foes or all adjacent Pokémon; false: only moves that do not."),
+  learnedBy: optionalText("Only moves this Champions-legal Pokémon learns: name, ID or zh-TW name"),
+  legalOnly,
+  sortBy: z.enum(["usage", "name", "power", "priority"]).default("usage").describe("usage (default: legal and most used first), name, power or priority (highest first)."),
+  limit: searchLimit, offset: searchOffset,
+});
+const listItemsSchema = z.object({
+  kind: z.enum(ITEM_KINDS).optional().describe("mega-stone, berry or other; omit for every item."),
+  legalOnly,
+  limit: z.number().int().min(1).max(200).default(200).describe("Results per page, 1–200 (default 200: every legal item fits on one page)."),
+  offset: searchOffset,
+});
+const typeMatchupSchema = z.object({
+  attackingType: pokemonType("attackingType"),
+  defendingTypes: z.array(pokemonType("defendingTypes")).min(1).max(2).optional(),
+  pokemon: optionalText("Defending Pokémon name, ID or zh-TW name (uses its types)"),
+});
 const speedSchema = z.object({
   left: optionalName("Left Pokémon"), right: optionalName("Right Pokémon"),
   leftSet: setPaste("Left set"), rightSet: setPaste("Right set"),
@@ -182,7 +235,7 @@ const breakPointsSchema = z.object({
 export function createToolServer(context) {
   const server = new McpServer({
     name: "PokéCal Champions Strategy",
-    version: "0.2.0",
+    version: "0.3.0",
     instructions: "Calculations target Pokémon Champions. Doubles is the default. Results are deterministic; PokéCal does not require or accept a user model token.",
   });
   const tools = registerTools(server, context);
@@ -193,14 +246,44 @@ export function createToolServer(context) {
 export function registerTools(server, context) {
   const tools = {
     lookup_pokemon: {
-      schema: z.object({ query, limit }),
-      handler: ({ query: value, limit: count = 5 }) => searchPokemon(context, value, count),
-      description: "Find Pokémon and concise Pokémon Champions availability and usage summaries.",
+      schema: lookupSchema,
+      handler: ({ query: value, limit: count = 5 }) => lookupPokemon(context, value, count),
+      description: "Find Pokémon by name, ID or zh-TW name, with concise Pokémon Champions availability and usage summaries.",
     },
     lookup_move: {
-      schema: z.object({ query, limit }),
-      handler: ({ query: value, limit: count = 5 }) => searchMoves(context, value, count),
-      description: "Find moves and concise Pokémon Champions legality summaries.",
+      schema: lookupSchema,
+      handler: ({ query: value, limit: count = 5 }) => lookupMoves(context, value, count),
+      description: "Find moves by name, ID, zh-TW name or effect text, with concise Pokémon Champions legality summaries.",
+    },
+    lookup_ability: {
+      schema: lookupSchema,
+      handler: ({ query: value, limit: count = 5 }) => lookupNamed(context.abilities, value, count, "ability", summarizeAbility),
+      description: "Find abilities by name, ID, zh-TW name or effect text: effect text and Champions legality. Use search_pokemon with `ability` for who can have one.",
+    },
+    lookup_item: {
+      schema: lookupSchema,
+      handler: ({ query: value, limit: count = 5 }) => lookupNamed(context.items, value, count, "item", summarizeItem),
+      description: "Find held items by name, ID, zh-TW name or effect text: effect text, kind (mega-stone, berry, other), the Mega form a Mega Stone makes, and Champions legality.",
+    },
+    search_pokemon: {
+      schema: searchPokemonSchema,
+      handler: (input) => searchPokemon(context, input),
+      description: "Filter the Pokémon Champions roster (Champions-legal only by default) by type, ability, moves learned and base-stat bounds, sorted by usage, name or a base stat. Returns one page of compact entries and the total match count; call with no filters to enumerate the roster.",
+    },
+    search_moves: {
+      schema: searchMovesSchema,
+      handler: (input) => searchMoves(context, input),
+      description: "Filter Pokémon Champions moves (legal only by default) by type, category, power, priority, spread targeting, or a Pokémon's learnset, sorted by usage, name, power or priority. Returns one page of compact entries and the total match count.",
+    },
+    list_items: {
+      schema: listItemsSchema,
+      handler: (input) => listItems(context, input),
+      description: "List held items (Champions-legal only by default), optionally one kind: mega-stone, berry or other. Most used first. Compact entries without effect text; use lookup_item for that.",
+    },
+    type_matchup: {
+      schema: typeMatchupSchema,
+      handler: (input) => typeMatchup(context, input),
+      description: "Type chart. Give attackingType for its multiplier against each single type, or defendingTypes / a defending pokemon for the multiplier of each attacking type (4x, 2x, 1x, 0.5x, 0.25x, 0x). Types only: move exceptions (Freeze-Dry, Flying Press, Thousand Arrows), abilities (Levitate, Flash Fire...), items and Tera are not applied; calculate_damage's typeEffectiveness is authoritative for a real matchup.",
     },
     compare_speed: { schema: speedSchema, handler: (input) => speedResult(context, input), description: "Compare final Pokémon Champions Speed and acting order. Results include legal:false and warnings when a Pokémon is not Champions-legal." },
     calculate_damage: { schema: damageSchema, handler: (input) => serializeDamage(assertDamage(calculateDamageMatchup(context, input))), description: "Calculate deterministic Pokémon Champions damage. Results include legal:false and warnings when a Pokémon or move is not Champions-legal." },
@@ -287,23 +370,180 @@ function legality(pokemon, moves) {
   return { legal: warnings.length === 0, warnings };
 }
 
-function searchPokemon(context, value, count) {
-  const needle = normalize(value);
-  const matches = rankMatches(context.pokemon, needle);
+function lookupPokemon(context, value, count) {
+  const matches = rankMatches(context.pokemon, normalize(value));
   if (!matches.length) throw new Error(`Unknown Pokémon query: ${truncateForMessage(value)}`);
   return matches.slice(0, count).map((entry) => ({
-    id: entry.id, name: entry.name, baseSpecies: entry.baseSpecies ?? null, types: entry.types ?? [], baseStats: entry.baseStats ?? {}, abilities: entry.abilities ?? [],
+    id: entry.id, name: entry.name, zhTw: zhTwName(entry), baseSpecies: entry.baseSpecies ?? null, types: entry.types ?? [], baseStats: entry.baseStats ?? {}, abilities: entry.abilities ?? [],
     champions: { legal: entry.champions?.legal ?? false, tier: entry.champions?.tier ?? null, usageCount: entry.champions?.usageCount ?? null, usagePercent: entry.champions?.usagePercent ?? null },
   }));
 }
 
-function searchMoves(context, value, count) {
-  const needle = normalize(value);
-  const matches = rankMatches(context.moves, needle, { includeDescription: true });
+function lookupMoves(context, value, count) {
+  const matches = rankMatches(context.moves, normalize(value), { includeDescription: true });
   if (!matches.length) throw new Error(`Unknown move query: ${truncateForMessage(value)}`);
   return matches.slice(0, count).map((entry) => ({
-    id: entry.id, name: entry.name, type: entry.type, category: entry.category, basePower: entry.basePower ?? null, accuracy: entry.accuracy ?? null, priority: entry.priority ?? 0, target: entry.target ?? null, shortDesc: entryShortText(entry), champions: { legal: entry.champions?.legal ?? false, tier: entry.champions?.tier ?? null },
+    id: entry.id, name: entry.name, zhTw: zhTwName(entry), type: entry.type, category: entry.category, basePower: entry.basePower ?? null, accuracy: entry.accuracy ?? null, priority: entry.priority ?? 0, target: entry.target ?? null, shortDesc: entryShortText(entry), champions: { legal: entry.champions?.legal ?? false, tier: entry.champions?.tier ?? null },
   }));
+}
+
+function lookupNamed(entries, value, count, label, summarize) {
+  const matches = rankMatches(entries, normalize(value), { includeDescription: true });
+  if (!matches.length) throw new Error(`Unknown ${label} query: ${truncateForMessage(value)}`);
+  return matches.slice(0, count).map(summarize);
+}
+
+function summarizeAbility(entry) {
+  return { id: entry.id, name: entry.name, zhTw: zhTwName(entry), shortDesc: entryShortText(entry), champions: championsSummary(entry) };
+}
+
+function summarizeItem(entry) {
+  return { ...compactItem(entry), shortDesc: entryShortText(entry) };
+}
+
+function compactItem(entry) {
+  const megaForm = entry.megaStone ? Object.values(entry.megaStone)[0] ?? null : null;
+  return { id: entry.id, name: entry.name, zhTw: zhTwName(entry), kind: itemKind(entry), ...(megaForm ? { megaForm } : {}), champions: championsSummary(entry) };
+}
+
+function itemKind(entry) {
+  if (entry.megaStone) return "mega-stone";
+  return entry.isBerry ? "berry" : "other";
+}
+
+function championsSummary(entry) {
+  return { legal: entry.champions?.legal ?? false, usagePercent: entry.champions?.usagePercent ?? null };
+}
+
+// The zh-TW display name the app shows (overrides are baked into aliases[0]; see src/i18n.js).
+function zhTwName(entry) {
+  return entry.aliases?.[0] ?? null;
+}
+
+// Resolve a name, ID or zh-TW name to exactly one catalog entry.
+function resolveNamed(entries, value, label) {
+  const id = normalizeId(value);
+  const needle = normalize(value);
+  const entry = (id ? entries.find((candidate) => normalizeId(candidate.id) === id || normalizeId(candidate.name) === id) : undefined)
+    ?? (needle ? entries.find((candidate) => (candidate.aliases ?? []).some((alias) => normalize(alias) === needle)) : undefined);
+  if (!entry) throw new Error(`Unknown ${label}: ${truncateForMessage(value)}`);
+  return entry;
+}
+
+function page(matches, { limit: count, offset }, summarize) {
+  return { total: matches.length, offset, results: matches.slice(offset, offset + count).map(summarize) };
+}
+
+function isLegal(entry) {
+  return entry.champions?.legal === true;
+}
+
+function nameMatches(entry, needle, includeDescription = false) {
+  return relevanceRank(entry, needle, includeDescription) !== null;
+}
+
+function statTotal(entry) {
+  return STAT_KEYS.reduce((sum, key) => sum + (entry.baseStats?.[key] ?? 0), 0);
+}
+
+function baseStatValue(entry, key) {
+  return key === "total" ? statTotal(entry) : entry.baseStats?.[key] ?? 0;
+}
+
+function withinStatBounds(entry, min = {}, max = {}) {
+  for (const key of [...STAT_KEYS, "total"]) {
+    const value = baseStatValue(entry, key);
+    if (min[key] !== undefined && value < min[key]) return false;
+    if (max[key] !== undefined && value > max[key]) return false;
+  }
+  return true;
+}
+
+function byUsageThenName(left, right) {
+  return championPriority(right) - championPriority(left) || left.name.localeCompare(right.name);
+}
+
+function searchPokemon(context, input) {
+  const needle = input.query ? normalize(input.query) : null;
+  const types = input.types?.filter(Boolean) ?? [];
+  const abilityId = input.ability ? normalizeId(resolveNamed(context.abilities, input.ability, "ability").name) : null;
+  const moveIds = (input.learnsMove ?? []).map((move) => resolveNamed(context.moves, move, "move").id);
+  const matches = context.pokemon.filter((entry) => {
+    if ((input.legalOnly || moveIds.length) && !isLegal(entry)) return false;
+    if (needle && !nameMatches(entry, needle)) return false;
+    if (types.some((type) => !(entry.types ?? []).includes(type))) return false;
+    if (abilityId && !(entry.abilities ?? []).some((ability) => normalizeId(ability) === abilityId)) return false;
+    if (moveIds.length) {
+      const learnset = new Set(entry.moves ?? []);
+      if (moveIds.some((id) => !learnset.has(id))) return false;
+    }
+    return withinStatBounds(entry, input.minBaseStats, input.maxBaseStats);
+  });
+  const { sortBy } = input;
+  matches.sort(sortBy === "usage" ? byUsageThenName
+    : sortBy === "name" ? (left, right) => left.name.localeCompare(right.name)
+      : (left, right) => baseStatValue(right, sortBy) - baseStatValue(left, sortBy) || byUsageThenName(left, right));
+  return page(matches, input, (entry) => ({
+    id: entry.id, name: entry.name, zhTw: zhTwName(entry), types: entry.types ?? [], baseStats: { ...entry.baseStats, total: statTotal(entry) }, abilities: entry.abilities ?? [], champions: championsSummary(entry),
+  }));
+}
+
+function searchMoves(context, input) {
+  const needle = input.query ? normalize(input.query) : null;
+  let learnset = null;
+  if (input.learnedBy) {
+    const pokemon = resolveNamed(context.pokemon, input.learnedBy, "Pokémon");
+    if (!isLegal(pokemon)) throw new Error(`${pokemon.name} is not legal in Pokémon Champions, so it has no Champions learnset.`);
+    learnset = new Set(pokemon.moves ?? []);
+  }
+  const matches = context.moves.filter((entry) => {
+    if (input.legalOnly && !isLegal(entry)) return false;
+    if (learnset && !learnset.has(entry.id)) return false;
+    if (needle && !nameMatches(entry, needle, true)) return false;
+    if (input.type && entry.type !== input.type) return false;
+    if (input.category && entry.category !== input.category) return false;
+    if (input.minPower !== undefined && !((entry.basePower ?? 0) >= input.minPower)) return false;
+    const priority = entry.priority ?? 0;
+    if (input.minPriority !== undefined && priority < input.minPriority) return false;
+    if (input.maxPriority !== undefined && priority > input.maxPriority) return false;
+    if (input.spread !== undefined && SPREAD_TARGETS.has(entry.target) !== input.spread) return false;
+    return true;
+  });
+  const { sortBy } = input;
+  matches.sort(sortBy === "usage" ? byUsageThenName
+    : sortBy === "name" ? (left, right) => left.name.localeCompare(right.name)
+      : sortBy === "power" ? (left, right) => (right.basePower ?? 0) - (left.basePower ?? 0) || byUsageThenName(left, right)
+        : (left, right) => (right.priority ?? 0) - (left.priority ?? 0) || byUsageThenName(left, right));
+  return page(matches, input, (entry) => ({
+    id: entry.id, name: entry.name, zhTw: zhTwName(entry), type: entry.type, category: entry.category, basePower: entry.basePower ?? null, accuracy: entry.accuracy ?? null, priority: entry.priority ?? 0, target: entry.target ?? null, champions: championsSummary(entry),
+  }));
+}
+
+function listItems(context, input) {
+  const matches = context.items
+    .filter((entry) => (!input.legalOnly || isLegal(entry)) && (!input.kind || itemKind(entry) === input.kind))
+    .sort(byUsageThenName);
+  return page(matches, input, compactItem);
+}
+
+const MULTIPLIER_BUCKETS = [[4, "x4"], [2, "x2"], [1, "x1"], [0.5, "x05"], [0.25, "x025"], [0, "x0"]];
+const TYPE_CHART_NOTE = "Type chart only: move exceptions (Freeze-Dry, Flying Press, Thousand Arrows), abilities, items and Tera are not applied.";
+
+function typeMatchup(context, input) {
+  const given = [input.attackingType, input.defendingTypes, input.pokemon].filter((value) => value !== undefined);
+  if (given.length !== 1) throw new Error("Give exactly one of attackingType, defendingTypes or pokemon.");
+  if (input.attackingType) {
+    const chart = TYPE_EFFECTIVENESS[input.attackingType];
+    const buckets = Object.fromEntries(MULTIPLIER_BUCKETS.filter(([multiplier]) => multiplier !== 4 && multiplier !== 0.25).map(([, key]) => [key, []]));
+    for (const type of POKEMON_TYPES) buckets[MULTIPLIER_BUCKETS.find(([multiplier]) => multiplier === (chart[type] ?? 1))[1]].push(type);
+    return { attackingType: input.attackingType, againstSingleType: buckets, note: TYPE_CHART_NOTE };
+  }
+  const pokemon = input.pokemon ? resolveNamed(context.pokemon, input.pokemon, "Pokémon") : null;
+  const types = pokemon ? pokemon.types ?? [] : [...new Set(input.defendingTypes.filter(Boolean))];
+  return {
+    ...(pokemon ? { pokemon: { id: pokemon.id, name: pokemon.name, legal: isLegal(pokemon) } } : {}),
+    defendingTypes: types, attackingTypes: defensiveMatchups(types), note: TYPE_CHART_NOTE,
+  };
 }
 
 function assertDamage(result) {
