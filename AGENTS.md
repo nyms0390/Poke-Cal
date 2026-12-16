@@ -38,6 +38,7 @@ npm run sync-champions-data    # overlay Limitless Champions usage (run sync-dat
 npm run sync-champions-spreads # overlay Smogon ladder SP spreads (run sync-champions-data first)
 npm run sync-ncp-spreads       # overlay NCP curated Champions sets (needs only sync-data; independent of the usage/spread overlays)
 npm run sync-all               # all four syncs in order, then build-web-catalogs
+npm run sync-victory-road      # Victory Road official-event + VR Challenge team lists for Teams (Mac only; then build-web-catalogs)
 npm run build-web-catalogs     # derive slim public/web/*.json and MCP public/mcp-catalogs/*.json from public/*.json (run after any sync)
 npm run validate-data          # check public/*.json metrics; add -- --baseline <dir> for the shrink check
 npm run stage-site             # stage the GitHub Pages site into _site/ (pages, src/, public/icons, public/web, manifest, sw.js); SERVE_ROOT=_site npm start tries the offline app
@@ -87,6 +88,7 @@ Every sync script accepts `--allow-shrink` to skip only the max-shrink check (mi
 - `src/data/champions-data.js` — applies the Showdown Champions mod overlay; `showdownDataBaseUrl`/`championsModBaseUrl` build raw URLs from a `{repo, commit}` pin and refuse anything but a full SHA.
 - `scripts/showdown-pin.json` / `scripts/lib/showdown-pin.mjs` / `scripts/bump-showdown-pin.mjs` — the pinned Showdown commit, its loader/validator, and the bump CLI (`npm run bump-showdown`); tested in `test/showdown-pin.test.js` without network.
 - `src/data/limitless-data.js` — builds/merges Limitless usage (`LIMITLESS_API_BASE_URL`).
+- `src/data/victory-road-teams.js` / `scripts/sync-victory-road-teams.mjs` — Victory Road team archive for Teams only (HTML + VR Pastes parsing; `mergeTeamArchives` joins it with Limitless on the page).
 - `src/data/smogon-data.js` — parses/merges Smogon ladder SP spreads (`SMOGON_STATS_URL`).
 - `src/data/ncp-data.js` — parses/merges NCP curated Champions sets (`NCP_SETDEX_URL`); the setdex is hand-maintained JS (comments, trailing commas), not strict JSON.
 - `scripts/serve.mjs` — minimal static HTTP server bound to 127.0.0.1:4173 (`createStaticServer`; path.relative + realpath containment, no dotfiles, 400 on bad escapes, ETag/Last-Modified/304); tested in `test/serve.test.js`.

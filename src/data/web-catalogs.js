@@ -13,6 +13,7 @@ export const WEB_CATALOG_NAMES = Object.freeze([
   "moves",
   "items",
   "limitless-teams",
+  "victory-road-teams",
 ]);
 
 // Per-generation history overrides from Showdown (`gen8: { desc, shortDesc }`, `gen7letsgo`,
@@ -35,7 +36,7 @@ export function selectChampionsCatalogs({ pokemon, abilities, moves, items }) {
   };
 }
 
-export function deriveWebCatalogs({ pokemon, abilities, moves, items, teams }) {
+export function deriveWebCatalogs({ pokemon, abilities, moves, items, teams, victoryRoadTeams }) {
   const selected = selectChampionsCatalogs({ pokemon, abilities, moves, items });
   return {
     pokemon: selected.pokemon,
@@ -43,6 +44,7 @@ export function deriveWebCatalogs({ pokemon, abilities, moves, items, teams }) {
     moves: selected.moves.map(stripGenerationHistory),
     items: selected.items.map(stripGenerationHistory),
     "limitless-teams": teams,
+    "victory-road-teams": victoryRoadTeams ?? { tournaments: [] },
   };
 }
 

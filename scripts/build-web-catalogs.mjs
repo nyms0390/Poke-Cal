@@ -15,7 +15,8 @@ import {
   deriveMcpCatalogs,
   serializeMcpCatalog,
 } from "./lib/mcp-catalogs.mjs";
-import { isMainModule, readJson } from "./lib/sync-utils.mjs";
+import { emptyVictoryRoadArchive } from "../src/data/victory-road-teams.js";
+import { isMainModule, readJson, readJsonIfExists } from "./lib/sync-utils.mjs";
 
 const sourceDirectory = new URL("../public/", import.meta.url);
 const webDirectory = new URL("../public/web/", import.meta.url);
@@ -27,7 +28,9 @@ export async function readFullCatalogs(directory = sourceDirectory) {
       readJson(directory, name),
     ),
   );
-  return { pokemon, abilities, moves, items, teams };
+  // The Victory Road archive comes from its own Mac-only sync and may not exist yet.
+  const victoryRoadTeams = await readJsonIfExists(directory, "victory-road-teams") ?? emptyVictoryRoadArchive();
+  return { pokemon, abilities, moves, items, teams, victoryRoadTeams };
 }
 
 export async function buildWebCatalogs({

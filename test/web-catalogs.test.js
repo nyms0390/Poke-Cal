@@ -12,6 +12,7 @@ import {
   serializeWebCatalog,
   stripGenerationHistory,
 } from "../src/data/web-catalogs.js";
+import { emptyVictoryRoadArchive } from "../src/data/victory-road-teams.js";
 import { stageSite, versionHtmlAssets, versionSpecifiers } from "../scripts/stage-site.mjs";
 
 const readPublic = (path) =>
@@ -25,7 +26,11 @@ function committedFullCatalogs() {
     "items",
     "limitless-teams",
   ].map((name) => JSON.parse(readPublic(`${name}.json`)));
-  return { pokemon, abilities, moves, items, teams };
+  const victoryRoadPath = new URL("../public/victory-road-teams.json", import.meta.url);
+  const victoryRoadTeams = existsSync(victoryRoadPath)
+    ? JSON.parse(readFileSync(victoryRoadPath, "utf8"))
+    : emptyVictoryRoadArchive();
+  return { pokemon, abilities, moves, items, teams, victoryRoadTeams };
 }
 
 test("committed public/web catalogs equal the derivation of the full catalogs", () => {

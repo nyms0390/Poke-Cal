@@ -4,10 +4,11 @@ import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 import * as teamSearch from "../src/data/team-search.js";
 import * as myTeams from "../src/data/my-teams.js";
+import { mergeTeamArchives } from "../src/data/victory-road-teams.js";
 import { localizedName, tFor, toTraditionalChinese } from "../src/i18n.js";
 
 // A small DOM fixture runs the real page controller without an extra test dependency.
-async function page(total, { failure = false, topCut = 0, tournaments } = {}) {
+async function page(total, { failure = false, topCut = 0, tournaments, victoryRoad = null } = {}) {
   const source = readFileSync(new URL("../src/ui/teams-page.js", import.meta.url), "utf8")
     .replace(/import[\s\S]*?from "[^"]+";\n/g, "")
     .replace("initialize();", "globalThis.ready = initialize();");
@@ -43,7 +44,12 @@ async function page(total, { failure = false, topCut = 0, tournaments } = {}) {
   let locale = "en";
   let changeLocale;
   const context = {
-    document, console: { error() {} }, Intl, queueMicrotask, ...teamSearch, ...myTeams, toTraditionalChinese,
+    document, console: { error() {}, warn() {} }, Intl, queueMicrotask, ...teamSearch, ...myTeams, toTraditionalChinese,
+    mergeTeamArchives,
+    loadVictoryRoadTeamArchive: async () => {
+      if (!victoryRoad) throw new Error("not synced");
+      return victoryRoad;
+    },
     translateSubtree() {},
     optionElement(value, text) { const option = node("option"); option.value = value; option.textContent = text; return option; },
     normalizeId: (value) => String(value ?? "").toLowerCase().replace(/[^a-z0-9]/g, ""),
@@ -310,4 +316,41 @@ test("autocomplete supports Chinese input, dismissal, empty fragments, and clear
   assert.equal(query.value, "");
   assert.equal(suggestions.hidden, true);
   assert.equal(query.getAttribute("aria-expanded"), "false");
+});
+
+test("Victory Road events join the list by date and name their source", async () => {
+  const victoryRoad = {
+    source: "Victory Road",
+    format: "M-D",
+    tournaments: [{
+      id: "vr-2027-las-vegas", source: "Victory Road", format: "M-C", name: "2027 Las Vegas Regional Championships",
+      date: "2026-12-06", players: null, organizer: { name: "Gaming Generations" }, isOnline: false,
+      location: "Las Vegas, NV, United States", phases: [], url: "https://victoryroad.pro/2027-las-vegas/",
+      topCut: [{ placing: 1, playerName: "Raghav Malaviya", playerId: null, pokemon: [], url: "https://vrpastes.com/F5kRAPjF" }],
+    }],
+  };
+  const view = await page(2, { topCut: 1, victoryRoad });
+  assert.equal(view.elements.archive.children.length, 3);
+  assert.equal(
+    view.elements.source.textContent,
+    tFor("en", "teams.source", { count: 3, limit: "M-C", sources: "Limitless + Victory Road" }),
+  );
+  assert.match(view.elements.source.textContent, /^Limitless \+ Victory Road Champions/);
+
+  const card = view.elements.archive.children[0];
+  assert.equal(card.firstElementChild.firstElementChild.children[0].textContent, "2027 Las Vegas Regional Championships");
+  card.firstElementChild.listeners.click();
+  const [meta] = card.children[1].children;
+  assert.equal(meta.children[0].textContent, "Gaming Generations · Las Vegas, NV, United States");
+  assert.equal(meta.children[1].textContent, "Standings on Victory Road ↗");
+  const [team] = card.children[1].children[1].children;
+  team.firstElementChild.listeners.click();
+  assert.equal(team.children[1].children[0].children[0].textContent, "SP / EV spread: Not published by Victory Road");
+
+  const limitlessCard = view.elements.archive.children[1];
+  limitlessCard.firstElementChild.listeners.click();
+  assert.equal(limitlessCard.children[1].children[0].children[1].textContent, "Standings on Limitless ↗");
+
+  view.locale("zh-TW");
+  assert.match(view.elements.source.textContent, /^Limitless 與 Victory Road Champions 賽事隊伍列表/);
 });
