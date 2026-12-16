@@ -25,17 +25,19 @@ This repository does not include an account ID, zone ID, custom domain, or a dep
 
 ## Tools
 
-Fifteen read-only tools are registered.
+Sixteen read-only tools are registered.
 
 Catalog lookups and searches (every result carries the zh-TW name as `zhTw`, and `champions.legal`):
 
 - `lookup_pokemon({query, limit})` — matching species with IDs, names, types, base stats, abilities, and concise Champions availability/usage.
 - `lookup_move({query, limit})` — matching moves with type, category, power, accuracy, priority, target, description, and Champions legality.
-- `lookup_ability({query, limit})` / `lookup_item({query, limit})` — matching abilities or held items by name, ID, zh-TW name or effect text, with the effect text; items add `kind` (`mega-stone`, `berry`, `other`) and a Mega Stone's `megaForm`.
+- `lookup_ability({query, limit})` / `lookup_item({query, limit})` — matching abilities or held items by name, ID, zh-TW name or effect text, with the effect text and effect `tags`; items add a Mega Stone's `megaForm`.
 - `search_pokemon({query, types, ability, learnsMove, minBaseStats, maxBaseStats, legalOnly, sortBy, limit, offset})` — the Champions roster filtered by type, ability, moves learned (up to four) and inclusive base-stat bounds (including `total`), sorted by usage (default), name or a base stat. With no filters it pages through the whole legal roster.
 - `search_moves({query, type, category, minPower, minPriority, maxPriority, spread, learnedBy, legalOnly, sortBy, limit, offset})` — moves filtered by type, category, power, priority, spread targeting, or one Pokémon's Champions learnset, sorted by usage (default), name, power or priority.
-- `list_items({kind, legalOnly, limit, offset})` — every held item, or one kind, most used first, without effect text (all 178 legal items fit on one page).
+- `list_items({tag, legalOnly, limit, offset})` / `list_abilities({tag, legalOnly, limit, offset})` — held items or abilities with one effect tag (or all), most used first, with effect text and tags.
 - `type_matchup({attackingType} | {defendingTypes} | {pokemon})` — the type chart as multiplier buckets: one attacking type against each single type, or every attacking type against one or two defending types (4×, 2×, 1×, 0.5×, 0.25×, 0×). Move exceptions (Freeze-Dry, Flying Press, Thousand Arrows), abilities, items and Tera are not applied; `calculate_damage`'s `typeEffectiveness` is authoritative for a real matchup.
+
+Effect tags are PokéCal's own categories (Showdown and the game have none), hand-curated in `src/data/effect-tags.js` from the Showdown event each effect uses and checked against its text. An entry can have several. Abilities: `on-hit` (activates when hit or targeted, e.g. Rough Skin, Weak Armor, Water Absorb), `on-attack`, `switch-in`, `switch-out`, `damage-boost`, `damage-reduction`, `immunity`, `speed`, `priority`, `weather`, `terrain`, `stat-change`, `status`, `recovery`, `item`, `ally`, `type-change`, `accuracy`. Items: `mega-stone`, `berry`, `resist-berry`, `choice`, `damage-boost`, `type-boost`, `defensive`, `on-hit`, `recovery`, `speed`, `stat-change`, `status`, `field-extender`, `weather`, `terrain`, `switching`, `accuracy`, `critical`. Mega Stones and Berries are tagged from the catalog; anything not in the table (including abilities or items a Showdown update adds) is `other` until it is tagged.
 
 The searches return one page, `{total, offset, results}`, instead of a full table, so a client can answer "fast Fire types" or "who learns Fake Out" without loading the roster into its context. `legalOnly` defaults to `true`. Learnsets are kept for Champions-legal Pokémon only, so `learnsMove` and `learnedBy` only match or accept legal Pokémon.
 
@@ -66,7 +68,7 @@ All free-text inputs (names, spreads, abilities, items, and search queries) are 
 | `*Status` | `paralysis`, `burn`, `poison`, `toxic`, `sleep`, `freeze` | `par`/`paralyzed`, `brn`/`burned`, `psn`/`poisoned`, `tox`/`badly poisoned`, `slp`/`asleep`, `frz`/`frozen`; `none` or empty for healthy |
 | `targetType`, `*TeraType` | The 18 types (`Normal` … `Fairy`) | Any capitalisation, e.g. `fire`, `FIRE` |
 
-Stat stages are integers from −6 to 6, HP fractions are in (0, 1], `limit` is 1–10 for the lookups, 1–50 for `search_pokemon`/`search_moves` and 1–200 for `list_items`, `moveOptions.hitCount` is 1–10, `speed_tiers` `count` is 10, 20, 30, 40, or 50, `bulk_points` `budget` is 0–66, and set pastes are at most 1,000 characters.
+Stat stages are integers from −6 to 6, HP fractions are in (0, 1], `limit` is 1–10 for the lookups, 1–50 for `search_pokemon`/`search_moves` and 1–200 for `list_items`/`list_abilities`, `moveOptions.hitCount` is 1–10, `speed_tiers` `count` is 10, 20, 30, 40, or 50, `bulk_points` `budget` is 0–66, and set pastes are at most 1,000 characters.
 
 ### Champions legality
 

@@ -18,6 +18,7 @@ import {
 } from "../../src/data/strategy-analysis.js";
 
 import { entryShortText } from "../../src/data/catalog.js";
+import { ABILITY_TAG_DESCRIPTIONS, ITEM_TAG_DESCRIPTIONS, abilityTags, itemTags } from "../../src/data/effect-tags.js";
 import { TYPE_EFFECTIVENESS, defensiveMatchups } from "../../src/engine/type-chart.js";
 import { normalizeId } from "../../src/identifiers.js";
 import { survivalChance } from "../../src/engine/damage.js";
@@ -122,7 +123,10 @@ const baseStatBounds = (label) => z.object({
 }).optional().describe(`${label} base stats (hp, atk, def, spa, spd, spe, total), inclusive.`);
 const CATEGORY_ALIASES = { Physical: ["physical", "phys"], Special: ["special", "spec"], Status: ["status", "other"] };
 const SPREAD_TARGETS = new Set(["allAdjacentFoes", "allAdjacent"]);
-const ITEM_KINDS = ["mega-stone", "berry", "other"];
+const tagFilter = (descriptions) => z.enum(Object.keys(descriptions)).optional().describe(
+  `Only entries with this tag: ${Object.entries(descriptions).map(([tag, meaning]) => `${tag} (${meaning})`).join("; ")}.`,
+);
+const listLimit = z.number().int().min(1).max(200).default(50).describe("Results per page, 1–200 (default 50).");
 const searchPokemonSchema = z.object({
   query: searchQuery,
   types: z.array(pokemonType("types")).min(1).max(2).optional().describe("Pokémon that have every listed type (1 or 2)."),
@@ -147,12 +151,8 @@ const searchMovesSchema = z.object({
   sortBy: z.enum(["usage", "name", "power", "priority"]).default("usage").describe("usage (default: legal and most used first), name, power or priority (highest first)."),
   limit: searchLimit, offset: searchOffset,
 });
-const listItemsSchema = z.object({
-  kind: z.enum(ITEM_KINDS).optional().describe("mega-stone, berry or other; omit for every item."),
-  legalOnly,
-  limit: z.number().int().min(1).max(200).default(200).describe("Results per page, 1–200 (default 200: every legal item fits on one page)."),
-  offset: searchOffset,
-});
+const listItemsSchema = z.object({ tag: tagFilter(ITEM_TAG_DESCRIPTIONS), legalOnly, limit: listLimit, offset: searchOffset });
+const listAbilitiesSchema = z.object({ tag: tagFilter(ABILITY_TAG_DESCRIPTIONS), legalOnly, limit: listLimit, offset: searchOffset });
 const typeMatchupSchema = z.object({
   attackingType: pokemonType("attackingType"),
   defendingTypes: z.array(pokemonType("defendingTypes")).min(1).max(2).optional(),
@@ -258,12 +258,12 @@ export function registerTools(server, context) {
     lookup_ability: {
       schema: lookupSchema,
       handler: ({ query: value, limit: count = 5 }) => lookupNamed(context.abilities, value, count, "ability", summarizeAbility),
-      description: "Find abilities by name, ID, zh-TW name or effect text: effect text and Champions legality. Use search_pokemon with `ability` for who can have one.",
+      description: "Find abilities by name, ID, zh-TW name or effect text: effect text, effect tags and Champions legality. Use list_abilities to browse by tag and search_pokemon with `ability` for who can have one.",
     },
     lookup_item: {
       schema: lookupSchema,
       handler: ({ query: value, limit: count = 5 }) => lookupNamed(context.items, value, count, "item", summarizeItem),
-      description: "Find held items by name, ID, zh-TW name or effect text: effect text, kind (mega-stone, berry, other), the Mega form a Mega Stone makes, and Champions legality.",
+      description: "Find held items by name, ID, zh-TW name or effect text: effect text, effect tags (mega-stone, berry, damage-boost, defensive, on-hit, ...), the Mega form a Mega Stone makes, and Champions legality. Use list_items to browse by tag.",
     },
     search_pokemon: {
       schema: searchPokemonSchema,
@@ -277,8 +277,13 @@ export function registerTools(server, context) {
     },
     list_items: {
       schema: listItemsSchema,
-      handler: (input) => listItems(context, input),
-      description: "List held items (Champions-legal only by default), optionally one kind: mega-stone, berry or other. Most used first. Compact entries without effect text; use lookup_item for that.",
+      handler: (input) => listTagged(context.items, input, itemTags, summarizeItem),
+      description: "List held items by effect tag (e.g. damage-boost, defensive, on-hit, resist-berry, mega-stone), Champions-legal only by default, most used first, with effect text and tags. Tags are PokéCal's own categories, not the game's.",
+    },
+    list_abilities: {
+      schema: listAbilitiesSchema,
+      handler: (input) => listTagged(context.abilities, input, abilityTags, summarizeAbility),
+      description: "List abilities by effect tag (e.g. on-hit for abilities that activate when the Pokémon is hit, switch-in, damage-boost, weather), Champions-legal only by default, most used first, with effect text and tags. Tags are PokéCal's own categories, not the game's.",
     },
     type_matchup: {
       schema: typeMatchupSchema,
@@ -394,21 +399,12 @@ function lookupNamed(entries, value, count, label, summarize) {
 }
 
 function summarizeAbility(entry) {
-  return { id: entry.id, name: entry.name, zhTw: zhTwName(entry), shortDesc: entryShortText(entry), champions: championsSummary(entry) };
+  return { id: entry.id, name: entry.name, zhTw: zhTwName(entry), tags: abilityTags(entry), shortDesc: entryShortText(entry), champions: championsSummary(entry) };
 }
 
 function summarizeItem(entry) {
-  return { ...compactItem(entry), shortDesc: entryShortText(entry) };
-}
-
-function compactItem(entry) {
   const megaForm = entry.megaStone ? Object.values(entry.megaStone)[0] ?? null : null;
-  return { id: entry.id, name: entry.name, zhTw: zhTwName(entry), kind: itemKind(entry), ...(megaForm ? { megaForm } : {}), champions: championsSummary(entry) };
-}
-
-function itemKind(entry) {
-  if (entry.megaStone) return "mega-stone";
-  return entry.isBerry ? "berry" : "other";
+  return { id: entry.id, name: entry.name, zhTw: zhTwName(entry), tags: itemTags(entry), ...(megaForm ? { megaForm } : {}), shortDesc: entryShortText(entry), champions: championsSummary(entry) };
 }
 
 function championsSummary(entry) {
@@ -519,11 +515,11 @@ function searchMoves(context, input) {
   }));
 }
 
-function listItems(context, input) {
-  const matches = context.items
-    .filter((entry) => (!input.legalOnly || isLegal(entry)) && (!input.kind || itemKind(entry) === input.kind))
+function listTagged(entries, input, tagsOf, summarize) {
+  const matches = entries
+    .filter((entry) => (!input.legalOnly || isLegal(entry)) && (!input.tag || tagsOf(entry).includes(input.tag)))
     .sort(byUsageThenName);
-  return page(matches, input, compactItem);
+  return page(matches, input, summarize);
 }
 
 const MULTIPLIER_BUCKETS = [[4, "x4"], [2, "x2"], [1, "x1"], [0.5, "x05"], [0.25, "x025"], [0, "x0"]];

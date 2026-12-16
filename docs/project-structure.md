@@ -38,6 +38,7 @@ PokéCal/
 │   │   ├── web-catalogs.js      # Pure slim browser-catalog derivation (Champions selection)
 │   │   ├── catalog-validation.js # Pure catalog metrics, minimums, and max-shrink checks
 │   │   ├── catalog.js           # Catalog search/sort helpers
+│   │   ├── effect-tags.js       # Hand-curated ability/item effect tags (on-hit, damage-boost, …) for the MCP
 │   │   ├── pokemon.js           # Species helpers
 │   │   ├── pokemon-art.js       # Catalog id → PokeAPI HOME render file (large sprite slots)
 │   │   ├── showdown-data.js     # Pokémon Showdown export parsing

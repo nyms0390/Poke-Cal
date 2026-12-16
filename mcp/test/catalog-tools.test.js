@@ -37,13 +37,13 @@ const ids = (result) => result.results.map(({ id }) => id);
 
 test("lookup_ability and lookup_item return text, zh-TW names and legality", async () => {
   const [ability] = await callTool(server, "lookup_ability", { query: "威嚇" });
-  assert.deepEqual(ability, { id: "intimidate", name: "Intimidate", zhTw: "威嚇", shortDesc: "Lowers foes' Attack.", champions: { legal: true, usagePercent: null } });
+  assert.deepEqual(ability, { id: "intimidate", name: "Intimidate", zhTw: "威嚇", tags: ["switch-in", "stat-change"], shortDesc: "Lowers foes' Attack.", champions: { legal: true, usagePercent: null } });
   const [berry] = await callTool(server, "lookup_item", { query: "文柚果" });
   assert.equal(berry.id, "sitrusberry");
-  assert.equal(berry.kind, "berry");
+  assert.deepEqual(berry.tags, ["berry", "recovery"]);
   assert.equal(berry.shortDesc, "Restores 1/4 HP.");
   const [stone] = await callTool(server, "lookup_item", { query: "blazite" });
-  assert.equal(stone.kind, "mega-stone");
+  assert.deepEqual(stone.tags, ["mega-stone"]);
   assert.equal(stone.megaForm, "Blazer-Mega");
   assert.equal((await callTool(server, "lookup_item", { query: "old orb" }))[0].champions.legal, false);
   await assert.rejects(() => callTool(server, "lookup_item", { query: "nothing like it" }), /Unknown item/);
@@ -86,12 +86,18 @@ test("search_moves filters by type, category, power, priority, spread and learns
   await assert.rejects(() => callTool(server, "search_moves", { category: "magic" }), /Unknown category/);
 });
 
-test("list_items lists legal items by kind, most used first", async () => {
+test("list_items and list_abilities list legal entries by effect tag, most used first", async () => {
   const all = await callTool(server, "list_items", {});
   assert.deepEqual(ids(all), ["lifeorb", "sitrusberry", "blazite"]);
-  assert.equal("shortDesc" in all.results[0], false);
-  assert.deepEqual(ids(await callTool(server, "list_items", { kind: "berry" })), ["sitrusberry"]);
-  assert.deepEqual(ids(await callTool(server, "list_items", { kind: "other", legalOnly: false })), ["lifeorb", "oldorb"]);
+  assert.deepEqual(all.results[0].tags, ["damage-boost"]);
+  assert.equal(all.results[0].shortDesc, "Boosts damage.");
+  assert.deepEqual(ids(await callTool(server, "list_items", { tag: "berry" })), ["sitrusberry"]);
+  assert.deepEqual(ids(await callTool(server, "list_items", { tag: "damage-boost", legalOnly: false })), ["lifeorb"]);
+  assert.deepEqual(ids(await callTool(server, "list_items", { tag: "other", legalOnly: false })), ["oldorb"]);
+  assert.deepEqual(ids(await callTool(server, "list_abilities", { tag: "switch-in" })), ["intimidate"]);
+  assert.deepEqual(ids(await callTool(server, "list_abilities", { tag: "damage-boost" })), ["blaze"]);
+  assert.deepEqual(ids(await callTool(server, "list_abilities", { tag: "on-hit" })), []);
+  await assert.rejects(() => callTool(server, "list_abilities", { tag: "sparkly" }), /tag/);
 });
 
 test("type_matchup reports offensive and defensive multiplier buckets", async () => {

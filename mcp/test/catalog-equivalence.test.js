@@ -94,8 +94,10 @@ test("catalog query tools return identical results from the minified catalogs", 
     ["search_moves", { learnedBy: "incineroar", limit: 50 }],
     ["search_moves", { learnedBy: "mewtwo" }],
     ["search_moves", { query: "raises", type: "Psychic" }],
-    ["list_items", {}],
-    ["list_items", { kind: "mega-stone", legalOnly: false }],
+    ["list_items", { limit: 200 }],
+    ["list_items", { tag: "mega-stone", legalOnly: false, limit: 200 }],
+    ["list_abilities", { tag: "on-hit" }],
+    ["list_abilities", { legalOnly: false, limit: 200, offset: 100 }],
     ["type_matchup", { pokemon: "garchomp" }],
   ];
   assert.equal(await assertSameOutputs(calls), calls.length - 1);
