@@ -10,6 +10,7 @@ import {
 } from "../../src/data/strategy-tools.js";
 import {
   DEFAULT_SPEED_OPPONENT_COUNT,
+  SPEED_OPPONENT_COUNTS,
   SP_BUDGET,
   breakPointAnalysis,
   bulkPointAnalysis,
@@ -105,14 +106,17 @@ const status = aliasedEnum("status", STATUS_ALIASES, { allowNone: true });
 const pokemonType = (label) => aliasedEnum(label, TYPE_ALIASES);
 const stage = () => z.number().int().min(-6).max(6).optional();
 
-const limit = z.number().int().min(1).max(10).default(5);
+const LOOKUP_LIMIT_MAX = 10;
+const LOOKUP_LIMIT_DEFAULT = 5;
+const limit = z.number().int().min(1).max(LOOKUP_LIMIT_MAX).default(LOOKUP_LIMIT_DEFAULT).describe(`Results, 1–${LOOKUP_LIMIT_MAX} (default ${LOOKUP_LIMIT_DEFAULT}).`);
 const query = z.string().trim().min(1).max(TEXT_MAX);
 const lookupSchema = z.object({ query, limit });
 
 // Filtered searches return one page of matches plus the total, so a client can enumerate the
 // Champions roster without a full-table dump.
 export const SEARCH_LIMIT_MAX = 50;
-const searchLimit = z.number().int().min(1).max(SEARCH_LIMIT_MAX).default(20).describe(`Results per page, 1–${SEARCH_LIMIT_MAX} (default 20).`);
+const SEARCH_LIMIT_DEFAULT = 20;
+const searchLimit = z.number().int().min(1).max(SEARCH_LIMIT_MAX).default(SEARCH_LIMIT_DEFAULT).describe(`Results per page, 1–${SEARCH_LIMIT_MAX} (default ${SEARCH_LIMIT_DEFAULT}).`);
 const searchOffset = z.number().int().min(0).max(5000).default(0).describe("Matches to skip, for the next page (default 0).");
 const legalOnly = z.boolean().default(true).describe("Only Champions-legal entries (default true).");
 const searchQuery = query.optional().describe(`Name, ID or zh-TW name substring (max ${TEXT_MAX} characters).`);
@@ -126,12 +130,15 @@ const SPREAD_TARGETS = new Set(["allAdjacentFoes", "allAdjacent"]);
 const tagFilter = (descriptions) => z.enum(Object.keys(descriptions)).optional().describe(
   `Only entries with this tag: ${Object.entries(descriptions).map(([tag, meaning]) => `${tag} (${meaning})`).join("; ")}.`,
 );
-const listLimit = z.number().int().min(1).max(200).default(50).describe("Results per page, 1–200 (default 50).");
+const LIST_LIMIT_MAX = 200;
+const LIST_LIMIT_DEFAULT = 50;
+const listLimit = z.number().int().min(1).max(LIST_LIMIT_MAX).default(LIST_LIMIT_DEFAULT).describe(`Results per page, 1–${LIST_LIMIT_MAX} (default ${LIST_LIMIT_DEFAULT}).`);
+const LEARNS_MOVE_MAX = 4;
 const searchPokemonSchema = z.object({
   query: searchQuery,
-  types: z.array(pokemonType("types")).min(1).max(2).optional().describe("Pokémon that have every listed type (1 or 2)."),
+  types: z.array(pokemonType("types")).min(1).max(2).optional().describe("Pokémon that have every listed type."),
   ability: optionalText("Pokémon that can have this ability: name, ID or zh-TW name"),
-  learnsMove: z.array(text().min(1)).min(1).max(4).optional().describe("Pokémon that learn every listed move (names, IDs or zh-TW names; max 4). Only Champions-legal Pokémon carry learnsets, so this always returns legal Pokémon only."),
+  learnsMove: z.array(text().min(1)).min(1).max(LEARNS_MOVE_MAX).optional().describe(`Pokémon that learn every listed move (names, IDs or zh-TW names; max ${LEARNS_MOVE_MAX}). Only Champions-legal Pokémon carry learnsets, so the matches are all legal.`),
   minBaseStats: baseStatBounds("Minimum"),
   maxBaseStats: baseStatBounds("Maximum"),
   legalOnly,
@@ -156,8 +163,9 @@ const listItemsSchema = z.object({ tag: tagFilter(ITEM_TAG_DESCRIPTIONS), legalO
 const listAbilitiesSchema = z.object({ tag: tagFilter(ABILITY_TAG_DESCRIPTIONS), legalOnly, limit: listLimit, offset: searchOffset });
 const typeMatchupSchema = z.object({
   attackingType: pokemonType("attackingType"),
-  defendingTypes: z.array(pokemonType("defendingTypes")).min(1).max(2).optional(),
+  defendingTypes: z.array(pokemonType("defendingTypes")).min(1).max(2).optional().describe("Defending type or dual-type pair."),
   pokemon: optionalText("Defending Pokémon name, ID or zh-TW name (uses its types)"),
+  allDualTypes: z.boolean().default(false).describe("With attackingType: againstDualType lists every dual-type pair, not only the pairs Champions-legal Pokémon have (default false)."),
 });
 const speedSchema = z.object({
   left: optionalName("Left Pokémon"), right: optionalName("Right Pokémon"),
@@ -211,7 +219,8 @@ const speedTiersSchema = z.object({
   includeActiveOpponentAbilities: z.boolean().optional().describe("Also list opponents' active Speed ability variants."),
   includeAllSets: z.boolean().optional().describe("List every Speed set of each opponent (presets, NCP sets, Limitless profiles), not just the likely and fastest one."),
   trickRoom: z.boolean().optional(),
-  count: z.number().int().min(10).max(50).multipleOf(10).default(DEFAULT_SPEED_OPPONENT_COUNT).describe("How many of the most used Pokémon to compare against: 10, 20, 30, 40 or 50."),
+  count: z.number().int().min(SPEED_OPPONENT_COUNTS[0]).max(SPEED_OPPONENT_COUNTS.at(-1)).multipleOf(SPEED_OPPONENT_COUNTS[0]).default(DEFAULT_SPEED_OPPONENT_COUNT)
+    .describe(`How many of the most used Pokémon to compare against: ${SPEED_OPPONENT_COUNTS.join(", ")} (default ${DEFAULT_SPEED_OPPONENT_COUNT}).`),
 });
 const bulkPointsSchema = z.object({
   pokemon: optionalName("Your (defending) Pokémon"), set: setPaste("Your set"), spread: optionalText("Your spread"),
@@ -237,7 +246,7 @@ export function createToolServer(context) {
   const server = new McpServer({
     name: "PokéCal Champions Strategy",
     version: "0.3.0",
-    instructions: "Calculations target Pokémon Champions. Doubles is the default. Results are deterministic; PokéCal does not require or accept a user model token.",
+    instructions: "Every calculation is for Pokémon Champions doubles. Results are deterministic: the same input gives the same output.",
   });
   const tools = registerTools(server, context);
   server.__pokecalTools = tools;
@@ -248,71 +257,71 @@ export function registerTools(server, context) {
   const tools = {
     lookup_pokemon: {
       schema: lookupSchema,
-      handler: ({ query: value, limit: count = 5 }) => lookupPokemon(context, value, count),
-      description: "Find Pokémon by name, ID or zh-TW name, with concise Pokémon Champions availability and usage summaries.",
+      handler: ({ query: value, limit: count = LOOKUP_LIMIT_DEFAULT }) => lookupPokemon(context, value, count),
+      description: "Find Pokémon by name, ID or zh-TW name: types, base stats, abilities, Champions legality and usage.",
     },
     lookup_move: {
       schema: lookupSchema,
-      handler: ({ query: value, limit: count = 5 }) => lookupMoves(context, value, count),
-      description: "Find moves by name, ID, zh-TW name or effect text, with concise Pokémon Champions legality summaries.",
+      handler: ({ query: value, limit: count = LOOKUP_LIMIT_DEFAULT }) => lookupMoves(context, value, count),
+      description: "Find moves by name, ID, zh-TW name or effect text: type, category, power, accuracy, priority, targets, effect text, effect tags and Champions legality.",
     },
     lookup_ability: {
       schema: lookupSchema,
-      handler: ({ query: value, limit: count = 5 }) => lookupNamed(context.abilities, value, count, "ability", summarizeAbility),
-      description: "Find abilities by name, ID, zh-TW name or effect text: effect text, effect tags and Champions legality. Use list_abilities to browse by tag and search_pokemon with `ability` for who can have one.",
+      handler: ({ query: value, limit: count = LOOKUP_LIMIT_DEFAULT }) => lookupNamed(context.abilities, value, count, "ability", summarizeAbility),
+      description: "Find abilities by name, ID, zh-TW name or effect text: effect text, effect tags and Champions legality.",
     },
     lookup_item: {
       schema: lookupSchema,
-      handler: ({ query: value, limit: count = 5 }) => lookupNamed(context.items, value, count, "item", summarizeItem),
-      description: "Find held items by name, ID, zh-TW name or effect text: effect text, effect tags (mega-stone, berry, damage-boost, defensive, on-hit, ...), the Mega form a Mega Stone makes, and Champions legality. Use list_items to browse by tag.",
+      handler: ({ query: value, limit: count = LOOKUP_LIMIT_DEFAULT }) => lookupNamed(context.items, value, count, "item", summarizeItem),
+      description: "Find held items by name, ID, zh-TW name or effect text: effect text, effect tags, the Mega form a Mega Stone makes, and Champions legality.",
     },
     search_pokemon: {
       schema: searchPokemonSchema,
       handler: (input) => searchPokemon(context, input),
-      description: "Filter the Pokémon Champions roster (Champions-legal only by default) by type, ability, moves learned and base-stat bounds, sorted by usage, name or a base stat. Returns one page of compact entries and the total match count; call with no filters to enumerate the roster.",
+      description: "Filter Pokémon (Champions-legal only by default) by name, type, ability, moves learned and base-stat bounds, sorted by usage, name or a base stat. Returns one page of compact entries and the total match count; with no filters it pages through the whole roster.",
     },
     search_moves: {
       schema: searchMovesSchema,
       handler: (input) => searchMoves(context, input),
-      description: "Filter Pokémon Champions moves (legal only by default) by type, category, power, priority, spread targeting, effect tag (e.g. speed-control, pivot, stage-lower, redirection, protection, contact, sound), or a Pokémon's learnset, sorted by usage, name, power or priority. Returns one page of compact entries with their tags, and the total match count.",
+      description: "Filter moves (Champions-legal only by default) by name or effect text, type, category, power, priority, spread targeting, effect tag or a Pokémon's learnset, sorted by usage, name, power or priority. Returns one page of compact entries with their tags, and the total match count.",
     },
     list_items: {
       schema: listItemsSchema,
       handler: (input) => listTagged(context.items, input, itemTags, summarizeItem),
-      description: "List held items by effect tag (e.g. damage-boost, defensive, on-hit, resist-berry, mega-stone), Champions-legal only by default, most used first, with effect text and tags. Tags are PokéCal's own categories, not the game's.",
+      description: "List held items, optionally by effect tag, Champions-legal only by default, most used first, with effect text and tags. Tags are PokéCal's own categories, not the game's.",
     },
     list_abilities: {
       schema: listAbilitiesSchema,
       handler: (input) => listTagged(context.abilities, input, abilityTags, summarizeAbility),
-      description: "List abilities by effect tag (e.g. on-hit for abilities that activate when the Pokémon is hit, switch-in, damage-boost, weather), Champions-legal only by default, most used first, with effect text and tags. Tags are PokéCal's own categories, not the game's.",
+      description: "List abilities, optionally by effect tag, Champions-legal only by default, most used first, with effect text and tags. Tags are PokéCal's own categories, not the game's.",
     },
     type_matchup: {
       schema: typeMatchupSchema,
       handler: (input) => typeMatchup(context, input),
-      description: "Type chart. Give attackingType for its multiplier against each single type, or defendingTypes / a defending pokemon for the multiplier of each attacking type (4x, 2x, 1x, 0.5x, 0.25x, 0x). Types only: move exceptions (Freeze-Dry, Flying Press, Thousand Arrows), abilities (Levitate, Flash Fire...), items and Tera are not applied; calculate_damage's typeEffectiveness is authoritative for a real matchup.",
+      description: `Type chart, as attacking types grouped by multiplier (${MULTIPLIER_BUCKETS.map(([multiplier]) => `${multiplier}x`).join(", ")}). Takes exactly one of: attackingType, for its multiplier against each single type and each dual-type pair; defendingTypes, for each attacking type's multiplier against that type or pair; or a defending pokemon, for the same against its types. Types only: move exceptions such as Freeze-Dry, abilities, items and Tera are not applied here; calculate_damage applies them.`,
     },
-    compare_speed: { schema: speedSchema, handler: (input) => speedResult(context, input), description: "Compare final Pokémon Champions Speed and acting order. Results include legal:false and warnings when a Pokémon is not Champions-legal." },
-    calculate_damage: { schema: damageSchema, handler: (input) => serializeDamage(assertDamage(calculateDamageMatchup(context, input))), description: "Calculate deterministic Pokémon Champions damage. Results include legal:false and warnings when a Pokémon or move is not Champions-legal." },
-    check_survival: { schema: damageSchema, handler: (input) => survivalResult(assertDamage(calculateDamageMatchup(context, input))), description: "Check whether a Pokémon survives deterministic damage. Results include legal:false and warnings when a Pokémon or move is not Champions-legal." },
+    compare_speed: { schema: speedSchema, handler: (input) => speedResult(context, input), description: "Final Speed of two Pokémon and which acts first, with Tailwind, Trick Room, weather, terrain, stages, status, items and abilities applied. Results include legal:false and warnings when a Pokémon is not Champions-legal." },
+    calculate_damage: { schema: damageSchema, handler: (input) => serializeDamage(assertDamage(calculateDamageMatchup(context, input))), description: "Damage of one move from an attacker to a defender: damage and percent ranges, the roll distribution, type effectiveness, KO chance and the assumptions made. Results include legal:false and warnings when a Pokémon or move is not Champions-legal." },
+    check_survival: { schema: damageSchema, handler: (input) => survivalResult(assertDamage(calculateDamageMatchup(context, input))), description: "Whether the defender survives one move: the same damage result as calculate_damage, a yes/no, the remaining HP range and a one-line summary. Focus Sash and Sturdy are applied. Results include legal:false and warnings when a Pokémon or move is not Champions-legal." },
     get_sets: {
       schema: setsSchema,
       handler: (input) => pokemonSets(context, input.pokemon),
-      description: "What a Pokémon runs in Pokémon Champions doubles: its most used abilities, items, moves, natures and teammates on Limitless, its Smogon ladder SP spreads, and NCP curated sets (each with a paste for the set inputs of the other tools).",
+      description: "What a Pokémon runs in Champions doubles: its most used abilities, items, moves, natures and teammates on Limitless, its Smogon ladder SP spreads, and NCP curated sets, each set with a Showdown paste that the other tools' set inputs accept.",
     },
     speed_tiers: {
       schema: speedTiersSchema,
       handler: (input) => withLegality(context, speedTierTable(context, input)),
-      description: "Final Speed of your set against the 10–50 most used Champions Pokémon and their common Speed sets, with who moves first (Trick Room aware) and the SP you need to outspeed each faster tier.",
+      description: "Final Speed of your set against the most used Champions Pokémon and their common Speed sets, with who moves first (Trick Room applied when set) and the SP your set needs to outspeed each faster tier.",
     },
     bulk_points: {
       schema: bulkPointsSchema,
       handler: (input) => withLegality(context, bulkPointAnalysis(context, input), input.move),
-      description: "Builder's bulk points: the fewest HP + Def/SpD SP that let your Pokémon take one more hit of an attacker's move, from your current spread and from zero bulk SP, within the 66 SP budget.",
+      description: `Bulk points: the fewest HP + Def or SpD SP that let your Pokémon take one more hit of an attacker's move, counted from your current spread and from zero bulk SP, within the ${SP_BUDGET} SP budget.`,
     },
     break_points: {
       schema: breakPointsSchema,
       handler: (input) => withLegality(context, breakPointAnalysis(context, input), input.move),
-      description: "Builder's break points: the Atk or SpA SP at which your move reaches a better KO tier (e.g. a guaranteed 2HKO) against one target, including points that need a +Atk/+SpA nature.",
+      description: "Break points: the Atk or SpA SP at which your move reaches a better KO tier against one target, such as a guaranteed 2HKO, including points that need a +Atk or +SpA nature.",
     },
   };
   for (const [name, tool] of Object.entries(tools)) {
@@ -525,22 +534,51 @@ function listTagged(entries, input, tagsOf, summarize) {
 }
 
 const MULTIPLIER_BUCKETS = [[4, "x4"], [2, "x2"], [1, "x1"], [0.5, "x05"], [0.25, "x025"], [0, "x0"]];
-const TYPE_CHART_NOTE = "Type chart only: move exceptions (Freeze-Dry, Flying Press, Thousand Arrows), abilities, items and Tera are not applied.";
+
+// Pairs are written "Type1/Type2" in type-chart order so the same pair always reads the same way.
+function dualTypeKey(types) {
+  return [...types].sort((a, b) => POKEMON_TYPES.indexOf(a) - POKEMON_TYPES.indexOf(b)).join("/");
+}
+
+function allDualTypePairs() {
+  return POKEMON_TYPES.flatMap((first, index) => POKEMON_TYPES.slice(index + 1).map((second) => [first, second]));
+}
+
+function legalDualTypePairs(context) {
+  const keys = new Set(context.pokemon
+    .filter((pokemon) => isLegal(pokemon) && new Set(pokemon.types ?? []).size === 2)
+    .map((pokemon) => dualTypeKey(pokemon.types)));
+  return allDualTypePairs().filter((pair) => keys.has(pair.join("/")));
+}
+
+function dualTypeBuckets(chart, pairs) {
+  const buckets = Object.fromEntries(MULTIPLIER_BUCKETS.map(([, key]) => [key, []]));
+  for (const pair of pairs) {
+    const multiplier = pair.reduce((total, type) => total * (chart[type] ?? 1), 1);
+    buckets[MULTIPLIER_BUCKETS.find(([value]) => value === multiplier)[1]].push(pair.join("/"));
+  }
+  return buckets;
+}
 
 function typeMatchup(context, input) {
   const given = [input.attackingType, input.defendingTypes, input.pokemon].filter((value) => value !== undefined);
   if (given.length !== 1) throw new Error("Give exactly one of attackingType, defendingTypes or pokemon.");
+  if (input.allDualTypes && !input.attackingType) throw new Error("allDualTypes only applies with attackingType.");
   if (input.attackingType) {
     const chart = TYPE_EFFECTIVENESS[input.attackingType];
     const buckets = Object.fromEntries(MULTIPLIER_BUCKETS.filter(([multiplier]) => multiplier !== 4 && multiplier !== 0.25).map(([, key]) => [key, []]));
     for (const type of POKEMON_TYPES) buckets[MULTIPLIER_BUCKETS.find(([multiplier]) => multiplier === (chart[type] ?? 1))[1]].push(type);
-    return { attackingType: input.attackingType, againstSingleType: buckets, note: TYPE_CHART_NOTE };
+    return {
+      attackingType: input.attackingType, againstSingleType: buckets,
+      againstDualType: dualTypeBuckets(chart, input.allDualTypes ? allDualTypePairs() : legalDualTypePairs(context)),
+      dualTypePairs: input.allDualTypes ? "all" : "champions-legal",
+    };
   }
   const pokemon = input.pokemon ? resolveNamed(context.pokemon, input.pokemon, "Pokémon") : null;
   const types = pokemon ? pokemon.types ?? [] : [...new Set(input.defendingTypes.filter(Boolean))];
   return {
     ...(pokemon ? { pokemon: { id: pokemon.id, name: pokemon.name, legal: isLegal(pokemon) } } : {}),
-    defendingTypes: types, attackingTypes: defensiveMatchups(types), note: TYPE_CHART_NOTE,
+    defendingTypes: types, attackingTypes: defensiveMatchups(types),
   };
 }
 

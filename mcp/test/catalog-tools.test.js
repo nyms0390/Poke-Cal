@@ -108,6 +108,21 @@ test("type_matchup reports offensive and defensive multiplier buckets", async ()
   const ice = await callTool(server, "type_matchup", { attackingType: "ice" });
   assert.deepEqual(ice.againstSingleType.x2, ["Grass", "Ground", "Flying", "Dragon"]);
   assert.deepEqual(ice.againstSingleType.x0, []);
+  // Only pairs a Champions-legal Pokémon has by default: Fire/Flying (Blazer) and Water/Ground (Splash).
+  assert.equal(ice.dualTypePairs, "champions-legal");
+  assert.deepEqual(ice.againstDualType.x1, ["Fire/Flying", "Water/Ground"]);
+  assert.deepEqual(ice.againstDualType.x2, []);
+  const grass = await callTool(server, "type_matchup", { attackingType: "Grass" });
+  assert.deepEqual(grass.againstDualType.x4, ["Water/Ground"]);
+  assert.deepEqual(grass.againstDualType.x025, ["Fire/Flying"]);
+  const allIce = await callTool(server, "type_matchup", { attackingType: "Ice", allDualTypes: true });
+  assert.equal(allIce.dualTypePairs, "all");
+  assert.equal(Object.values(allIce.againstDualType).flat().length, 153);
+  assert.ok(allIce.againstDualType.x4.includes("Ground/Flying"));
+  assert.ok(allIce.againstDualType.x025.includes("Fire/Water"));
+  const ground = await callTool(server, "type_matchup", { attackingType: "Ground", allDualTypes: true });
+  assert.ok(ground.againstDualType.x0.includes("Fire/Flying"));
+  await assert.rejects(() => callTool(server, "type_matchup", { pokemon: "Blazer", allDualTypes: true }), /allDualTypes/);
   const dual = await callTool(server, "type_matchup", { defendingTypes: ["Water", "Ground"] });
   assert.deepEqual(dual.attackingTypes.x4, ["Grass"]);
   assert.deepEqual(dual.attackingTypes.x0, ["Electric"]);
@@ -116,7 +131,6 @@ test("type_matchup reports offensive and defensive multiplier buckets", async ()
   assert.deepEqual(blazer.attackingTypes.x4, ["Rock"]);
   assert.deepEqual(blazer.attackingTypes.x025, ["Grass", "Bug"]);
   assert.deepEqual(blazer.attackingTypes.x0, ["Ground"]);
-  assert.match(blazer.note, /Freeze-Dry/);
   await assert.rejects(() => callTool(server, "type_matchup", {}), /exactly one/);
   await assert.rejects(() => callTool(server, "type_matchup", { attackingType: "Fire", pokemon: "Blazer" }), /exactly one/);
 });
