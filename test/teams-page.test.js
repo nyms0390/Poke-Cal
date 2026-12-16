@@ -325,7 +325,7 @@ test("Victory Road events join the list by date and name their source", async ()
     tournaments: [{
       id: "vr-2027-las-vegas", source: "Victory Road", format: "M-C", name: "2027 Las Vegas Regional Championships",
       date: "2026-12-06", players: null, organizer: { name: "Gaming Generations" }, isOnline: false,
-      location: "Las Vegas, NV, United States", phases: [], url: "https://victoryroad.pro/2027-las-vegas/",
+      phases: [], url: "https://victoryroad.pro/2027-las-vegas/",
       topCut: [{ placing: 1, playerName: "Raghav Malaviya", playerId: null, pokemon: [], url: "https://vrpastes.com/F5kRAPjF" }],
     }],
   };
@@ -341,7 +341,7 @@ test("Victory Road events join the list by date and name their source", async ()
   assert.equal(card.firstElementChild.firstElementChild.children[0].textContent, "2027 Las Vegas Regional Championships");
   card.firstElementChild.listeners.click();
   const [meta] = card.children[1].children;
-  assert.equal(meta.children[0].textContent, "Gaming Generations · Las Vegas, NV, United States");
+  assert.equal(meta.children[0].textContent, "Gaming Generations · In person");
   assert.equal(meta.children[1].textContent, "Standings on Victory Road ↗");
   const [team] = card.children[1].children[1].children;
   team.firstElementChild.listeners.click();

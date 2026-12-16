@@ -40,7 +40,6 @@ test("reads a Regional's info box and Masters top cut only", () => {
   assert.equal(event.players, null);
   assert.deepEqual(event.organizer, { name: "Gaming Generations" });
   assert.equal(event.isOnline, false);
-  assert.equal(event.location, "Las Vegas, NV, United States");
   assert.deepEqual(event.topCut, [
     { placing: 1, playerName: "Raghav Malaviya", country: "IND", record: { wins: 10, losses: 2, ties: 0 }, pasteId: "F5kRAPjF", url: "https://vrpastes.com/F5kRAPjF" },
     { placing: 2, playerName: "Ian Holdeman", country: "USA", record: { wins: 10, losses: 2, ties: 0 }, pasteId: "KjYwCyBR", url: "https://vrpastes.com/KjYwCyBR" },
@@ -112,6 +111,7 @@ test("turns a VR Pastes response into archive sets without SPs", () => {
   });
   assert.equal(sets[2].name, "Garchomp");
   assert.equal(sets[2].item, "Garchompite Z");
+  assert.deepEqual(pastePokemon({ teams: [{ species: "Vivillon-Marine" }] }).map(({ id, name }) => [id, name]), [["vivillon", "Vivillon"]]);
   assert.equal(vrPasteApiUrl("OFyyU86n"), "https://vrpaste-backend.vercel.app/api/paste/OFyyU86n");
 });
 

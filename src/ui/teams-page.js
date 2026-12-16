@@ -457,7 +457,7 @@ function tournamentMeta(tournament) {
   const values = [
     tournament.organizer?.name,
     tournament.platform,
-    tournament.isOnline === true ? t("teams.online") : tournament.isOnline === false ? tournament.location || t("teams.inPerson") : "",
+    tournament.isOnline === true ? t("teams.online") : tournament.isOnline === false ? t("teams.inPerson") : "",
     finalPhaseLabel(tournament.phases),
   ].filter(Boolean);
   const text = document.createElement("span");

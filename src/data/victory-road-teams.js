@@ -92,7 +92,6 @@ export function parseEventPage(html, url) {
       ? { name: (info.Organizer ?? info.Organizers).trim() }
       : null,
     isOnline: location ? /^online$/i.test(location) : null,
-    location: location || null,
     url,
     topCut,
   };
@@ -130,7 +129,6 @@ export function parseCircuitStandings(html, url) {
     players: Number.isFinite(players) && players > 0 ? players : null,
     organizer: { name: VICTORY_ROAD_SOURCE },
     isOnline: true,
-    location: null,
     url,
     topCut: topCut.sort((a, b) => (a.placing ?? Infinity) - (b.placing ?? Infinity)),
   };
@@ -142,7 +140,7 @@ export function pastePokemon(paste) {
   return (Array.isArray(paste?.teams) ? paste.teams : [])
     .filter((set) => set && typeof set === "object" && (set.species || set.name))
     .map((set) => {
-      const name = String(set.species ?? set.name);
+      const name = baseCosmeticForm(String(set.species ?? set.name));
       return {
         id: normalizeId(name),
         name,
@@ -153,6 +151,14 @@ export function pastePokemon(paste) {
         tera: null,
       };
     });
+}
+
+// VR Pastes keeps cosmetic patterns (Vivillon-Marine); the catalogs and Limitless have one
+// Vivillon.
+const COSMETIC_FORM = /^(Vivillon|Alcremie|Furfrou|Florges|Floette|Flabébé)-(?!Eternal\b)/;
+
+export function baseCosmeticForm(name) {
+  return COSMETIC_FORM.test(name) ? name.split("-")[0] : name;
 }
 
 export function vrPasteApiUrl(pasteId) {
