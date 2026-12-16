@@ -98,6 +98,7 @@ test("MCP derivation drops only fields the Worker never reads", () => {
       baseStats: { hp: 1, atk: 2, def: 3, spa: 4, spd: 5, spe: 6 },
       abilities: ["Blaze"],
       aliases: ["阿爾法"],
+      moves: ["ember", "flamethrower"],
       champions: {
         legal: true,
         tier: "OU",
@@ -125,6 +126,6 @@ test("MCP derivation drops only fields the Worker never reads", () => {
     { id: "ironhead", name: "Iron Head", shortDesc: "30% flinch.", champions: { legal: true, shortDesc: "20% flinch." } },
     { id: "longonly", name: "Long Only", champions: { legal: true, desc: "Champions long." } },
   ]);
-  assert.deepEqual(derived.abilities, [{ id: "blaze", name: "Blaze", champions: { legal: true, usageCount: 4 } }]);
-  assert.deepEqual(derived.items, [{ id: "a", name: "A Item", fling: { basePower: 30 }, champions: { legal: false } }]);
+  assert.deepEqual(derived.abilities, [{ id: "blaze", name: "Blaze", shortDesc: "Short.", aliases: ["猛火"], champions: { legal: true, usageCount: 4 } }]);
+  assert.deepEqual(derived.items, [{ id: "a", name: "A Item", shortDesc: "Short.", fling: { basePower: 30 }, champions: { legal: false } }]);
 });

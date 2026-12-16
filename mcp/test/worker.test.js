@@ -35,7 +35,8 @@ test("Worker serves stateless MCP initialize, tools/list, and tools/call", async
   const listJson = await readMcpResponse(listed);
   assert.deepEqual(listJson.result.tools.map(({ name }) => name).sort(), [
     "break_points", "bulk_points", "calculate_damage", "check_survival", "compare_speed",
-    "get_sets", "lookup_move", "lookup_pokemon", "speed_tiers",
+    "get_sets", "list_abilities", "list_items", "lookup_ability", "lookup_item", "lookup_move", "lookup_pokemon",
+    "search_moves", "search_pokemon", "speed_tiers", "type_matchup",
   ]);
   const called = await app.fetch(request({ method: "tools/call", params: { name: "lookup_pokemon", arguments: { query: "Alpha" } } }, 3), env);
   const callJson = await readMcpResponse(called);
