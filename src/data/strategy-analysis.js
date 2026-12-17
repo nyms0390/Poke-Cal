@@ -2,7 +2,7 @@
 // the browser pages' modules (speed-line.js, bulk-points.js, break-points.js) on states built
 // by strategy-tools.js, so there is never a second calculation path.
 import { breakPoints, yourDamageAnalysis } from "./break-points.js";
-import { bulkBaseline, bulkPoints, threatDamage } from "./bulk-points.js";
+import { bulkBaseline, bulkPoints, hpFirstBulkPoint, threatDamage, zeroBulkState } from "./bulk-points.js";
 import { ncpSetPaste } from "./ncp-data.js";
 import { popularOpponentPool, speedBreakpoints, speedItemIdForSet, speedTiers } from "./speed-line.js";
 import { damageField, resolveMove, resolvePokemon, sideState } from "./strategy-tools.js";
@@ -188,13 +188,26 @@ export function bulkPointAnalysis(context, options = {}) {
   const budget = options.budget ?? remainingBudget(defender.sp, ["atk", "spa", "spe"]);
   const baseline = bulkBaseline(defender, scenario, { budget });
   const defenseStat = move.overrideDefensiveStat ?? (move.category === "Physical" ? "def" : "spd");
-  const points = (frontier) => frontier.map((point) => ({
+  const hpFirst = (state, point) => {
+    const spread = hpFirstBulkPoint(state, scenario, point, { budget });
+    return spread && {
+      hp: spread.hpSp,
+      [defenseStat]: spread.defSp,
+      totalSp: spread.totalSp,
+      extraSp: spread.extraSp,
+      otherDefense: { stat: spread.otherDefenseStat, sp: spread.otherSp },
+      koText: spread.koText,
+      maxPercent: spread.maxPct,
+    };
+  };
+  const points = (frontier, state) => frontier.map((point) => ({
     hp: point.hpSp,
     [defenseStat]: point.defSp,
     totalSp: point.totalSp,
     achieves: point.achieves,
     koText: point.koText,
     maxPercent: point.maxPct,
+    hpFirst: hpFirst(state, point),
   }));
   return {
     pokemon: setSummary(defender),
@@ -203,13 +216,14 @@ export function bulkPointAnalysis(context, options = {}) {
     defenseStat,
     budget,
     current: damageSummary(threatDamage(defender, scenario)),
-    fromCurrent: points(bulkPoints(defender, scenario, { budget })),
+    fromCurrent: points(bulkPoints(defender, scenario, { budget }), defender),
     zeroBulk: damageSummary(baseline.baselineDamage),
-    fromZeroBulk: points(baseline.baselinePoints),
+    fromZeroBulk: points(baseline.baselinePoints, zeroBulkState(defender)),
     pasteWarnings: [...defender.pasteWarnings, ...attacker.pasteWarnings],
     assumptions: [
       "Both sides at full HP with no stat stages; the attacker's Atk/SpA SP, nature, ability, item and Tera type come from its set.",
       "Points only move HP and the defence stat the move hits; each stat caps at 32 SP.",
+      "hpFirst, when present, reaches the same tier with more HP: of the splits that do, it leaves the most bulk against the other category, assuming the SP left in the budget go into the other defence (otherDefense, capped at 32).",
     ],
   };
 }

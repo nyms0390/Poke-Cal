@@ -316,7 +316,7 @@ export function registerTools(server, context) {
     bulk_points: {
       schema: bulkPointsSchema,
       handler: (input) => withLegality(context, bulkPointAnalysis(context, input), input.move),
-      description: `Bulk points: the fewest HP + Def or SpD SP that let your Pokémon take one more hit of an attacker's move, counted from your current spread and from zero bulk SP, within the ${SP_BUDGET} SP budget.`,
+      description: `Bulk points: the fewest HP + Def or SpD SP that let your Pokémon take one more hit of an attacker's move, counted from your current spread and from zero bulk SP, within the ${SP_BUDGET} SP budget. Each point may also carry an HP-first split of the same tier that leaves more bulk against the other category.`,
     },
     break_points: {
       schema: breakPointsSchema,

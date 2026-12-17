@@ -24,6 +24,7 @@ import {
   bulkPointsShortfall,
   coverageRespread,
   generalBulkRecommendation,
+  hpFirstBulkPoint,
   koHitCount,
   rankBulkCoverageGroups,
 } from "../data/bulk-points.js";
@@ -1104,36 +1105,62 @@ function bulkMovePanel(
       defenseStat,
       assumption: spreadAssumption(bulkAttackerSpread(scenario.threat, scenario.move), "attacker"),
     }),
-    loadChoices: () => points.map((point) => spreadChoice({
-      label: t("builder.totalSp", { count: point.totalSp }),
-      stats: [
-        ["HP", point.hpSp],
-        [localizedTerm("stat", STAT_LABELS[defenseStat]), point.defSp],
-      ],
-      fromKoText: point.fromKoText,
-      toKoText: point.koText,
-      damageText: t("builder.maxDamage", { value: point.maxPct }),
-      canApply: canApplySpTargets(state.user.sp, {
-        hp: point.hpSp,
-        [defenseStat]: point.defSp,
-      }),
-      onSelect: () => {
-        resetUserSetupDraft();
-        updatePage(() => {
-          state = {
-            ...state,
-            user: {
-              ...state.user,
-              sp: {
-                ...state.user.sp,
-                hp: point.hpSp,
-                [defenseStat]: point.defSp,
-              },
+    loadChoices: () => {
+      const budget = availableBulkSpBudget(state.user.sp);
+      return points.flatMap((point) => {
+        const hpFirst = hpFirstBulkPoint(state.user, scenario, point, { budget });
+        return [
+          bulkSpreadChoice(point, defenseStat, {
+            label: t("builder.totalSp", { count: point.totalSp }),
+          }),
+          ...(hpFirst
+            ? [bulkSpreadChoice(hpFirst, defenseStat, {
+              label: t("builder.hpFirstSp", { count: hpFirst.totalSp, extra: hpFirst.extraSp }),
+              fromKoText: point.fromKoText,
+              note: t("builder.hpFirstNote", {
+                stat: localizedTerm("stat", STAT_LABELS[hpFirst.otherDefenseStat]),
+                count: hpFirst.otherSp,
+              }),
+            })]
+            : []),
+        ];
+      });
+    },
+  });
+}
+
+// One bulk point as an applicable spread: HP and the attacked defence only.
+function bulkSpreadChoice(point, defenseStat, { label, fromKoText = point.fromKoText, note = "" }) {
+  return spreadChoice({
+    label,
+    stats: [
+      ["HP", point.hpSp],
+      [localizedTerm("stat", STAT_LABELS[defenseStat]), point.defSp],
+    ],
+    fromKoText,
+    toKoText: point.koText,
+    damageText: t("builder.maxDamage", { value: point.maxPct }),
+    note,
+    canApply: canApplySpTargets(state.user.sp, {
+      hp: point.hpSp,
+      [defenseStat]: point.defSp,
+    }),
+    onSelect: () => {
+      resetUserSetupDraft();
+      updatePage(() => {
+        state = {
+          ...state,
+          user: {
+            ...state.user,
+            sp: {
+              ...state.user.sp,
+              hp: point.hpSp,
+              [defenseStat]: point.defSp,
             },
-          };
-        }, { refreshMoves: true });
-      },
-    })),
+          },
+        };
+      }, { refreshMoves: true });
+    },
   });
 }
 
@@ -1647,7 +1674,7 @@ function renderSpreadChoices(list, choices, emptyMessage) {
   else list.replaceChildren(emptyText(emptyMessage));
 }
 
-function spreadChoice({ label, stats, fromKoText, toKoText, damageText, canApply, onSelect }) {
+function spreadChoice({ label, stats, fromKoText, toKoText, damageText, note = "", canApply, onSelect }) {
   const button = document.createElement("button");
   button.type = "button";
   button.className = "builder-spread-choice";
@@ -1676,6 +1703,7 @@ function spreadChoice({ label, stats, fromKoText, toKoText, damageText, canApply
     koBadge(formatKoText(toKoText, getLocale())),
   );
   button.append(heading, statList, shift, textSpan(damageText, "builder-spread-damage"));
+  if (note) button.append(textSpan(note, "builder-spread-note"));
   if (canApply) button.addEventListener("click", onSelect);
   return button;
 }
