@@ -37,7 +37,6 @@
   "font-size-raw-step | .builder-ko-badge | font-size: var(--text-xs)",
   "font-size-raw-step | .builder-pokemon-label.compact | font-size: var(--text-xs)",
   "font-size-raw-step | .builder-spread-apply | font-size: var(--text-xs)",
-  "font-size-raw-step | .builder-spread-damage | font-size: var(--text-xs)",
   "font-size-raw-step | .builder-spread-label | font-size: var(--text-sm)",
   "font-size-raw-step | .builder-spread-prompt | font-size: var(--text-xs)",
   "font-size-raw-step | .builder-spread-stats > span | font-size: var(--text-xs)",

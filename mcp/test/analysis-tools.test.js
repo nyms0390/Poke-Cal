@@ -106,6 +106,16 @@ test("bulk_points steps match calculate_damage at the suggested spreads", async 
       defenderSpread: `Adamant:${point.hp}/32/0/0/${point.spd}/0`,
     });
     assert.equal(damage.koChance.text, point.koText);
+    if (point.hpFirst) {
+      assert.ok(point.hpFirst.hp > point.hp);
+      assert.ok(point.hpFirst.totalSp <= bulk.budget);
+      assert.equal(point.hpFirst.otherDefense.stat, "def");
+      const hpFirstDamage = await call("calculate_damage", {
+        ...attacker, move: "Draco Meteor", defender: "Incineroar",
+        defenderSpread: `Adamant:${point.hpFirst.hp}/32/0/0/${point.hpFirst.spd}/0`,
+      });
+      assert.equal(hpFirstDamage.koChance.text, point.hpFirst.koText);
+    }
   }
   const noRoom = await call("bulk_points", { ...input, budget: 0 });
   assert.deepEqual(noRoom.fromCurrent, []);

@@ -273,6 +273,8 @@ export const EN_MESSAGES = {
   "builder.respreadNote": ({ stats }) =>
     `Adding SP reaches no better tier here, but moving SP out of ${stats} survives one more hit from every move:`,
   "builder.totalSp": ({ count }) => `${count} total SP`,
+  "builder.hpFirstSp": ({ count, extra }) => `HP first · ${count} total SP${extra > 0 ? ` (+${extra})` : ""}`,
+  "builder.hpFirstNote": ({ stat, count }) => `${stat} can still reach ${count} SP`,
   "builder.maxDamage": ({ value }) => `Max damage ${value}%`,
   "builder.zeroBulk": "Zero-bulk baseline",
   "builder.currentSpread": "Current spread",

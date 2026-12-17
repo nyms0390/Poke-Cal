@@ -3788,9 +3788,10 @@ details.builder-analysis-move > .builder-spread-grid {
   font-size: var(--text-xs);
 }
 
-.builder-spread-damage {
+.builder-spread-damage,
+.builder-spread-note {
   color: var(--muted);
-  font-size: var(--text-xs);
+  font-size: var(--type-caption);
 }
 
 .builder-more-detail {
