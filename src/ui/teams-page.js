@@ -1,4 +1,5 @@
 import { loadLimitlessTeamArchive } from "../data/limitless-teams.js";
+import { loadVictoryRoadTeamArchive, mergeTeamArchives } from "../data/victory-road-teams.js";
 import { createMyTeamStore, tournamentMemberPaste } from "../data/my-teams.js";
 import { archiveRegulations, completeTeamQuery, searchTeamArchive, teamPokemonSuggestions } from "../data/team-search.js";
 import { normalizeId } from "../identifiers.js";
@@ -122,7 +123,7 @@ async function initialize() {
           renderStatus();
         },
       }),
-      loadWithRecovery(() => loadLimitlessTeamArchive(), {
+      loadWithRecovery(() => loadTeamArchives(), {
         messageKey: "loadError.teams",
         devHint: "PokéCal tournament-team archive load failed. Locally, run `npm run sync-champions-data`.",
         onFailure: () => {
@@ -152,6 +153,19 @@ async function initialize() {
     renderFailure();
     console.error(error);
   }
+}
+
+// Limitless is required; the Victory Road archive (official events and VR Challenges, see
+// docs/DECISIONS.md) is added when it loads and left out when it does not.
+async function loadTeamArchives() {
+  const [limitless, victoryRoad] = await Promise.all([
+    loadLimitlessTeamArchive(),
+    loadVictoryRoadTeamArchive().catch((error) => {
+      console.warn("PokéCal Victory Road team archive load failed.", error);
+      return null;
+    }),
+  ]);
+  return mergeTeamArchives({ source: "Limitless", ...limitless }, victoryRoad);
 }
 
 function initializeQueryPicker() {
@@ -209,7 +223,11 @@ function renderPage() {
   filteredTournaments = result.tournaments;
   const archivedCount = (archive?.tournaments ?? []).filter((tournament) =>
     (tournament.format ?? archive.format) === selectedFormat).length;
-  elements.source.textContent = t("teams.source", { count: archivedCount, limit: selectedFormat || "—" });
+  elements.source.textContent = t("teams.source", {
+    count: archivedCount,
+    limit: selectedFormat || "—",
+    sources: archiveSources(),
+  });
   if (result.error) elements.query.setAttribute("aria-invalid", "true");
   else elements.query.removeAttribute("aria-invalid");
   elements.searchStatus.textContent = result.error
@@ -329,7 +347,7 @@ function renderTeam(team, key, tournament) {
       const source = document.createElement("div");
       source.className = "teams-source-row";
       const spread = document.createElement("span");
-      spread.textContent = `${t("teams.spread")}: ${t("teams.spreadUnavailable")}`;
+      spread.textContent = `${t("teams.spread")}: ${t("teams.spreadUnavailable", { source: tournamentSource(tournament) })}`;
       const links = document.createElement("span");
       links.className = "teams-source-actions";
       links.append(externalLink(team.url, t("teams.openTeamList")));
@@ -444,8 +462,17 @@ function tournamentMeta(tournament) {
   ].filter(Boolean);
   const text = document.createElement("span");
   text.textContent = values.join(" · ");
-  meta.append(text, externalLink(tournament.url, t("teams.openTournament")));
+  meta.append(text, externalLink(tournament.url, t("teams.openTournament", { source: tournamentSource(tournament) })));
   return meta;
+}
+
+function tournamentSource(tournament) {
+  return tournament?.source ?? archive?.source ?? "Limitless";
+}
+
+function archiveSources() {
+  const sources = archive?.sources?.length ? archive.sources : [archive?.source ?? "Limitless"];
+  return sources.join(" + ");
 }
 
 function finalPhaseLabel(phases = []) {
