@@ -529,7 +529,8 @@ function summaryText(title, meta) {
 function externalLink(href, label) {
   const link = document.createElement("a");
   link.className = "teams-source-link";
-  link.href = href;
+  // Team and event links come from scraped pages; only http(s) addresses become links.
+  if (/^https?:\/\//i.test(String(href ?? ""))) link.href = href;
   link.target = "_blank";
   link.rel = "noreferrer";
   link.textContent = label;

@@ -184,7 +184,7 @@ export function buildVictoryRoadTeamArchive(events = [], pastesById = new Map(),
       record: row.record ?? null,
       drop: null,
       deck: null,
-      url: row.url ?? event.url,
+      url: httpsLink(row.url) ?? event.url,
       pokemon: row.pasteId ? (pastesById.get(row.pasteId) ?? []) : [],
     }));
     if (!topCut.some((team) => team.pokemon.length > 0)) continue;
@@ -339,8 +339,19 @@ function pasteFields(pasteUrl) {
   const pasteId = pasteUrl?.match(VR_PASTE_LINK)?.[1] ?? null;
   return {
     pasteId,
-    url: pasteId ? `https://vrpastes.com/${pasteId}` : (pasteUrl || null),
+    url: pasteId ? `https://vrpastes.com/${pasteId}` : httpsLink(pasteUrl),
   };
+}
+
+// A scraped team link is a third party's markup: keep it only as an absolute https address, so a
+// relative path or a javascript: link never reaches an href. Callers fall back to the event page.
+function httpsLink(value) {
+  try {
+    const url = new URL(String(value ?? "").replace(/&amp;/g, "&"));
+    return url.protocol === "https:" ? url.href : null;
+  } catch {
+    return null;
+  }
 }
 
 function parseRecord(value) {

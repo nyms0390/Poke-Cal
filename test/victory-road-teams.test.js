@@ -47,6 +47,24 @@ test("reads a Regional's info box and Masters top cut only", () => {
   ]);
 });
 
+test("keeps a scraped non-VR Pastes team link only when it is an https address", () => {
+  const withLink = (href) => parseEventPage(
+    fixture("event-las-vegas.html").replace('href="https://vrpastes.com/KjYwCyBR"', `href="${href}"`),
+    LAS_VEGAS,
+  ).topCut[1];
+  assert.equal(withLink("javascript:alert(1)").pasteId, null);
+  assert.equal(withLink("javascript:alert(1)").url, null);
+  assert.equal(withLink("/teams/ian").url, null);
+  assert.equal(withLink("http://pokepast.es/abc").url, null);
+  assert.equal(withLink("https://pokepast.es/abc?a=1&amp;b=2").url, "https://pokepast.es/abc?a=1&b=2");
+
+  const event = parseEventPage(fixture("event-las-vegas.html"), LAS_VEGAS);
+  event.topCut[0] = { ...event.topCut[0], url: "javascript:alert(1)" };
+  const pastes = new Map([["F5kRAPjF", [{ id: "delphox", name: "Delphox", moves: [] }]]]);
+  // An archived row saved before this check still falls back to the event page.
+  assert.equal(buildVictoryRoadTeamArchive([event], pastes).tournaments[0].topCut[0].url, LAS_VEGAS);
+});
+
 test("skips upcoming events and pages that are not Champions results", () => {
   assert.equal(parseEventPage(fixture("event-upcoming.html"), ATLANTA), null);
   const sv = fixture("event-las-vegas.html").replace("<i>Pokémon Champions</i>", "<i>Pokémon Scarlet &amp; Violet</i>");
