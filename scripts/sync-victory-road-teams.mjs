@@ -1,7 +1,7 @@
 // Archives Victory Road tournament team lists (official Champions Regionals/Internationals from
 // victoryroad.pro season calendars, and VR Challenges from circuit.victoryroad.pro) into
-// public/victory-road-teams.json for the Teams page. Mac-only: the cloud sandbox cannot reach
-// these hosts. See docs/DECISIONS.md "Victory Road teams join the Teams archive".
+// public/victory-road-teams.json for the Teams page. Runs weekly in Update Data (non-blocking) or
+// on the Mac; the Claude sandbox cannot reach these hosts. See docs/DECISIONS.md "Victory Road teams join the Teams archive".
 //
 // Polite by design: one request at a time with a delay, and teams already in the committed
 // archive are reused, so a weekly re-run fetches only new events and their pastes.

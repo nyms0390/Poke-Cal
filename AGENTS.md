@@ -38,7 +38,7 @@ npm run sync-champions-data    # overlay Limitless Champions usage (run sync-dat
 npm run sync-champions-spreads # overlay Smogon ladder SP spreads (run sync-champions-data first)
 npm run sync-ncp-spreads       # overlay NCP curated Champions sets (needs only sync-data; independent of the usage/spread overlays)
 npm run sync-all               # all four syncs in order, then build-web-catalogs
-npm run sync-victory-road      # Victory Road official-event + VR Challenge team lists for Teams (Mac only; then build-web-catalogs)
+npm run sync-victory-road      # Victory Road official-event + VR Challenge team lists for Teams (weekly in Update Data, non-blocking; sandbox can't reach it; then build-web-catalogs)
 npm run build-web-catalogs     # derive slim public/web/*.json and MCP public/mcp-catalogs/*.json from public/*.json (run after any sync)
 npm run validate-data          # check public/*.json metrics; add -- --baseline <dir> for the shrink check
 npm run stage-site             # stage the GitHub Pages site into _site/ (pages, src/, public/icons, public/web, manifest, sw.js); SERVE_ROOT=_site npm start tries the offline app

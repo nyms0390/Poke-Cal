@@ -53,6 +53,18 @@ jobs:
       - name: Sync NCP Champions curated sets
         run: npm run sync-ncp-spreads
 
+      # Victory Road has no API, so a site change can break this scraper. It fails closed (the
+      # committed archive stays) and must not hold back the other catalogs.
+      - name: Sync Victory Road tournament teams
+        id: victory-road
+        continue-on-error: true
+        timeout-minutes: 30
+        run: npm run sync-victory-road
+
+      - name: Warn when the Victory Road sync failed
+        if: steps.victory-road.outcome == 'failure'
+        run: echo "::warning title=Victory Road sync failed::Kept the committed Victory Road team archive. See the 'Sync Victory Road tournament teams' step."
+
       - name: Build slim browser catalogs
         run: npm run build-web-catalogs
 
@@ -83,7 +95,7 @@ jobs:
       actions: write
     env:
       BRANCH: bot/update-data
-      TITLE: Update generated catalogs (Showdown/Champions, Limitless usage/teams, Smogon SP spreads, NCP sets)
+      TITLE: Update generated catalogs (Showdown/Champions, Limitless usage/teams, Victory Road teams, Smogon SP spreads, NCP sets)
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
