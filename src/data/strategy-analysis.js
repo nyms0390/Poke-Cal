@@ -223,7 +223,7 @@ export function bulkPointAnalysis(context, options = {}) {
     assumptions: [
       "Both sides at full HP with no stat stages; the attacker's Atk/SpA SP, nature, ability, item and Tera type come from its set.",
       "Points only move HP and the defence stat the move hits; each stat caps at 32 SP.",
-      "hpFirst, when present, reaches the same tier with more HP: of the splits that do, it leaves the most bulk against the other category, assuming the SP left in the budget go into the other defence (otherDefense, capped at 32).",
+      "hpFirst, when present, reaches the same tier with more HP: it puts SP into HP before the attacked defence (fewest defence SP, then fewest HP); otherDefense is how high the other defence can still go with the SP left in the budget (capped at 32).",
     ],
   };
 }
