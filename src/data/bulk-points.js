@@ -344,21 +344,38 @@ export function hpFirstBulkPoint(userState, scenario, point, { budget = 66 } = {
   const damageAt = (hpSp, defSp) => threatDamage(withAllocation(userState, hpSp, defSp, defenseStat), scenario);
   const reaches = (damage) => compareKoTiers(damage, point) <= 0;
 
-  // More HP never needs more defence for the same tier, so one staircase walk finds the fewest
-  // defence SP for every HP value.
-  let best = null;
-  let defSp = 32;
-  let damage = null;
-  for (let hpSp = currentHpSp; hpSp <= 32; hpSp += 1) {
-    const atTop = damageAt(hpSp, defSp);
-    if (!reaches(atTop)) continue;
-    damage = atTop;
+  // Without the cases in requiresFullCoverageGrid, more HP never needs more defence for the same
+  // tier, so one staircase walk finds the fewest defence SP for every HP value. With them (healing
+  // between hits, Sturdy, HP-based moves) the tier goes up and down across the grid, so each HP
+  // value checks every defence value from the bottom instead (workhub R-20261218-01).
+  const fullScan = requiresFullCoverageGrid(userState, scenario, initial);
+  const fewestDefenseSp = (hpSp, previousDefSp) => {
+    if (fullScan) {
+      for (let defSp = currentDefSp; defSp <= 32 && hpSp + defSp <= maximumBudget; defSp += 1) {
+        const damage = damageAt(hpSp, defSp);
+        if (reaches(damage)) return { defSp, damage };
+      }
+      return null;
+    }
+    let defSp = previousDefSp;
+    let damage = damageAt(hpSp, defSp);
+    if (!reaches(damage)) return null;
     while (defSp - 1 >= currentDefSp) {
       const lower = damageAt(hpSp, defSp - 1);
       if (!reaches(lower)) break;
       defSp -= 1;
       damage = lower;
     }
+    return { defSp, damage };
+  };
+
+  let best = null;
+  let staircaseDefSp = 32;
+  for (let hpSp = currentHpSp; hpSp <= 32; hpSp += 1) {
+    const found = fewestDefenseSp(hpSp, staircaseDefSp);
+    if (!found) continue;
+    const { defSp, damage } = found;
+    staircaseDefSp = defSp;
     const totalSp = hpSp + defSp;
     if (totalSp > maximumBudget) continue;
     const otherSp = Math.min(32, currentOtherSp + freeSp - totalSp);
