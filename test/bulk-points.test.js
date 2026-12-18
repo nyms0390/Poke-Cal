@@ -950,3 +950,48 @@ test("HP-first bulk point is null when the fewest-SP spread already has the most
   }
   assert.equal(hpFirstBulkPoint(userState(), scenario, null), null);
 });
+
+test("HP-first bulk point checks every split when Sitrus Berry heals between hits", () => {
+  // workhub R-20261218-01: healing makes the tier go up and down across the HP x Def grid, so a
+  // staircase walk skipped 13 HP / 0 Def and offered 17 HP / 22 Def.
+  const sitrus = { id: "sitrusberry", name: "Sitrus Berry" };
+  const scenario = { threat, move: physicalMove };
+  const cases = [
+    { state: userState(sitrus), budget: 40 },
+    { state: withDefensiveSp(userState(sitrus), { hp: 4, spd: 10 }), budget: 30 },
+  ];
+  for (const { state, budget } of cases) {
+    const currentHp = state.sp.hp;
+    const currentSpd = state.sp.spd;
+    const freeSp = budget - currentSpd;
+    const otherBulk = (hpSp, defSp) => {
+      const spdSp = Math.min(32, currentSpd + freeSp - hpSp - defSp);
+      return calculateStat({ base: defender.baseStats.hp, stat: "hp", sp: hpSp, nature: "Hardy" }) *
+        calculateStat({ base: defender.baseStats.spd, stat: "spd", sp: spdSp, nature: "Hardy" });
+    };
+    for (const point of bulkPoints(state, scenario, { budget })) {
+      let bestBulk = -1;
+      let bestHp = -1;
+      for (let hpSp = currentHp; hpSp <= 32; hpSp += 1) {
+        for (let defSp = 0; defSp <= 32 && hpSp + defSp <= freeSp; defSp += 1) {
+          const damage = threatDamage(withBulk(state, hpSp, defSp, "def"), scenario);
+          if (compareKoTiers(damage, point) > 0) continue;
+          const bulk = otherBulk(hpSp, defSp);
+          if (bulk > bestBulk) {
+            bestBulk = bulk;
+            bestHp = hpSp;
+          }
+        }
+      }
+      const hpFirst = hpFirstBulkPoint(state, scenario, point, { budget });
+      if (bestHp <= point.hpSp) continue;
+      assert.ok(hpFirst, `${point.koText} at budget ${budget}`);
+      assert.equal(otherBulk(hpFirst.hpSp, hpFirst.defSp), bestBulk, `${hpFirst.hpSp}/${hpFirst.defSp}`);
+    }
+  }
+
+  const [point] = bulkPoints(userState(sitrus), scenario, { budget: 40 });
+  const hpFirst = hpFirstBulkPoint(userState(sitrus), scenario, point, { budget: 40 });
+  assert.deepEqual([point.hpSp, point.defSp, point.koText], [0, 9, "guaranteed 3HKO after Sitrus Berry recovery"]);
+  assert.deepEqual([hpFirst.hpSp, hpFirst.defSp, hpFirst.totalSp], [13, 0, 13]);
+});
