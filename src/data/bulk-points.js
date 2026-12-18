@@ -323,12 +323,14 @@ export function bulkPoints(userState, scenario, { budget = 66 } = {}) {
 
 /**
  * The HP-first spread for one bulk point (owner ask 2026-12-17: the fewest-SP spread often puts
- * everything in the attacked defence, while HP also covers the other side). Among HP + attacked
- * defence splits that reach the same KO tier as `point` within the budget, with the SP left over
- * assumed to go into the other defence (capped at 32), it picks the one with the most other-side
- * bulk (HP stat x other defence stat), then the most bulk on the attacked side, then the fewest SP.
- * Returns `{ hpSp, defSp, totalSp, extraSp, otherDefenseStat, otherSp, koText, ko, maxPct }`, or
- * null when that is the fewest-SP spread itself.
+ * everything in the attacked defence, while HP also covers the other side). It puts SP into HP
+ * before the attacked defence: the split with the fewest defence SP that reaches the same KO tier
+ * as `point` within the budget, then the fewest HP SP (owner 2026-12-18: the old "most other-side
+ * bulk" pick spent every spare SP on HP, e.g. 31 HP where 2 HP covered the hit, and read like a
+ * price). The SP left over is reported as how high the other defence can still go (capped at 32).
+ * Every split is checked in that order, so healing between hits, Sturdy and HP-based moves need no
+ * special case. Returns `{ hpSp, defSp, totalSp, extraSp, otherDefenseStat, otherSp, koText, ko,
+ * maxPct }`, or null when it has no more HP than the fewest-SP spread itself.
  */
 export function hpFirstBulkPoint(userState, scenario, point, { budget = 66 } = {}) {
   if (!point) return null;
@@ -341,72 +343,27 @@ export function hpFirstBulkPoint(userState, scenario, point, { budget = 66 } = {
   const maximumBudget = Math.min(64, freeSp);
   const currentHpSp = normalizeSp(userState.sp?.hp);
   const currentDefSp = normalizeSp(userState.sp?.[defenseStat]);
-  const damageAt = (hpSp, defSp) => threatDamage(withAllocation(userState, hpSp, defSp, defenseStat), scenario);
-  const reaches = (damage) => compareKoTiers(damage, point) <= 0;
 
-  // Without the cases in requiresFullCoverageGrid, more HP never needs more defence for the same
-  // tier, so one staircase walk finds the fewest defence SP for every HP value. With them (healing
-  // between hits, Sturdy, HP-based moves) the tier goes up and down across the grid, so each HP
-  // value checks every defence value from the bottom instead (workhub R-20261218-01).
-  const fullScan = requiresFullCoverageGrid(userState, scenario, initial);
-  const fewestDefenseSp = (hpSp, previousDefSp) => {
-    if (fullScan) {
-      for (let defSp = currentDefSp; defSp <= 32 && hpSp + defSp <= maximumBudget; defSp += 1) {
-        const damage = damageAt(hpSp, defSp);
-        if (reaches(damage)) return { defSp, damage };
-      }
-      return null;
-    }
-    let defSp = previousDefSp;
-    let damage = damageAt(hpSp, defSp);
-    if (!reaches(damage)) return null;
-    while (defSp - 1 >= currentDefSp) {
-      const lower = damageAt(hpSp, defSp - 1);
-      if (!reaches(lower)) break;
-      defSp -= 1;
-      damage = lower;
-    }
-    return { defSp, damage };
-  };
-
-  let best = null;
-  let staircaseDefSp = 32;
-  for (let hpSp = currentHpSp; hpSp <= 32; hpSp += 1) {
-    const found = fewestDefenseSp(hpSp, staircaseDefSp);
-    if (!found) continue;
-    const { defSp, damage } = found;
-    staircaseDefSp = defSp;
-    const totalSp = hpSp + defSp;
-    if (totalSp > maximumBudget) continue;
-    const otherSp = Math.min(32, currentOtherSp + freeSp - totalSp);
-    const stats = defensiveStats(userState, { hp: hpSp, [defenseStat]: defSp, [otherDefenseStat]: otherSp });
-    const candidate = {
-      hpSp,
-      defSp,
-      totalSp,
-      otherSp,
-      damage,
-      otherBulk: stats.hp * stats[otherDefenseStat],
-      ownBulk: stats.hp * stats[defenseStat],
-    };
-    if (!best || candidate.otherBulk > best.otherBulk ||
-        (candidate.otherBulk === best.otherBulk && (candidate.ownBulk > best.ownBulk ||
-          (candidate.ownBulk === best.ownBulk && candidate.totalSp < best.totalSp)))) {
-      best = candidate;
+  for (let defSp = currentDefSp; defSp <= 32; defSp += 1) {
+    for (let hpSp = currentHpSp; hpSp <= 32 && hpSp + defSp <= maximumBudget; hpSp += 1) {
+      const damage = threatDamage(withAllocation(userState, hpSp, defSp, defenseStat), scenario);
+      if (compareKoTiers(damage, point) > 0) continue;
+      if (hpSp <= point.hpSp) return null;
+      const totalSp = hpSp + defSp;
+      return {
+        hpSp,
+        defSp,
+        totalSp,
+        extraSp: totalSp - point.totalSp,
+        otherDefenseStat,
+        otherSp: Math.min(32, currentOtherSp + freeSp - totalSp),
+        koText: damage.koText,
+        ko: damage.ko,
+        maxPct: damage.maxPct,
+      };
     }
   }
-  if (!best || best.hpSp <= point.hpSp) return null;
-  return {
-    hpSp: best.hpSp,
-    defSp: best.defSp,
-    totalSp: best.totalSp,
-    extraSp: best.totalSp - point.totalSp,
-    otherDefenseStat,
-    otherSp: best.otherSp,
-    koText: best.damage.koText,
-    ko: best.damage.ko,
-    maxPct: best.damage.maxPct,
-  };
+  return null;
 }
 
 // Why bulkPoints found nothing, and the nearest survival tier, for an empty bulk-points list

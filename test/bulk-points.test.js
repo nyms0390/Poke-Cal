@@ -907,7 +907,20 @@ test("explains an empty bulk-points list with the nearest survival tier", () => 
   assert.equal(bulkPointsShortfall(userState(), scenario(physicalMove), { budget: 66 }), null);
 });
 
-test("HP-first bulk point reaches the same tier and leaves the most bulk on the other side", () => {
+// Brute force of the HP-first rule: fewest attacked-defence SP, then fewest HP, within the budget.
+function hpFirstByBruteForce(state, scenario, point, budget, defenseStat = "def") {
+  const otherStat = defenseStat === "def" ? "spd" : "def";
+  const freeSp = budget - state.sp[otherStat];
+  for (let defSp = state.sp[defenseStat]; defSp <= 32; defSp += 1) {
+    for (let hpSp = state.sp.hp; hpSp <= 32 && hpSp + defSp <= freeSp; hpSp += 1) {
+      const damage = threatDamage(withBulk(state, hpSp, defSp, defenseStat), scenario);
+      if (compareKoTiers(damage, point) <= 0) return { hpSp, defSp };
+    }
+  }
+  return null;
+}
+
+test("HP-first bulk point reaches the same tier with HP before the attacked defence", () => {
   for (const budget of [66, 40]) {
     const state = userState();
     const scenario = { threat, move: ohkoMove };
@@ -923,23 +936,20 @@ test("HP-first bulk point reaches the same tier and leaves the most bulk on the 
     const reached = threatDamage(withBulk(state, hpFirst.hpSp, hpFirst.defSp, "def"), scenario);
     assert.equal(compareKoTiers(reached, point) <= 0, true);
     assert.equal(reached.koText, hpFirst.koText);
-
-    // Brute force: no split reaching the tier leaves more HP x SpD with the rest in SpD.
-    const otherBulk = (hpSp, defSp) => {
-      const spdSp = Math.min(32, budget - hpSp - defSp);
-      const stats = withDefensiveSp(state, { hp: hpSp, def: defSp, spd: spdSp }).sp;
-      return calculateStat({ base: defender.baseStats.hp, stat: "hp", sp: stats.hp, nature: "Hardy" }) *
-        calculateStat({ base: defender.baseStats.spd, stat: "spd", sp: stats.spd, nature: "Hardy" });
-    };
-    const best = otherBulk(hpFirst.hpSp, hpFirst.defSp);
-    for (let hpSp = 0; hpSp <= 32; hpSp += 1) {
-      for (let defSp = 0; defSp <= 32 && hpSp + defSp <= budget; defSp += 1) {
-        const damage = threatDamage(withBulk(state, hpSp, defSp, "def"), scenario);
-        if (compareKoTiers(damage, point) > 0) continue;
-        assert.ok(otherBulk(hpSp, defSp) <= best, `${hpSp}/${defSp} beats ${hpFirst.hpSp}/${hpFirst.defSp}`);
-      }
+    assert.deepEqual([hpFirst.hpSp, hpFirst.defSp], Object.values(hpFirstByBruteForce(state, scenario, point, budget)));
+    // A spare budget is not spent on HP: one HP SP less (at the same defence) misses the tier.
+    if (hpFirst.hpSp > 0) {
+      const lessHp = threatDamage(withBulk(state, hpFirst.hpSp - 1, hpFirst.defSp, "def"), scenario);
+      assert.ok(compareKoTiers(lessHp, point) > 0);
     }
   }
+  // The answer does not depend on how much spare SP there is once it fits.
+  const scenario = { threat, move: ohkoMove };
+  const [point66] = bulkPoints(userState(), scenario, { budget: 66 });
+  const [point40] = bulkPoints(userState(), scenario, { budget: 40 });
+  const at66 = hpFirstBulkPoint(userState(), scenario, point66, { budget: 66 });
+  const at40 = hpFirstBulkPoint(userState(), scenario, point40, { budget: 40 });
+  assert.deepEqual([at66.hpSp, at66.defSp], [at40.hpSp, at40.defSp]);
 });
 
 test("HP-first bulk point is null when the fewest-SP spread already has the most HP", () => {
@@ -961,32 +971,15 @@ test("HP-first bulk point checks every split when Sitrus Berry heals between hit
     { state: withDefensiveSp(userState(sitrus), { hp: 4, spd: 10 }), budget: 30 },
   ];
   for (const { state, budget } of cases) {
-    const currentHp = state.sp.hp;
-    const currentSpd = state.sp.spd;
-    const freeSp = budget - currentSpd;
-    const otherBulk = (hpSp, defSp) => {
-      const spdSp = Math.min(32, currentSpd + freeSp - hpSp - defSp);
-      return calculateStat({ base: defender.baseStats.hp, stat: "hp", sp: hpSp, nature: "Hardy" }) *
-        calculateStat({ base: defender.baseStats.spd, stat: "spd", sp: spdSp, nature: "Hardy" });
-    };
     for (const point of bulkPoints(state, scenario, { budget })) {
-      let bestBulk = -1;
-      let bestHp = -1;
-      for (let hpSp = currentHp; hpSp <= 32; hpSp += 1) {
-        for (let defSp = 0; defSp <= 32 && hpSp + defSp <= freeSp; defSp += 1) {
-          const damage = threatDamage(withBulk(state, hpSp, defSp, "def"), scenario);
-          if (compareKoTiers(damage, point) > 0) continue;
-          const bulk = otherBulk(hpSp, defSp);
-          if (bulk > bestBulk) {
-            bestBulk = bulk;
-            bestHp = hpSp;
-          }
-        }
-      }
+      const expected = hpFirstByBruteForce(state, scenario, point, budget);
       const hpFirst = hpFirstBulkPoint(state, scenario, point, { budget });
-      if (bestHp <= point.hpSp) continue;
+      if (!expected || expected.hpSp <= point.hpSp) {
+        assert.equal(hpFirst, null, `${point.koText} at budget ${budget}`);
+        continue;
+      }
       assert.ok(hpFirst, `${point.koText} at budget ${budget}`);
-      assert.equal(otherBulk(hpFirst.hpSp, hpFirst.defSp), bestBulk, `${hpFirst.hpSp}/${hpFirst.defSp}`);
+      assert.deepEqual([hpFirst.hpSp, hpFirst.defSp], [expected.hpSp, expected.defSp]);
     }
   }
 
