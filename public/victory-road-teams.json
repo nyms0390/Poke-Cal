@@ -6,6 +6,1423 @@
   "format": "M-D",
   "tournaments": [
     {
+      "id": "vr-circuit-vr-dec26-2",
+      "source": "Victory Road",
+      "format": "M-D",
+      "name": "VR December Challenge #2",
+      "date": "2026-12-19",
+      "players": 252,
+      "organizer": {
+        "name": "Victory Road"
+      },
+      "platform": null,
+      "isOnline": true,
+      "phases": [],
+      "url": "https://circuit.victoryroad.pro/tournament/vr-dec26-2",
+      "topCut": [
+        {
+          "playerId": null,
+          "playerName": "James Katsaros",
+          "country": "AU",
+          "placing": 1,
+          "record": {
+            "wins": 10,
+            "losses": 0,
+            "ties": 0
+          },
+          "drop": null,
+          "deck": null,
+          "url": "https://vrpastes.com/eMTikqkV",
+          "pokemon": [
+            {
+              "id": "basculegion",
+              "name": "Basculegion",
+              "item": "Focus Sash",
+              "ability": "Adaptability",
+              "moves": [
+                "Wave Crash",
+                "Last Respects",
+                "Aqua Jet",
+                "Protect"
+              ],
+              "nature": "Jolly",
+              "tera": null
+            },
+            {
+              "id": "sneasler",
+              "name": "Sneasler",
+              "item": "White Herb",
+              "ability": "Unburden",
+              "moves": [
+                "Close Combat",
+                "Gunk Shot",
+                "Fake Out",
+                "Protect"
+              ],
+              "nature": "Jolly",
+              "tera": null
+            },
+            {
+              "id": "salamence",
+              "name": "Salamence",
+              "item": "Salamencite",
+              "ability": "Intimidate",
+              "moves": [
+                "Tailwind",
+                "Hyper Voice",
+                "Draco Meteor",
+                "Protect"
+              ],
+              "nature": "Timid",
+              "tera": null
+            },
+            {
+              "id": "kingambit",
+              "name": "Kingambit",
+              "item": "Life Orb",
+              "ability": "Defiant",
+              "moves": [
+                "Kowtow Cleave",
+                "Iron Head",
+                "Sucker Punch",
+                "Protect"
+              ],
+              "nature": "Adamant",
+              "tera": null
+            },
+            {
+              "id": "primarina",
+              "name": "Primarina",
+              "item": "Leftovers",
+              "ability": "Liquid Voice",
+              "moves": [
+                "Moonblast",
+                "Hyper Voice",
+                "Calm Mind",
+                "Protect"
+              ],
+              "nature": "Modest",
+              "tera": null
+            },
+            {
+              "id": "archaludon",
+              "name": "Archaludon",
+              "item": "Assault Vest",
+              "ability": "Stamina",
+              "moves": [
+                "Draco Meteor",
+                "Electro Shot",
+                "Snarl",
+                "Aura Sphere"
+              ],
+              "nature": "Modest",
+              "tera": null
+            }
+          ]
+        },
+        {
+          "playerId": null,
+          "playerName": "Wataru Igarashi",
+          "country": "JP",
+          "placing": 2,
+          "record": {
+            "wins": 9,
+            "losses": 1,
+            "ties": 0
+          },
+          "drop": null,
+          "deck": null,
+          "url": "https://vrpastes.com/ZjZhFRqY",
+          "pokemon": [
+            {
+              "id": "excadrill",
+              "name": "Excadrill",
+              "item": "Focus Sash",
+              "ability": "Sand Rush",
+              "moves": [
+                "High Horsepower",
+                "Iron Head",
+                "Rock Slide",
+                "Protect"
+              ],
+              "nature": "Adamant",
+              "tera": null
+            },
+            {
+              "id": "tyranitar",
+              "name": "Tyranitar",
+              "item": "Tyranitarite",
+              "ability": "Sand Stream",
+              "moves": [
+                "Rock Slide",
+                "Knock Off",
+                "Dragon Dance",
+                "Protect"
+              ],
+              "nature": "Jolly",
+              "tera": null
+            },
+            {
+              "id": "salamence",
+              "name": "Salamence",
+              "item": "Salamencite",
+              "ability": "Intimidate",
+              "moves": [
+                "Draco Meteor",
+                "Hyper Voice",
+                "Tailwind",
+                "Protect"
+              ],
+              "nature": "Timid",
+              "tera": null
+            },
+            {
+              "id": "sneasler",
+              "name": "Sneasler",
+              "item": "White Herb",
+              "ability": "Unburden",
+              "moves": [
+                "Close Combat",
+                "Gunk Shot",
+                "Fake Out",
+                "Protect"
+              ],
+              "nature": "Adamant",
+              "tera": null
+            },
+            {
+              "id": "milotic",
+              "name": "Milotic",
+              "item": "Rindo Berry",
+              "ability": "Competitive",
+              "moves": [
+                "Scald",
+                "Ice Beam",
+                "Icy Wind",
+                "Protect"
+              ],
+              "nature": "Calm",
+              "tera": null
+            },
+            {
+              "id": "sinistcha",
+              "name": "Sinistcha",
+              "item": "Kasib Berry",
+              "ability": "Hospitality",
+              "moves": [
+                "Matcha Gotcha",
+                "Strength Sap",
+                "Rage Powder",
+                "Protect"
+              ],
+              "nature": "Calm",
+              "tera": null
+            }
+          ]
+        },
+        {
+          "playerId": null,
+          "playerName": "Elías El Hani",
+          "country": "MA",
+          "placing": 3,
+          "record": {
+            "wins": 8,
+            "losses": 2,
+            "ties": 0
+          },
+          "drop": null,
+          "deck": null,
+          "url": "https://vrpastes.com/eG5Js0hX",
+          "pokemon": [
+            {
+              "id": "primarina",
+              "name": "Primarina",
+              "item": "Leftovers",
+              "ability": "Liquid Voice",
+              "moves": [
+                "Hyper Voice",
+                "Moonblast",
+                "Calm Mind",
+                "Protect"
+              ],
+              "nature": "Modest",
+              "tera": null
+            },
+            {
+              "id": "salamence",
+              "name": "Salamence",
+              "item": "Salamencite",
+              "ability": "Intimidate",
+              "moves": [
+                "Hyper Voice",
+                "Draco Meteor",
+                "Tailwind",
+                "Protect"
+              ],
+              "nature": "Timid",
+              "tera": null
+            },
+            {
+              "id": "tyranitar",
+              "name": "Tyranitar",
+              "item": "Tyranitarite",
+              "ability": "Sand Stream",
+              "moves": [
+                "Rock Slide",
+                "Knock Off",
+                "Dragon Dance",
+                "Protect"
+              ],
+              "nature": "Jolly",
+              "tera": null
+            },
+            {
+              "id": "excadrill",
+              "name": "Excadrill",
+              "item": "Focus Sash",
+              "ability": "Sand Rush",
+              "moves": [
+                "High Horsepower",
+                "Iron Head",
+                "Rock Slide",
+                "Protect"
+              ],
+              "nature": "Adamant",
+              "tera": null
+            },
+            {
+              "id": "rillaboom",
+              "name": "Rillaboom",
+              "item": "Assault Vest",
+              "ability": "Grassy Surge",
+              "moves": [
+                "Wood Hammer",
+                "Grassy Glide",
+                "High Horsepower",
+                "Fake Out"
+              ],
+              "nature": "Adamant",
+              "tera": null
+            },
+            {
+              "id": "sneasler",
+              "name": "Sneasler",
+              "item": "White Herb",
+              "ability": "Unburden",
+              "moves": [
+                "Close Combat",
+                "Gunk Shot",
+                "Coaching",
+                "Protect"
+              ],
+              "nature": "Adamant",
+              "tera": null
+            }
+          ]
+        },
+        {
+          "playerId": null,
+          "playerName": "Louis Markl",
+          "country": "DE",
+          "placing": 4,
+          "record": {
+            "wins": 8,
+            "losses": 2,
+            "ties": 0
+          },
+          "drop": null,
+          "deck": null,
+          "url": "https://vrpastes.com/bcKIkppV",
+          "pokemon": [
+            {
+              "id": "basculegion",
+              "name": "Basculegion",
+              "item": "Choice Scarf",
+              "ability": "Adaptability",
+              "moves": [
+                "Flip Turn",
+                "Wave Crash",
+                "Last Respects",
+                "Aqua Jet"
+              ],
+              "nature": "Jolly",
+              "tera": null
+            },
+            {
+              "id": "incineroar",
+              "name": "Incineroar",
+              "item": "Sitrus Berry",
+              "ability": "Intimidate",
+              "moves": [
+                "Fake Out",
+                "Parting Shot",
+                "Flare Blitz",
+                "Throat Chop"
+              ],
+              "nature": "Careful",
+              "tera": null
+            },
+            {
+              "id": "floetteeternal",
+              "name": "Floette-Eternal",
+              "item": "Floettite",
+              "ability": "Flower Veil",
+              "moves": [
+                "Protect",
+                "Dazzling Gleam",
+                "Calm Mind",
+                "Moonblast"
+              ],
+              "nature": "Modest",
+              "tera": null
+            },
+            {
+              "id": "rillaboom",
+              "name": "Rillaboom",
+              "item": "Assault Vest",
+              "ability": "Grassy Surge",
+              "moves": [
+                "Fake Out",
+                "Wood Hammer",
+                "Grassy Glide",
+                "High Horsepower"
+              ],
+              "nature": "Adamant",
+              "tera": null
+            },
+            {
+              "id": "raichu",
+              "name": "Raichu",
+              "item": "Raichunite Y",
+              "ability": "Lightning Rod",
+              "moves": [
+                "Fake Out",
+                "Protect",
+                "Focus Blast",
+                "Zap Cannon"
+              ],
+              "nature": "Timid",
+              "tera": null
+            },
+            {
+              "id": "volcarona",
+              "name": "Volcarona",
+              "item": "Leftovers",
+              "ability": "Flame Body",
+              "moves": [
+                "Protect",
+                "Heat Wave",
+                "Quiver Dance",
+                "Struggle Bug"
+              ],
+              "nature": "Modest",
+              "tera": null
+            }
+          ]
+        },
+        {
+          "playerId": null,
+          "playerName": "Jude Lee",
+          "country": "SG",
+          "placing": 5,
+          "record": {
+            "wins": 8,
+            "losses": 2,
+            "ties": 0
+          },
+          "drop": null,
+          "deck": null,
+          "url": "https://vrpastes.com/NiMjs7EL",
+          "pokemon": [
+            {
+              "id": "floetteeternal",
+              "name": "Floette-Eternal",
+              "item": "Floettite",
+              "ability": "Flower Veil",
+              "moves": [
+                "Dazzling Gleam",
+                "Draining Kiss",
+                "Calm Mind",
+                "Protect"
+              ],
+              "nature": "Modest",
+              "tera": null
+            },
+            {
+              "id": "incineroar",
+              "name": "Incineroar",
+              "item": "Sitrus Berry",
+              "ability": "Intimidate",
+              "moves": [
+                "Flare Blitz",
+                "Fake Out",
+                "Parting Shot",
+                "Helping Hand"
+              ],
+              "nature": "Sassy",
+              "tera": null
+            },
+            {
+              "id": "rillaboom",
+              "name": "Rillaboom",
+              "item": "Assault Vest",
+              "ability": "Grassy Surge",
+              "moves": [
+                "Wood Hammer",
+                "High Horsepower",
+                "Fake Out",
+                "Grassy Glide"
+              ],
+              "nature": "Adamant",
+              "tera": null
+            },
+            {
+              "id": "sneasler",
+              "name": "Sneasler",
+              "item": "Focus Sash",
+              "ability": "Poison Touch",
+              "moves": [
+                "Dire Claw",
+                "Fake Out",
+                "Coaching",
+                "Close Combat"
+              ],
+              "nature": "Jolly",
+              "tera": null
+            },
+            {
+              "id": "kingambit",
+              "name": "Kingambit",
+              "item": "Life Orb",
+              "ability": "Defiant",
+              "moves": [
+                "Kowtow Cleave",
+                "Swords Dance",
+                "Sucker Punch",
+                "Protect"
+              ],
+              "nature": "Adamant",
+              "tera": null
+            },
+            {
+              "id": "garchomp",
+              "name": "Garchomp",
+              "item": "Garchompite",
+              "ability": "Rough Skin",
+              "moves": [
+                "Stomping Tantrum",
+                "Scale Shot",
+                "Protect",
+                "Rock Slide"
+              ],
+              "nature": "Adamant",
+              "tera": null
+            }
+          ]
+        },
+        {
+          "playerId": null,
+          "playerName": "Kynan Campbell",
+          "country": "SG",
+          "placing": 6,
+          "record": {
+            "wins": 8,
+            "losses": 2,
+            "ties": 0
+          },
+          "drop": null,
+          "deck": null,
+          "url": "https://vrpastes.com/q9cCVvmy",
+          "pokemon": [
+            {
+              "id": "tyranitar",
+              "name": "Tyranitar",
+              "item": "Tyranitarite",
+              "ability": "Sand Stream",
+              "moves": [
+                "Rock Slide",
+                "Knock Off",
+                "Dragon Dance",
+                "Protect"
+              ],
+              "nature": "Jolly",
+              "tera": null
+            },
+            {
+              "id": "excadrill",
+              "name": "Excadrill",
+              "item": "Focus Sash",
+              "ability": "Sand Rush",
+              "moves": [
+                "High Horsepower",
+                "Iron Head",
+                "Rock Slide",
+                "Protect"
+              ],
+              "nature": "Adamant",
+              "tera": null
+            },
+            {
+              "id": "staraptor",
+              "name": "Staraptor",
+              "item": "Staraptite",
+              "ability": "Intimidate",
+              "moves": [
+                "Close Combat",
+                "Brave Bird",
+                "Tailwind",
+                "Protect"
+              ],
+              "nature": "Jolly",
+              "tera": null
+            },
+            {
+              "id": "gholdengo",
+              "name": "Gholdengo",
+              "item": "Life Orb",
+              "ability": "Good as Gold",
+              "moves": [
+                "Shadow Ball",
+                "Make It Rain",
+                "Nasty Plot",
+                "Protect"
+              ],
+              "nature": "Modest",
+              "tera": null
+            },
+            {
+              "id": "milotic",
+              "name": "Milotic",
+              "item": "Sitrus Berry",
+              "ability": "Competitive",
+              "moves": [
+                "Scald",
+                "Ice Beam",
+                "Icy Wind",
+                "Protect"
+              ],
+              "nature": "Calm",
+              "tera": null
+            },
+            {
+              "id": "sinistcha",
+              "name": "Sinistcha",
+              "item": "Rocky Helmet",
+              "ability": "Hospitality",
+              "moves": [
+                "Matcha Gotcha",
+                "Strength Sap",
+                "Rage Powder",
+                "Protect"
+              ],
+              "nature": "Bold",
+              "tera": null
+            }
+          ]
+        },
+        {
+          "playerId": null,
+          "playerName": "Davide Cognetta",
+          "country": "IT",
+          "placing": 7,
+          "record": {
+            "wins": 8,
+            "losses": 2,
+            "ties": 0
+          },
+          "drop": null,
+          "deck": null,
+          "url": "https://vrpastes.com/FAwEOlpi",
+          "pokemon": [
+            {
+              "id": "charizard",
+              "name": "Charizard",
+              "item": "Charizardite Y",
+              "ability": "Blaze",
+              "moves": [
+                "Heat Wave",
+                "Weather Ball",
+                "Protect",
+                "Scorching Sands"
+              ],
+              "nature": "Modest",
+              "tera": null
+            },
+            {
+              "id": "garchomp",
+              "name": "Garchomp",
+              "item": "Choice Scarf",
+              "ability": "Rough Skin",
+              "moves": [
+                "Dragon Claw",
+                "Stomping Tantrum",
+                "Rock Slide",
+                "Earthquake"
+              ],
+              "nature": "Adamant",
+              "tera": null
+            },
+            {
+              "id": "venusaur",
+              "name": "Venusaur",
+              "item": "Life Orb",
+              "ability": "Chlorophyll",
+              "moves": [
+                "Protect",
+                "Sludge Bomb",
+                "Leaf Storm",
+                "Earth Power"
+              ],
+              "nature": "Modest",
+              "tera": null
+            },
+            {
+              "id": "toxapex",
+              "name": "Toxapex",
+              "item": "Leftovers",
+              "ability": "Regenerator",
+              "moves": [
+                "Baneful Bunker",
+                "Toxic",
+                "Wide Guard",
+                "Infestation"
+              ],
+              "nature": "Bold",
+              "tera": null
+            },
+            {
+              "id": "sylveon",
+              "name": "Sylveon",
+              "item": "Fairy Feather",
+              "ability": "Pixilate",
+              "moves": [
+                "Hyper Voice",
+                "Yawn",
+                "Quick Attack",
+                "Detect"
+              ],
+              "nature": "Modest",
+              "tera": null
+            },
+            {
+              "id": "incineroar",
+              "name": "Incineroar",
+              "item": "Sitrus Berry",
+              "ability": "Intimidate",
+              "moves": [
+                "Parting Shot",
+                "Throat Chop",
+                "Flare Blitz",
+                "Fake Out"
+              ],
+              "nature": "Impish",
+              "tera": null
+            }
+          ]
+        },
+        {
+          "playerId": null,
+          "playerName": "Sybe Klijnstra",
+          "country": "NL",
+          "placing": 8,
+          "record": {
+            "wins": 8,
+            "losses": 2,
+            "ties": 0
+          },
+          "drop": null,
+          "deck": null,
+          "url": "https://vrpastes.com/CqqIF7hF",
+          "pokemon": [
+            {
+              "id": "indeedeef",
+              "name": "Indeedee-F",
+              "item": "Psychic Seed",
+              "ability": "Psychic Surge",
+              "moves": [
+                "Follow Me",
+                "Trick Room",
+                "Psychic",
+                "Healing Wish"
+              ],
+              "nature": "Relaxed",
+              "tera": null
+            },
+            {
+              "id": "gardevoir",
+              "name": "Gardevoir",
+              "item": "Gardevoirite",
+              "ability": "Synchronize",
+              "moves": [
+                "Protect",
+                "Hyper Voice",
+                "Expanding Force",
+                "Trick Room"
+              ],
+              "nature": "Quiet",
+              "tera": null
+            },
+            {
+              "id": "farigiraf",
+              "name": "Farigiraf",
+              "item": "Life Orb",
+              "ability": "Armor Tail",
+              "moves": [
+                "Protect",
+                "Hyper Voice",
+                "Expanding Force",
+                "Trick Room"
+              ],
+              "nature": "Quiet",
+              "tera": null
+            },
+            {
+              "id": "torkoal",
+              "name": "Torkoal",
+              "item": "Choice Specs",
+              "ability": "Drought",
+              "moves": [
+                "Eruption",
+                "Heat Wave",
+                "Weather Ball",
+                "Earth Power"
+              ],
+              "nature": "Quiet",
+              "tera": null
+            },
+            {
+              "id": "kingambit",
+              "name": "Kingambit",
+              "item": "Black Glasses",
+              "ability": "Defiant",
+              "moves": [
+                "Protect",
+                "Swords Dance",
+                "Kowtow Cleave",
+                "Sucker Punch"
+              ],
+              "nature": "Brave",
+              "tera": null
+            },
+            {
+              "id": "incineroar",
+              "name": "Incineroar",
+              "item": "White Herb",
+              "ability": "Intimidate",
+              "moves": [
+                "Fake Out",
+                "Flare Blitz",
+                "Darkest Lariat",
+                "Close Combat"
+              ],
+              "nature": "Brave",
+              "tera": null
+            }
+          ]
+        },
+        {
+          "playerId": null,
+          "playerName": "Jarvis Marcano",
+          "country": "VE",
+          "placing": 9,
+          "record": {
+            "wins": 8,
+            "losses": 2,
+            "ties": 0
+          },
+          "drop": null,
+          "deck": null,
+          "url": "https://vrpastes.com/lICcYJPz",
+          "pokemon": [
+            {
+              "id": "salamence",
+              "name": "Salamence",
+              "item": "Salamencite",
+              "ability": "Intimidate",
+              "moves": [
+                "Protect",
+                "Double-Edge",
+                "Earthquake",
+                "Draco Meteor"
+              ],
+              "nature": "Adamant",
+              "tera": null
+            },
+            {
+              "id": "indeedeef",
+              "name": "Indeedee-F",
+              "item": "Psychic Seed",
+              "ability": "Psychic Surge",
+              "moves": [
+                "Psyshock",
+                "Helping Hand",
+                "Follow Me",
+                "Trick Room"
+              ],
+              "nature": "Calm",
+              "tera": null
+            },
+            {
+              "id": "sneasler",
+              "name": "Sneasler",
+              "item": "White Herb",
+              "ability": "Unburden",
+              "moves": [
+                "Protect",
+                "Close Combat",
+                "Gunk Shot",
+                "Rock Slide"
+              ],
+              "nature": "Adamant",
+              "tera": null
+            },
+            {
+              "id": "kingambit",
+              "name": "Kingambit",
+              "item": "Assault Vest",
+              "ability": "Defiant",
+              "moves": [
+                "Low Kick",
+                "Kowtow Cleave",
+                "Sucker Punch",
+                "Iron Head"
+              ],
+              "nature": "Brave",
+              "tera": null
+            },
+            {
+              "id": "armarouge",
+              "name": "Armarouge",
+              "item": "Weakness Policy",
+              "ability": "Weak Armor",
+              "moves": [
+                "Clear Smog",
+                "Heat Wave",
+                "Expanding Force",
+                "Protect"
+              ],
+              "nature": "Modest",
+              "tera": null
+            },
+            {
+              "id": "basculegionf",
+              "name": "Basculegion-F",
+              "item": "Choice Scarf",
+              "ability": "Adaptability",
+              "moves": [
+                "Hydro Pump",
+                "Flip Turn",
+                "Shadow Ball",
+                "Aqua Jet"
+              ],
+              "nature": "Timid",
+              "tera": null
+            }
+          ]
+        },
+        {
+          "playerId": null,
+          "playerName": "Lorenzo Silvestrini",
+          "country": "IT",
+          "placing": 10,
+          "record": {
+            "wins": 8,
+            "losses": 2,
+            "ties": 0
+          },
+          "drop": null,
+          "deck": null,
+          "url": "https://vrpastes.com/BfL5fjpS",
+          "pokemon": [
+            {
+              "id": "kingambit",
+              "name": "Kingambit",
+              "item": "Chople Berry",
+              "ability": "Defiant",
+              "moves": [
+                "Kowtow Cleave",
+                "Iron Head",
+                "Sucker Punch",
+                "Low Kick"
+              ],
+              "nature": "Adamant",
+              "tera": null
+            },
+            {
+              "id": "garchomp",
+              "name": "Garchomp",
+              "item": "Assault Vest",
+              "ability": "Rough Skin",
+              "moves": [
+                "Stomping Tantrum",
+                "Dragon Claw",
+                "Rock Slide",
+                "Earthquake"
+              ],
+              "nature": "Adamant",
+              "tera": null
+            },
+            {
+              "id": "charizard",
+              "name": "Charizard",
+              "item": "Charizardite Y",
+              "ability": "Blaze",
+              "moves": [
+                "Heat Wave",
+                "Weather Ball",
+                "Solar Beam",
+                "Protect"
+              ],
+              "nature": "Modest",
+              "tera": null
+            },
+            {
+              "id": "whimsicott",
+              "name": "Whimsicott",
+              "item": "Focus Sash",
+              "ability": "Prankster",
+              "moves": [
+                "Moonblast",
+                "Tailwind",
+                "Encore",
+                "Protect"
+              ],
+              "nature": "Timid",
+              "tera": null
+            },
+            {
+              "id": "floetteeternal",
+              "name": "Floette-Eternal",
+              "item": "Floettite",
+              "ability": "Flower Veil",
+              "moves": [
+                "Protect",
+                "Moonblast",
+                "Dazzling Gleam",
+                "Light of Ruin"
+              ],
+              "nature": "Modest",
+              "tera": null
+            },
+            {
+              "id": "sneasler",
+              "name": "Sneasler",
+              "item": "White Herb",
+              "ability": "Unburden",
+              "moves": [
+                "Close Combat",
+                "Dire Claw",
+                "Rock Tomb",
+                "Protect"
+              ],
+              "nature": "Adamant",
+              "tera": null
+            }
+          ]
+        },
+        {
+          "playerId": null,
+          "playerName": "Aapo Niemiranta",
+          "country": "FI",
+          "placing": 11,
+          "record": {
+            "wins": 8,
+            "losses": 2,
+            "ties": 0
+          },
+          "drop": null,
+          "deck": null,
+          "url": "https://vrpastes.com/eMetyzTc",
+          "pokemon": [
+            {
+              "id": "gengar",
+              "name": "Gengar",
+              "item": "Gengarite",
+              "ability": "Cursed Body",
+              "moves": [
+                "Sludge Bomb",
+                "Shadow Ball",
+                "Icy Wind",
+                "Protect"
+              ],
+              "nature": "Timid",
+              "tera": null
+            },
+            {
+              "id": "basculegion",
+              "name": "Basculegion",
+              "item": "Focus Sash",
+              "ability": "Adaptability",
+              "moves": [
+                "Liquidation",
+                "Last Respects",
+                "Aqua Jet",
+                "Protect"
+              ],
+              "nature": "Jolly",
+              "tera": null
+            },
+            {
+              "id": "kingambit",
+              "name": "Kingambit",
+              "item": "Occa Berry",
+              "ability": "Defiant",
+              "moves": [
+                "Kowtow Cleave",
+                "Sucker Punch",
+                "Low Kick",
+                "Protect"
+              ],
+              "nature": "Adamant",
+              "tera": null
+            },
+            {
+              "id": "sneasler",
+              "name": "Sneasler",
+              "item": "Assault Vest",
+              "ability": "Poison Touch",
+              "moves": [
+                "Close Combat",
+                "Dire Claw",
+                "Rock Tomb",
+                "Fake Out"
+              ],
+              "nature": "Jolly",
+              "tera": null
+            },
+            {
+              "id": "dragonite",
+              "name": "Dragonite",
+              "item": "Dragoninite",
+              "ability": "Multiscale",
+              "moves": [
+                "Dragon Pulse",
+                "Flamethrower",
+                "Tailwind",
+                "Protect"
+              ],
+              "nature": "Modest",
+              "tera": null
+            },
+            {
+              "id": "rillaboom",
+              "name": "Rillaboom",
+              "item": "Life Orb",
+              "ability": "Grassy Surge",
+              "moves": [
+                "Grassy Glide",
+                "Wood Hammer",
+                "High Horsepower",
+                "Fake Out"
+              ],
+              "nature": "Adamant",
+              "tera": null
+            }
+          ]
+        },
+        {
+          "playerId": null,
+          "playerName": "Kanade Mizuguchi",
+          "country": "JP",
+          "placing": 12,
+          "record": {
+            "wins": 8,
+            "losses": 2,
+            "ties": 0
+          },
+          "drop": null,
+          "deck": null,
+          "url": "https://vrpastes.com/3gdKhs8i",
+          "pokemon": [
+            {
+              "id": "tyranitar",
+              "name": "Tyranitar",
+              "item": "Tyranitarite",
+              "ability": "Sand Stream",
+              "moves": [
+                "Rock Slide",
+                "Knock Off",
+                "Dragon Dance",
+                "Protect"
+              ],
+              "nature": "Jolly",
+              "tera": null
+            },
+            {
+              "id": "excadrill",
+              "name": "Excadrill",
+              "item": "Focus Sash",
+              "ability": "Sand Rush",
+              "moves": [
+                "High Horsepower",
+                "Iron Head",
+                "Rock Slide",
+                "Protect"
+              ],
+              "nature": "Adamant",
+              "tera": null
+            },
+            {
+              "id": "gholdengo",
+              "name": "Gholdengo",
+              "item": "Life Orb",
+              "ability": "Good as Gold",
+              "moves": [
+                "Shadow Ball",
+                "Make It Rain",
+                "Nasty Plot",
+                "Protect"
+              ],
+              "nature": "Modest",
+              "tera": null
+            },
+            {
+              "id": "milotic",
+              "name": "Milotic",
+              "item": "Sitrus Berry",
+              "ability": "Competitive",
+              "moves": [
+                "Scald",
+                "Ice Beam",
+                "Icy Wind",
+                "Protect"
+              ],
+              "nature": "Calm",
+              "tera": null
+            },
+            {
+              "id": "sinistcha",
+              "name": "Sinistcha",
+              "item": "Rocky Helmet",
+              "ability": "Hospitality",
+              "moves": [
+                "Matcha Gotcha",
+                "Strength Sap",
+                "Rage Powder",
+                "Protect"
+              ],
+              "nature": "Bold",
+              "tera": null
+            },
+            {
+              "id": "staraptor",
+              "name": "Staraptor",
+              "item": "Staraptite",
+              "ability": "Intimidate",
+              "moves": [
+                "Close Combat",
+                "Brave Bird",
+                "Tailwind",
+                "Protect"
+              ],
+              "nature": "Jolly",
+              "tera": null
+            }
+          ]
+        },
+        {
+          "playerId": null,
+          "playerName": "Nghi Đặng",
+          "country": "VN",
+          "placing": 13,
+          "record": {
+            "wins": 8,
+            "losses": 2,
+            "ties": 0
+          },
+          "drop": null,
+          "deck": null,
+          "url": "https://vrpastes.com/8CWqTrKK",
+          "pokemon": [
+            {
+              "id": "rillaboom",
+              "name": "Rillaboom",
+              "item": "Assault Vest",
+              "ability": "Grassy Surge",
+              "moves": [
+                "Wood Hammer",
+                "Grassy Glide",
+                "U-turn",
+                "Fake Out"
+              ],
+              "nature": "Adamant",
+              "tera": null
+            },
+            {
+              "id": "incineroar",
+              "name": "Incineroar",
+              "item": "Sitrus Berry",
+              "ability": "Intimidate",
+              "moves": [
+                "Flare Blitz",
+                "Throat Chop",
+                "Parting Shot",
+                "Fake Out"
+              ],
+              "nature": "Careful",
+              "tera": null
+            },
+            {
+              "id": "basculegion",
+              "name": "Basculegion",
+              "item": "Focus Sash",
+              "ability": "Adaptability",
+              "moves": [
+                "Liquidation",
+                "Last Respects",
+                "Aqua Jet",
+                "Protect"
+              ],
+              "nature": "Adamant",
+              "tera": null
+            },
+            {
+              "id": "raichu",
+              "name": "Raichu",
+              "item": "Raichunite Y",
+              "ability": "Lightning Rod",
+              "moves": [
+                "Zap Cannon",
+                "Focus Blast",
+                "Fake Out",
+                "Protect"
+              ],
+              "nature": "Timid",
+              "tera": null
+            },
+            {
+              "id": "floetteeternal",
+              "name": "Floette-Eternal",
+              "item": "Floettite",
+              "ability": "Flower Veil",
+              "moves": [
+                "Moonblast",
+                "Draining Kiss",
+                "Calm Mind",
+                "Protect"
+              ],
+              "nature": "Modest",
+              "tera": null
+            },
+            {
+              "id": "sneasler",
+              "name": "Sneasler",
+              "item": "Grassy Seed",
+              "ability": "Unburden",
+              "moves": [
+                "Close Combat",
+                "Acrobatics",
+                "Swords Dance",
+                "Protect"
+              ],
+              "nature": "Adamant",
+              "tera": null
+            }
+          ]
+        },
+        {
+          "playerId": null,
+          "playerName": "Yuga Onda",
+          "country": "JP",
+          "placing": 14,
+          "record": {
+            "wins": 8,
+            "losses": 2,
+            "ties": 0
+          },
+          "drop": null,
+          "deck": null,
+          "url": "https://vrpastes.com/nRwsbRze",
+          "pokemon": [
+            {
+              "id": "staraptor",
+              "name": "Staraptor",
+              "item": "Staraptite",
+              "ability": "Intimidate",
+              "moves": [
+                "Brave Bird",
+                "Close Combat",
+                "Roost",
+                "Protect"
+              ],
+              "nature": "Jolly",
+              "tera": null
+            },
+            {
+              "id": "charizard",
+              "name": "Charizard",
+              "item": "Charizardite Y",
+              "ability": "Blaze",
+              "moves": [
+                "Heat Wave",
+                "Solar Beam",
+                "Weather Ball",
+                "Protect"
+              ],
+              "nature": "Modest",
+              "tera": null
+            },
+            {
+              "id": "glimmora",
+              "name": "Glimmora",
+              "item": "Life Orb",
+              "ability": "Toxic Debris",
+              "moves": [
+                "Power Gem",
+                "Sludge Bomb",
+                "Earth Power",
+                "Spiky Shield"
+              ],
+              "nature": "Modest",
+              "tera": null
+            },
+            {
+              "id": "whimsicott",
+              "name": "Whimsicott",
+              "item": "Focus Sash",
+              "ability": "Prankster",
+              "moves": [
+                "Moonblast",
+                "Tailwind",
+                "Encore",
+                "Charm"
+              ],
+              "nature": "Timid",
+              "tera": null
+            },
+            {
+              "id": "basculegion",
+              "name": "Basculegion",
+              "item": "Choice Scarf",
+              "ability": "Adaptability",
+              "moves": [
+                "Wave Crash",
+                "Last Respects",
+                "Aqua Jet",
+                "Flip Turn"
+              ],
+              "nature": "Jolly",
+              "tera": null
+            },
+            {
+              "id": "garchomp",
+              "name": "Garchomp",
+              "item": "Assault Vest",
+              "ability": "Rough Skin",
+              "moves": [
+                "Dragon Claw",
+                "Stomping Tantrum",
+                "Rock Slide",
+                "Earthquake"
+              ],
+              "nature": "Adamant",
+              "tera": null
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "vr-circuit-vr-dec26",
       "source": "Victory Road",
       "format": "M-D",
