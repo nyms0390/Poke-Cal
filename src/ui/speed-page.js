@@ -23,7 +23,7 @@ import {
   translateSubtree,
   t,
 } from "../i18n.js";
-import { loadCatalogs, requestedPokemonStatus, showStatus } from "./bootstrap.js";
+import { abilityOptionElements, loadCatalogs, requestedPokemonStatus, showStatus } from "./bootstrap.js";
 import {
   attachCombobox,
   browserStorage,
@@ -442,11 +442,7 @@ function renderSpeedItemOptions() {
 
 function renderAbilityOptions() {
   if (!user?.pokemon) return;
-  const abilities = (user.pokemon.abilities ?? [])
-    .map((ability) => catalogs.abilityLookup.get(normalizeId(ability))
-      ?? { id: normalizeId(ability), name: ability })
-    .filter((ability) => ability.champions?.legal !== false);
-  elements.ability.replaceChildren(...abilities.map((ability) => optionElement(ability.id, localizedName(ability))));
+  elements.ability.replaceChildren(...abilityOptionElements(user.pokemon, catalogs.abilityLookup));
 }
 
 function renderLikelihoodLegend(rows) {

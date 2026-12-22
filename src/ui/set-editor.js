@@ -9,7 +9,6 @@
 import {
   normalizeId,
   resolveChampionsPokemonMoves,
-  resolvePokemonAbilities,
 } from "../data/catalog.js";
 import { STAT_KEYS } from "../engine/constants.js";
 import { calculateStat } from "../engine/stats.js";
@@ -21,7 +20,7 @@ import {
   t,
   translateSubtree,
 } from "../i18n.js";
-import { rankByUsage, rankMovesByUsage } from "./bootstrap.js";
+import { abilityOptionElements, rankByUsage, rankMovesByUsage } from "./bootstrap.js";
 import {
   STAT_LABELS,
   attachCombobox,
@@ -203,11 +202,9 @@ export function mountSetEditor(host, { prefix, getCatalogs, getSetup, onPokemonS
     elements.status.replaceChildren(...statusOptions().map(({ value, label }) => optionElement(value, label)));
     if (setup?.pokemon && catalogs) {
       const usage = setup.pokemon.champions?.usage;
-      const abilities = rankByUsage(resolvePokemonAbilities(setup.pokemon, catalogs.abilityLookup), usage?.abilities);
       const items = rankByUsage(catalogs.items, usage?.items);
       elements.ability.replaceChildren(
-        optionElement("", t("builder.noAbility")),
-        ...abilities.map((ability) => optionElement(ability.id, localizedName(ability))),
+        ...abilityOptionElements(setup.pokemon, catalogs.abilityLookup, { emptyLabel: t("builder.noAbility") }),
       );
       elements.item.replaceChildren(
         optionElement("", t("builder.noItem")),

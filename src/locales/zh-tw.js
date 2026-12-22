@@ -79,6 +79,7 @@ export const ZH_TW_MESSAGES = {
   "lookup.teammatesMeta": ({ teams }) => `佔其 ${teams} 支 Limitless 隊伍`,
   "lookup.teammateTeams": ({ count }) => `${count} 支隊伍`,
   "label.ability": "特性",
+  "label.otherAbilities": "其他特性",
   "label.item": "道具",
   "label.nature": "性格",
   "nature.neutral": "無增減",

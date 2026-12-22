@@ -1,7 +1,7 @@
-import { applyScopedUsage, sortByChampionsUsage, sortMovesByUsage } from "../data/catalog.js";
+import { applyScopedUsage, resolvePokemonAbilities, sortByChampionsUsage, sortMovesByUsage } from "../data/catalog.js";
 import { loadPokemonData } from "../data/data.js";
-import { t } from "../i18n.js";
-import { loadErrorPanel, updateLoadErrorPanel } from "./components.js";
+import { getLocale, localizedName, t } from "../i18n.js";
+import { loadErrorPanel, optionElement, updateLoadErrorPanel } from "./components.js";
 
 const CATALOG_DEV_HINT =
   "PokéCal catalog load failed. Locally, run `npm run sync-data` to generate the Pokémon catalogs.";
@@ -172,6 +172,36 @@ export function requestedPokemonStatus(data, unavailableId = "") {
 // and moves on both pages.
 export function rankByUsage(entries, scope) {
   return sortByChampionsUsage(applyScopedUsage(entries, scope));
+}
+
+// Every ability picker lists the Pokémon's own abilities first (by usage), then every other
+// Champions ability under "Other abilities", A-Z in the page language, so a set can take an
+// ability it got from Skill Swap, Role Play, Entrainment and the like. `abilityLookup` holds
+// the Champions abilities by id and name.
+export function abilityChoices(pokemon, abilityLookup) {
+  const own = rankByUsage(resolvePokemonAbilities(pokemon, abilityLookup), pokemon?.champions?.usage?.abilities)
+    .filter((ability) => ability.champions?.legal !== false);
+  const ownIds = new Set(own.map((ability) => ability.id));
+  const collator = new Intl.Collator(getLocale());
+  const others = [...new Map([...abilityLookup.values()].map((ability) => [ability.id, ability])).values()]
+    .filter((ability) => !ownIds.has(ability.id) && ability.champions?.legal !== false)
+    .sort((a, b) => collator.compare(localizedName(a), localizedName(b)));
+  return { own, others };
+}
+
+// <option>s for an ability <select>: `emptyLabel` (if any), the own abilities, then the rest
+// in one <optgroup>.
+export function abilityOptionElements(pokemon, abilityLookup, { emptyLabel = null } = {}) {
+  const { own, others } = abilityChoices(pokemon, abilityLookup);
+  const nodes = emptyLabel === null ? [] : [optionElement("", emptyLabel)];
+  nodes.push(...own.map((ability) => optionElement(ability.id, localizedName(ability))));
+  if (others.length > 0) {
+    const group = document.createElement("optgroup");
+    group.label = t("label.otherAbilities");
+    group.append(...others.map((ability) => optionElement(ability.id, localizedName(ability))));
+    nodes.push(group);
+  }
+  return nodes;
 }
 
 // A Pokémon's moves for a picker or list: used moves first by usage, the rest in the
