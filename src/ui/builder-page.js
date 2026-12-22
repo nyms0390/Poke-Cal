@@ -1,7 +1,6 @@
 import {
   normalizeId,
   resolveChampionsPokemonMoves,
-  resolvePokemonAbilities,
 } from "../data/catalog.js";
 import {
   activeSetFromState,
@@ -55,7 +54,7 @@ import {
 } from "../i18n.js";
 import { formatKoText } from "../i18n-formatters.js";
 import { applyControl } from "./battle-state.js";
-import { loadCatalogs, rankByUsage, rankMovesByUsage, requestedPokemonStatus, showStatus } from "./bootstrap.js";
+import { abilityOptionElements, loadCatalogs, rankByUsage, rankMovesByUsage, requestedPokemonStatus, showStatus } from "./bootstrap.js";
 import { restoreBuilderCardFocus } from "./builder-focus.js";
 import {
   analysisRenderKey,
@@ -1490,13 +1489,11 @@ function threatBuildEditor(threat, cardKey) {
     })), threat.nature, (value) => stageThreatControl(
       { kind: "nature", value },
     )),
-    threatSelect(t("label.ability"), [
-      { value: "", label: t("builder.noAbility") },
-      ...rankByUsage(
-        resolvePokemonAbilities(threat.pokemon, catalogs.abilityLookup),
-        threat.pokemon.champions?.usage?.abilities,
-      ).map((ability) => ({ value: ability.id, label: localizedName(ability) })),
-    ], threat.ability?.id ?? "", (value) => stageThreatControl(
+    threatSelect(t("label.ability"), abilityOptionElements(
+      threat.pokemon,
+      catalogs.abilityLookup,
+      { emptyLabel: t("builder.noAbility") },
+    ), threat.ability?.id ?? "", (value) => stageThreatControl(
       {
         kind: "ability",
         value: catalogs.abilityLookup.get(normalizeId(value)) ?? null,
@@ -1562,13 +1559,15 @@ function threatBuildEditor(threat, cardKey) {
   return editor;
 }
 
-// With `lookup` (abilities or items), the select shows the chosen entry's details on hover.
+// `options` are { value, label } pairs or ready <option>/<optgroup> nodes. With `lookup`
+// (abilities or items), the select shows the chosen entry's details on hover.
 function threatSelect(labelText, options, selectedValue, onChange, lookup = null) {
   const label = document.createElement("label");
   label.textContent = labelText;
   const select = document.createElement("select");
-  select.replaceChildren(...options.map(({ value, label: optionLabel }) =>
-    optionElement(value, optionLabel)));
+  select.replaceChildren(...options.map((option) => (option instanceof Node
+    ? option
+    : optionElement(option.value, option.label))));
   select.value = selectedValue;
   select.addEventListener("input", () => onChange(select.value));
   if (lookup) attachEntryTooltip(select, () => lookup.get(normalizeId(select.value)) ?? null);

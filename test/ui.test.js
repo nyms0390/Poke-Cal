@@ -20,7 +20,7 @@ import {
   typeClassName,
   typeIconPath,
 } from "../src/ui/components.js";
-import { rankObservedUsage, requestedPokemonStatus } from "../src/ui/bootstrap.js";
+import { abilityChoices, abilityOptionElements, rankObservedUsage, requestedPokemonStatus } from "../src/ui/bootstrap.js";
 import { restoreBuilderCardFocus } from "../src/ui/builder-focus.js";
 import { createDeferredUpdater, createLiveUpdater } from "../src/ui/live-update.js";
 import { expandedMoveIndexAfterClick, mostEffectiveMoveIndex } from "../src/ui/battle-results.js";
@@ -223,6 +223,52 @@ test("reveals and focuses an edited builder card after it moves into a collapsed
     ["scroll", { block: "center", inline: "nearest" }],
     ["focus", { preventScroll: true }],
   ]);
+});
+
+test("ability pickers list the Pokémon's abilities by usage, then every other ability A-Z", () => {
+  const ability = (id, name, usageCount) => ({ id, name, champions: { legal: true, usageCount } });
+  const lookup = new Map();
+  for (const entry of [
+    ability("intimidate", "Intimidate", 50),
+    ability("moxie", "Moxie", 80),
+    ability("levitate", "Levitate", 10),
+    ability("adaptability", "Adaptability", 5),
+    ability("zenmode", "Zen Mode", 1),
+  ]) {
+    lookup.set(entry.id, entry);
+    lookup.set(entry.name, entry);
+  }
+  const gyarados = {
+    abilities: ["Intimidate", "Moxie"],
+    champions: { usage: { abilities: [{ id: "intimidate", usageCount: 90 }, { id: "moxie", usageCount: 10 }] } },
+  };
+
+  const { own, others } = abilityChoices(gyarados, lookup);
+  assert.deepEqual(own.map(({ id }) => id), ["intimidate", "moxie"]);
+  assert.deepEqual(others.map(({ id }) => id), ["adaptability", "levitate", "zenmode"]);
+
+  const previousDocument = globalThis.document;
+  class FakeElement {
+    constructor(tagName) {
+      this.tagName = tagName;
+      this.children = [];
+    }
+
+    append(...children) {
+      this.children.push(...children);
+    }
+  }
+  globalThis.document = { createElement: (tagName) => new FakeElement(tagName) };
+  try {
+    const nodes = abilityOptionElements(gyarados, lookup, { emptyLabel: "No ability" });
+    assert.deepEqual(nodes.slice(0, 3).map(({ value }) => value), ["", "intimidate", "moxie"]);
+    assert.equal(nodes[3].tagName, "optgroup");
+    assert.equal(nodes[3].label, "Other abilities");
+    assert.deepEqual(nodes[3].children.map(({ value }) => value), ["adaptability", "levitate", "zenmode"]);
+    assert.equal(abilityOptionElements(gyarados, lookup)[0].value, "intimidate");
+  } finally {
+    globalThis.document = previousDocument;
+  }
 });
 
 test("normalizes type names for CSS badge classes", () => {
@@ -1358,7 +1404,7 @@ test("Speed Tiers reuses the shared set editor's slot layout for the set it owns
 test("Speed Tiers shows localized ability and item names", () => {
   const source = readFileSync(new URL("../src/ui/speed-page.js", import.meta.url), "utf8");
 
-  assert.match(source, /optionElement\(ability\.id, localizedName\(ability\)\)/);
+  assert.match(source, /abilityOptionElements\(user\.pokemon, catalogs\.abilityLookup\)/);
   assert.match(source, /t\("speed\.abilityActive", \{ ability: localizedName\(user\.ability\) \}\)/);
   assert.match(source, /catalogName\(entry\.ability, catalogs\.abilityLookup\)/);
   assert.match(source, /catalogName\(entry\.item, catalogs\.itemLookup\)/);
