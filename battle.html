@@ -333,15 +333,15 @@
               <span>Move damage</span>
               <strong id="damage-count">—</strong>
             </div>
+            <section class="damage-result-summary" aria-label="Battle summary">
+              <p id="move-order">—</p>
+              <p id="speed-summary">—</p>
+            </section>
             <div class="turn-switch" role="tablist" aria-label="Results" data-i18n-aria-label="battle.resultsSwitchLabel">
               <button type="button" role="tab" id="damage-tab-attacker" aria-controls="damage-column-attacker" aria-selected="true" data-turn="attacker" data-i18n="sheet.attacker">Your side</button>
               <button type="button" role="tab" id="damage-tab-defender" aria-controls="damage-column-defender" aria-selected="false" data-turn="defender" data-i18n="sheet.defender">Their side</button>
             </div>
             <div id="damage-list" class="damage-results" data-turn="attacker"></div>
-            <section class="damage-result-summary" aria-label="Battle summary">
-              <p id="move-order">—</p>
-              <p id="speed-summary">—</p>
-            </section>
           </section>
           <section class="set-paste-panel" aria-label="Set import and export">
             <div class="panel-heading">

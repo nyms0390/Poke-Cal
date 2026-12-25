@@ -24,6 +24,7 @@ import {
   t,
 } from "../i18n.js";
 import { loadCatalogs, requestedPokemonStatus, showStatus } from "./bootstrap.js";
+import { centeredScrollTop } from "./speed-axis-scroll.js";
 import {
   attachCombobox,
   browserStorage,
@@ -77,6 +78,7 @@ const elements = {
   userSummary: document.querySelector("#speed-user-summary"),
   rowCount: document.querySelector("#speed-row-count"),
   axis: document.querySelector("#speed-axis"),
+  jumpToUser: document.querySelector("#speed-jump-user"),
   status: document.querySelector("#status"),
   likelyLegend: document.querySelector("#speed-likely-legend"),
 };
@@ -89,6 +91,8 @@ let popularOpponents = [];
 let manualOpponents = [];
 let unavailableRequestId = "";
 let spriteId = "";
+// The player's Pokémon and tier the axis box last opened on; a change scrolls the box to it.
+let lastUserTierKey = "";
 const updatePage = createLiveUpdater(render);
 
 const settingsSheet = mountSetSheet({
@@ -192,6 +196,7 @@ async function initialize() {
     elements.popularCount,
     ...elements.presetInputs,
   ]) input.addEventListener("input", handleControl);
+  elements.jumpToUser.addEventListener("click", revealUserTier);
 
   // `?pokemon=` is a one-off hand-off: consume it so a reload restores the saved active set.
   const requestedId = consumeQueryParam("pokemon");
@@ -384,8 +389,32 @@ function render() {
   elements.axisOrder.hidden = !options.trickRoom || mode !== "battle";
   elements.axisOrder.textContent = elements.axisOrder.hidden ? "" : t("speed.trickRoomOrder");
   elements.axis.replaceChildren(...rows.map((row) => renderSpeedRow(row, breakpoints.get(row.speed))));
+  // Open on the player's own tier, and follow it when their Pokémon or Speed changes. Other
+  // changes (presets, Trick Room, opponents) leave the box where the player scrolled it.
+  const userTier = rows.find((row) => row.entries.some(({ isUser }) => isUser));
+  const userTierKey = userTier ? `${user.pokemon.id}:${userTier.speed}` : "";
+  if (userTierKey !== lastUserTierKey) revealUserTier();
+  lastUserTierKey = userTierKey;
+  elements.jumpToUser.hidden = !userTier;
   renderLikelihoodLegend(rows);
   translateSubtree(elements.axis, elements.likelyLegend, elements.manualOpponents);
+}
+
+// Scrolls the axis box, never the page, so the player's tier sits mid-box with the tiers just
+// faster and just slower around it.
+function revealUserTier() {
+  const wrap = elements.axis.closest(".speed-axis-wrap");
+  const row = elements.axis.querySelector(".speed-axis-row.user");
+  if (!wrap || !row) return;
+  const wrapBox = wrap.getBoundingClientRect();
+  const rowBox = row.getBoundingClientRect();
+  wrap.scrollTop = centeredScrollTop({
+    rowTop: rowBox.top - wrapBox.top + wrap.scrollTop,
+    rowHeight: rowBox.height,
+    viewHeight: wrap.clientHeight,
+    headerHeight: wrap.querySelector(".speed-axis-header")?.offsetHeight ?? 0,
+    scrollHeight: wrap.scrollHeight,
+  });
 }
 
 function selectedOpponents() {

@@ -21,6 +21,7 @@ import {
   moveNameCell,
   movePropertyCell,
   textCell,
+  typeBadge,
   updateSelectOptions,
 } from "./components.js";
 
@@ -106,7 +107,7 @@ function renderMoveList() {
   if (filtered.length === 0) {
     const row = document.createElement("tr");
     const cell = document.createElement("td");
-    cell.colSpan = 7;
+    cell.colSpan = 8;
     cell.className = "empty-moves";
     cell.textContent = t("moves.noMatches");
     row.append(cell);
@@ -132,10 +133,13 @@ function updateMoveSortButtons() {
 
 function renderMoveRow(move) {
   const row = document.createElement("tr");
-  const categoryCell = textCell("", "", t("label.category"));
+  const categoryCell = textCell("", "move-category-cell", t("label.category"));
   categoryCell.append(moveCategoryMark(move.category));
+  const typeCell = textCell("", "move-type-cell", t("label.type"));
+  typeCell.append(typeBadge(move.type));
   row.append(
-    moveNameCell(move),
+    moveNameCell(move, { showType: false }),
+    typeCell,
     categoryCell,
     movePropertyCell(move),
     textCell(formatMovePower(move.basePower), "numeric-cell", t("label.power")),

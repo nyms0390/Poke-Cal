@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 
 import { EN_MESSAGES } from "../src/locales/en.js";
 import { STATIC_ZH_TW, ZH_TW_MESSAGES } from "../src/locales/zh-tw.js";
@@ -12,7 +13,9 @@ import {
   localizedNatureDropdownLabel,
   localizedNatureEffect,
   localizedTerm,
+  navScrollFor,
   resolveLocale,
+  revealCurrentNavLink,
   setLocale,
   tFor,
   translateSubtree,
@@ -277,4 +280,45 @@ test("Builder bulk tab summary counts threat cards per coverage section, not exa
   assert.equal(EN_MESSAGES["builder.bulkCount"](counts), "2 possible · 7 covered");
   assert.equal(ZH_TW_MESSAGES["builder.bulkCount"](counts), "2 可達成 · 7 已涵蓋");
   assert.equal(EN_MESSAGES["builder.bulkCount"]({ possible: 0, covered: 0, unreachable: 0 }), "0 moves");
+});
+
+// The phone header's page links are one sideways-scrolling row (docs/DECISIONS.md "The phone
+// header is two rows").
+test("the phone nav row scrolls only as far as it takes to show the current page's link", () => {
+  // Already in view: the row stays where it is.
+  assert.equal(navScrollFor({ linkStart: 150, linkWidth: 114, viewWidth: 374, scrollWidth: 640 }), 0);
+  // Off the right edge: the link ends 48px before the edge, leaving a peek of the next link.
+  assert.equal(navScrollFor({ linkStart: 420, linkWidth: 64, viewWidth: 374, scrollWidth: 640 }), 420 + 64 + 48 - 374);
+  // The last link cannot scroll past the end of the row.
+  assert.equal(navScrollFor({ linkStart: 590, linkWidth: 44, viewWidth: 374, scrollWidth: 640 }), 640 - 374);
+  // A link wider than the row keeps its start in view.
+  assert.equal(navScrollFor({ linkStart: 100, linkWidth: 400, viewWidth: 300, scrollWidth: 900 }), 100);
+});
+
+test("revealing the current page scrolls the nav row itself, and leaves a row that fits alone", () => {
+  const navRow = (scrollWidth) => {
+    const nav = { offsetLeft: 8, clientWidth: 374, scrollWidth, scrollLeft: 0 };
+    const link = { offsetLeft: 428, offsetWidth: 64, closest: () => nav };
+    return { nav, root: { querySelector: (selector) => (selector.includes('aria-current="page"') ? link : null) } };
+  };
+  const scrolling = navRow(640);
+  revealCurrentNavLink(scrolling.root);
+  assert.equal(scrolling.nav.scrollLeft, 420 + 64 + 48 - 374);
+
+  const fitting = navRow(374);
+  revealCurrentNavLink(fitting.root);
+  assert.equal(fitting.nav.scrollLeft, 0);
+
+  // A page without a current link (or no document at all) is left alone.
+  revealCurrentNavLink({ querySelector: () => null });
+  revealCurrentNavLink(undefined);
+});
+
+test("the nav row is placed on load, after a language switch and when the window turns phone-sized", () => {
+  const source = readFileSync(new URL("../src/i18n.js", import.meta.url), "utf8");
+  const setLocaleBody = source.match(/export function setLocale[\s\S]*?\n\}/)?.[0] ?? "";
+  const initBody = source.match(/export function initI18n[\s\S]*?\n\}/)?.[0] ?? "";
+  assert.match(setLocaleBody, /applyDocumentTranslations\(\);[\s\S]*revealCurrentNavLink\(\);/);
+  assert.match(initBody, /revealCurrentNavLink\(\);/);
+  assert.match(initBody, /matchMedia\?\.\("\(max-width: 700px\)"\)/);
 });
