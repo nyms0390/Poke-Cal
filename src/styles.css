@@ -1470,7 +1470,7 @@ button:disabled {
 
 .move-table th,
 .move-table td {
-  padding: 12px;
+  padding: 12px 8px;
   border-bottom: 1px solid var(--line);
   text-align: left;
   vertical-align: top;
@@ -1535,6 +1535,17 @@ button:disabled {
   background: var(--surface-soft);
 }
 
+/* The first and last cells keep the card's 16px inset. */
+.move-table th:first-child,
+.move-table td:first-child {
+  padding-left: 16px;
+}
+
+.move-table th:last-child,
+.move-table td:last-child {
+  padding-right: 16px;
+}
+
 .move-table td strong,
 .move-table td small {
   display: block;
@@ -1557,19 +1568,20 @@ button:disabled {
   margin-top: 6px;
 }
 
+/* Column minimums are sized so all eight columns fit the results column beside the sidebar at
+   1280px; wider minimums pushed Effect past the edge, where it read as cut off. */
 .move-name-cell {
   position: relative;
-  min-width: 150px;
-  padding-right: 48px !important;
+  min-width: 120px;
+  padding-right: 44px !important;
 }
 
 .move-type-cell {
-  min-width: 100px;
   white-space: nowrap;
 }
 
 .move-property-cell {
-  min-width: 160px;
+  min-width: 88px;
 }
 
 .move-property-tags {
@@ -1647,7 +1659,8 @@ button:disabled {
 }
 
 .effect-cell {
-  min-width: 240px;
+  width: 36%;
+  min-width: 180px;
   color: var(--muted);
   line-height: 1.45;
 }
@@ -2723,32 +2736,51 @@ button:disabled {
   line-height: 1.4;
 }
 
-/* Move order and Speed: plain muted lines under the results, like the 2v2 limits note. */
+/* Who moves first, with the Speed numbers behind it: the turn's first answer, so it sits above
+   the damage results in the field strip's quiet card. */
 .damage-result-summary {
-  display: grid;
-  gap: 4px;
-  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 24px;
+  margin-bottom: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
 }
 
 .damage-result-summary p {
   margin: 0;
   color: var(--muted);
   font-size: var(--type-supporting);
+  font-variant-numeric: tabular-nums;
   line-height: 1.45;
 }
 
-/* Who moves first is the turn's result, so it reads as body text; the Speed numbers support it. */
 .damage-result-summary #move-order {
   color: var(--ink);
   font-size: var(--type-intro);
   font-weight: 600;
 }
 
+/* A status move has no damage to read: a quiet row with nothing to open, so the damage cards
+   around it stand out. */
+.damage-result-card.is-status-move {
+  background: var(--surface-soft);
+  box-shadow: none;
+}
+
+.damage-result-card.is-status-move .damage-result-title {
+  color: var(--muted);
+}
+
 /* ---------- Responsive ---------- */
 
 @media (max-width: 720px) {
   main {
-    padding-top: 32px;
+    padding-top: 8px;
   }
 
   header {
@@ -4036,6 +4068,17 @@ details.builder-analysis-move > .builder-spread-grid {
   border-radius: var(--radius-card);
 }
 
+/* "Go to your tier" sits beside the tier count, at the heading's right end. */
+.speed-axis-heading {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.speed-jump-user {
+  margin-left: auto;
+}
+
 .speed-axis-header,
 .speed-axis-row {
   display: grid;
@@ -4818,6 +4861,26 @@ textarea:focus-visible {
     gap: 4px 14px;
   }
 
+  /* Once the links take their own row, the language control stays on the brand row's right
+     edge instead of wrapping to a third row. */
+  .lookup-header {
+    position: relative;
+  }
+
+  .lookup-header .language-switch {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: auto;
+    margin: 0;
+  }
+
+  .lookup-brand {
+    display: flex;
+    align-items: center;
+    min-height: 56px;
+  }
+
   .lookup-page .lookup-panel-grid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -4842,16 +4905,67 @@ textarea:focus-visible {
     width: min(100%, calc(100% - 16px));
   }
 
+  /* Phones: the brand and the language control share the first row, and the page links are one
+     row that scrolls sideways, so the header takes two rows instead of four. */
+  .lookup-brand {
+    min-height: 52px;
+  }
+
+  .lookup-header .page-nav {
+    flex-wrap: nowrap;
+    gap: 0 16px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    /* A link reached by keyboard stops clear of the fading edge. */
+    scroll-padding-inline: 8px 40px;
+    scrollbar-width: none;
+  }
+
+  /* The fading right edge says the row goes on. It is drawn over the row instead of masking
+     it, because a mask would also hide the language control. */
+  .lookup-header::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 32px;
+    height: 44px;
+    background: linear-gradient(to right, transparent, var(--canvas));
+    content: "";
+    pointer-events: none;
+  }
+
+  .lookup-header .page-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Keeps the last link clear of the fade once the row is scrolled to its end. */
+  .lookup-header .page-nav::after {
+    flex: none;
+    width: 12px;
+    content: "";
+  }
+
   .lookup-header .page-nav a {
+    flex: none;
+    min-width: 44px;
     min-height: 44px;
-    min-width: 64px;
-    padding: 9px 8px 7px;
+    padding: 9px 4px 7px;
     font-size: var(--text-sm);
     justify-content: center;
   }
 
+  /* Its select keeps the accessible name, so the visible "Language" label can go. */
   .lookup-header .language-switch {
-    margin: 4px 0 8px;
+    top: 4px;
+    padding-left: 6px;
+  }
+
+  .lookup-header .language-switch > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 
   .lookup-page .calculator {
@@ -4953,7 +5067,7 @@ textarea:focus-visible {
 
 @media (max-width: 360px) {
   .lookup-header .page-nav {
-    gap: 2px 6px;
+    gap: 0 12px;
   }
 
   .lookup-page .pokemon-card-sprite {
@@ -5165,7 +5279,7 @@ textarea:focus-visible {
   }
 }
 
-/* Move table collapses to labeled cards whenever its column is narrow: phones, and tablets where
+/* Move table collapses to compact cards whenever its column is narrow: phones, and tablets where
    the sidebar leaves the results column too little room for eight columns. */
 @container workspace (max-width: 720px) {
   .move-table-wrap {
@@ -5238,47 +5352,86 @@ textarea:focus-visible {
     margin: 0;
   }
 
-  .move-table td {
-    display: grid;
-    grid-template-columns: minmax(64px, 0.32fr) minmax(0, 1fr);
-    gap: 12px;
-    min-width: 0;
+  /* A move is one compact card: name, category and type on the first line, the three numbers
+     and any properties on the second, the effect under them. A labeled row per fact made each
+     move a screen tall on phones. */
+  .move-table tbody tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+    margin-bottom: 8px;
     padding: 10px 12px;
-    border-bottom: 1px solid var(--line);
   }
 
-  .move-table td::before {
+  /* Breaks the line after the title row. */
+  .move-table tbody tr::before {
+    flex-basis: 100%;
+    order: 4;
+    height: 0;
+    content: "";
+  }
+
+  .move-table tbody td,
+  .move-table tbody td:first-child,
+  .move-table tbody td:last-child {
+    width: auto;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .move-table .move-name-cell {
+    display: flex;
+    flex: 1 1 0;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+    order: 1;
+    padding-right: 0 !important;
+  }
+
+  .move-table .move-name-cell .move-priority-badge {
+    position: static;
+    order: 1;
+  }
+
+  .move-table .move-category-cell {
+    order: 2;
+  }
+
+  .move-table .move-type-cell {
+    order: 3;
+  }
+
+  .move-table .numeric-cell {
+    order: 5;
+  }
+
+  /* Power, Acc. and PP carry their column name in front of the number. */
+  .move-table .numeric-cell::before {
+    margin-right: 4px;
     color: var(--muted);
-    font-size: var(--type-caption);
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-weight: 400;
     content: attr(data-label);
   }
 
-  .move-table td:first-child {
-    grid-template-columns: 1fr;
-    padding-top: 14px;
-    padding-right: 54px !important;
+  .move-table .move-property-cell {
+    order: 6;
   }
 
-  .move-table td:first-child::before {
+  .move-table .move-property-cell.is-empty {
     display: none;
   }
 
-  .move-table td:last-child {
-    border-bottom: 0;
-  }
-
-  .move-table td small,
-  .effect-cell {
-    min-width: 0;
+  .move-table .effect-cell {
+    flex-basis: 100%;
+    order: 7;
     overflow-wrap: break-word;
   }
 
-  .move-table .move-property-cell {
-    min-width: 0;
-    grid-template-columns: minmax(96px, 0.32fr) minmax(0, 1fr);
+  .move-table .empty-moves {
+    flex: 1;
   }
 }
 
@@ -6493,6 +6646,7 @@ textarea:focus-visible {
   display: contents;
 }
 
+.builder-method > summary,
 .matchups-method > summary {
   display: inline-flex;
   align-items: center;
@@ -6503,18 +6657,31 @@ textarea:focus-visible {
   list-style: none;
 }
 
+.builder-method > summary::-webkit-details-marker,
 .matchups-method > summary::-webkit-details-marker {
   display: none;
 }
 
+.builder-method > summary:hover,
 .matchups-method > summary:hover {
   text-decoration: underline;
 }
 
+.builder-method > summary:focus-visible,
 .matchups-method > summary:focus-visible {
   outline: none;
   border-radius: 4px;
   box-shadow: 0 0 0 3px var(--accent-ring);
+}
+
+/* Builder's modelling note opens under the same "How it works" link, so the first screen is the
+   targets instead of a paragraph. */
+.builder-method[open] > .builder-assumption {
+  margin: 4px 0 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-control);
+  background: var(--surface-soft);
+  line-height: 1.55;
 }
 
 .matchups-method-body {
@@ -9264,6 +9431,14 @@ main > .my-teams-editor {
   border: 1px solid var(--line);
   border-radius: var(--radius-card);
   background: var(--surface);
+}
+
+/* With no saved team the strip is only "save as a new team" and "Manage teams": no card frame,
+   so an empty box does not push the set cards down. */
+.battle-team-strip.is-empty {
+  padding: 0;
+  border: 0;
+  background: transparent;
 }
 
 .battle-team-strip.is-empty .battle-team-pick,

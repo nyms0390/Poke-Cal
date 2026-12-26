@@ -1627,9 +1627,11 @@ function renderDamageCard(move, sourceSide, selected, calcInput, moveOptions = {
     result: damageResult,
   }, getLocale());
 
-  const card = document.createElement("details");
-  card.className = "damage-result-card";
-  card.open = selected;
+  // A status move has no damage to read or expand, so it is a plain row, not a disclosure.
+  const isStatusMove = !damageResult.supported && move.category === "Status";
+  const card = document.createElement(isStatusMove ? "div" : "details");
+  card.className = isStatusMove ? "damage-result-card is-status-move" : "damage-result-card";
+  if (!isStatusMove) card.open = selected;
 
   const summary = document.createElement("summary");
   const heading = document.createElement("span");
@@ -1647,10 +1649,11 @@ function renderDamageCard(move, sourceSide, selected, calcInput, moveOptions = {
     percent.textContent = `${damageResult.minPercent}–${damageResult.maxPercent}%`;
     heading.append(name, percent, koPill(damageResult.ko));
   } else {
-    // Unsupported reads as a grey pill in the KO pill system, not a bold damage figure.
+    // Unsupported reads as a grey pill in the KO pill system, not a bold damage figure. A status
+    // move is not a gap in the calculator, so its pill says what it is.
     const pill = document.createElement("span");
     pill.className = "turn-ko is-none damage-unsupported";
-    pill.textContent = t("battle.unsupported");
+    pill.textContent = t(isStatusMove ? "battle.statusMove" : "battle.unsupported");
     heading.append(name, pill);
   }
 
@@ -1677,6 +1680,9 @@ function renderDamageCard(move, sourceSide, selected, calcInput, moveOptions = {
       text: t("battle.damageHp", { min: damageResult.minDamage, max: damageResult.maxDamage }),
     });
     summary.append(heading, bar);
+  } else if (isStatusMove) {
+    card.append(heading);
+    return card;
   } else {
     const reason = document.createElement("span");
     reason.className = "damage-ko";

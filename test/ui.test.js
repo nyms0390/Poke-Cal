@@ -323,7 +323,7 @@ test("move property cells show each supported truthy flag as a localized tag", (
 test("both move tables include a localized properties column and matching row cells", () => {
   for (const [page, controller, columns] of [
     ["index.html", "lookup-page.js", 8],
-    ["moves.html", "moves-page.js", 7],
+    ["moves.html", "moves-page.js", 8],
   ]) {
     const html = readFileSync(new URL(`../${page}`, import.meta.url), "utf8");
     const source = readFileSync(new URL(`../src/ui/${controller}`, import.meta.url), "utf8");
@@ -1081,11 +1081,14 @@ test("standalone moves page sorts the catalog table with the same header buttons
   const source = readFileSync(new URL("../src/ui/moves-page.js", import.meta.url), "utf8");
   const table = html.match(/<table class="move-table sortable-move-table">([\s\S]*?)<\/table>/)?.[1] ?? "";
 
-  for (const key of ["name", "category", "power", "accuracy", "pp", "effect"]) {
+  // Type has its own sortable column since the 2026-12-26 refresh, as on Lookup.
+  for (const key of ["name", "type", "category", "power", "accuracy", "pp", "effect"]) {
     assert.match(table, new RegExp(`<th scope="col" data-sort-key="${key}" aria-sort="none">`));
     assert.match(table, new RegExp(`<button class="move-sort-button" type="button" data-sort-key="${key}">`));
   }
-  assert.equal((table.match(/class="move-sort-button"/g) ?? []).length, 6);
+  assert.equal((table.match(/class="move-sort-button"/g) ?? []).length, 7);
+  assert.match(source, /moveNameCell\(move, \{ showType: false \}\)/);
+  assert.match(source, /typeCell\.append\(typeBadge\(move\.type\)\)/);
   assert.match(table, /class="move-property-heading"/);
   assert.doesNotMatch(table, /<button[^>]+aria-sort/);
   assert.match(source, /sortMoves\(filtered, moveSort\)/);
@@ -1743,4 +1746,91 @@ test("My teams' Save team follows readTeamPaste's canSave", () => {
     const text = readFileSync(new URL(`../src/locales/${locale}.js`, import.meta.url), "utf8");
     assert.match(text, /"myTeams\.parseNone":/);
   }
+});
+
+// docs/DECISIONS.md "Pages answer the player's first question first" (2026-12-26).
+test("Battle states who moves first above the damage results", () => {
+  const html = readFileSync(new URL("../battle.html", import.meta.url), "utf8");
+  const panel = html.match(/<section class="catalog-panel battle-results-panel"[\s\S]*?<section class="set-paste-panel"/)?.[0] ?? "";
+  const order = panel.indexOf('id="move-order"');
+  assert.ok(order > 0, "the move order line is inside the results panel");
+  assert.ok(order < panel.indexOf('class="turn-switch"'), "before the Your side | Their side tabs");
+  assert.ok(order < panel.indexOf('id="damage-list"'), "before the result cards");
+});
+
+test("Battle shows a status move as a plain row with nothing to open, not as an unsupported result", () => {
+  const source = readFileSync(new URL("../src/ui/battle-page.js", import.meta.url), "utf8");
+  const styles = readFileSync(new URL("../src/styles.css", import.meta.url), "utf8");
+  assert.match(source, /const isStatusMove = !damageResult\.supported && move\.category === "Status";/);
+  assert.match(source, /document\.createElement\(isStatusMove \? "div" : "details"\)/);
+  assert.match(source, /t\(isStatusMove \? "battle\.statusMove" : "battle\.unsupported"\)/);
+  // The row is the heading alone; other unsupported moves keep their reason line.
+  assert.match(source, /\} else if \(isStatusMove\) \{\s*card\.append\(heading\);\s*return card;\s*\} else \{[\s\S]*?formatDamageReason/);
+  assert.match(styles, /\.damage-result-card\.is-status-move \{[^}]*background: var\(--surface-soft\)/);
+  assert.equal(tFor("en", "battle.statusMove"), "Status move");
+  assert.equal(tFor("zh-TW", "battle.statusMove"), "變化招式");
+});
+
+test("Battle's team strip drops its card frame while no team is saved, on both views", () => {
+  const styles = readFileSync(new URL("../src/styles.css", import.meta.url), "utf8");
+  const rule = styles.match(/\.battle-team-strip\.is-empty \{([^}]*)\}/)?.[1] ?? "";
+  assert.match(rule, /border: 0/);
+  assert.match(rule, /background: transparent/);
+});
+
+test("phones get a two-row header: brand with the language control, then one scrolling row of links", () => {
+  const styles = readFileSync(new URL("../src/styles.css", import.meta.url), "utf8");
+  const phone = styles.match(/@media \(max-width: 700px\) \{\s*main \{[\s\S]*?\n\}\n/)?.[0] ?? "";
+  const navRule = phone.match(/\.lookup-header \.page-nav \{([^}]*)\}/)?.[1] ?? "";
+  assert.match(navRule, /flex-wrap: nowrap/);
+  assert.match(navRule, /overflow-x: auto/);
+  // A mask on the row would hide the language control, which is positioned out of it.
+  assert.doesNotMatch(navRule, /mask/);
+  // Links stay a full touch target, and one reached by keyboard stops clear of the fade.
+  assert.match(navRule, /scroll-padding-inline: 8px 40px/);
+  assert.match(phone, /\.lookup-header \.page-nav a \{[^}]*min-width: 44px;[^}]*min-height: 44px;/);
+  assert.match(phone, /\.lookup-header \.language-switch > span \{[^}]*clip-path: inset\(50%\)/);
+  const wrapped = styles.match(/@media \(max-width: 1050px\) \{[\s\S]*?\n\}\n/)?.[0] ?? "";
+  assert.match(wrapped, /\.lookup-header \.language-switch \{[^}]*position: absolute/);
+  for (const page of ["index.html", "battle.html", "speed.html"]) {
+    const html = readFileSync(new URL(`../${page}`, import.meta.url), "utf8");
+    assert.match(html, /<select data-language-switch aria-label="Language">/, page);
+  }
+});
+
+test("phone move cards put the numbers on one labeled line and drop an empty properties cell", () => {
+  const styles = readFileSync(new URL("../src/styles.css", import.meta.url), "utf8");
+  const components = readFileSync(new URL("../src/ui/components.js", import.meta.url), "utf8");
+  assert.match(styles, /\.move-table \.numeric-cell::before \{[^}]*content: attr\(data-label\)/);
+  assert.match(styles, /\.move-table \.move-property-cell\.is-empty \{\s*display: none;/);
+  assert.match(styles, /\.move-table tbody tr \{\s*display: flex;\s*flex-wrap: wrap;/);
+  assert.match(styles, /\.move-table \.effect-cell \{\s*flex-basis: 100%;/);
+  // Desktop: the minimums that let all eight columns fit beside the sidebar at 1280px.
+  assert.match(styles, /\n\.effect-cell \{\s*width: 36%;\s*min-width: 180px;/);
+  assert.match(styles, /\n\.move-property-cell \{\s*min-width: 88px;/);
+  assert.match(styles, /\n\.move-name-cell \{[^}]*min-width: 120px;/);
+  assert.match(components, /"move-property-cell is-empty"/);
+  for (const controller of ["moves-page.js", "lookup-page.js"]) {
+    const source = readFileSync(new URL(`../src/ui/${controller}`, import.meta.url), "utf8");
+    assert.match(source, /textCell\("", "move-category-cell", t\("label\.category"\)\)/, controller);
+  }
+});
+
+test("Builder keeps its modelling notes behind How it works on both tabs", () => {
+  const html = readFileSync(new URL("../builder.html", import.meta.url), "utf8");
+  const notes = [...html.matchAll(/<details class="builder-method">\s*<summary data-i18n="matchups\.method">How it works<\/summary>\s*<p class="builder-assumption" data-i18n="(builder\.\w+)">/g)]
+    .map(([, key]) => key);
+  assert.deepEqual(notes, ["builder.bulkAssumption", "builder.breakAssumption"]);
+});
+
+test("Speed Tiers opens its axis on the player's tier and offers a way back to it", () => {
+  const html = readFileSync(new URL("../speed.html", import.meta.url), "utf8");
+  const source = readFileSync(new URL("../src/ui/speed-page.js", import.meta.url), "utf8");
+  assert.match(html, /<button id="speed-jump-user" class="speed-jump-user" type="button" data-i18n="speed\.jumpToYours">/);
+  assert.match(source, /if \(userTierKey !== lastUserTierKey\) revealUserTier\(\);/);
+  assert.match(source, /wrap\.scrollTop = centeredScrollTop\(\{/);
+  assert.match(source, /elements\.jumpToUser\.addEventListener\("click", revealUserTier\)/);
+  // Only the axis box scrolls; scrollIntoView would move the page under the player.
+  assert.doesNotMatch(source, /scrollIntoView/);
+  assert.equal(tFor("zh-TW", "speed.jumpToYours"), "前往你的層級");
 });
