@@ -882,7 +882,7 @@ export const EN_MESSAGES = {
   "myTeams.memberMissing": "That team member is no longer saved.",
   "teams.copyShowdown": "Copy Showdown text",
   "teams.copiedShowdown": ({ count }) => `Copied ${count} Pokémon as Showdown text, without SP (tournament lists have none).`,
-  "teams.copyShowdownFailed": "Couldn't copy automatically. Save the team to My teams, then use Copy paste there.",
+  "teams.copyShowdownFailed": "Couldn't copy automatically. Choose Save team, then use Copy paste in Saved teams.",
   "savedTeams.title": "Saved teams",
   "savedTeams.footer": "Other players' teams · saved in this browser · Showdown paste format",
   "savedTeams.emptyDetail": "Choose Save team on a tournament team, or New team to paste one.",

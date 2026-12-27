@@ -880,7 +880,7 @@ export const ZH_TW_MESSAGES = {
   "myTeams.memberMissing": "找不到這位隊伍成員。",
   "teams.copyShowdown": "複製 Showdown 文字",
   "teams.copiedShowdown": ({ count }) => `已複製 ${count} 隻寶可夢的 Showdown 文字，不含 SP（賽事名單沒有公開）。`,
-  "teams.copyShowdownFailed": "無法自動複製。請先存到我的隊伍，再用那裡的「複製配置文字」。",
+  "teams.copyShowdownFailed": "無法自動複製。請先選「儲存隊伍」，再到「已儲存隊伍」用「複製配置文字」。",
   "savedTeams.title": "已儲存隊伍",
   "savedTeams.footer": "其他玩家的隊伍 · 儲存在這個瀏覽器 · Showdown 配置文字格式",
   "savedTeams.emptyDetail": "在賽事隊伍上選「儲存隊伍」，或選「新增隊伍」貼上一隊。",

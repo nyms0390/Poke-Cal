@@ -1228,8 +1228,7 @@ test("Saved teams runs the My teams controller on its own list, with Copy to My 
   );
   const controller = readFileSync(new URL("../src/ui/my-teams-page.js", import.meta.url), "utf8");
   assert.match(controller, /dataset\.teamList === "saved"/);
-  assert.match(controller, /key: SAVED_TEAMS_STORAGE_KEY/);
-  assert.match(controller, /myTeamStore\.createTeam\(\{ name: team\.name, members: team\.members \}\)/);
+  // What each list reads and what Copy to My teams writes: test/my-teams-page.test.js.
 });
 
 test("Teams and My teams share one view switch, and Battle shows the saved-team strip", () => {
