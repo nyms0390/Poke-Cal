@@ -21,13 +21,19 @@
       <header class="lookup-header">
         <a class="lookup-brand" href="./index.html" aria-label="PokéCal home" translate="no">Poké<span>Cal</span></a>
         <nav class="page-nav" aria-label="PokéCal pages">
-          <a href="./index.html">Lookup</a>
-          <a href="./moves.html">Moves</a>
-          <a href="./battle.html">Battle Calculator</a>
-          <a class="active" href="./speed.html" aria-current="page">Speed Tiers</a>
-          <a href="./builder.html">Builder</a>
-          <a href="./matchups.html">Matchups</a>
-          <a href="./teams.html">Teams</a>
+          <a class="nav-dest" data-dest="calc" href="./battle.html" data-i18n="nav.calc">Calc</a>
+          <span class="nav-group">
+            <a class="nav-dest active" data-dest="team" href="./my-teams.html" aria-current="true" data-i18n="nav.myTeam">My team</a>
+            <span class="nav-views">
+              <a href="./my-teams.html" data-i18n="nav.viewTeam">Team</a>
+              <a href="./builder.html" data-i18n="nav.builder">Builder</a>
+              <a href="./speed.html" aria-current="page" data-i18n="nav.speed">Speed Tiers</a>
+              <a href="./matchups.html" data-i18n="nav.matchups">Matchups</a>
+              <a href="./compare.html" data-i18n="matchups.viewCompare">Compare sets</a>
+            </span>
+          </span>
+          <a class="nav-dest" data-dest="dex" href="./index.html" data-i18n="nav.dex">Dex</a>
+          <a class="nav-dest" data-dest="meta" href="./teams.html" data-i18n="nav.meta">Meta</a>
           <label class="language-switch">
             <span>Language</span>
             <select data-language-switch aria-label="Language">

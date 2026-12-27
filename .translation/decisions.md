@@ -38,7 +38,12 @@
 
 ## 2026-12-27
 
-- Decision: Saved teams (other players' teams, Meta's second view) = 已儲存隊伍; a tournament team's "Save team" = 儲存隊伍; "Copy to My teams" = 複製到我的隊伍.
+- Decision: The four nav destinations are 計算 (Calc), 我的隊伍 (My team), 圖鑑 (Dex) and 賽事 (Meta). Their views reuse the existing page names (配招構築, 速度線, 對位分析, 比較配置, 招式); the two new view names are 隊伍 (Team) and 寶可夢 (Pokémon).
+- Context: Four-destination navigation. The wording is Claude's proposal; the owner chose the structure and has not yet reviewed these labels.
+- Locale: zh-TW
+- Status: proposed
+
+- Decision: Saved teams (other players' teams, Meta's second view) = 已儲存隊伍; a tournament team's "Save team" = 儲存隊伍; "Copy to My teams" = 複製到我的隊伍; the Meta views are 賽事隊伍 (Tournament teams) and 已儲存隊伍 (Saved teams).
 - Context: New Saved teams view from the four-destination nav. First guess by Claude, not yet seen by the owner.
 - Locale: zh-TW
 - Status: proposed
