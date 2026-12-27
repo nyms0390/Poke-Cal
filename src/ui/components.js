@@ -278,8 +278,13 @@ export function moveCategoryMark(category) {
 }
 
 export function movePropertyCell(move) {
-  const cell = textCell("", "move-property-cell", t("label.moveProperties"));
   const flags = MOVE_PROPERTY_FLAGS.filter((flag) => move.flags?.[flag]);
+  // An empty cell is marked so the phone card can leave its dash out; the table keeps it.
+  const cell = textCell(
+    "",
+    flags.length === 0 ? "move-property-cell is-empty" : "move-property-cell",
+    t("label.moveProperties"),
+  );
   if (flags.length === 0) {
     cell.textContent = "—";
     return cell;

@@ -748,7 +748,7 @@ function updateMoveSortButtons() {
 
 function renderMoveRow(move) {
   const row = document.createElement("tr");
-  const categoryCell = textCell("", "", t("label.category"));
+  const categoryCell = textCell("", "move-category-cell", t("label.category"));
   categoryCell.append(moveCategoryMark(move.category));
   const typeCell = textCell("", "move-type-cell", t("label.type"));
   typeCell.append(typeBadge(move.type));

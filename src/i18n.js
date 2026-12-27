@@ -59,6 +59,8 @@ export function setLocale(nextLocale, { persist = true } = {}) {
   locale = normalized;
   if (changed) for (const listener of listeners) listener(locale);
   applyDocumentTranslations();
+  // Link widths change with the language, so place the phone nav row again.
+  revealCurrentNavLink();
   return locale;
 }
 
@@ -146,7 +148,32 @@ export function initI18n() {
     select.dataset.i18nBound = "true";
     select.addEventListener("change", () => setLocale(select.value));
   }
+  revealCurrentNavLink();
+  // The row only scrolls at phone widths; place it again when the window crosses into them.
+  globalThis.matchMedia?.("(max-width: 700px)").addEventListener?.("change", () => revealCurrentNavLink());
   return locale;
+}
+
+// On phones the page links sit in one row that scrolls sideways; when the current page's link
+// would open off screen, scroll the row (never the page) just far enough to show it and a peek
+// of the next link.
+export function revealCurrentNavLink(root = globalThis.document) {
+  const link = root?.querySelector?.('.page-nav a[aria-current="page"]');
+  const nav = link?.closest(".page-nav");
+  if (!nav || nav.scrollWidth <= nav.clientWidth) return;
+  nav.scrollLeft = navScrollFor({
+    linkStart: link.offsetLeft - nav.offsetLeft,
+    linkWidth: link.offsetWidth,
+    viewWidth: nav.clientWidth,
+    scrollWidth: nav.scrollWidth,
+  });
+}
+
+// Pure: where the row should sit so the link is whole, with room beside it for the next link's
+// start (and the fading edge). Stays at 0 while the link already fits.
+export function navScrollFor({ linkStart, linkWidth, viewWidth, scrollWidth, peek = 48 }) {
+  const needed = linkStart + linkWidth + peek - viewWidth;
+  return Math.max(0, Math.min(needed, scrollWidth - viewWidth, linkStart));
 }
 
 // Translate the whole document: data-i18n keys, the language switch, and unmarked static
