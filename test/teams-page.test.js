@@ -8,7 +8,7 @@ import { mergeTeamArchives } from "../src/data/victory-road-teams.js";
 import { localizedName, tFor, toTraditionalChinese } from "../src/i18n.js";
 
 // A small DOM fixture runs the real page controller without an extra test dependency.
-async function page(total, { failure = false, topCut = 0, tournaments, victoryRoad = null } = {}) {
+async function page(total, { failure = false, topCut = 0, tournaments, victoryRoad = null, localStorage = null } = {}) {
   const source = readFileSync(new URL("../src/ui/teams-page.js", import.meta.url), "utf8")
     .replace(/import[\s\S]*?from "[^"]+";\n/g, "")
     .replace("initialize();", "globalThis.ready = initialize();");
@@ -25,6 +25,7 @@ async function page(total, { failure = false, topCut = 0, tournaments, victoryRo
     contains(target) { return target === this || this.children.some((child) => child.contains(target)); },
     closest(selector) { return selector.startsWith(".") && this.className?.split(" ").includes(selector.slice(1)) ? this : null; },
     append(...children) { this.children.push(...children); },
+    prepend(...children) { this.children.unshift(...children); },
     replaceChildren(...children) { this.children = children; },
     setAttribute(name, value) { this.attributes[name] = value; },
     getAttribute(name) { return this.attributes[name]; },
@@ -44,7 +45,7 @@ async function page(total, { failure = false, topCut = 0, tournaments, victoryRo
   let locale = "en";
   let changeLocale;
   const context = {
-    document, console: { error() {}, warn() {} }, Intl, queueMicrotask, ...teamSearch, ...myTeams, toTraditionalChinese,
+    document, console: { error() {}, warn() {} }, Intl, queueMicrotask, ...teamSearch, ...myTeams, toTraditionalChinese, localStorage,
     mergeTeamArchives,
     loadVictoryRoadTeamArchive: async () => {
       if (!victoryRoad) throw new Error("not synced");
@@ -71,6 +72,7 @@ async function page(total, { failure = false, topCut = 0, tournaments, victoryRo
       const data = {
         pokemon: Array.from({ length: 358 }, (_, i) => namedPokemon[i] ?? { id: `fixture${i}`, name: `Fixture ${i}` }),
         abilities: { length: 2 }, moves: { length: 3 },
+        abilityLookup: new Map(), itemLookup: new Map(), moveLookup: new Map(),
       };
       onStatus?.(tFor(locale, "catalog.loaded", { pokemon: 358, abilities: 2, moves: 3 }), "loaded");
       onLoaded?.(data);
@@ -353,4 +355,31 @@ test("Victory Road events join the list by date and name their source", async ()
 
   view.locale("zh-TW");
   assert.match(view.elements.source.textContent, /^Limitless 與 Victory Road Champions 賽事隊伍列表/);
+});
+
+test("Save team keeps a tournament team in Saved teams, not My teams", async () => {
+  const values = new Map();
+  const localStorage = { getItem: (key) => values.get(key) ?? null, setItem: (key, value) => values.set(key, String(value)) };
+  const tournaments = [{
+    name: "Regional", date: "2026-10-02", players: 40, url: "https://example.test", phases: [],
+    topCut: [{ placing: 1, playerName: "Ash", url: "https://example.test/team", pokemon: [
+      { name: "Incineroar", ability: "Intimidate", moves: ["Fake Out"] },
+      { name: "Rillaboom", moves: [] },
+    ] }],
+  }];
+  const view = await page(1, { tournaments, localStorage });
+  const find = (node, match) => (match(node) ? node : node.children?.map((child) => find(child, match)).find(Boolean));
+  const tournament = view.elements.archive.children[0];
+  tournament.firstElementChild.listeners.click();
+  const team = tournament.children[1].children[1].children[0];
+  team.firstElementChild.listeners.click();
+  const save = find(team, (node) => node.tagName === "button" && node.textContent === "Save team");
+  assert.ok(save, "the team card offers Save team");
+  save.click();
+  const saved = Object.values(JSON.parse(values.get(myTeams.SAVED_TEAMS_STORAGE_KEY)).teams);
+  assert.deepEqual(saved.map((entry) => entry.name), ["Ash · Regional"]);
+  assert.match(saved[0].members[0], /^Incineroar\nAbility: Intimidate\n- Fake Out$/);
+  assert.equal(values.get(myTeams.MY_TEAMS_STORAGE_KEY), undefined);
+  const link = find(team, (node) => node.tagName === "a" && node.href === "./saved-teams.html");
+  assert.equal(link.textContent, "Saved as “Ash · Regional” in Saved teams.");
 });

@@ -1142,14 +1142,14 @@ test("standalone moves page sorts the catalog table with the same header buttons
 });
 
 test("all pages expose the Moves navigation link", () => {
-  for (const page of ["index.html", "battle.html", "builder.html", "matchups.html", "speed.html", "teams.html", "my-teams.html"]) {
+  for (const page of ["index.html", "battle.html", "builder.html", "matchups.html", "speed.html", "teams.html", "my-teams.html", "saved-teams.html"]) {
     const html = readFileSync(new URL(`../${page}`, import.meta.url), "utf8");
     assert.match(html, /<a href="\.\/moves\.html">Moves<\/a>/, page);
   }
 });
 
 test("all pages place Moves in the second navigation slot", () => {
-  for (const page of ["index.html", "battle.html", "builder.html", "matchups.html", "speed.html", "teams.html", "my-teams.html", "moves.html"]) {
+  for (const page of ["index.html", "battle.html", "builder.html", "matchups.html", "speed.html", "teams.html", "my-teams.html", "saved-teams.html", "moves.html"]) {
     const html = readFileSync(new URL(`../${page}`, import.meta.url), "utf8");
     const nav = html.match(/<nav class="page-nav"[\s\S]*?<\/nav>/)?.[0] ?? "";
     assert.deepEqual(
@@ -1161,7 +1161,7 @@ test("all pages place Moves in the second navigation slot", () => {
 });
 
 test("every page links Matchups right after Builder, and Matchups marks itself current", () => {
-  for (const page of ["index.html", "moves.html", "battle.html", "builder.html", "matchups.html", "speed.html", "teams.html", "my-teams.html"]) {
+  for (const page of ["index.html", "moves.html", "battle.html", "builder.html", "matchups.html", "speed.html", "teams.html", "my-teams.html", "saved-teams.html"]) {
     const html = readFileSync(new URL(`../${page}`, import.meta.url), "utf8");
     const nav = html.match(/<nav class="page-nav"[\s\S]*?<\/nav>/)?.[0] ?? "";
     const links = [...nav.matchAll(/<a(?: class="active")? href="([^"]+)"(?: aria-current="page")?>([^<]+)<\/a>/g)]
@@ -1176,7 +1176,7 @@ test("every page links Matchups right after Builder, and Matchups marks itself c
 });
 
 test("every page orders the nav as the tuning flow: Speed Tiers, Builder, Matchups", () => {
-  for (const page of ["index.html", "moves.html", "battle.html", "battle-2v2.html", "builder.html", "matchups.html", "speed.html", "teams.html", "my-teams.html"]) {
+  for (const page of ["index.html", "moves.html", "battle.html", "battle-2v2.html", "builder.html", "matchups.html", "speed.html", "teams.html", "my-teams.html", "saved-teams.html"]) {
     const html = readFileSync(new URL(`../${page}`, import.meta.url), "utf8");
     const nav = html.match(/<nav class="page-nav"[\s\S]*?<\/nav>/)?.[0] ?? "";
     const links = [...nav.matchAll(/<a(?: class="active")? href="([^"]+)"(?: aria-current="page")?>([^<]+)<\/a>/g)]
@@ -1211,6 +1211,25 @@ test("Battle and the 2v2 calculator share one view switch, and Battle stays curr
     assert.match(turn, new RegExp(`class="battle-set-card turn-slot" data-slot="${slot}"`), slot);
     assert.match(turn, new RegExp(`id="turn-${slot}-set-editor"`), slot);
   }
+});
+
+test("Saved teams runs the My teams controller on its own list, with Copy to My teams", () => {
+  const mine = readFileSync(new URL("../my-teams.html", import.meta.url), "utf8");
+  const saved = readFileSync(new URL("../saved-teams.html", import.meta.url), "utf8");
+  assert.match(saved, /<div class="workspace teams-tool my-teams-tool" data-team-list="saved">/);
+  assert.match(saved, /<script type="module" src="\.\/src\/ui\/my-teams-page\.js"><\/script>/);
+  assert.match(saved, /<button id="my-teams-copy-mine" class="team-action primary" type="button" data-i18n="savedTeams\.copyToMine">/);
+  // Loading a saved team into Battle waits for the team strip change, so there is no Open in Battle.
+  assert.doesNotMatch(saved, /id="my-teams-open"/);
+  const ids = (html) => [...html.matchAll(/id="(my-teams-[^"]+)"/g)].map(([, id]) => id);
+  assert.deepEqual(
+    ids(saved).filter((id) => id !== "my-teams-copy-mine"),
+    ids(mine).filter((id) => id !== "my-teams-open"),
+  );
+  const controller = readFileSync(new URL("../src/ui/my-teams-page.js", import.meta.url), "utf8");
+  assert.match(controller, /dataset\.teamList === "saved"/);
+  assert.match(controller, /key: SAVED_TEAMS_STORAGE_KEY/);
+  assert.match(controller, /myTeamStore\.createTeam\(\{ name: team\.name, members: team\.members \}\)/);
 });
 
 test("Teams and My teams share one view switch, and Battle shows the saved-team strip", () => {

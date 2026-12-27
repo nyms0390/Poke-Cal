@@ -9428,7 +9428,8 @@ main > .my-teams-editor {
   gap: 8px 12px;
 }
 
-.teams-save-status a {
+.teams-save-status a,
+.my-teams-status a {
   color: var(--accent-dark);
   font-size: var(--type-supporting);
   font-weight: 600;

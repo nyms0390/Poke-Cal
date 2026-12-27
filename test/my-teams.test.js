@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 
 import {
   MY_TEAMS_STORAGE_KEY,
+  SAVED_TEAMS_STORAGE_KEY,
   TEAM_MEMBER_LIMIT,
   applyParsedMember,
   createMyTeamStore,
@@ -175,4 +176,20 @@ test("a tournament member pastes with catalog names, as the Mega form or as Show
   assert.match(showdown, /^Charizard @ Charizardite Y\n/);
   assert.doesNotMatch(showdown, /SPs:/);
   assert.equal(tournamentMemberPaste(null), "");
+});
+
+test("Saved teams keep their own list in the same storage as My teams", () => {
+  const storage = memoryStorage();
+  const mine = createMyTeamStore(storage);
+  const saved = createMyTeamStore(storage, { key: SAVED_TEAMS_STORAGE_KEY });
+  const own = mine.createTeam({ name: "Mine", members: [PELIPPER] });
+  const theirs = saved.createTeam({ name: "Player · Regional", members: [PELIPPER, ARCHALUDON] });
+  assert.deepEqual(mine.listTeams().map((team) => team.name), ["Mine"]);
+  assert.deepEqual(saved.listTeams().map((team) => team.name), ["Player · Regional"]);
+  assert.equal(mine.selectedTeam().id, own.id);
+  assert.equal(saved.selectedTeam().id, theirs.id);
+  assert.equal(JSON.parse(storage.getItem(SAVED_TEAMS_STORAGE_KEY)).teams[theirs.id].members.length, 2);
+  assert.equal(Object.keys(JSON.parse(storage.getItem(MY_TEAMS_STORAGE_KEY)).teams).length, 1);
+  saved.deleteTeam(theirs.id);
+  assert.equal(mine.listTeams().length, 1);
 });

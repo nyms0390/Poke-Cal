@@ -35,3 +35,10 @@
 - Context: Owner asked to align Battle's 1v1 and 2v2 layouts and to call the attacker "your side".
 - Locale: zh-TW
 - Status: approved
+
+## 2026-12-27
+
+- Decision: Saved teams (other players' teams, Meta's second view) = 已儲存隊伍; a tournament team's "Save team" = 儲存隊伍; "Copy to My teams" = 複製到我的隊伍.
+- Context: New Saved teams view from the four-destination nav. First guess by Claude, not yet seen by the owner.
+- Locale: zh-TW
+- Status: proposed
