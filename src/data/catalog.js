@@ -283,6 +283,14 @@ export function itemUsagePercent(item) {
   return Number.isFinite(percent) && percent > 0 ? percent : null;
 }
 
+// An item's usage share as the Items page shows it: a share that rounds to 0.0% reads "<0.1%",
+// so a rarely held item does not look unused; no usage is an em dash.
+export function formatItemUsage(item) {
+  const percent = itemUsagePercent(item);
+  if (percent === null) return "—";
+  return percent < 0.05 ? "<0.1%" : formatUsagePercent(percent);
+}
+
 // The Items page's resting order: most used first, then items without usage, each by name.
 export function sortItemsByUsage(items) {
   return [...items].sort((a, b) => {

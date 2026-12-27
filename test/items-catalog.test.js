@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 
 import {
   filterItems,
+  formatItemUsage,
   ITEM_KINDS,
   itemKind,
   itemUsagePercent,
@@ -38,6 +39,13 @@ test("items without tournament usage have no usage share", () => {
   assert.equal(itemUsagePercent(items[0]), 12.5);
   assert.equal(itemUsagePercent(items[3]), null);
   assert.equal(itemUsagePercent(items[4]), null);
+});
+
+test("a rarely held item reads <0.1%, not 0.0%", () => {
+  assert.equal(formatItemUsage({ champions: { usagePercent: 0.012 } }), "<0.1%");
+  assert.equal(formatItemUsage({ champions: { usagePercent: 0.05 } }), "0.1%");
+  assert.equal(formatItemUsage(items[0]), "12.5%");
+  assert.equal(formatItemUsage(items[3]), "—");
 });
 
 test("the Items page opens most used first, with unused items last by name", () => {

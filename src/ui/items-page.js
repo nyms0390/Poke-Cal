@@ -1,9 +1,8 @@
 import {
   filterItems,
-  formatUsagePercent,
+  formatItemUsage,
   ITEM_KINDS,
   itemKind,
-  itemUsagePercent,
   localizedEffectText,
   sortItems,
   sortItemsByUsage,
@@ -129,7 +128,7 @@ function renderItemRow(item) {
   row.append(
     nameCell,
     kindCell(item),
-    textCell(formatUsagePercent(itemUsagePercent(item)), "numeric-cell item-usage-cell", t("items.usage")),
+    textCell(formatItemUsage(item), "numeric-cell item-usage-cell", t("items.usage")),
     effectCell(item),
   );
   return row;
