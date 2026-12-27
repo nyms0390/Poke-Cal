@@ -25,7 +25,7 @@ import { ncpSetPaste } from "../data/ncp-data.js";
 import { createSavedSetStore } from "../data/saved-sets.js";
 import { confirmDialog, promptSetName } from "./app-dialog.js";
 import { createStorageStore } from "../data/storage-store.js";
-import { MY_TEAMS_STORAGE_KEY, createMyTeamStore } from "../data/my-teams.js";
+import { MY_TEAMS_STORAGE_KEY, SAVED_TEAMS_STORAGE_KEY, createMyTeamStore } from "../data/my-teams.js";
 import { finalSpeed } from "../engine/speed.js";
 import { hasShareHash, readShareHash, shareUrl, urlWithoutHash } from "../data/share-link.js";
 import { attachShareLinkField, copyLinkToClipboard, hideShareLink, showShareLink } from "./share-link-field.js";
@@ -183,6 +183,10 @@ const activeSetStore = createActiveSetStore(browserStorage());
 // The user's own saved teams (My teams), shown in the team strip above the set cards. Battle's
 // six working slots per side (`teamStore` below) stay its own calc state.
 const myTeamStore = createMyTeamStore(browserStorage(), { defaultName: (number) => t("myTeams.defaultName", { number }) });
+const savedTeamStore = createMyTeamStore(browserStorage(), {
+  key: SAVED_TEAMS_STORAGE_KEY,
+  defaultName: (number) => t("myTeams.defaultName", { number }),
+});
 const TEAM_STORAGE_KEY = "pokecal.teams.v1";
 const teamStore = createStorageStore(browserStorage(), {
   key: TEAM_STORAGE_KEY,
@@ -290,7 +294,7 @@ const fieldConditionsPreview = document.querySelector("#field-conditions-preview
 document.querySelector("#field-summary-card .set-summary-text")?.append(fieldConditionsPreview);
 
 const teamStrip = mountBattleTeamStrip(document.querySelector(".battle-team-strip"), {
-  store: myTeamStore,
+  stores: { attacker: myTeamStore, defender: savedTeamStore },
   sides: ["attacker", "defender"],
   getCatalogs: () => (pokemon.length > 0
     ? { ...setPasteCatalogs(), abilityLookup, itemLookup, moveLookup }
@@ -392,7 +396,7 @@ async function initialize() {
     if (event.persisted) renderTeamStrip();
   });
   globalThis.addEventListener?.("storage", (event) => {
-    if (event.key === MY_TEAMS_STORAGE_KEY) renderTeamStrip();
+    if (event.key === MY_TEAMS_STORAGE_KEY || event.key === SAVED_TEAMS_STORAGE_KEY) renderTeamStrip();
   });
   // Battle keeps its own team copies, so it takes a hand-off only when shown again by Back /
   // Forward (as a fresh load would), never from a background tab: placing a Pokémon already on

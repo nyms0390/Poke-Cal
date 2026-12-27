@@ -1296,14 +1296,9 @@ test("Saved teams runs the My teams controller on its own list, with Copy to My 
   const saved = readFileSync(new URL("../saved-teams.html", import.meta.url), "utf8");
   assert.match(saved, /<div class="workspace teams-tool my-teams-tool" data-team-list="saved">/);
   assert.match(saved, /<script type="module" src="\.\/src\/ui\/my-teams-page\.js"><\/script>/);
-  assert.match(saved, /<button id="my-teams-copy-mine" class="team-action primary" type="button" data-i18n="savedTeams\.copyToMine">/);
-  // Loading a saved team into Battle waits for the team strip change, so there is no Open in Battle.
-  assert.doesNotMatch(saved, /id="my-teams-open"/);
+  assert.match(saved, /<button id="my-teams-copy-mine" class="team-action" type="button" data-i18n="savedTeams\.copyToMine">/);
   const ids = (html) => [...html.matchAll(/id="(my-teams-[^"]+)"/g)].map(([, id]) => id);
-  assert.deepEqual(
-    ids(saved).filter((id) => id !== "my-teams-copy-mine"),
-    ids(mine).filter((id) => id !== "my-teams-open"),
-  );
+  assert.deepEqual(ids(saved).filter((id) => id !== "my-teams-copy-mine"), ids(mine));
   const controller = readFileSync(new URL("../src/ui/my-teams-page.js", import.meta.url), "utf8");
   assert.match(controller, /dataset\.teamList === "saved"/);
   // What each list reads and what Copy to My teams writes: test/my-teams-page.test.js.
@@ -1324,8 +1319,21 @@ test("My teams is the Team view of My team, and Battle shows the saved-team stri
   }
   const battle = readFileSync(new URL("../battle.html", import.meta.url), "utf8");
   assert.ok(battle.indexOf('class="battle-team-strip"') < battle.indexOf('class="battle-pairing"'));
-  for (const id of ["battle-team-select", "battle-team-members", "battle-team-save"]) {
+  for (const id of ["battle-team-select", "battle-team-members", "battle-team-save", "battle-foe-team-select", "battle-foe-team-members", "battle-foe-team-save"]) {
     assert.match(battle, new RegExp(`id="${id}"`), id);
+  }
+  // One row per side: your team from My teams, their team from Saved teams, on both views.
+  for (const [page, controller, own, foe] of [
+    ["battle.html", "battle-page.js", "attacker", "defender"],
+    ["battle-2v2.html", "battle-2v2-page.js", "own", "foe"],
+  ]) {
+    const html = readFileSync(new URL(`../${page}`, import.meta.url), "utf8");
+    const strip = html.match(/<section class="battle-team-strip"[\s\S]*?<\/section>/)?.[0] ?? "";
+    assert.deepEqual([...strip.matchAll(/class="battle-team-row" data-side="([^"]+)"/g)].map(([, side]) => side), [own, foe], page);
+    assert.deepEqual([...strip.matchAll(/class="battle-team-manage" href="([^"]+)"/g)].map(([, href]) => href), ["./my-teams.html", "./saved-teams.html"], page);
+    assert.doesNotMatch(strip, /battle-team-target/, page);
+    const source = readFileSync(new URL(`../src/ui/${controller}`, import.meta.url), "utf8");
+    assert.match(source, new RegExp(`stores: \\{ ${own}: myTeamStore, ${foe}: savedTeamStore \\}`), controller);
   }
 });
 

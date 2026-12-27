@@ -5,7 +5,7 @@
 // view of Calc (1v1 and 2v2 in the header). Pure parts: src/ui/battle-2v2-state.js.
 // See docs/DECISIONS.md "2v2 calculator".
 import { activeSetFromState, applyActiveSet, createActiveSetStore } from "../data/active-set.js";
-import { MY_TEAMS_STORAGE_KEY, applyParsedMember, createMyTeamStore } from "../data/my-teams.js";
+import { MY_TEAMS_STORAGE_KEY, SAVED_TEAMS_STORAGE_KEY, applyParsedMember, createMyTeamStore } from "../data/my-teams.js";
 import { formatSetPaste } from "../data/set-paste.js";
 import { normalizeId } from "../data/catalog.js";
 import { hasShareHash, readShareHash, shareUrl, urlWithoutHash } from "../data/share-link.js";
@@ -177,10 +177,14 @@ const fadingStatus = createFadingStatus(elements.shareStatus);
 // ---------- My teams strip ----------
 
 const myTeamStore = createMyTeamStore(browserStorage(), { defaultName: (number) => t("myTeams.defaultName", { number }) });
+const savedTeamStore = createMyTeamStore(browserStorage(), {
+  key: SAVED_TEAMS_STORAGE_KEY,
+  defaultName: (number) => t("myTeams.defaultName", { number }),
+});
 // When a tap loads a new Pokémon into a side, it replaces the slot loaded longest ago (left first).
 let loadOrder = { own: ["ownLeft", "ownRight"], foe: ["foeLeft", "foeRight"] };
 const teamStrip = mountBattleTeamStrip($(".battle-team-strip"), {
-  store: myTeamStore,
+  stores: { own: myTeamStore, foe: savedTeamStore },
   sides: ["own", "foe"],
   getCatalogs: () => catalogs,
   sideSets: (side) => sideSlots(side).filter((key) => slots[key]?.pokemon).map((key) => activeSetFromState(slots[key])),
@@ -195,7 +199,7 @@ globalThis.addEventListener?.("pageshow", (event) => {
   if (event.persisted) teamStrip.render();
 });
 globalThis.addEventListener?.("storage", (event) => {
-  if (event.key === MY_TEAMS_STORAGE_KEY) teamStrip.render();
+  if (event.key === MY_TEAMS_STORAGE_KEY || event.key === SAVED_TEAMS_STORAGE_KEY) teamStrip.render();
 });
 
 // A member already on that side is updated in place; otherwise it takes the slot loaded

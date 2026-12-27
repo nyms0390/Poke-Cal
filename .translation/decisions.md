@@ -47,3 +47,8 @@
 - Context: New Saved teams view from the four-destination nav. First guess by Claude, not yet seen by the owner.
 - Locale: zh-TW
 - Status: proposed
+
+- Decision: Battle's team strip rows = 我方隊伍 (Your team) and 對手隊伍 (Their team); their short buttons = 儲存 (Save) and 管理 (Manage).
+- Context: One team row per side in Battle's strip (Saved teams for Their side). Claude's wording, not yet seen by the owner.
+- Locale: zh-TW
+- Status: proposed
