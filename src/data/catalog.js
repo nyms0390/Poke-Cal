@@ -250,6 +250,76 @@ export function sortMoves(moves, { key = "", direction = "ascending" } = {}) {
     .map(({ move }) => move);
 }
 
+// The kinds the Items page filters by: a Mega Stone, a Berry, or any other held item.
+export const ITEM_KINDS = Object.freeze(["mega-stone", "berry", "other"]);
+
+export function itemKind(item) {
+  if (item?.megaStone) return "mega-stone";
+  if (item?.isBerry) return "berry";
+  return "other";
+}
+
+export function filterItems(items, { query = "", kind = "" } = {}) {
+  const normalizedQuery = normalizeSearchValue(query);
+  return items.filter((item) => {
+    if (kind && itemKind(item) !== kind) return false;
+    if (!normalizedQuery) return true;
+    return [
+      item.id,
+      item.name,
+      ...(item.aliases ?? []),
+      entryShortText(item),
+      entryLongText(item),
+      item.zhTwDesc,
+    ]
+      .map(normalizeSearchValue)
+      .some((candidate) => candidate.includes(normalizedQuery));
+  });
+}
+
+// Limitless usage share of an item, or null when it has none (an item no tournament team held).
+export function itemUsagePercent(item) {
+  const percent = item?.champions?.usagePercent;
+  return Number.isFinite(percent) && percent > 0 ? percent : null;
+}
+
+// The Items page's resting order: most used first, then items without usage, each by name.
+export function sortItemsByUsage(items) {
+  return [...items].sort((a, b) => {
+    const aUsage = itemUsagePercent(a) ?? -1;
+    const bUsage = itemUsagePercent(b) ?? -1;
+    return bUsage - aUsage || a.name.localeCompare(b.name);
+  });
+}
+
+const ITEM_SORT_KEYS = new Set(["name", "kind", "usage", "effect"]);
+
+// Sorts by one column; items without usage stay last in either direction, and ties keep the
+// incoming order.
+export function sortItems(items, { key = "", direction = "ascending", nameOf = (item) => item.name } = {}) {
+  if (!ITEM_SORT_KEYS.has(key)) return [...items];
+  const sign = direction === "descending" ? -1 : 1;
+  const value = {
+    name: nameOf,
+    kind: (item) => ITEM_KINDS.indexOf(itemKind(item)),
+    usage: itemUsagePercent,
+    effect: entryShortText,
+  }[key];
+  return items
+    .map((item, index) => ({ item, index, value: value(item) }))
+    .sort((a, b) => {
+      if (key === "usage" && (a.value === null || b.value === null)) {
+        if ((a.value === null) !== (b.value === null)) return a.value === null ? 1 : -1;
+        return a.index - b.index;
+      }
+      const comparison = typeof a.value === "number"
+        ? a.value - b.value
+        : String(a.value ?? "").localeCompare(String(b.value ?? ""));
+      return comparison * sign || a.index - b.index;
+    })
+    .map(({ item }) => item);
+}
+
 export function formatMovePower(power) {
   return power ? String(power) : "—";
 }

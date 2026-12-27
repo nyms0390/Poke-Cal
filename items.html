@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f8f5" />
+    <meta name="description" content="Search the Champions-legal held item catalog with tournament usage." />
+    <title>PokéCal — Item catalog</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./public/app/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="./public/app/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="PokéCal" />
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <main id="main-content">
+      <header class="lookup-header">
+        <a class="lookup-brand" href="./index.html" aria-label="PokéCal home" translate="no">Poké<span>Cal</span></a>
+        <nav class="page-nav" aria-label="PokéCal pages">
+          <a href="./index.html">Lookup</a>
+          <a href="./moves.html">Moves</a>
+          <a class="active" href="./items.html" aria-current="page">Items</a>
+          <a href="./battle.html">Battle Calculator</a>
+          <a href="./speed.html">Speed Tiers</a>
+          <a href="./builder.html">Builder</a>
+          <a href="./matchups.html">Matchups</a>
+          <a href="./teams.html">Teams</a>
+          <label class="language-switch">
+            <span>Language</span>
+            <select data-language-switch aria-label="Language">
+              <option value="en">English</option>
+              <option value="zh-TW">繁體中文</option>
+            </select>
+          </label>
+        </nav>
+      </header>
+      <div class="workspace items-tool" role="region" aria-label="Item catalog" data-i18n-aria-label="items.ariaLabel">
+        <div class="workspace-intro">
+          <h1 data-i18n="nav.items">Items</h1>
+          <p class="intro" data-i18n="items.intro">Find held items and see how often teams use them.</p>
+        </div>
+        <aside class="workspace-sidebar" aria-label="Item filters" data-i18n-aria-label="items.filters">
+          <h2 class="workspace-sidebar-title" data-i18n="items.filters">Item filters</h2>
+          <div class="move-filters">
+            <label>
+              <span data-i18n="items.search">Search items</span>
+              <input id="item-search" name="item-search" type="search" autocomplete="off" placeholder="Sitrus Berry" />
+            </label>
+            <label>
+              <span data-i18n="items.kind">Kind</span>
+              <select id="item-kind" name="item-kind">
+                <option value="">All items</option>
+              </select>
+            </label>
+          </div>
+        </aside>
+        <div class="workspace-content">
+          <p id="items-source" class="usage-source" data-i18n="items.source">
+            Champions-legal items from the Pokémon Showdown catalog · Limitless Champions tournament usage
+          </p>
+          <section class="catalog-panel moves-panel" aria-labelledby="items-heading">
+            <div class="lookup-section-heading">
+              <h2 id="items-heading" data-i18n="items.title">Item catalog</h2>
+              <strong id="item-count">—</strong>
+            </div>
+
+            <div class="move-table-wrap">
+              <table class="move-table sortable-move-table item-table">
+                <thead>
+                  <tr>
+                    <th scope="col" data-sort-key="name" aria-sort="none">
+                      <button class="move-sort-button" type="button" data-sort-key="name">
+                        <span data-i18n="label.item">Item</span><span class="sort-icon" aria-hidden="true">↕</span>
+                      </button>
+                    </th>
+                    <th scope="col" data-sort-key="kind" aria-sort="none">
+                      <button class="move-sort-button" type="button" data-sort-key="kind">
+                        <span data-i18n="items.kind">Kind</span><span class="sort-icon" aria-hidden="true">↕</span>
+                      </button>
+                    </th>
+                    <th scope="col" data-sort-key="usage" aria-sort="none">
+                      <button class="move-sort-button" type="button" data-sort-key="usage">
+                        <span data-i18n="items.usage">Usage</span><span class="sort-icon" aria-hidden="true">↕</span>
+                      </button>
+                    </th>
+                    <th scope="col" data-sort-key="effect" aria-sort="none">
+                      <button class="move-sort-button" type="button" data-sort-key="effect">
+                        <span data-i18n="label.effect">Effect</span><span class="sort-icon" aria-hidden="true">↕</span>
+                      </button>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody id="item-list"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <footer>
+        <span id="status" role="status" aria-live="polite" aria-atomic="true">Loading Pokémon data…</span>
+        <span data-i18n="items.footer">Champions catalog · Limitless usage</span>
+      </footer>
+    </main>
+    <script type="module" src="./src/ui/items-page.js"></script>
+    <script type="module" src="./src/ui/offline-app.js"></script>
+  </body>
+</html>

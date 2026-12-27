@@ -35,3 +35,10 @@
 - Context: Owner asked to align Battle's 1v1 and 2v2 layouts and to call the attacker "your side".
 - Locale: zh-TW
 - Status: approved
+
+## 2026-12-27
+
+- Decision: Items page (Dex > Items) = 道具, catalog title 道具圖鑑; kind filter 種類 with 超級石 (Mega Stone), 樹果 (Berry), 其他 (other items; shown only in the filter), 所有道具; usage column 使用率.
+- Context: New Items page in the four-destination navigation regroup; follows 招式 / 招式圖鑑 on the Moves page.
+- Locale: zh-TW
+- Status: proposed (owner to confirm)
