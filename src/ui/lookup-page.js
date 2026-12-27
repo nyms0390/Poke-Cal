@@ -645,7 +645,13 @@ function ncpCalculatorLink(set) {
   const link = document.createElement("a");
   link.className = "ncp-set-calculator";
   link.href = `./battle.html?left=${encodeURIComponent(entry.id)}`;
-  link.textContent = `${set.name} →`;
+  const name = document.createElement("span");
+  name.className = "ncp-set-calculator-name";
+  name.textContent = set.name;
+  const arrow = document.createElement("span");
+  arrow.setAttribute("aria-hidden", "true");
+  arrow.textContent = "→";
+  link.append(name, arrow);
   link.setAttribute("aria-label", t("lookup.openSetInCalculator", { name: set.name }));
   const handOff = () => {
     const defaults = activeSetFromState(championsDefaultsForPokemon(entry, { abilityLookup, moveLookup, items }));

@@ -1962,18 +1962,33 @@ button:disabled {
   display: grid;
 }
 
-/* An NCP set's name is the link that opens it in Battle: it keeps the name's size and weight,
-   in the link color. */
+/* An NCP set's name row is the link that opens it in Battle: the name keeps its size and weight
+   in the link color, the arrow sits at the card's right edge, and the whole 44px row is the tap
+   target (the negative margin keeps the card's height). */
 .ncp-set-calculator {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  margin-block: -10px;
   color: var(--accent-dark);
   text-decoration: none;
 }
 
 .ncp-set-calculator:hover,
 .ncp-set-calculator:focus-visible {
-  outline: none;
   color: var(--accent);
+}
+
+.ncp-set-calculator:hover .ncp-set-calculator-name {
   text-decoration: underline;
+}
+
+.ncp-set-calculator:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-control);
 }
 
 /* ---------- Battle: layout ---------- */
