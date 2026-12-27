@@ -1,5 +1,4 @@
 import {
-  resolvePokemonAbilities,
   resolveChampionsPokemonMoves,
 } from "../data/catalog.js";
 import { compareMoveOrder, formatMovePriority } from "../engine/battle-order.js";
@@ -71,7 +70,7 @@ import {
   updateActiveTeamSlot,
   urlWithoutConsumedParams,
 } from "./battle-state.js";
-import { catalogLoadedStatus, loadCatalogs, rankByUsage, rankMovesByUsage, showStatus } from "./bootstrap.js";
+import { abilityOptionElements, catalogLoadedStatus, loadCatalogs, rankByUsage, rankMovesByUsage, showStatus } from "./bootstrap.js";
 import {
   attachCombobox,
   browserStorage,
@@ -815,7 +814,6 @@ function renderSideSelects(side) {
   const abilitySelect = elements[`${side}Ability`];
   const itemSelect = elements[`${side}Item`];
   const usage = damageState[side].pokemon?.champions?.usage;
-  const abilities = rankByUsage(resolvePokemonAbilities(damageState[side].pokemon, abilityLookup), usage?.abilities);
   const rankedItems = rankByUsage(items, usage?.items);
 
   const usageSpreads = usage?.spreads ?? [];
@@ -829,10 +827,7 @@ function renderSideSelects(side) {
   syncSpreadSelect(side);
   natureSelect.value = damageState[side].nature;
   abilitySelect.replaceChildren(
-    optionElement("", t("battle.noAbility")),
-    ...abilities.map((ability) =>
-      optionElement(ability.id, localizedName(ability)),
-    ),
+    ...abilityOptionElements(damageState[side].pokemon, abilityLookup, { emptyLabel: t("battle.noAbility") }),
   );
   itemSelect.replaceChildren(
     optionElement("", t("battle.noItem")),

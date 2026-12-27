@@ -76,6 +76,7 @@ export const EN_MESSAGES = {
   "lookup.teammatesMeta": ({ teams }) => `Share of its ${teams} Limitless teams`,
   "lookup.teammateTeams": ({ count }) => `${count} ${count === 1 ? "team" : "teams"}`,
   "label.ability": "Ability",
+  "label.otherAbilities": "Other abilities",
   "label.item": "Item",
   "label.nature": "Nature",
   "nature.neutral": "No stat change",
