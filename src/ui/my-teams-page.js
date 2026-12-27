@@ -456,10 +456,14 @@ async function copySelectedTeam() {
 function copyToMyTeams() {
   const team = store.selectedTeam();
   if (!team || team.members.length === 0) return;
-  const copy = myTeamStore.createTeam({ name: team.name, members: team.members });
+  // A second press finds the copy already there and points to it instead of adding another.
+  const existing = myTeamStore.listTeams()
+    .find((entry) => entry.name === team.name && entry.members.join("\n\n") === team.members.join("\n\n"));
+  if (existing) myTeamStore.selectTeam(existing.id);
+  const copy = existing ?? myTeamStore.createTeam({ name: team.name, members: team.members });
   const link = document.createElement("a");
   link.href = "./my-teams.html";
-  link.textContent = t("savedTeams.copiedToMine", { name: copy.name });
+  link.textContent = t(existing ? "savedTeams.alreadyInMine" : "savedTeams.copiedToMine", { name: copy.name });
   elements.teamStatus.replaceChildren(link);
 }
 

@@ -78,6 +78,10 @@ test("Saved teams lists only saved teams, and Copy to My teams copies one while 
   const [link] = view.el("status").children;
   assert.equal(link.href, "./my-teams.html");
   assert.equal(link.textContent, "Copied “Ash · Regional” to My teams.");
+  // A second press adds no duplicate and says the team is already there.
+  view.el("copy-mine").click();
+  assert.equal(names(myTeams.MY_TEAMS_STORAGE_KEY).length, 2);
+  assert.equal(view.el("status").children[0].textContent, "“Ash · Regional” is already in My teams.");
 });
 
 test("My teams still reads your own list and runs without Copy to My teams", async () => {

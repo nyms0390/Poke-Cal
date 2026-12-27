@@ -890,6 +890,7 @@ export const ZH_TW_MESSAGES = {
   "savedTeams.emptyTeam": "這支隊伍還沒有寶可夢。選「加入寶可夢」，或用「編輯配置文字」貼上隊伍。",
   "savedTeams.copyToMine": "複製到我的隊伍",
   "savedTeams.copiedToMine": ({ name }) => `已把「${name}」複製到「我的隊伍」。`,
+  "savedTeams.alreadyInMine": ({ name }) => `「${name}」已經在「我的隊伍」裡。`,
   "savedTeams.saveTournamentTeam": "儲存隊伍",
   "savedTeams.savedTournamentTeam": ({ name }) => `已在「已儲存隊伍」存成「${name}」。`,
   "dialog.cancel": "取消",

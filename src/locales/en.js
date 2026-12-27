@@ -892,6 +892,7 @@ export const EN_MESSAGES = {
   "savedTeams.emptyTeam": "This team has no Pokémon yet. Choose Add Pokémon or paste a team with Edit paste.",
   "savedTeams.copyToMine": "Copy to My teams",
   "savedTeams.copiedToMine": ({ name }) => `Copied “${name}” to My teams.`,
+  "savedTeams.alreadyInMine": ({ name }) => `“${name}” is already in My teams.`,
   "savedTeams.saveTournamentTeam": "Save team",
   "savedTeams.savedTournamentTeam": ({ name }) => `Saved as “${name}” in Saved teams.`,
   "dialog.cancel": "Cancel",
