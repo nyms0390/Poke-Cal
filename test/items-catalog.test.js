@@ -55,6 +55,12 @@ test("item columns sort both ways, and unused items stay last for usage", () => 
     ["ironball", "airballoon", "charizarditex", "focussash", "sitrusberry"],
   );
   assert.deepEqual(ids(sortItems(resting, { key: "unknown" })), ids(resting));
+  // zh-TW sorts Effect by the text it shows, not the English text behind it.
+  const shown = { focussash: "b", sitrusberry: "c", charizarditex: "a", airballoon: "e", ironball: "d" };
+  assert.deepEqual(
+    ids(sortItems(resting, { key: "effect", direction: "ascending", effectOf: (item) => shown[item.id] })),
+    ["charizarditex", "focussash", "sitrusberry", "ironball", "airballoon"],
+  );
 });
 
 test("the Items page lists the Champions catalog with search, kind filter and four sortable columns", () => {
@@ -68,7 +74,7 @@ test("the Items page lists the Champions catalog with search, kind filter and fo
   assert.deepEqual(keys, ["name", "kind", "usage", "effect"]);
   assert.match(source, /cell\.colSpan = COLUMN_COUNT;/);
   assert.match(source, /const COLUMN_COUNT = 4;/);
-  assert.match(source, /localizedEffectText/);
+  assert.match(source, /effectOf: \(item\) => localizedEffectText\(item, getLocale\(\)\)\.text/);
   assert.match(html, /<a class="active" href="\.\/items\.html" aria-current="page">Items<\/a>/);
   assert.match(html, /<script type="module" src="\.\/src\/ui\/items-page\.js"><\/script>/);
 });

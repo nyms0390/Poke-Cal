@@ -17,7 +17,7 @@ import {
   t,
 } from "../i18n.js";
 import { catalogLoadedStatus, loadCatalogs, showStatus } from "./bootstrap.js";
-import { itemLabel, textCell, updateSelectOptions } from "./components.js";
+import { itemLabel, optionElement, textCell } from "./components.js";
 
 const COLUMN_COUNT = 4;
 
@@ -73,9 +73,14 @@ async function initialize() {
 
 function renderPage() {
   elements.source.textContent = t("items.source");
-  updateSelectOptions(elements.kind, t("items.allKinds"), ITEM_KINDS.filter(
-    (kind) => items.some((item) => itemKind(item) === kind),
-  ), (kind) => t(`items.kind.${kind}`));
+  // Same order as the Kind column sorts (Mega Stone, Berry, Other), not alphabetical.
+  const selected = elements.kind.value;
+  elements.kind.replaceChildren(
+    optionElement("", t("items.allKinds")),
+    ...ITEM_KINDS.filter((kind) => items.some((item) => itemKind(item) === kind))
+      .map((kind) => optionElement(kind, t(`items.kind.${kind}`))),
+  );
+  elements.kind.value = selected;
   renderItemList();
   translateSubtree(elements.kind, elements.list);
 }
@@ -97,7 +102,11 @@ function renderItemList() {
   }
 
   const sorted = itemSort.key
-    ? sortItems(filtered, { ...itemSort, nameOf: (item) => localizedName(item) })
+    ? sortItems(filtered, {
+      ...itemSort,
+      nameOf: (item) => localizedName(item),
+      effectOf: (item) => localizedEffectText(item, getLocale()).text,
+    })
     : filtered;
   elements.list.replaceChildren(...sorted.map(renderItemRow));
 }

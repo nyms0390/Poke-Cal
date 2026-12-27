@@ -295,15 +295,21 @@ export function sortItemsByUsage(items) {
 const ITEM_SORT_KEYS = new Set(["name", "kind", "usage", "effect"]);
 
 // Sorts by one column; items without usage stay last in either direction, and ties keep the
-// incoming order.
-export function sortItems(items, { key = "", direction = "ascending", nameOf = (item) => item.name } = {}) {
+// incoming order. `nameOf` and `effectOf` give the text the page shows, so zh-TW sorts by the
+// Chinese name and effect text.
+export function sortItems(items, {
+  key = "",
+  direction = "ascending",
+  nameOf = (item) => item.name,
+  effectOf = entryShortText,
+} = {}) {
   if (!ITEM_SORT_KEYS.has(key)) return [...items];
   const sign = direction === "descending" ? -1 : 1;
   const value = {
     name: nameOf,
     kind: (item) => ITEM_KINDS.indexOf(itemKind(item)),
     usage: itemUsagePercent,
-    effect: entryShortText,
+    effect: effectOf,
   }[key];
   return items
     .map((item, index) => ({ item, index, value: value(item) }))
