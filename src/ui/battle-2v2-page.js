@@ -2,7 +2,7 @@
 // Four set cards (each picks one of its four moves and, for a single-target move, which foe),
 // Battle's field strip, and the damage each target takes from the turn: hits in move order,
 // summed by turnDamage with a Sitrus Berry between hits and the one-turn KO chance. The second
-// view of Battle (1v1 | 2v2 switch). Pure parts: src/ui/battle-2v2-state.js.
+// view of Calc (1v1 and 2v2 in the header). Pure parts: src/ui/battle-2v2-state.js.
 // See docs/DECISIONS.md "2v2 calculator".
 import { activeSetFromState, applyActiveSet, createActiveSetStore } from "../data/active-set.js";
 import { MY_TEAMS_STORAGE_KEY, applyParsedMember, createMyTeamStore } from "../data/my-teams.js";
