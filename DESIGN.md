@@ -18,7 +18,7 @@ Use `--ink` for primary text, `--muted` for supporting text, and `--subtle` only
 
 Large areas of type or outcome color (set-card stripes, damage bars, the KO race strip) use `--quiet-fill`, one step below full saturation, so they stay quieter than deep teal. Text, small badges and KO pills keep full color.
 
-Spacing mostly follows 4, 8, 12, 16, 24, 32 and 48px steps, with optical adjustments where controls or table rules need them. Controls use an 8px radius, cards 12px, and badges or compact chips may be pills. Standard controls are 40px high; frequent touch targets should reach about 44px, while dense numeric cells may stay compact when the surrounding row gives a usable target.
+Spacing mostly follows 4, 8, 12, 16, 24, 32 and 48px steps, with optical adjustments where controls or table rules need them. Controls use an 8px radius, cards 12px, and badges or compact chips may be pills. Inside a rounded group that clips its children (a segmented switch), the end options take the group's inner radius (its radius less its border) so a selected option's teal edge is not cut off at the corners. Standard controls are 40px high; frequent touch targets should reach about 44px, while dense numeric cells may stay compact when the surrounding row gives a usable target.
 
 ## Typography and data
 

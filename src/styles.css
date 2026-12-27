@@ -2186,6 +2186,18 @@ button:disabled {
   border-left: 1px solid var(--line);
 }
 
+/* The end options follow the group's inner corners (10px less its 1px border): cut off by the
+   group's rounded clip, a selected option lost its teal edge there. */
+.segmented-tag .radio-option:first-child {
+  border-start-start-radius: 9px;
+  border-end-start-radius: 9px;
+}
+
+.segmented-tag .radio-option:last-child {
+  border-start-end-radius: 9px;
+  border-end-end-radius: 9px;
+}
+
 .segmented-tag .radio-option:has(input:checked) {
   background: var(--surface-tint);
   color: var(--accent-dark);
@@ -10810,6 +10822,22 @@ main > .turn-editor {
     font-size: var(--type-label);
     font-weight: 600;
     cursor: pointer;
+  }
+
+  /* Same inner corners as the segmented switch, so the selected edge is not clipped. */
+  .turn-switch button:first-child {
+    border-start-start-radius: calc(var(--radius-control) - 1px);
+    border-end-start-radius: calc(var(--radius-control) - 1px);
+  }
+
+  .turn-switch button:last-child {
+    border-start-end-radius: calc(var(--radius-control) - 1px);
+    border-end-end-radius: calc(var(--radius-control) - 1px);
+  }
+
+  .turn-switch button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
   }
 
   .turn-switch button[aria-selected="true"] {
