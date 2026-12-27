@@ -67,6 +67,7 @@ export const ZH_TW_MESSAGES = {
   "lookup.browsePopular": "常見寶可夢 · Limitless Champions 賽事使用率",
   "lookup.browseResults": "搜尋結果",
   "lookup.openCalculator": "在計算機中開啟 →",
+  "lookup.openSetInCalculator": ({ name }) => `在計算機中開啟 ${name}`,
   "lookup.commonSource": "Limitless Champions 使用率（最近 50 場賽事）",
   "lookup.noSmogonSpreads": "這隻寶可夢沒有 Smogon 天梯能力分配。",
   "lookup.noNcpSets": "這隻寶可夢沒有 NCP 配置。",

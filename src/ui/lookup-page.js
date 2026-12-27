@@ -620,7 +620,7 @@ function renderNcpSetCard(set) {
   // The same build sheet as Battle's set cards: Item | Ability, then Nature and the six SP.
   const row = setRow({
     className: "ncp-set-row",
-    title: set.name,
+    title: ncpCalculatorLink(set),
     moves: set.moves.map((move) => {
       const entry = moveLookup.get(normalizeId(move));
       return moveChip(entry, { label: localizedCatalogValue(move, moveLookup) });
@@ -634,11 +634,10 @@ function renderNcpSetCard(set) {
       ability: abilityEntry ? "" : localizedCatalogValue(set.ability, abilityLookup) || "—",
     },
   ));
-  row.querySelector(".set-row-identity").append(ncpCalculatorLink(set));
   return row;
 }
 
-// Opens Battle with this set on Your side. The click hands the set over through the shared
+// The set's name opens Battle with this set on Your side. The click hands the set over through the shared
 // active set (as Lookup already does with the usage defaults), so Builder and Speed Tiers get
 // it too; a blank setdex field keeps the Champions default.
 function ncpCalculatorLink(set) {
@@ -646,7 +645,8 @@ function ncpCalculatorLink(set) {
   const link = document.createElement("a");
   link.className = "ncp-set-calculator";
   link.href = `./battle.html?left=${encodeURIComponent(entry.id)}`;
-  link.textContent = t("lookup.openCalculator");
+  link.textContent = `${set.name} →`;
+  link.setAttribute("aria-label", t("lookup.openSetInCalculator", { name: set.name }));
   const handOff = () => {
     const defaults = activeSetFromState(championsDefaultsForPokemon(entry, { abilityLookup, moveLookup, items }));
     activeSetStore.writeSet(ncpActiveSet(entry, set, defaults));

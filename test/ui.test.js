@@ -1649,7 +1649,7 @@ test("battle lists NCP curated entries as whole sets in the Set picker, not as s
 
 test("Lookup's NCP set rows open that set in Battle through the shared active set", () => {
   const source = readFileSync(new URL("../src/ui/lookup-page.js", import.meta.url), "utf8");
-  assert.match(source, /row\.querySelector\("\.set-row-identity"\)\.append\(ncpCalculatorLink\(set\)\)/);
+  assert.match(source, /title: ncpCalculatorLink\(set\),/);
   assert.match(source, /link\.href = `\.\/battle\.html\?left=\$\{encodeURIComponent\(entry\.id\)\}`/);
   assert.match(source, /activeSetStore\.writeSet\(ncpActiveSet\(entry, set, defaults\)\)/);
 });
