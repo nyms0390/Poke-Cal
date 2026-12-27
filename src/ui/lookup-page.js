@@ -14,6 +14,7 @@ import { abilityTypeImmunity } from "../data/ability-immunities.js";
 import { activeSetFromState, createActiveSetStore } from "../data/active-set.js";
 import { commonTeammates, megaFamily } from "../data/pokemon.js";
 import { championsDefaultsForPokemon, parseUsageSpread, topUsageEntry } from "../data/usage-defaults.js";
+import { ncpActiveSet } from "../data/ncp-data.js";
 import { totalBaseStats } from "../engine/stats.js";
 import { defensiveMatchups } from "../engine/type-chart.js";
 import {
@@ -633,7 +634,27 @@ function renderNcpSetCard(set) {
       ability: abilityEntry ? "" : localizedCatalogValue(set.ability, abilityLookup) || "—",
     },
   ));
+  row.querySelector(".set-row-identity").append(ncpCalculatorLink(set));
   return row;
+}
+
+// Opens Battle with this set on Your side. The click hands the set over through the shared
+// active set (as Lookup already does with the usage defaults), so Builder and Speed Tiers get
+// it too; a blank setdex field keeps the Champions default.
+function ncpCalculatorLink(set) {
+  const entry = selectedPokemon;
+  const link = document.createElement("a");
+  link.className = "ncp-set-calculator";
+  link.href = `./battle.html?left=${encodeURIComponent(entry.id)}`;
+  link.textContent = t("lookup.openCalculator");
+  const handOff = () => {
+    const defaults = activeSetFromState(championsDefaultsForPokemon(entry, { abilityLookup, moveLookup, items }));
+    activeSetStore.writeSet(ncpActiveSet(entry, set, defaults));
+  };
+  // A middle click opens the link in a new tab without a click event.
+  link.addEventListener("click", handOff);
+  link.addEventListener("auxclick", handOff);
+  return link;
 }
 
 function renderAbilities(abilities) {
