@@ -80,7 +80,7 @@ test("Saved teams lists only saved teams, and Copy to My teams copies one while 
   assert.equal(link.textContent, "Copied “Ash · Regional” to My teams.");
 });
 
-test("My teams still reads your own list and has no Copy to My teams", async () => {
+test("My teams still reads your own list and runs without Copy to My teams", async () => {
   const storage = memoryStorage();
   myTeams.createMyTeamStore(storage).createTeam({ name: "Mine", members: [PELIPPER] });
   myTeams.createMyTeamStore(storage, { key: myTeams.SAVED_TEAMS_STORAGE_KEY }).createTeam({ name: "Theirs" });
