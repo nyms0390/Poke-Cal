@@ -75,7 +75,6 @@ test("the Items page lists the Champions catalog with search, kind filter and fo
   assert.match(source, /cell\.colSpan = COLUMN_COUNT;/);
   assert.match(source, /const COLUMN_COUNT = 4;/);
   assert.match(source, /effectOf: \(item\) => localizedEffectText\(item, getLocale\(\)\)\.text/);
-  assert.match(html, /<a class="active" href="\.\/items\.html" aria-current="page">Items<\/a>/);
   assert.match(html, /<script type="module" src="\.\/src\/ui\/items-page\.js"><\/script>/);
 });
 

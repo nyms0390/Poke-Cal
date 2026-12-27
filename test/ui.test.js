@@ -1108,7 +1108,7 @@ test("standalone moves page keeps the four combined filters and full catalog tab
   const html = readFileSync(new URL("../moves.html", import.meta.url), "utf8");
   const source = readFileSync(new URL("../src/ui/moves-page.js", import.meta.url), "utf8");
 
-  assert.match(html, /<a class="active" href="\.\/moves\.html" aria-current="page">Moves<\/a>/);
+  assert.match(html, /<a href="\.\/moves\.html" aria-current="page" data-i18n="nav\.moves">Moves<\/a>/);
   for (const id of ["move-search", "move-type", "move-category", "move-property", "move-count", "move-list"]) {
     assert.match(html, new RegExp(`id="${id}"`));
   }
@@ -1141,64 +1141,142 @@ test("standalone moves page sorts the catalog table with the same header buttons
   assert.match(source, /aria-sort/);
 });
 
-test("all pages expose the Moves navigation link", () => {
-  for (const page of ["index.html", "battle.html", "builder.html", "matchups.html", "speed.html", "teams.html", "my-teams.html"]) {
-    const html = readFileSync(new URL(`../${page}`, import.meta.url), "utf8");
-    assert.match(html, /<a href="\.\/moves\.html">Moves<\/a>/, page);
-  }
-});
+// The header every page carries: four destinations, with the current one opened into its views.
+const NAV_DESTINATIONS = [
+  { id: "calc", href: "./battle.html", label: "Calc", views: [["./battle.html", "1v1"], ["./battle-2v2.html", "2v2"]] },
+  {
+    id: "team",
+    href: "./my-teams.html",
+    label: "My team",
+    views: [
+      ["./my-teams.html", "Team"],
+      ["./builder.html", "Builder"],
+      ["./speed.html", "Speed Tiers"],
+      ["./matchups.html", "Matchups"],
+      ["./compare.html", "Compare sets"],
+    ],
+  },
+  { id: "dex", href: "./index.html", label: "Dex", views: [["./index.html", "Pokémon"], ["./moves.html", "Moves"], ["./items.html", "Items"]] },
+  { id: "meta", href: "./teams.html", label: "Meta", views: [] },
+];
+const NAV_PAGES = {
+  "battle.html": "calc",
+  "battle-2v2.html": "calc",
+  "accuracy.html": "calc",
+  "my-teams.html": "team",
+  "builder.html": "team",
+  "speed.html": "team",
+  "matchups.html": "team",
+  "compare.html": "team",
+  "index.html": "dex",
+  "moves.html": "dex",
+  "items.html": "dex",
+  "teams.html": "meta",
+};
 
-test("all pages place Moves in the second navigation slot", () => {
-  for (const page of ["index.html", "battle.html", "builder.html", "matchups.html", "speed.html", "teams.html", "my-teams.html", "moves.html"]) {
-    const html = readFileSync(new URL(`../${page}`, import.meta.url), "utf8");
-    const nav = html.match(/<nav class="page-nav"[\s\S]*?<\/nav>/)?.[0] ?? "";
+function readPageNav(page) {
+  const html = readFileSync(new URL(`../${page}`, import.meta.url), "utf8");
+  const nav = html.match(/<nav class="page-nav"[\s\S]*?<\/nav>/)?.[0] ?? "";
+  const anchors = [...nav.matchAll(/<a ([^>]*)>([^<]+)<\/a>/g)].map(([, attributes, label]) => ({
+    label,
+    href: attributes.match(/href="([^"]+)"/)?.[1],
+    dest: attributes.match(/data-dest="([^"]+)"/)?.[1],
+    current: attributes.match(/aria-current="([^"]+)"/)?.[1],
+    active: /class="nav-dest active"/.test(attributes),
+    key: attributes.match(/data-i18n="([^"]+)"/)?.[1],
+  }));
+  return { html, nav, anchors };
+}
+
+test("every page's header lists the four destinations in order: Calc, My team, Dex, Meta", () => {
+  for (const page of Object.keys(NAV_PAGES)) {
+    const { anchors } = readPageNav(page);
     assert.deepEqual(
-      [...nav.matchAll(/<a(?: class="active")? href="([^"]+)"(?: aria-current="page")?>([^<]+)<\/a>/g)].slice(0, 2).map(([, href, label]) => [href, label]),
-      [["./index.html", "Lookup"], ["./moves.html", "Moves"]],
+      anchors.filter((anchor) => anchor.dest).map(({ dest, href, label }) => [dest, href, label]),
+      NAV_DESTINATIONS.map(({ id, href, label }) => [id, href, label]),
       page,
     );
+    // Every link is translated by key, so a re-render or a language switch cannot miss one.
+    assert.ok(anchors.every((anchor) => anchor.key), page);
   }
 });
 
-test("every page links Matchups right after Builder, and Matchups marks itself current", () => {
-  for (const page of ["index.html", "moves.html", "battle.html", "builder.html", "matchups.html", "speed.html", "teams.html", "my-teams.html"]) {
-    const html = readFileSync(new URL(`../${page}`, import.meta.url), "utf8");
-    const nav = html.match(/<nav class="page-nav"[\s\S]*?<\/nav>/)?.[0] ?? "";
-    const links = [...nav.matchAll(/<a(?: class="active")? href="([^"]+)"(?: aria-current="page")?>([^<]+)<\/a>/g)]
-      .map(([, href]) => href);
-    assert.equal(links[links.indexOf("./builder.html") + 1], "./matchups.html", page);
+test("each page opens only its own destination into views, and marks exactly one link as the page", () => {
+  for (const [page, current] of Object.entries(NAV_PAGES)) {
+    const { nav, anchors } = readPageNav(page);
+    const destination = NAV_DESTINATIONS.find(({ id }) => id === current);
+    assert.deepEqual(anchors.filter((anchor) => anchor.active).map((anchor) => anchor.dest), [current], page);
+    assert.equal((nav.match(/class="nav-group/g) ?? []).length, 1, page);
+    const views = anchors.filter((anchor) => !anchor.dest);
+    assert.deepEqual(views.map(({ href, label }) => [href, label]), destination.views, page);
+    // Accuracy belongs to Calc but is none of its views, so nothing there is the current page.
+    const expectedPage = page === "accuracy.html" ? [] : [`./${page}`];
+    assert.deepEqual(anchors.filter((anchor) => anchor.current === "page").map((anchor) => anchor.href), expectedPage, page);
+    // A destination with views is current as a group ("true"); the page itself is one of its views.
+    const active = anchors.find((anchor) => anchor.active);
+    assert.equal(active.current, destination.views.length > 0 ? "true" : "page", page);
+  }
+});
+
+test("the views live only in the header: no page repeats them as a switch under its title", () => {
+  for (const page of Object.keys(NAV_PAGES)) {
+    const { html } = readPageNav(page);
+    assert.doesNotMatch(html, /class="view-switch"/, page);
   }
   const matchups = readFileSync(new URL("../matchups.html", import.meta.url), "utf8");
-  assert.match(matchups, /<a class="active" href="\.\/matchups\.html" aria-current="page">Matchups<\/a>/);
   assert.match(matchups, /<script type="module" src="\.\/src\/ui\/matchups-page\.js"><\/script>/);
   const builder = readFileSync(new URL("../builder.html", import.meta.url), "utf8");
   assert.match(builder, /id="builder-matchups-link"[^>]+href="\.\/matchups\.html"/);
 });
 
-test("every page orders the nav as the tuning flow: Speed Tiers, Builder, Matchups", () => {
-  for (const page of ["index.html", "moves.html", "battle.html", "battle-2v2.html", "builder.html", "matchups.html", "speed.html", "teams.html", "my-teams.html"]) {
-    const html = readFileSync(new URL(`../${page}`, import.meta.url), "utf8");
-    const nav = html.match(/<nav class="page-nav"[\s\S]*?<\/nav>/)?.[0] ?? "";
-    const links = [...nav.matchAll(/<a(?: class="active")? href="([^"]+)"(?: aria-current="page")?>([^<]+)<\/a>/g)]
-      .map(([, href]) => href);
-    assert.deepEqual(links, [
-      "./index.html",
-      "./moves.html",
-      "./battle.html",
-      "./speed.html",
-      "./builder.html",
-      "./matchups.html",
-      "./teams.html",
-    ], page);
-  }
+test("the current destination and its views share one capsule above phone widths", () => {
+  const styles = readFileSync(new URL("../src/styles.css", import.meta.url), "utf8");
+  const wide = styles.match(/@media \(min-width: 701px\) \{\s*\/\* The current destination[\s\S]*?\n\}\n/)?.[0] ?? "";
+  const group = wide.match(/\.lookup-header \.nav-group \{([^}]*)\}/)?.[1] ?? "";
+  assert.match(group, /border: 1px solid var\(--accent\)/);
+  assert.match(group, /border-radius: 999px/);
+  assert.match(wide, /\.lookup-header \.nav-views \{[^}]*border-left: 1px solid var\(--line\)/);
+  // The selected view takes the site-wide selected fill, without a second teal edge.
+  const selected = wide.match(/\.nav-views a\[aria-current="page"\] \{([^}]*)\}/)?.[1] ?? "";
+  assert.match(selected, /background: var\(--surface-tint\)/);
+  assert.doesNotMatch(selected, /border/);
 });
 
-test("Battle and the 2v2 calculator share one view switch, and Battle stays current in the nav", () => {
+test("phones get the views as the header's scrolling row and the destinations as a bottom bar", () => {
+  const styles = readFileSync(new URL("../src/styles.css", import.meta.url), "utf8");
+  const phone = styles.match(/@media \(max-width: 700px\) \{\s*main \{[\s\S]*?\n\}\n/)?.[0] ?? "";
+  // The capsule's boxes dissolve, so the views sit directly in the scrolling row.
+  assert.match(phone, /\.lookup-header \.nav-group,\s*\.lookup-header \.nav-views \{\s*display: contents;/);
+  const bar = phone.match(/\.lookup-header \.page-nav a\.nav-dest \{([^}]*)\}/)?.[1] ?? "";
+  assert.match(bar, /position: fixed/);
+  assert.match(bar, /bottom: 0/);
+  assert.match(bar, /width: 25%/);
+  assert.match(bar, /env\(safe-area-inset-bottom\)/);
+  for (const [index, { id }] of NAV_DESTINATIONS.entries()) {
+    const rule = phone.match(new RegExp(`a\\.nav-dest\\[data-dest="${id}"\\] \\{([^}]*)\\}`))?.[1] ?? "";
+    assert.match(rule, new RegExp(`left: ${index === 0 ? "0" : `${index * 25}%`};`), id);
+    // Each destination has an icon to carry the bar.
+    assert.match(styles, new RegExp(`\\.nav-dest\\[data-dest="${id}"\\] \\{\\s*--nav-icon: url\\(`), id);
+  }
+  // Keyboard focus is an outline at every width (the old underline is gone from both), so the
+  // rule sits outside the width queries, and focus scrolling stops above the bar.
+  const unscoped = styles.replace(/@media[^{]*\{[\s\S]*?\n\}\n/g, "");
+  assert.match(
+    unscoped,
+    /a\.nav-dest:focus-visible,\s*\.lookup-header \.page-nav \.nav-views a:focus-visible \{\s*outline: 2px solid var\(--accent\)/,
+  );
+  assert.match(phone, /\n  html \{\s*scroll-padding-bottom: calc\(var\(--tab-bar-height\)/);
+  // The page ends above the bar, and the pinned editor bar sits on top of it.
+  assert.match(phone, /\n  body \{\s*padding-bottom: calc\(var\(--tab-bar-height\) \+ env\(safe-area-inset-bottom\)\);/);
+  const pinned = styles.slice(styles.lastIndexOf("@media (max-width: 700px)"));
+  assert.match(pinned, /\.sheet-bar \{\s*bottom: calc\(var\(--tab-bar-height\) \+ env\(safe-area-inset-bottom\)\);/);
+});
+
+test("Battle and the 2v2 calculator are the two views of Calc, and share the field strip", () => {
   for (const [page, current] of [["battle.html", "battle"], ["battle-2v2.html", "battle-2v2"]]) {
     const html = readFileSync(new URL(`../${page}`, import.meta.url), "utf8");
-    assert.match(html, /<h1[^>]*>[^<]*<\/h1>\s*<p class="intro"[^>]*>[^<]*<\/p>\s*<nav class="view-switch"/, page);
     assert.match(html, new RegExp(`<a href="\\./${current}\\.html" aria-current="page"`), page);
-    assert.match(html, /<a class="active" href="\.\/battle\.html" aria-current="page">Battle Calculator<\/a>/, page);
+    assert.match(html, /<a class="nav-dest active" data-dest="calc" href="\.\/battle\.html" aria-current="true"/, page);
   }
   const turn = readFileSync(new URL("../battle-2v2.html", import.meta.url), "utf8");
   assert.match(turn, /<script type="module" src="\.\/src\/ui\/battle-2v2-page\.js"><\/script>/);
@@ -1213,14 +1291,11 @@ test("Battle and the 2v2 calculator share one view switch, and Battle stays curr
   }
 });
 
-test("Teams and My teams share one view switch, and Battle shows the saved-team strip", () => {
-  const teams = readFileSync(new URL("../teams.html", import.meta.url), "utf8");
+test("My teams is the Team view of My team, and Battle shows the saved-team strip", () => {
   const mine = readFileSync(new URL("../my-teams.html", import.meta.url), "utf8");
-  for (const [html, current] of [[teams, "teams"], [mine, "my-teams"]]) {
-    assert.match(html, /<h1[^>]*>[^<]*<\/h1>\s*<p class="intro"[^>]*>[^<]*<\/p>\s*<nav class="view-switch"/);
-    assert.match(html, new RegExp(`<a href="\\./${current}\\.html" aria-current="page"`));
-    assert.match(html, /<a class="active" href="\.\/teams\.html" aria-current="page">Teams<\/a>/);
-  }
+  assert.match(mine, /<a href="\.\/my-teams\.html" aria-current="page" data-i18n="nav\.viewTeam">Team<\/a>/);
+  // The page is titled for what it holds, now that it no longer sits under Teams.
+  assert.match(mine, /<h1 data-i18n="myTeams\.viewMine">My teams<\/h1>/);
   assert.match(mine, /<script type="module" src="\.\/src\/ui\/my-teams-page\.js"><\/script>/);
   // Members are added and edited in the shared set editor, opened in a dialog.
   const controller = readFileSync(new URL("../src/ui/my-teams-page.js", import.meta.url), "utf8");
@@ -1258,10 +1333,8 @@ test("Matchups opens the set comparison and the comparison edits in the shared e
   const compare = readFileSync(new URL("../compare.html", import.meta.url), "utf8");
   const controller = readFileSync(new URL("../src/ui/compare-page.js", import.meta.url), "utf8");
   const battle = readFileSync(new URL("../src/ui/battle-page.js", import.meta.url), "utf8");
-  // Matchups and Compare sets share one view switch; each marks itself as the current view.
+  // Matchups and Compare sets are neighbouring views of My team; each marks itself current.
   for (const [html, current] of [[matchups, "matchups"], [compare, "compare"]]) {
-    // The switch sits under the page title and intro.
-    assert.match(html, /<h1[^>]*>[^<]*<\/h1>\s*<p class="intro"[^>]*>[^<]*<\/p>\s*<nav class="view-switch"/);
     assert.match(html, new RegExp(`href="\\./${current}\\.html" aria-current="page"`));
   }
   for (const id of ["compare-set-editor", "compare-variant-list", "compare-selected", "compare-summary-counts", "compare-matrix-body", "compare-filter"]) {
@@ -1824,7 +1897,7 @@ test("Battle's team strip drops its card frame while no team is saved, on both v
   assert.match(rule, /background: transparent/);
 });
 
-test("phones get a two-row header: brand with the language control, then one scrolling row of links", () => {
+test("phones get a two-row header: brand with the language control, then one scrolling row of views", () => {
   const styles = readFileSync(new URL("../src/styles.css", import.meta.url), "utf8");
   const phone = styles.match(/@media \(max-width: 700px\) \{\s*main \{[\s\S]*?\n\}\n/)?.[0] ?? "";
   const navRule = phone.match(/\.lookup-header \.page-nav \{([^}]*)\}/)?.[1] ?? "";
@@ -1836,7 +1909,7 @@ test("phones get a two-row header: brand with the language control, then one scr
   assert.match(navRule, /scroll-padding-inline: 8px 40px/);
   assert.match(phone, /\.lookup-header \.page-nav a \{[^}]*min-width: 44px;[^}]*min-height: 44px;/);
   assert.match(phone, /\.lookup-header \.language-switch > span \{[^}]*clip-path: inset\(50%\)/);
-  const wrapped = styles.match(/@media \(max-width: 1050px\) \{[\s\S]*?\n\}\n/)?.[0] ?? "";
+  const wrapped = styles.match(/@media \(max-width: 1100px\) \{[\s\S]*?\n\}\n/)?.[0] ?? "";
   assert.match(wrapped, /\.lookup-header \.language-switch \{[^}]*position: absolute/);
   for (const page of ["index.html", "battle.html", "speed.html"]) {
     const html = readFileSync(new URL(`../${page}`, import.meta.url), "utf8");

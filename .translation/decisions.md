@@ -38,7 +38,12 @@
 
 ## 2026-12-27
 
-- Decision: Items page (Dex > Items) = 道具, catalog title 道具圖鑑; kind filter 種類 with 超級石 (Mega Stone), 樹果 (Berry), 其他 (other items; shown only in the filter), 所有道具; usage column 使用率.
+- Decision: The four nav destinations are 計算 (Calc), 我的隊伍 (My team), 圖鑑 (Dex) and 賽事 (Meta). Their views reuse the existing page names (配招構築, 速度線, 對位分析, 比較配置, 招式); the two new view names are 隊伍 (Team) and 寶可夢 (Pokémon).
+- Context: Four-destination navigation. The wording is Claude's proposal; the owner chose the structure and has not yet reviewed these labels.
+- Locale: zh-TW
+- Status: proposed
+
+- Decision: Items page (Dex > Items) = 道具 (also the Dex capsule view `nav.viewItems`), catalog title 道具圖鑑; kind filter 種類 with 超級石 (Mega Stone), 樹果 (Berry), 其他 (other items; shown only in the filter), 所有道具; usage column 使用率.
 - Context: New Items page in the four-destination navigation regroup; follows 招式 / 招式圖鑑 on the Moves page.
 - Locale: zh-TW
 - Status: proposed (owner to confirm)

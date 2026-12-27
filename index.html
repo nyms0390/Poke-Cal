@@ -21,13 +21,17 @@
       <header class="lookup-header">
         <a class="lookup-brand" href="./index.html" aria-label="PokéCal home" translate="no">Poké<span>Cal</span></a>
         <nav class="page-nav" aria-label="PokéCal pages">
-          <a class="active" href="./index.html" aria-current="page">Lookup</a>
-          <a href="./moves.html">Moves</a>
-          <a href="./battle.html">Battle Calculator</a>
-          <a href="./speed.html">Speed Tiers</a>
-          <a href="./builder.html">Builder</a>
-          <a href="./matchups.html">Matchups</a>
-          <a href="./teams.html">Teams</a>
+          <a class="nav-dest" data-dest="calc" href="./battle.html" data-i18n="nav.calc">Calc</a>
+          <a class="nav-dest" data-dest="team" href="./my-teams.html" data-i18n="nav.myTeam">My team</a>
+          <span class="nav-group">
+            <a class="nav-dest active" data-dest="dex" href="./index.html" aria-current="true" data-i18n="nav.dex">Dex</a>
+            <span class="nav-views">
+              <a href="./index.html" aria-current="page" data-i18n="nav.viewPokemon">Pokémon</a>
+              <a href="./moves.html" data-i18n="nav.moves">Moves</a>
+              <a href="./items.html" data-i18n="nav.viewItems">Items</a>
+            </span>
+          </span>
+          <a class="nav-dest" data-dest="meta" href="./teams.html" data-i18n="nav.meta">Meta</a>
           <label class="language-switch">
             <span>Language</span>
             <select data-language-switch aria-label="Language">
