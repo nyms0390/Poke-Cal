@@ -121,7 +121,6 @@ test("a member is marked loaded only in the row of the side that holds it", () =
   const view = mount({ held: { attacker: [set], defender: [set] } });
   const [incineroar] = view.rows.attacker.members.children;
   assert.equal(incineroar.classList.contains("is-loaded"), true);
-  assert.equal(incineroar.getAttribute("aria-pressed"), "true");
   assert.equal(view.rows.defender.members.children[0].classList.contains("is-loaded"), false);
 });
 

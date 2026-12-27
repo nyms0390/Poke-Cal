@@ -136,7 +136,6 @@ function mountRow(row, { side, store, sideLabel, getCatalogs, sideSets, onLoad, 
       mark.hidden = !edited;
       mark.firstChild.textContent = t("teamPanel.edited");
       button.classList.toggle("is-loaded", sets.length > 0);
-      button.setAttribute("aria-pressed", String(sets.length > 0));
     }
   }
 

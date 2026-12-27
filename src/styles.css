@@ -9645,16 +9645,17 @@ main > .my-teams-editor {
 
 .battle-team-controls {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px 12px;
 }
 
+/* A zero basis keeps Save beside the list; only a long "save as a new team" button wraps. */
 .battle-team-pick {
   display: flex;
-  flex: 1 1 auto;
+  flex: 1 1 0%;
   align-items: center;
   gap: 8px;
-  min-width: 0;
   font-size: var(--type-label);
   font-weight: 600;
 }
@@ -9667,7 +9668,7 @@ main > .my-teams-editor {
 
 .battle-team-pick select {
   flex: 1 1 auto;
-  min-width: 0;
+  min-width: 7rem;
   max-width: 280px;
 }
 
@@ -9810,6 +9811,8 @@ main > .my-teams-editor {
     white-space: nowrap;
   }
 
+  /* Phones reach My teams and Saved teams from the bottom bar, so each row keeps to the list,
+     Save and the members (as in the chosen mockup). */
   .battle-team-manage {
     display: none;
   }

@@ -59,7 +59,8 @@ const elements = {
 
 // One controller for both lists: my-teams.html (your own teams) and saved-teams.html (other
 // players' teams, docs/DECISIONS.md "Saved teams"), which marks its workspace
-// data-team-list="saved". Saved teams has no Open in Battle and adds Copy to My teams.
+// data-team-list="saved". Saved teams adds Copy to My teams; its Open in Battle selects the
+// team for Battle's Their team row.
 const savedList = document.querySelector(".my-teams-tool")?.dataset.teamList === "saved";
 const store = createMyTeamStore(browserStorage(), {
   ...(savedList ? { key: SAVED_TEAMS_STORAGE_KEY } : {}),
