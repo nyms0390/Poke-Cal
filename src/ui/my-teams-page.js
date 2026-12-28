@@ -18,6 +18,7 @@ import { getLocale, initI18n, localizedName, onLocaleChange, t, translateSubtree
 import { confirmDialog } from "./app-dialog.js";
 import { applyControl, createSideState } from "./battle-state.js";
 import { catalogLoadedStatus, loadCatalogs, showStatus } from "./bootstrap.js";
+import { openTeamInBattle } from "./battle-team-strip.js";
 import { browserStorage } from "./components.js";
 import { memberSetRow, teamMemberSprites } from "./my-teams-ui.js";
 import { mountSetEditor } from "./set-editor.js";
@@ -59,8 +60,8 @@ const elements = {
 
 // One controller for both lists: my-teams.html (your own teams) and saved-teams.html (other
 // players' teams, docs/DECISIONS.md "Saved teams"), which marks its workspace
-// data-team-list="saved". Saved teams adds Copy to My teams; its Open in Battle selects the
-// team for Battle's Their team row.
+// data-team-list="saved". Saved teams adds Copy to My teams. Open in Battle puts the team in
+// Battle's Your team row (My teams) or Their team row (Saved teams).
 const savedList = document.querySelector(".my-teams-tool")?.dataset.teamList === "saved";
 const store = createMyTeamStore(browserStorage(), {
   ...(savedList ? { key: SAVED_TEAMS_STORAGE_KEY } : {}),
@@ -133,7 +134,9 @@ attachShareLinkField(elements.shareUrl);
 elements.remove.addEventListener("click", deleteSelectedTeam);
 elements.open?.addEventListener("click", () => {
   const team = store.selectedTeam();
-  if (team) store.selectTeam(team.id);
+  if (!team) return;
+  store.selectTeam(team.id);
+  openTeamInBattle(browserStorage(), savedList ? "saved" : "mine", team.id);
 });
 elements.dialogClose.addEventListener("click", () => elements.dialog.close());
 elements.cancel.addEventListener("click", () => elements.dialog.close());

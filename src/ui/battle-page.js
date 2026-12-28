@@ -294,7 +294,9 @@ const fieldConditionsPreview = document.querySelector("#field-conditions-preview
 document.querySelector("#field-summary-card .set-summary-text")?.append(fieldConditionsPreview);
 
 const teamStrip = mountBattleTeamStrip(document.querySelector(".battle-team-strip"), {
-  stores: { attacker: myTeamStore, defender: savedTeamStore },
+  lists: { mine: myTeamStore, saved: savedTeamStore },
+  startLists: { attacker: "mine", defender: "saved" },
+  storage: browserStorage(),
   sides: ["attacker", "defender"],
   getCatalogs: () => (pokemon.length > 0
     ? { ...setPasteCatalogs(), abilityLookup, itemLookup, moveLookup }

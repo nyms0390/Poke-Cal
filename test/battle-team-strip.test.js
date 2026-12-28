@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { buildAbilityLookup, buildItemLookup, buildMoveLookup } from "../src/data/catalog.js";
 import { SAVED_TEAMS_STORAGE_KEY, createMyTeamStore } from "../src/data/my-teams.js";
 import { setFromPaste } from "../src/data/team-sets.js";
-import { mountBattleTeamStrip } from "../src/ui/battle-team-strip.js";
+import { mountBattleTeamStrip, openTeamInBattle } from "../src/ui/battle-team-strip.js";
 
 const load = (file) => JSON.parse(readFileSync(new URL(`../public/web/${file}`, import.meta.url), "utf8"));
 const abilities = load("abilities.json");
@@ -64,8 +64,9 @@ function strip(sides) {
     const select = node("select");
     const save = node("button");
     const members = node();
-    rows[side] = { row, select, save, members };
-    row.querySelector = (selector) => ({ select, ".battle-team-members": members, ".team-action": save })[selector];
+    const manage = node("a");
+    rows[side] = { row, select, save, members, manage };
+    row.querySelector = (selector) => ({ select, ".battle-team-members": members, ".team-action": save, ".battle-team-manage": manage })[selector];
   }
   const status = node("p");
   root.querySelector = (selector) => {
@@ -83,16 +84,17 @@ function memoryStorage() {
 
 globalThis.document = { createElement: node, createTextNode: (text) => ({ textContent: text }) };
 
-function mount({ held = {}, sideSaves = () => [] } = {}) {
-  const storage = memoryStorage();
+function mount({ held = {}, sideSaves = () => [], storage = memoryStorage() } = {}) {
   const mine = createMyTeamStore(storage);
   const saved = createMyTeamStore(storage, { key: SAVED_TEAMS_STORAGE_KEY });
-  mine.createTeam({ name: "Rain", members: [INCINEROAR, PELIPPER] });
-  saved.createTeam({ name: "Ash · Regional", members: [CHARIZARD] });
+  if (!mine.listTeams().length) mine.createTeam({ name: "Rain", members: [INCINEROAR, PELIPPER] });
+  if (!saved.listTeams().length) saved.createTeam({ name: "Ash · Regional", members: [CHARIZARD] });
   const view = strip(["attacker", "defender"]);
   const loads = [];
   const teamStrip = mountBattleTeamStrip(view.root, {
-    stores: { attacker: mine, defender: saved },
+    lists: { mine, saved },
+    startLists: { attacker: "mine", defender: "saved" },
+    storage,
     sides: ["attacker", "defender"],
     getCatalogs: () => catalogs,
     sideSets: (side) => held[side] ?? [],
@@ -100,15 +102,23 @@ function mount({ held = {}, sideSaves = () => [] } = {}) {
     sideSaves,
   });
   teamStrip.render();
-  return { ...view, loads, mine, saved, teamStrip };
+  return { ...view, loads, mine, saved, teamStrip, storage };
+}
+
+// The select's groups as [label, [option texts]], and the chosen option's value.
+const groups = (select) => select.children.map((group) => [group.attributes.label, group.children.map((option) => option.textContent)]);
+function choose(select, text) {
+  select.value = select.children.flatMap((group) => group.children).find((option) => option.textContent === text).value;
+  select.listeners.input();
 }
 
 const memberNames = (members) => members.children.map((button) => button.children[1].textContent);
 
-test("each row lists its own store and a tap loads into that row's side", () => {
+test("both rows offer every team; your side starts on My teams and theirs on Saved teams", () => {
   const view = mount();
-  assert.deepEqual(view.rows.attacker.select.children.map((option) => option.textContent), ["Rain"]);
-  assert.deepEqual(view.rows.defender.select.children.map((option) => option.textContent), ["Ash · Regional"]);
+  for (const side of ["attacker", "defender"]) {
+    assert.deepEqual(groups(view.rows[side].select), [["My teams", ["Rain"]], ["Saved teams", ["Ash · Regional"]]], side);
+  }
   assert.deepEqual(memberNames(view.rows.attacker.members), ["Incineroar", "Pelipper"]);
   assert.deepEqual(memberNames(view.rows.defender.members), ["Charizard"]);
   view.rows.defender.members.children[0].click();
@@ -122,6 +132,20 @@ test("a member is marked loaded only in the row of the side that holds it", () =
   const [incineroar] = view.rows.attacker.members.children;
   assert.equal(incineroar.classList.contains("is-loaded"), true);
   assert.equal(view.rows.defender.members.children[0].classList.contains("is-loaded"), false);
+});
+
+test("a team of your own can play their side, and each row keeps its own pick", () => {
+  const view = mount();
+  choose(view.rows.defender.select, "Rain");
+  assert.deepEqual(memberNames(view.rows.defender.members), ["Incineroar", "Pelipper"]);
+  assert.deepEqual(memberNames(view.rows.attacker.members), ["Incineroar", "Pelipper"]);
+  view.rows.defender.members.children[1].click();
+  assert.deepEqual(view.loads, [["Pelipper", "defender"]]);
+  assert.equal(view.rows.defender.manage.href, "./my-teams.html");
+  choose(view.rows.attacker.select, "Ash · Regional");
+  const again = mount({ storage: view.storage });
+  assert.deepEqual(memberNames(again.rows.attacker.members), ["Charizard"]);
+  assert.deepEqual(memberNames(again.rows.defender.members), ["Incineroar", "Pelipper"]);
 });
 
 test("Save in their row writes their side into Saved teams, not My teams", () => {
@@ -139,7 +163,9 @@ test("an empty list leaves only that row's save-as-new-team button", () => {
   const storage = memoryStorage();
   const view = strip(["own", "foe"]);
   const teamStrip = mountBattleTeamStrip(view.root, {
-    stores: { own: createMyTeamStore(storage), foe: createMyTeamStore(storage, { key: SAVED_TEAMS_STORAGE_KEY }) },
+    lists: { mine: createMyTeamStore(storage), saved: createMyTeamStore(storage, { key: SAVED_TEAMS_STORAGE_KEY }) },
+    startLists: { own: "mine", foe: "saved" },
+    storage,
     sides: ["own", "foe"],
     getCatalogs: () => catalogs,
     sideSets: () => [],
@@ -150,4 +176,14 @@ test("an empty list leaves only that row's save-as-new-team button", () => {
   assert.equal(view.root.classList.contains("is-empty"), true);
   assert.equal(view.rows.foe.row.classList.contains("is-empty"), true);
   assert.equal(view.rows.foe.save.textContent, "Save their side as a new team");
+});
+
+test("Open in Battle puts a saved team in their row, over the row's earlier pick", () => {
+  const view = mount();
+  choose(view.rows.defender.select, "Rain");
+  const other = view.saved.createTeam({ name: "Top cut", members: [PELIPPER] });
+  openTeamInBattle(view.storage, "saved", other.id);
+  const again = mount({ storage: view.storage });
+  assert.deepEqual(memberNames(again.rows.defender.members), ["Pelipper"]);
+  assert.deepEqual(memberNames(again.rows.attacker.members), ["Incineroar", "Pelipper"]);
 });

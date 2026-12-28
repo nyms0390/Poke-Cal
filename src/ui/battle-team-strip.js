@@ -1,33 +1,64 @@
 // The team strip above Battle's set cards, on both views (1v1 and 2v2): one row per side, each
-// with its own team list, a Save button for that side and one button per member. A tap in a row
-// loads into that row's side, so there is no side switch (docs/DECISIONS.md "Saved teams"): your
-// side's row reads My teams and their side's row reads Saved teams. The member a side holds is
-// marked, with an amber dot when that side's copy is edited. The page owns its sides: it tells
-// the strip what each side holds (`sideSets`), loads a member (`onLoad`) and lists what a side
-// saves (`sideSaves`).
+// with a team select, a Save button for that side and one button per member. A tap in a row
+// loads into that row's side, so there is no side switch (docs/DECISIONS.md "Saved teams"). Both
+// rows offer every stored team, My teams and Saved teams in two groups, so any team can play
+// either side; your side starts on My teams and their side on Saved teams, and each row
+// remembers its own pick. The member a side holds is marked, with an amber dot when that side's
+// copy is edited. The page owns its sides: it tells the strip what each side holds
+// (`sideSets`), loads a member (`onLoad`) and lists what a side saves (`sideSaves`).
 import { memberSlotFor, parseTeamMembers } from "../data/my-teams.js";
+import { createStorageStore } from "../data/storage-store.js";
 import { sameBuild, teamMemberSets } from "../data/team-sets.js";
 import { localizedName, t } from "../i18n.js";
 import { optionElement } from "./components.js";
 import { teamMemberSprite } from "./my-teams-ui.js";
 
 const SIDE_LABEL_KEYS = ["myTeams.sideOwn", "myTeams.sideFoe"];
+// Each row's team: { [side]: { list, id } }. Battle and 2v2 name their sides differently, so
+// the two views keep their own picks in one blob.
+export const BATTLE_TEAM_ROWS_STORAGE_KEY = "pokecal.battle-team-rows.v1";
+// The two lists, in the order both selects group them, with each list's page.
+const LISTS = [
+  { list: "mine", labelKey: "myTeams.listTitle", href: "./my-teams.html" },
+  { list: "saved", labelKey: "savedTeams.title", href: "./saved-teams.html" },
+];
 
 function normalizeId(value) {
   return String(value ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
 }
 
+function rowPicks(storage) {
+  return createStorageStore(storage, {
+    key: BATTLE_TEAM_ROWS_STORAGE_KEY,
+    createEmpty: () => ({ version: 1, rows: {} }),
+    isValid: (value) => value?.version === 1 && value.rows && typeof value.rows === "object",
+  });
+}
+
+// Open in Battle on My teams and Saved teams: the team goes on its list's usual side (your side
+// for My teams, their side for Saved teams) on both Battle views.
+export function openTeamInBattle(storage, list, id) {
+  const picks = rowPicks(storage);
+  const blob = picks.read();
+  for (const side of list === "saved" ? ["defender", "foe"] : ["attacker", "own"]) blob.rows[side] = { list, id };
+  picks.write(blob);
+}
+
 // root: the strip's <section>, holding one `.battle-team-row[data-side]` per side and a shared
 // `.battle-team-status`. sides: your side first ("attacker", "defender" on 1v1; "own", "foe" on
-// 2v2). stores: the team store each side's row reads, by side. getCatalogs(): { pokemon,
-// abilities, items, moves, abilityLookup, itemLookup, moveLookup }. sideSets(side): the active
-// sets ({ pokemonId, … }) that side holds. onLoad(parsed, side): load a member's parsed paste.
-// sideSaves(side): [{ pokemonId, name, text }].
-export function mountBattleTeamStrip(root, { stores, sides, getCatalogs, sideSets, onLoad, sideSaves }) {
+// 2v2). lists: { mine, saved } team stores. startLists: the list each side starts on, by side.
+// storage: where each row's pick is kept. getCatalogs(): { pokemon, abilities, items, moves,
+// abilityLookup, itemLookup, moveLookup }. sideSets(side): the active sets ({ pokemonId, … })
+// that side holds. onLoad(parsed, side): load a member's parsed paste. sideSaves(side):
+// [{ pokemonId, name, text }].
+export function mountBattleTeamStrip(root, { lists, startLists, storage = null, sides, getCatalogs, sideSets, onLoad, sideSaves }) {
   const status = root.querySelector(".battle-team-status");
+  const picks = rowPicks(storage);
   const rows = sides.map((side, index) => mountRow(root.querySelector(`.battle-team-row[data-side="${side}"]`), {
     side,
-    store: stores[side],
+    lists,
+    startList: startLists[side] ?? "mine",
+    picks,
     sideLabel: () => t(SIDE_LABEL_KEYS[index]),
     getCatalogs,
     sideSets,
@@ -51,34 +82,66 @@ export function mountBattleTeamStrip(root, { stores, sides, getCatalogs, sideSet
   return { render, sync };
 }
 
-function mountRow(row, { side, store, sideLabel, getCatalogs, sideSets, onLoad, sideSaves, say }) {
+function mountRow(row, { side, lists, startList, picks, sideLabel, getCatalogs, sideSets, onLoad, sideSaves, say }) {
   const select = row.querySelector("select");
   const members = row.querySelector(".battle-team-members");
   const save = row.querySelector(".team-action");
+  const manage = row.querySelector(".battle-team-manage");
   const pasteCatalogs = () => {
     const { pokemon, abilities, items, moves } = getCatalogs();
     return { pokemon, abilities, items, moves };
   };
 
   select.addEventListener("input", () => {
-    store.selectTeam(select.value);
+    const [list, ...rest] = select.value.split(":");
+    const id = rest.join(":");
+    if (!lists[list]?.getTeam(id)) return;
+    lists[list].selectTeam(id);
+    writePick({ list, id });
     say("");
     render();
   });
   save.addEventListener("click", saveSide);
 
-  const isEmpty = () => store.listTeams().length === 0;
+  const isEmpty = () => LISTS.every(({ list }) => lists[list].listTeams().length === 0);
+
+  function writePick(pick) {
+    const blob = picks.read();
+    blob.rows[side] = pick;
+    picks.write(blob);
+  }
+
+  // The row's team and its list: the row's own pick while that team exists, else the selected
+  // team of the list the side starts on, else of the other list.
+  function current() {
+    const pick = picks.read().rows[side];
+    const picked = pick && lists[pick.list]?.getTeam(pick.id);
+    if (picked) return { list: pick.list, team: picked };
+    const order = [startList, ...LISTS.map(({ list }) => list).filter((list) => list !== startList)];
+    for (const list of order) {
+      const team = lists[list].selectedTeam();
+      if (team) return { list, team };
+    }
+    return { list: startList, team: null };
+  }
 
   function render() {
     if (!getCatalogs()) return;
-    const savedTeams = store.listTeams();
-    const team = store.selectedTeam();
-    select.replaceChildren(...(savedTeams.length > 0
-      ? savedTeams.map((entry) => optionElement(entry.id, entry.name))
-      : [optionElement("", t("myTeams.emptyList"))]));
-    select.value = team?.id ?? "";
-    select.disabled = savedTeams.length === 0;
-    row.classList.toggle("is-empty", savedTeams.length === 0);
+    const { list, team } = current();
+    const groups = LISTS
+      .map(({ list: name, labelKey }) => ({ name, labelKey, teams: lists[name].listTeams() }))
+      .filter(({ teams }) => teams.length > 0)
+      .map(({ name, labelKey, teams }) => {
+        const group = document.createElement("optgroup");
+        group.setAttribute("label", t(labelKey));
+        group.append(...teams.map((entry) => optionElement(`${name}:${entry.id}`, entry.name)));
+        return group;
+      });
+    select.replaceChildren(...(groups.length > 0 ? groups : [optionElement("", t("myTeams.emptyList"))]));
+    select.value = team ? `${list}:${team.id}` : "";
+    select.disabled = groups.length === 0;
+    row.classList.toggle("is-empty", groups.length === 0);
+    if (manage) manage.href = LISTS.find((entry) => entry.list === list).href;
     save.textContent = t(team ? "myTeams.saveShort" : "myTeams.saveSideNew", { side: sideLabel() });
     save.setAttribute("aria-label", t(team ? "myTeams.saveSide" : "myTeams.saveSideNew", { side: sideLabel() }));
 
@@ -114,7 +177,7 @@ function mountRow(row, { side, store, sideLabel, getCatalogs, sideSets, onLoad, 
       editedText.className = "visually-hidden";
       edited.append(editedText);
       button.append(sprite, label, edited);
-      button.addEventListener("click", () => loadMember(store.getTeam(team.id), index));
+      button.addEventListener("click", () => loadMember(lists[list].getTeam(team.id), index));
       return button;
     }));
     sync();
@@ -126,7 +189,7 @@ function mountRow(row, { side, store, sideLabel, getCatalogs, sideSets, onLoad, 
     const catalogs = getCatalogs();
     if (!catalogs) return;
     const held = sideSets(side).filter((set) => set?.pokemonId);
-    const memberSets = teamMemberSets(store.selectedTeam(), catalogs);
+    const memberSets = teamMemberSets(current().team, catalogs);
     for (const button of members.querySelectorAll(".battle-team-member")) {
       const id = button.dataset.pokemonId;
       const member = memberSets[Number(button.dataset.memberIndex)];
@@ -152,14 +215,17 @@ function mountRow(row, { side, store, sideLabel, getCatalogs, sideSets, onLoad, 
     sync();
   }
 
-  // Saves this side's sets into the row's selected team: each over the member of the same
-  // species, else into a free place; with no team in the list yet, it starts one.
+  // Saves this side's sets into the row's team (in whichever list it is): each over the member
+  // of the same species, else into a free place; with no team at all, it starts one in the list
+  // the side starts on.
   function saveSide() {
     const saves = sideSaves(side).filter((entry) => entry?.pokemonId);
     if (saves.length === 0) return;
-    let team = store.selectedTeam();
+    let { list, team } = current();
+    const store = lists[list];
     if (!team) {
       const created = store.createTeam({ name: t("myTeams.defaultName", { number: 1 }), members: saves.map(({ text }) => text) });
+      writePick({ list, id: created.id });
       say(saves.map(({ name }) => t("myTeams.added", { name, team: created.name })).join(" "));
       render();
       return;

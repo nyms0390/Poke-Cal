@@ -184,7 +184,9 @@ const savedTeamStore = createMyTeamStore(browserStorage(), {
 // When a tap loads a new Pokémon into a side, it replaces the slot loaded longest ago (left first).
 let loadOrder = { own: ["ownLeft", "ownRight"], foe: ["foeLeft", "foeRight"] };
 const teamStrip = mountBattleTeamStrip($(".battle-team-strip"), {
-  stores: { own: myTeamStore, foe: savedTeamStore },
+  lists: { mine: myTeamStore, saved: savedTeamStore },
+  startLists: { own: "mine", foe: "saved" },
+  storage: browserStorage(),
   sides: ["own", "foe"],
   getCatalogs: () => catalogs,
   sideSets: (side) => sideSlots(side).filter((key) => slots[key]?.pokemon).map((key) => activeSetFromState(slots[key])),

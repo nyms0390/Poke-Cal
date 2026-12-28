@@ -1333,7 +1333,8 @@ test("My teams is the Team view of My team, and Battle shows the saved-team stri
     assert.deepEqual([...strip.matchAll(/class="battle-team-manage" href="([^"]+)"/g)].map(([, href]) => href), ["./my-teams.html", "./saved-teams.html"], page);
     assert.doesNotMatch(strip, /battle-team-target/, page);
     const source = readFileSync(new URL(`../src/ui/${controller}`, import.meta.url), "utf8");
-    assert.match(source, new RegExp(`stores: \\{ ${own}: myTeamStore, ${foe}: savedTeamStore \\}`), controller);
+    assert.match(source, /lists: \{ mine: myTeamStore, saved: savedTeamStore \}/, controller);
+    assert.match(source, new RegExp(`startLists: \\{ ${own}: "mine", ${foe}: "saved" \\}`), controller);
   }
 });
 
