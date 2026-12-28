@@ -181,3 +181,46 @@ test("leaves blank NCP fields out of the set text", async () => {
   );
   assert.equal(text, "Venusaur\nSPs: 2 HP / 32 SpA / 32 Spe\nModest Nature");
 });
+
+test("hands an NCP set over as the shared active set, keeping the defaults for blank fields", async () => {
+  const { ncpActiveSet } = await import("../src/data/ncp-data.js");
+  const { createActiveSetStore } = await import("../src/data/active-set.js");
+  const defaults = {
+    pokemonId: "pikachu",
+    nature: "Jolly",
+    abilityId: "lightningrod",
+    itemId: "focussash",
+    moveIds: ["fakeout", "nuzzle", "", ""],
+  };
+  const set = ncpActiveSet(
+    { id: "pikachu" },
+    {
+      nature: "Naive",
+      sps: { hp: 0, atk: 2, def: 0, spa: 32, spd: 0, spe: 32 },
+      ability: "",
+      item: "Light Ball",
+      moves: ["Fake Out", "Rising Voltage", "Volt Tackle", "Grass Knot"],
+    },
+    defaults,
+  );
+  assert.deepEqual(set, {
+    pokemonId: "pikachu",
+    nature: "Naive",
+    sp: { hp: 0, atk: 2, def: 0, spa: 32, spd: 0, spe: 32 },
+    abilityId: "lightningrod",
+    itemId: "lightball",
+    moveIds: ["fakeout", "risingvoltage", "volttackle", "grassknot"],
+  });
+  // The store's own normalizer accepts it as written.
+  const memory = new Map();
+  const store = createActiveSetStore({
+    getItem: (key) => memory.get(key) ?? null,
+    setItem: (key, value) => memory.set(key, String(value)),
+    removeItem: (key) => memory.delete(key),
+  });
+  store.writeSet(set);
+  assert.deepEqual(store.readSet().moveIds, set.moveIds);
+  assert.equal(store.readSet().itemId, "lightball");
+  // Defaults for another Pokémon are ignored.
+  assert.equal(ncpActiveSet({ id: "raichu" }, { sps: {}, moves: [] }, defaults).abilityId, "");
+});

@@ -29,6 +29,7 @@ Run the application and use the interface before judging it. For a whole-app cle
 |---|---|---|
 | `index.html` | Search, select, and inspect a Pokémon | No match, long or localized names, missing optional usage or spread data |
 | `moves.html` | Search and compare moves | Long effects, empty filters, narrow tables |
+| `items.html` | Find held items and their usage | Long effects, items without usage, narrow tables |
 | `battle.html` | Configure both sides and compare results | Keyboard selection, long set names, numeric boundaries, condition and result updates |
 | `battle-2v2.html` | Set four Pokémon, moves and targets for one turn | Target chips, spread moves, Sitrus between hits, Your turn / Their turn switch on phones |
 | `builder.html` | Change a spread and inspect matchup targets | Large results, sorting, empty results, long opponent names |

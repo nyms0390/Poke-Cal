@@ -1666,6 +1666,14 @@ button:disabled {
   line-height: 1.45;
 }
 
+.item-table .item-usage-cell {
+  white-space: nowrap;
+}
+
+.item-table .effect-cell {
+  width: 55%;
+}
+
 .empty-moves {
   color: var(--muted);
   text-align: center !important;
@@ -1961,6 +1969,35 @@ button:disabled {
    at a space inside its chip. */
 .ncp-set-row .set-row-moves {
   display: grid;
+}
+
+/* An NCP set's name row is the link that opens it in Battle: the name keeps its size and weight
+   in the link color, the arrow sits at the card's right edge, and the whole 44px row is the tap
+   target (the negative margin keeps the card's height). */
+.ncp-set-calculator {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  margin-block: -10px;
+  color: var(--accent-dark);
+  text-decoration: none;
+}
+
+.ncp-set-calculator:hover,
+.ncp-set-calculator:focus-visible {
+  color: var(--accent);
+}
+
+.ncp-set-calculator:hover .ncp-set-calculator-name {
+  text-decoration: underline;
+}
+
+.ncp-set-calculator:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-control);
 }
 
 /* ---------- Battle: layout ---------- */
@@ -5644,6 +5681,12 @@ textarea:focus-visible {
 
   .move-table .empty-moves {
     flex: 1;
+  }
+
+  /* An item card keeps name and usage on its first line, its tags and the effect under them. */
+
+  .item-table .item-usage-cell {
+    order: 3;
   }
 }
 
