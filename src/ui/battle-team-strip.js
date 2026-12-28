@@ -35,12 +35,13 @@ function rowPicks(storage) {
   });
 }
 
-// Open in Battle on My teams and Saved teams: the team goes on its list's usual side (your side
-// for My teams, their side for Saved teams) on both Battle views.
-export function openTeamInBattle(storage, list, id) {
+// Open in Battle on My teams and Saved teams (after selecting the team in its list): the row that
+// starts on that list (your side for My teams, their side for Saved teams, on both Battle views)
+// drops any pick from the other list, so it shows the selected team.
+export function openTeamInBattle(storage, list) {
   const picks = rowPicks(storage);
   const blob = picks.read();
-  for (const side of list === "saved" ? ["defender", "foe"] : ["attacker", "own"]) blob.rows[side] = { list, id };
+  for (const side of list === "saved" ? ["defender", "foe"] : ["attacker", "own"]) delete blob.rows[side];
   picks.write(blob);
 }
 
@@ -96,8 +97,16 @@ function mountRow(row, { side, lists, startList, picks, sideLabel, getCatalogs, 
     const [list, ...rest] = select.value.split(":");
     const id = rest.join(":");
     if (!lists[list]?.getTeam(id)) return;
-    lists[list].selectTeam(id);
-    writePick({ list, id });
+    if (list === startList) {
+      // A team from the row's own list is that list's selected team, so the row keeps following
+      // it when it is switched elsewhere (My teams, the team panel's menu, Saved teams).
+      lists[list].selectTeam(id);
+      writePick(null);
+    } else {
+      // A team from the other list is this row's own pick and leaves that list's selection,
+      // and with it the other row, alone.
+      writePick({ list, id });
+    }
     say("");
     render();
   });
@@ -107,22 +116,19 @@ function mountRow(row, { side, lists, startList, picks, sideLabel, getCatalogs, 
 
   function writePick(pick) {
     const blob = picks.read();
-    blob.rows[side] = pick;
+    if (pick) blob.rows[side] = pick;
+    else delete blob.rows[side];
     picks.write(blob);
   }
 
-  // The row's team and its list: the row's own pick while that team exists, else the selected
-  // team of the list the side starts on, else of the other list.
+  // The row's team and its list: a team picked from the other list while it exists, else the
+  // selected team of the row's own list (none when that list is empty: the row never borrows a
+  // team from the other list, so Save can't write one side into the other side's list).
   function current() {
     const pick = picks.read().rows[side];
-    const picked = pick && lists[pick.list]?.getTeam(pick.id);
+    const picked = pick && pick.list !== startList && lists[pick.list]?.getTeam(pick.id);
     if (picked) return { list: pick.list, team: picked };
-    const order = [startList, ...LISTS.map(({ list }) => list).filter((list) => list !== startList)];
-    for (const list of order) {
-      const team = lists[list].selectedTeam();
-      if (team) return { list, team };
-    }
-    return { list: startList, team: null };
+    return { list: startList, team: lists[startList].selectedTeam() };
   }
 
   function render() {
@@ -137,7 +143,8 @@ function mountRow(row, { side, lists, startList, picks, sideLabel, getCatalogs, 
         group.append(...teams.map((entry) => optionElement(`${name}:${entry.id}`, entry.name)));
         return group;
       });
-    select.replaceChildren(...(groups.length > 0 ? groups : [optionElement("", t("myTeams.emptyList"))]));
+    // With nothing in the row's own list and nothing picked, the select says so above the groups.
+    select.replaceChildren(...(team ? [] : [optionElement("", t("myTeams.emptyList"))]), ...groups);
     select.value = team ? `${list}:${team.id}` : "";
     select.disabled = groups.length === 0;
     row.classList.toggle("is-empty", groups.length === 0);

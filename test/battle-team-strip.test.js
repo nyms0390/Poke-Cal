@@ -181,9 +181,51 @@ test("an empty list leaves only that row's save-as-new-team button", () => {
 test("Open in Battle puts a saved team in their row, over the row's earlier pick", () => {
   const view = mount();
   choose(view.rows.defender.select, "Rain");
-  const other = view.saved.createTeam({ name: "Top cut", members: [PELIPPER] });
-  openTeamInBattle(view.storage, "saved", other.id);
+  view.saved.createTeam({ name: "Top cut", members: [PELIPPER] });
+  openTeamInBattle(view.storage, "saved");
   const again = mount({ storage: view.storage });
   assert.deepEqual(memberNames(again.rows.defender.members), ["Pelipper"]);
   assert.deepEqual(memberNames(again.rows.attacker.members), ["Incineroar", "Pelipper"]);
+});
+
+test("a row's pick from the other list moves neither the other row nor that list's selection", () => {
+  const view = mount();
+  const sun = view.mine.createTeam({ name: "Sun", members: [CHARIZARD] });
+  const rain = view.mine.listTeams().find((team) => team.name === "Rain");
+  view.mine.selectTeam(rain.id);
+  const again = mount({ storage: view.storage });
+  choose(again.rows.defender.select, "Sun");
+  assert.deepEqual(memberNames(again.rows.defender.members), ["Charizard"]);
+  assert.deepEqual(memberNames(again.rows.attacker.members), ["Incineroar", "Pelipper"]);
+  assert.equal(again.mine.selectedTeam().id, rain.id);
+  // Picking in your own row still switches the working team, and the row follows it after.
+  choose(again.rows.attacker.select, "Sun");
+  assert.equal(again.mine.selectedTeam().id, sun.id);
+  again.mine.selectTeam(rain.id);
+  again.teamStrip.render();
+  assert.deepEqual(memberNames(again.rows.attacker.members), ["Incineroar", "Pelipper"]);
+});
+
+test("an empty list leaves its row empty: their Save starts a Saved team, never edits yours", () => {
+  const storage = memoryStorage();
+  const mine = createMyTeamStore(storage);
+  const saved = createMyTeamStore(storage, { key: SAVED_TEAMS_STORAGE_KEY });
+  mine.createTeam({ name: "Rain", members: [INCINEROAR] });
+  const view = strip(["attacker", "defender"]);
+  const teamStrip = mountBattleTeamStrip(view.root, {
+    lists: { mine, saved },
+    startLists: { attacker: "mine", defender: "saved" },
+    storage,
+    sides: ["attacker", "defender"],
+    getCatalogs: () => catalogs,
+    sideSets: () => [],
+    onLoad() {},
+    sideSaves: (side) => (side === "defender" ? [{ pokemonId: "pelipper", name: "Pelipper", text: PELIPPER }] : []),
+  });
+  teamStrip.render();
+  assert.equal(view.rows.defender.save.textContent, "Save their side as a new team");
+  assert.deepEqual(view.rows.defender.members.children, []);
+  view.rows.defender.save.click();
+  assert.deepEqual(saved.selectedTeam().members, [PELIPPER]);
+  assert.deepEqual(mine.selectedTeam().members, [INCINEROAR]);
 });

@@ -136,7 +136,7 @@ elements.open?.addEventListener("click", () => {
   const team = store.selectedTeam();
   if (!team) return;
   store.selectTeam(team.id);
-  openTeamInBattle(browserStorage(), savedList ? "saved" : "mine", team.id);
+  openTeamInBattle(browserStorage(), savedList ? "saved" : "mine");
 });
 elements.dialogClose.addEventListener("click", () => elements.dialog.close());
 elements.cancel.addEventListener("click", () => elements.dialog.close());
