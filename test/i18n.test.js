@@ -174,6 +174,32 @@ test("keyed aria-labels follow every language switch instead of the load-time va
   }
 });
 
+test("a name or tooltip a script sets again is not put back to the value cached at load", () => {
+  const previous = getLocale();
+  // A control whose script writes its own aria-label and title in the page language, such as
+  // the pencil on Battle's set cards.
+  const button = fakeElement({ "aria-label": "Edit set: Your side Pikachu", title: "Edit set" });
+  const root = fakeRoot([button]);
+  try {
+    setLocale("en", { persist: false });
+    applyDocumentTranslations(root);
+    setLocale("zh-TW", { persist: false });
+    button.setAttribute("aria-label", "編輯配置: 我方 皮卡丘");
+    button.setAttribute("title", "編輯配置");
+    applyDocumentTranslations(root);
+    assert.equal(button.getAttribute("aria-label"), "編輯配置: 我方 皮卡丘");
+    assert.equal(button.getAttribute("title"), "編輯配置");
+    setLocale("en", { persist: false });
+    button.setAttribute("aria-label", "Edit set: Your side Pikachu");
+    button.setAttribute("title", "Edit set");
+    applyDocumentTranslations(root);
+    assert.equal(button.getAttribute("aria-label"), "Edit set: Your side Pikachu");
+    assert.equal(button.getAttribute("title"), "Edit set");
+  } finally {
+    setLocale(previous, { persist: false });
+  }
+});
+
 test("translateSubtree touches only the given subtree and never third-party containers", () => {
   const previous = getLocale();
   const inside = fakeElement({ "aria-label": "Speed" });

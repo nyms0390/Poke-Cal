@@ -266,9 +266,16 @@ function translateUnmarkedCopy(root) {
       // Attributes with a data-i18n-* key were just set from the message catalog; caching
       // and re-applying their first value here would pin them to the load-time language.
       if (element.dataset[dataKey] !== undefined) continue;
-      const original = element.dataset[cacheKey] ?? element.getAttribute(attribute);
+      // A value that differs from the one written here last was set by the page's own script
+      // since (for example a name rebuilt in the new language), so it is the new original.
+      const current = element.getAttribute(attribute);
+      const appliedKey = `${cacheKey}Applied`;
+      const cached = element.dataset[cacheKey];
+      const original = cached !== undefined && current === element.dataset[appliedKey] ? cached : current;
+      const value = localizedStaticValue(original);
       element.dataset[cacheKey] = original;
-      element.setAttribute(attribute, localizedStaticValue(original));
+      element.dataset[appliedKey] = value;
+      element.setAttribute(attribute, value);
     }
   }
 }

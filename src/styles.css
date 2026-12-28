@@ -11212,7 +11212,9 @@ a.battle-team-manage[data-icon]:focus-visible {
     min-height: 44px;
   }
 
+  .battle-set-card .set-summary-edit[data-icon],
   .set-summary-edit[data-icon] {
     min-width: 44px;
+    min-height: 44px;
   }
 }

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 
 import { setIconButton } from "../src/ui/components.js";
+import { mountSetSheet } from "../src/ui/set-sheet.js";
 import { tFor } from "../src/i18n.js";
 
 const root = new URL("../", import.meta.url);
@@ -134,5 +135,50 @@ test("rendered icon buttons: result Copy, team member Edit and Remove, Compare's
   for (const page of ["src/ui/battle-page.js", "src/ui/battle-2v2-page.js"]) {
     assert.equal(read(page).match(/editIcon: "pencil"/g)?.length, 2, `${page}: set cards and the field row`);
   }
-  assert.match(read("src/ui/builder-page.js"), /dataset\.icon = "pencil"/);
+  const builder = read("src/ui/builder-page.js");
+  assert.match(builder, /mark\.dataset\.icon = "pencil";\n  mark\.title = t\("builder\.editBuild"\);\n  mark\.append\(textSpan\(t\("builder\.editBuild"\), "visually-hidden"\)\);/);
+});
+
+// Enough DOM for mountSetSheet to build its summary card.
+function fakeNode(tagName = "div") {
+  return {
+    tagName, className: "", id: "", hidden: false, textContent: "", children: [], dataset: {}, attributes: {},
+    classList: { toggle() {}, add() {} },
+    append(...nodes) { this.children.push(...nodes); },
+    replaceChildren(...nodes) { this.children = nodes; },
+    before() {}, after() {},
+    setAttribute(name, value) { this.attributes[name] = String(value); },
+    addEventListener() {},
+  };
+}
+
+function summaryEditButton(options) {
+  const previous = globalThis.document;
+  globalThis.document = { createElement: fakeNode, body: fakeNode("body") };
+  try {
+    const summaryHost = fakeNode();
+    const sheet = mountSetSheet({ editor: fakeNode(), summaryHost, ...options });
+    sheet.update({ label: "Your side", title: "Pikachu" });
+    return summaryHost.children[0].children.find((child) => child.className === "set-summary-edit");
+  } finally {
+    globalThis.document = previous;
+  }
+}
+
+test("a summary card's edit button shows the icon alone when the page asks for one", () => {
+  const icon = summaryEditButton({ editIcon: "pencil" });
+  assert.equal(icon.dataset.icon, "pencil");
+  assert.deepEqual(icon.children.map((child) => [child.className, child.dataset.i18n]), [["visually-hidden", "sheet.editSet"]]);
+  assert.equal(icon.attributes.title, "Edit set");
+  assert.equal(icon.attributes["aria-label"], "Edit set: Your side Pikachu");
+
+  const words = summaryEditButton({});
+  assert.equal(words.dataset.icon, undefined);
+  assert.deepEqual(words.children.map((child) => child.className), ["", "set-summary-chevron"]);
+  assert.equal(words.attributes.title, undefined);
+});
+
+test("the pencil on Battle's set cards is 44px tall on phones", () => {
+  const phone = css.slice(css.indexOf("/* Icon buttons: phone */"));
+  assert.match(phone, /\.battle-set-card \.set-summary-edit\[data-icon\],\n  \.set-summary-edit\[data-icon\] \{[^}]*min-width: 44px;[^}]*min-height: 44px/);
 });
