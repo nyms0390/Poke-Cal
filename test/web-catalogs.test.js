@@ -139,7 +139,7 @@ test("stages only the browser site for GitHub Pages", async () => {
       "teams.html",
     ]);
     const top = (await readdir(out)).sort();
-    assert.deepEqual(top, [".nojekyll", ...pages, "manifest.webmanifest", "public", "src", "sw.js"].sort());
+    assert.deepEqual(top, [".nojekyll", "THIRD_PARTY_NOTICES.md", ...pages, "manifest.webmanifest", "public", "src", "sw.js"].sort());
     assert.deepEqual((await readdir(join(out, "public"))).sort(), ["app", "fonts", "icons", "images", "web"]);
     assert.deepEqual(
       (await readdir(join(out, "public", "web"))).sort(),

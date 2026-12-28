@@ -41,3 +41,13 @@ Generated catalogs in `public/` are committed and refreshed weekly by GitHub Act
 - [docs/mechanics.md](docs/mechanics.md): Builder and Matchups assumptions, the accuracy record, mechanics not modeled yet
 - [docs/data-pipeline.md](docs/data-pipeline.md): data sources, sync commands and generated files
 - [docs/project-structure.md](docs/project-structure.md): file layout
+
+## Licence
+
+PokéCal's own code and documents are under the [PolyForm Noncommercial License 1.0.0](LICENSE.md): use, change and share them for any noncommercial purpose, and keep the licence and its `Required Notice` line with copies. For commercial use, ask the owner (`nyms0390`).
+
+It does not cover what others made:
+
+- **Pokémon names, icons and game pictures or text.** Pokémon and its characters are trademarks of Nintendo, Creatures and GAME FREAK; PokéCal is not affiliated with or endorsed by them.
+- **Data in the catalogs** from Pokémon Showdown (MIT), PokeAPI (BSD 3-Clause), the NCP calculator (MIT), Smogon, Limitless and Victory Road: [docs/data-pipeline.md](docs/data-pipeline.md) says what comes from where, and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) holds the notices that go with copies.
+- **Third-party parts**: npm packages, the font in `public/fonts/` (SIL Open Font License) and the skills listed in [.agents/skills/VENDORED_SOURCES.md](.agents/skills/VENDORED_SOURCES.md).
