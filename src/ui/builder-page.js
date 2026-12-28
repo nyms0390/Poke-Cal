@@ -1382,7 +1382,7 @@ function analysisCard({ threat, renderMovePanels, lead = null, relatedForms, ana
   meta.className = "builder-analysis-meta";
   meta.append(
     textSpan(t("builder.moveCount", { count: movePanels.length }), "builder-analysis-count"),
-    textSpan(t("builder.editBuild"), "builder-analysis-edit"),
+    editBuildMark(),
   );
   heading.append(
     threatLabel(threat),
@@ -1744,6 +1744,16 @@ function threatLabel(threat, options = {}) {
   const label = pokemonLabel(threat.pokemon, options);
   if (threat.commanded) label.append(textSpan(t("builder.commanded"), "builder-threat-variant"));
   return label;
+}
+
+// The pencil on a threat row's heading; the words stay in the heading's accessible name.
+function editBuildMark() {
+  const mark = document.createElement("span");
+  mark.className = "builder-analysis-edit";
+  mark.dataset.icon = "pencil";
+  mark.title = t("builder.editBuild");
+  mark.append(textSpan(t("builder.editBuild"), "visually-hidden"));
+  return mark;
 }
 
 function textSpan(text, className) {

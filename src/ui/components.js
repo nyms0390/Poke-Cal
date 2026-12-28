@@ -954,3 +954,14 @@ export function natureOptionGroups() {
   });
   return groups;
 }
+
+// Turn a button or link into an icon button (src/styles.css "Icon buttons"): the icon named
+// here replaces its text, and the words stay as its accessible name and its tooltip.
+export function setIconButton(button, icon, label) {
+  button.textContent = "";
+  button.classList.add("icon-button");
+  button.dataset.icon = icon;
+  button.setAttribute("aria-label", label);
+  button.setAttribute("title", label);
+  return button;
+}

@@ -6236,18 +6236,24 @@ textarea:focus-visible {
     border-bottom: 0;
   }
 
-  /* Two actions beside the title would squeeze it, so they take their own row. */
+  /* The icon actions sit beside the title when it fits on one line (they drop under it at
+     320px in English); the intro and the share status take full rows below. */
   .battle-page-head > :first-child {
+    display: contents;
+  }
+
+  .battle-page-head h1 {
+    flex: 1 0 auto;
+    align-self: center;
+  }
+
+  .battle-page-head > :first-child > :not(h1) {
     flex: 1 1 100%;
+    order: 1;
   }
 
   .battle-page-actions {
     justify-content: flex-start;
-  }
-
-  .battle-page-head .battle-page-actions button {
-    padding-inline: 8px;
-    font-size: var(--type-label);
   }
 
   .battle-workspace-body {
@@ -11052,5 +11058,161 @@ main > .turn-editor {
     height: 1px;
     overflow: hidden;
     clip-path: inset(50%);
+  }
+}
+
+/* ---------- Icon buttons (docs/DECISIONS.md "Common actions are icon buttons") ---------- */
+
+/* An element names its icon with data-icon; the drawing follows the text color. */
+[data-icon]::before {
+  content: "";
+  display: inline-block;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  background: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+[data-icon="swap"] {
+  --icon: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4 8h14l-3-3M20 16H6l3 3%22/%3E%3C/svg%3E');
+}
+
+[data-icon="link"] {
+  --icon: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1%22/%3E%3Cpath d=%22M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1%22/%3E%3C/svg%3E');
+}
+
+[data-icon="reset"] {
+  --icon: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M5 12a7 7 0 1 0 2.2-5.1%22/%3E%3Cpath d=%22M5 4v4h4%22/%3E%3C/svg%3E');
+}
+
+[data-icon="copy"] {
+  --icon: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%229%22 y=%229%22 width=%2211%22 height=%2211%22 rx=%222%22/%3E%3Cpath d=%22M5 15V6a2 2 0 0 1 2-2h9%22/%3E%3C/svg%3E');
+}
+
+[data-icon="pencil"] {
+  --icon: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4 20l1-4L16 5l3 3L8 19z%22/%3E%3Cpath d=%22M14 7l3 3%22/%3E%3C/svg%3E');
+}
+
+[data-icon="trash"] {
+  --icon: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10 11v6M14 11v6%22/%3E%3C/svg%3E');
+}
+
+[data-icon="close"] {
+  --icon: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M6 6l12 12M18 6L6 18%22/%3E%3C/svg%3E');
+}
+
+[data-icon="search"] {
+  --icon: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2211%22 cy=%2211%22 r=%226%22/%3E%3Cpath d=%22M16 16l4 4%22/%3E%3C/svg%3E');
+}
+
+[data-icon="globe"] {
+  --icon: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%228.5%22/%3E%3Cpath d=%22M3.5 12h17M12 3.5c3 3 3 14 0 17M12 3.5c-3 3-3 14 0 17%22/%3E%3C/svg%3E');
+}
+
+[data-icon="gear"] {
+  --icon: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M10.6 5.1L10.7 2.9L13.3 2.9L13.4 5.1L15.8 6.1L17.5 4.6L19.4 6.5L17.9 8.2L18.9 10.6L21.1 10.7L21.1 13.3L18.9 13.4L17.9 15.8L19.4 17.5L17.5 19.4L15.8 17.9L13.4 18.9L13.3 21.1L10.7 21.1L10.6 18.9L8.2 17.9L6.5 19.4L4.6 17.5L6.1 15.8L5.1 13.4L2.9 13.3L2.9 10.7L5.1 10.6L6.1 8.2L4.6 6.5L6.5 4.6L8.2 6.1z%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%222.8%22/%3E%3C/svg%3E');
+}
+
+/* A button or link that shows only its icon. Its words are its aria-label and its tooltip. */
+:is(button, a).icon-button[data-icon] {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-height);
+  min-height: var(--control-height);
+  padding: 0;
+}
+
+a.battle-team-manage[data-icon] {
+  justify-content: center;
+  width: var(--control-height);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow-micro);
+}
+
+a.battle-team-manage[data-icon]:hover,
+a.battle-team-manage[data-icon]:focus-visible {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.language-switch > [data-icon] {
+  display: inline-flex;
+  color: var(--muted);
+}
+
+.builder-analysis-edit[data-icon] {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Battle's set cards and field row: the pencil replaces the words, not the button. */
+.set-summary-edit[data-icon] {
+  justify-content: center;
+  min-width: var(--control-height);
+  padding: 8px;
+}
+
+/* Tournament team search: Clear sits inside the field, Search is the button beside it. */
+.teams-query-row {
+  display: flex;
+  gap: 8px;
+}
+
+.teams-query-row .teams-query-combobox {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.teams-query-combobox input {
+  padding-right: 44px;
+}
+
+.teams-query-combobox input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.teams-query-combobox :is(button, a).icon-button[data-icon] {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44px;
+  min-height: 0;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--muted);
+}
+
+.teams-query-combobox .icon-button:hover:not(:disabled),
+.teams-query-combobox .icon-button:focus-visible {
+  color: var(--accent-dark);
+}
+
+.teams-query-combobox .icon-button:disabled {
+  visibility: hidden;
+}
+
+.teams-query-row > .teams-search-submit {
+  width: 44px;
+  min-height: 44px;
+  border-radius: var(--radius-control);
+}
+
+/* Icon buttons: phone */
+@media (max-width: 720px) {
+  :is(button, a).icon-button[data-icon] {
+    width: 44px;
+    min-height: 44px;
+  }
+
+  .set-summary-edit[data-icon] {
+    min-width: 44px;
   }
 }

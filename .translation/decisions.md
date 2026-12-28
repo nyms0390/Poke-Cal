@@ -57,3 +57,8 @@
 - Context: One team row per side in Battle's strip (Saved teams for Their side). Claude's wording, not yet seen by the owner.
 - Locale: zh-TW
 - Status: proposed
+
+- Decision: Icon buttons take their existing zh-TW labels as name and tooltip (交換雙方, 複製連結, 全部重設, 編輯配置, 編輯, 移除, 刪除, 搜尋隊伍, 清除搜尋, 複製); Battle's Manage gear reads 管理隊伍 (was the short 管理), and the saved-set trash in the set editor reads 刪除已存配置 (new, after 已存配置).
+- Context: Common actions became icon buttons (docs/DECISIONS.md, 2026-12-28). Claude's wording for the one new string, not yet seen by the owner.
+- Locale: zh-TW
+- Status: proposed
