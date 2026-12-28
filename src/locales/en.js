@@ -64,6 +64,7 @@ export const EN_MESSAGES = {
   "lookup.browsePopular": "Popular Pokémon · Limitless Champions tournament usage",
   "lookup.browseResults": "Search results",
   "lookup.openCalculator": "Open in calculator →",
+  "lookup.openSetInCalculator": ({ name }) => `Open ${name} in calculator`,
   "lookup.commonSource": "Limitless Champions usage (last 50 tournaments)",
   "lookup.noSmogonSpreads": "No Smogon ladder spreads for this Pokémon.",
   "lookup.noNcpSets": "No NCP sets for this Pokémon.",
