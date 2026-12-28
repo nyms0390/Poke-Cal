@@ -48,6 +48,11 @@
 - Locale: zh-TW
 - Status: proposed
 
+- Decision: Items page (Dex > Items) = 道具 (also the Dex capsule view `nav.viewItems`), catalog title 道具圖鑑; category filter and column 分類 (all: 所有道具) using the MCP item effect tags: 超級石, 樹果, 減傷樹果 (resist Berry), 講究道具 (Choice), 提升傷害, 屬性強化 (type boost), 防禦, 受擊發動 (on hit; was 受到攻擊時, owner found it awkward), 回復, 速度, 能力變化 (stat stages), 提升能力, 復原能力 (restores lowered stats), 異常狀態, 延長場地 (field extender), 天氣, 場地, 替換, 命中, 擊中要害, 其他; usage column 使用率.
+- Context: New Items page in the four-destination navigation regroup; follows 招式 / 招式圖鑑 on the Moves page.
+- Locale: zh-TW
+- Status: approved (owner, 2026-12-28)
+
 - Decision: Battle's team strip rows = 我方隊伍 (Your team) and 對手隊伍 (Their team); their short buttons = 儲存 (Save) and 管理 (Manage).
 - Context: One team row per side in Battle's strip (Saved teams for Their side). Claude's wording, not yet seen by the owner.
 - Locale: zh-TW

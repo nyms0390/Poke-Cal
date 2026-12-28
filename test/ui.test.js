@@ -1156,7 +1156,7 @@ const NAV_DESTINATIONS = [
       ["./compare.html", "Compare sets"],
     ],
   },
-  { id: "dex", href: "./index.html", label: "Dex", views: [["./index.html", "Pokémon"], ["./moves.html", "Moves"]] },
+  { id: "dex", href: "./index.html", label: "Dex", views: [["./index.html", "Pokémon"], ["./moves.html", "Moves"], ["./items.html", "Items"]] },
   { id: "meta", href: "./teams.html", label: "Meta", views: [["./teams.html", "Tournament teams"], ["./saved-teams.html", "Saved teams"]] },
 ];
 const NAV_PAGES = {
@@ -1170,6 +1170,7 @@ const NAV_PAGES = {
   "compare.html": "team",
   "index.html": "dex",
   "moves.html": "dex",
+  "items.html": "dex",
   "teams.html": "meta",
   "saved-teams.html": "meta",
 };
@@ -1791,6 +1792,13 @@ test("battle lists NCP curated entries as whole sets in the Set picker, not as s
   assert.doesNotMatch(source, /optionElement\(set\.spreadName/);
   assert.match(source, /t\("battle\.ncpSpreadGroup"\),\s*ncpSets\.map\(\(set, index\)/);
   assert.match(source, /ncpSetPaste\(pokemonEntry, set\)/);
+});
+
+test("Lookup's NCP set rows open that set in Battle through the shared active set", () => {
+  const source = readFileSync(new URL("../src/ui/lookup-page.js", import.meta.url), "utf8");
+  assert.match(source, /title: ncpCalculatorLink\(set\),/);
+  assert.match(source, /link\.href = `\.\/battle\.html\?left=\$\{encodeURIComponent\(entry\.id\)\}`/);
+  assert.match(source, /activeSetStore\.writeSet\(ncpActiveSet\(entry, set, defaults\)\)/);
 });
 
 test("pages use the styled app dialogs instead of the browser's own prompt and confirm boxes", async () => {

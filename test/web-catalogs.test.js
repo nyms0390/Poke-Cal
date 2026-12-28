@@ -130,6 +130,7 @@ test("stages only the browser site for GitHub Pages", async () => {
       "builder.html",
       "compare.html",
       "index.html",
+      "items.html",
       "matchups.html",
       "moves.html",
       "my-teams.html",
