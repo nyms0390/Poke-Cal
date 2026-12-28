@@ -32,7 +32,7 @@
             </span>
           </span>
           <label class="language-switch">
-            <span>Language</span>
+            <span data-icon="globe" aria-hidden="true"></span>
             <select data-language-switch aria-label="Language">
               <option value="en">English</option>
               <option value="zh-TW">繁體中文</option>
@@ -57,13 +57,13 @@
                 <p id="my-teams-meta" class="my-teams-meta"></p>
               </div>
               <div id="my-teams-actions" class="my-teams-actions">
-                <a id="my-teams-open" class="team-action primary" href="./battle.html" data-i18n="myTeams.openBattle">Open in Battle</a>
+                <a id="my-teams-open" class="team-action primary icon-button" href="./battle.html" data-icon="calc" aria-label="Open in Battle" title="Open in Battle" data-i18n-aria-label="myTeams.openBattle" data-i18n-title="myTeams.openBattle"></a>
                 <button id="my-teams-copy-mine" class="team-action" type="button" data-i18n="savedTeams.copyToMine">Copy to My teams</button>
-                <button id="my-teams-add" class="team-action" type="button" data-i18n="myTeams.addMember">Add Pokémon</button>
-                <button id="my-teams-edit" class="team-action" type="button" data-i18n="myTeams.editPaste">Edit paste</button>
-                <button id="my-teams-copy" class="team-action" type="button" data-i18n="myTeams.copyPaste">Copy paste</button>
-                <button id="my-teams-share" class="team-action" type="button" data-i18n="myTeams.shareLink">Copy link</button>
-                <button id="my-teams-delete" class="team-action danger" type="button" data-i18n="myTeams.delete">Delete</button>
+                <button id="my-teams-add" class="team-action icon-button" type="button" data-icon="plus" aria-label="Add Pokémon" title="Add Pokémon" data-i18n-aria-label="myTeams.addMember" data-i18n-title="myTeams.addMember"></button>
+                <button id="my-teams-edit" class="team-action icon-button" type="button" data-icon="pencil" aria-label="Edit paste" title="Edit paste" data-i18n-aria-label="myTeams.editPaste" data-i18n-title="myTeams.editPaste"></button>
+                <button id="my-teams-copy" class="team-action icon-button" type="button" data-icon="copy" aria-label="Copy paste" title="Copy paste" data-i18n-aria-label="myTeams.copyPaste" data-i18n-title="myTeams.copyPaste"></button>
+                <button id="my-teams-share" class="team-action icon-button" type="button" data-icon="link" aria-label="Copy link" title="Copy link" data-i18n-aria-label="myTeams.shareLink" data-i18n-title="myTeams.shareLink"></button>
+                <button id="my-teams-delete" class="team-action danger icon-button" type="button" data-icon="trash" aria-label="Delete" title="Delete" data-i18n-aria-label="myTeams.delete" data-i18n-title="myTeams.delete"></button>
               </div>
             </div>
             <p id="my-teams-status" class="my-teams-status" role="status" aria-live="polite" aria-atomic="true"></p>

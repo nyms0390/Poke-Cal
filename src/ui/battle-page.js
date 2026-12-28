@@ -82,6 +82,7 @@ import {
   pokemonSearchMatchers,
   pokemonSpriteElements,
   searchResultButton,
+  setIconButton,
   singleTargetToggleButton,
   statEditorRow,
   STAT_LABELS,
@@ -271,6 +272,7 @@ const sideSheets = Object.fromEntries(["attacker", "defender"].map((side) => [si
   doneKey: "sheet.viewResults",
   summaryHost: document.querySelector(`#${side}-summary-card`),
   media: "(min-width: 0px)",
+  editIcon: "pencil",
   artwork: true,
 })]));
 const fieldSheet = mountSetSheet({
@@ -281,6 +283,7 @@ const fieldSheet = mountSetSheet({
   editKey: "sheet.editFieldShort",
   summaryHost: document.querySelector("#field-summary-card"),
   media: "(min-width: 0px)",
+  editIcon: "pencil",
 });
 for (const sheet of [...Object.values(sideSheets), fieldSheet]) {
   sheet.element.classList.add("editor-dialog");
@@ -1702,7 +1705,7 @@ function renderDamageCard(move, sourceSide, selected, calcInput, moveOptions = {
     const copy = document.createElement("button");
     copy.type = "button";
     copy.className = "damage-copy-button";
-    copy.textContent = t("battle.copy");
+    setIconButton(copy, "copy", t("battle.copy"));
     copy.addEventListener("click", () => {
       navigator.clipboard?.writeText(description);
     });

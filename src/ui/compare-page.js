@@ -22,7 +22,7 @@ import { watchActiveSet } from "./active-set-sync.js";
 import { confirmDialog } from "./app-dialog.js";
 import { applyControl, createSideState } from "./battle-state.js";
 import { loadCatalogs, showStatus } from "./bootstrap.js";
-import { browserStorage, natureLabel, pokemonSpriteElements, typeBadge } from "./components.js";
+import { browserStorage, natureLabel, pokemonSpriteElements, setIconButton, typeBadge } from "./components.js";
 import { abilityTerm, itemTerm } from "./entry-tooltip.js";
 import { ambientFieldLabels, mountAmbientFieldControls } from "./field-controls.js";
 import { applyAmbientFieldControl, createAmbientFieldState } from "./field-state.js";
@@ -496,7 +496,10 @@ function renderSelected() {
     });
     renameButton.dataset.action = "rename";
     actions.append(renameButton);
-    if (!isBaseline) actions.append(button(t("compare.remove"), "compare-action", () => remove(variant.id)));
+    if (!isBaseline) {
+      const removeButton = button("", "compare-action", () => remove(variant.id));
+      actions.append(setIconButton(removeButton, "trash", t("compare.remove")));
+    }
     const edit = button(t("compare.edit"), "compare-action primary", () => editorSheet.open());
     edit.setAttribute("aria-haspopup", "dialog");
     edit.setAttribute("aria-controls", editorSheet.element.id);

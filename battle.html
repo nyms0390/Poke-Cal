@@ -32,7 +32,7 @@
           <a class="nav-dest" data-dest="dex" href="./index.html" data-i18n="nav.dex">Dex</a>
           <a class="nav-dest" data-dest="meta" href="./teams.html" data-i18n="nav.meta">Meta</a>
           <label class="language-switch">
-            <span>Language</span>
+            <span data-icon="globe" aria-hidden="true"></span>
             <select data-language-switch aria-label="Language">
               <option value="en">English</option>
               <option value="zh-TW">繁體中文</option>
@@ -49,9 +49,9 @@
             <input id="battle-share-url" class="share-link-field" type="url" readonly hidden aria-label="Share link" data-i18n-aria-label="share.linkLabel" />
           </div>
           <div class="battle-page-actions">
-            <button id="swap-sides" type="button" data-i18n="battle.swapSides">Swap sides</button>
-            <button id="battle-share-link" type="button" data-i18n="battle.shareLink">Copy link</button>
-            <button id="battle-reset-all" type="button" data-i18n="battle.resetAll">Reset all</button>
+            <button id="swap-sides" class="icon-button" type="button" data-icon="swap" aria-label="Swap sides" title="Swap sides" data-i18n-aria-label="battle.swapSides" data-i18n-title="battle.swapSides"></button>
+            <button id="battle-share-link" class="icon-button" type="button" data-icon="link" aria-label="Copy link" title="Copy link" data-i18n-aria-label="battle.shareLink" data-i18n-title="battle.shareLink"></button>
+            <button id="battle-reset-all" class="icon-button" type="button" data-icon="reset" aria-label="Reset all" title="Reset all" data-i18n-aria-label="battle.resetAll" data-i18n-title="battle.resetAll"></button>
           </div>
         </div>
         <div class="battle-workspace-body">
@@ -62,8 +62,8 @@
                   <span data-i18n="myTeams.stripOwn">Your team</span>
                   <select id="battle-team-select" data-i18n-skip></select>
                 </label>
-                <button id="battle-team-save" class="team-action" type="button">Save</button>
-                <a class="battle-team-manage" href="./my-teams.html" data-i18n="myTeams.manageShort">Manage</a>
+                <button id="battle-team-save" class="team-action icon-button" type="button" data-icon="save" aria-label="Save" title="Save"></button>
+                <a class="battle-team-manage" href="./my-teams.html" data-icon="gear" aria-label="Manage teams" title="Manage teams" data-i18n-aria-label="myTeams.manage" data-i18n-title="myTeams.manage"></a>
               </div>
               <div id="battle-team-members" class="battle-team-members" data-i18n-skip></div>
             </div>
@@ -73,8 +73,8 @@
                   <span data-i18n="myTeams.stripFoe">Their team</span>
                   <select id="battle-foe-team-select" data-i18n-skip></select>
                 </label>
-                <button id="battle-foe-team-save" class="team-action" type="button">Save</button>
-                <a class="battle-team-manage" href="./saved-teams.html" data-i18n="myTeams.manageShort">Manage</a>
+                <button id="battle-foe-team-save" class="team-action icon-button" type="button" data-icon="save" aria-label="Save" title="Save"></button>
+                <a class="battle-team-manage" href="./saved-teams.html" data-icon="gear" aria-label="Manage teams" title="Manage teams" data-i18n-aria-label="myTeams.manage" data-i18n-title="myTeams.manage"></a>
               </div>
               <div id="battle-foe-team-members" class="battle-team-members" data-i18n-skip></div>
             </div>
@@ -124,7 +124,7 @@
                   <select id="attacker-saved-set"></select>
                 </label>
                 <button id="attacker-save-set" type="button">Save set…</button>
-                <button id="attacker-delete-set" type="button">Delete</button>
+                <button id="attacker-delete-set" class="icon-button" type="button" data-icon="trash" aria-label="Delete saved set" title="Delete saved set" data-i18n-aria-label="battle.deleteSavedSet" data-i18n-title="battle.deleteSavedSet"></button>
                 <label>
                   Spread
                   <select id="attacker-spread"></select>
@@ -233,7 +233,7 @@
                   <select id="defender-saved-set"></select>
                 </label>
                 <button id="defender-save-set" type="button">Save set…</button>
-                <button id="defender-delete-set" type="button">Delete</button>
+                <button id="defender-delete-set" class="icon-button" type="button" data-icon="trash" aria-label="Delete saved set" title="Delete saved set" data-i18n-aria-label="battle.deleteSavedSet" data-i18n-title="battle.deleteSavedSet"></button>
                 <label>
                   Spread
                   <select id="defender-spread"></select>

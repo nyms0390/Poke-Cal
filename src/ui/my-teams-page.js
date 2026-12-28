@@ -19,7 +19,7 @@ import { confirmDialog } from "./app-dialog.js";
 import { applyControl, createSideState } from "./battle-state.js";
 import { catalogLoadedStatus, loadCatalogs, showStatus } from "./bootstrap.js";
 import { openTeamInBattle } from "./battle-team-strip.js";
-import { browserStorage } from "./components.js";
+import { browserStorage, setIconButton } from "./components.js";
 import { memberSetRow, teamMemberSprites } from "./my-teams-ui.js";
 import { mountSetEditor } from "./set-editor.js";
 import { mountSetSheet } from "./set-sheet.js";
@@ -269,16 +269,14 @@ function memberRow(team, member, index) {
     const edit = document.createElement("button");
     edit.type = "button";
     edit.className = "team-action";
-    edit.textContent = t("myTeams.editMember");
-    edit.setAttribute("aria-label", t("myTeams.editMemberLabel", { name: pokemonName }));
+    setIconButton(edit, "pencil", t("myTeams.editMemberLabel", { name: pokemonName }));
     edit.addEventListener("click", () => openMemberEditor(team, index));
     actions.append(edit);
   }
   const remove = document.createElement("button");
   remove.type = "button";
   remove.className = "team-action danger";
-  remove.textContent = t("myTeams.removeMember");
-  remove.setAttribute("aria-label", t("myTeams.removeMemberLabel", { name: pokemonName }));
+  setIconButton(remove, "trash", t("myTeams.removeMemberLabel", { name: pokemonName }));
   remove.addEventListener("click", () => {
     const before = team.members;
     if (!store.removeMember(team.id, index)) return;

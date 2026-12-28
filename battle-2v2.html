@@ -32,7 +32,7 @@
           <a class="nav-dest" data-dest="dex" href="./index.html" data-i18n="nav.dex">Dex</a>
           <a class="nav-dest" data-dest="meta" href="./teams.html" data-i18n="nav.meta">Meta</a>
           <label class="language-switch">
-            <span>Language</span>
+            <span data-icon="globe" aria-hidden="true"></span>
             <select data-language-switch aria-label="Language">
               <option value="en">English</option>
               <option value="zh-TW">繁體中文</option>
@@ -48,8 +48,8 @@
             <p id="turn-share-status" class="battle-team-status battle-share-status" role="status" aria-live="polite" aria-atomic="true"></p>
           </div>
           <div class="battle-page-actions">
-            <button id="turn-share-link" type="button" data-i18n="battle.shareLink">Copy link</button>
-            <button id="turn-reset-all" type="button" data-i18n="battle.resetAll">Reset all</button>
+            <button id="turn-share-link" class="icon-button" type="button" data-icon="link" aria-label="Copy link" title="Copy link" data-i18n-aria-label="battle.shareLink" data-i18n-title="battle.shareLink"></button>
+            <button id="turn-reset-all" class="icon-button" type="button" data-icon="reset" aria-label="Reset all" title="Reset all" data-i18n-aria-label="battle.resetAll" data-i18n-title="battle.resetAll"></button>
           </div>
         </div>
         <div class="turn-body">
@@ -60,8 +60,8 @@
                   <span data-i18n="myTeams.stripOwn">Your team</span>
                   <select id="turn-team-select" data-i18n-skip></select>
                 </label>
-                <button id="turn-team-save" class="team-action" type="button">Save</button>
-                <a class="battle-team-manage" href="./my-teams.html" data-i18n="myTeams.manageShort">Manage</a>
+                <button id="turn-team-save" class="team-action icon-button" type="button" data-icon="save" aria-label="Save" title="Save"></button>
+                <a class="battle-team-manage" href="./my-teams.html" data-icon="gear" aria-label="Manage teams" title="Manage teams" data-i18n-aria-label="myTeams.manage" data-i18n-title="myTeams.manage"></a>
               </div>
               <div id="turn-team-members" class="battle-team-members" data-i18n-skip></div>
             </div>
@@ -71,8 +71,8 @@
                   <span data-i18n="myTeams.stripFoe">Their team</span>
                   <select id="turn-foe-team-select" data-i18n-skip></select>
                 </label>
-                <button id="turn-foe-team-save" class="team-action" type="button">Save</button>
-                <a class="battle-team-manage" href="./saved-teams.html" data-i18n="myTeams.manageShort">Manage</a>
+                <button id="turn-foe-team-save" class="team-action icon-button" type="button" data-icon="save" aria-label="Save" title="Save"></button>
+                <a class="battle-team-manage" href="./saved-teams.html" data-icon="gear" aria-label="Manage teams" title="Manage teams" data-i18n-aria-label="myTeams.manage" data-i18n-title="myTeams.manage"></a>
               </div>
               <div id="turn-foe-team-members" class="battle-team-members" data-i18n-skip></div>
             </div>

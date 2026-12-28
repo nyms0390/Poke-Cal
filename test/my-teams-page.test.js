@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 import * as myTeams from "../src/data/my-teams.js";
 import { tFor } from "../src/i18n.js";
+import { setIconButton } from "../src/ui/components.js";
 
 const PELIPPER = "Pelipper @ Damp Rock\nAbility: Drizzle\n- Hurricane";
 
@@ -44,6 +45,7 @@ async function page({ list = "saved", storage }) {
     getLocale: () => "en", initI18n() {}, onLocaleChange() {}, translateSubtree() {},
     localizedName: (entry) => entry?.name ?? "",
     browserStorage: () => storage,
+    setIconButton,
     loadCatalogs: async () => ({ pokemon: [{ id: "pelipper", name: "Pelipper", types: ["Water", "Flying"] }], abilities: [], items: [], moves: [], moveLookup: new Map(), abilityLookup: new Map(), itemLookup: new Map() }),
     showStatus() {}, catalogLoadedStatus: () => "",
     mountSetEditor: () => ({ renderOptions() {}, elements: { pokemonSearch: node() } }),

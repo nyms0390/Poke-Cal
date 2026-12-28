@@ -109,6 +109,7 @@ const sheets = Object.fromEntries(SLOT_KEYS.map((key) => {
     doneKey: "sheet.viewResults",
     summaryHost: $(`#turn-${key}-summary`),
     media: "(min-width: 0px)",
+    editIcon: "pencil",
     artwork: true,
   });
   sheet.element.classList.add("editor-dialog");
@@ -131,6 +132,7 @@ const fieldSheet = mountSetSheet({
   editKey: "sheet.editFieldShort",
   summaryHost: $("#turn-field-summary"),
   media: "(min-width: 0px)",
+  editIcon: "pencil",
 });
 fieldSheet.element.classList.add("editor-dialog");
 $("#turn-field-summary .set-summary-text")?.append(elements.fieldChips);

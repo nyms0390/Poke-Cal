@@ -32,7 +32,7 @@
             </span>
           </span>
           <label class="language-switch">
-            <span>Language</span>
+            <span data-icon="globe" aria-hidden="true"></span>
             <select data-language-switch aria-label="Language">
               <option value="en">English</option>
               <option value="zh-TW">繁體中文</option>
@@ -54,14 +54,14 @@
             </label>
             <div class="teams-query-field">
               <label for="teams-query" data-i18n="teams.pokemonQuery">Pokémon on the same team</label>
-              <div class="teams-query-combobox">
-                <input id="teams-query" name="pokemon" type="search" role="combobox" aria-expanded="false" aria-controls="teams-suggestions" autocomplete="off" spellcheck="false" aria-describedby="teams-search-status" placeholder="Incineroar + Rillaboom…" data-i18n-placeholder="teams.queryPlaceholder" disabled />
-                <div id="teams-suggestions" class="search-results pokemon-search-results" aria-label="Pokémon name suggestions" data-i18n-aria-label="teams.suggestions" data-i18n-skip hidden></div>
+              <div class="teams-query-row">
+                <div class="teams-query-combobox">
+                  <input id="teams-query" name="pokemon" type="search" role="combobox" aria-expanded="false" aria-controls="teams-suggestions" autocomplete="off" spellcheck="false" aria-describedby="teams-search-status" placeholder="Incineroar + Rillaboom…" data-i18n-placeholder="teams.queryPlaceholder" disabled />
+                  <div id="teams-suggestions" class="search-results pokemon-search-results" aria-label="Pokémon name suggestions" data-i18n-aria-label="teams.suggestions" data-i18n-skip hidden></div>
+                  <button id="teams-reset" class="icon-button" type="button" data-icon="close" aria-label="Clear search" title="Clear search" data-i18n-aria-label="teams.clear" data-i18n-title="teams.clear" disabled></button>
+                </div>
+                <button id="teams-search-submit" class="teams-search-submit icon-button" type="submit" data-icon="search" aria-label="Search teams" title="Search teams" data-i18n-aria-label="teams.search" data-i18n-title="teams.search" disabled></button>
               </div>
-            </div>
-            <div class="teams-search-actions">
-              <button id="teams-search-submit" class="teams-search-submit" type="submit" data-i18n="teams.search" disabled>Search teams</button>
-              <button id="teams-reset" class="teams-more" type="button" data-i18n="teams.clear" disabled>Clear search</button>
             </div>
           </div>
           <p id="teams-search-status" class="teams-search-status" role="status" aria-live="polite" aria-atomic="true"></p>

@@ -175,7 +175,13 @@ test("an empty list leaves only that row's save-as-new-team button", () => {
   teamStrip.render();
   assert.equal(view.root.classList.contains("is-empty"), true);
   assert.equal(view.rows.foe.row.classList.contains("is-empty"), true);
-  assert.equal(view.rows.foe.save.textContent, "Save their side as a new team");
+  // The empty option is two words, so the list stays narrow beside the icons.
+  assert.equal(view.rows.foe.select.children[0].textContent, "No team");
+  // The Save button is an icon; its words are its name and tooltip.
+  assert.equal(view.rows.foe.save.textContent, "");
+  assert.equal(view.rows.foe.save.dataset.icon, "save");
+  assert.equal(view.rows.foe.save.getAttribute("aria-label"), "Save their side as a new team");
+  assert.equal(view.rows.foe.save.getAttribute("title"), "Save their side as a new team");
 });
 
 test("Open in Battle puts a saved team in their row, over the row's earlier pick", () => {
@@ -223,7 +229,7 @@ test("an empty list leaves its row empty: their Save starts a Saved team, never 
     sideSaves: (side) => (side === "defender" ? [{ pokemonId: "pelipper", name: "Pelipper", text: PELIPPER }] : []),
   });
   teamStrip.render();
-  assert.equal(view.rows.defender.save.textContent, "Save their side as a new team");
+  assert.equal(view.rows.defender.save.getAttribute("title"), "Save their side as a new team");
   assert.deepEqual(view.rows.defender.members.children, []);
   view.rows.defender.save.click();
   assert.deepEqual(saved.selectedTeam().members, [PELIPPER]);

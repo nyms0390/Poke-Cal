@@ -17,6 +17,8 @@ export function mountSetSheet({
   doneKey = "sheet.done",
   summaryHost = null,
   editKey = "sheet.editSet",
+  // Show the summary card's edit button as this icon alone (Battle's set cards and field row).
+  editIcon = null,
   media = SHEET_MEDIA_QUERY,
   onClose = null,
   // Show the summary card's Pokémon as the high-resolution HOME render (Battle's large set cards).
@@ -71,7 +73,7 @@ export function mountSetSheet({
     if (event.target === dialog) dialog.close();
   });
 
-  const summary = summaryHost ? summaryCard({ id, editKey, artwork, onEdit: (button) => open(button) }) : null;
+  const summary = summaryHost ? summaryCard({ id, editKey, editIcon, artwork, onEdit: (button) => open(button) }) : null;
   if (summary) {
     summaryHost.replaceChildren(summary.element);
     translateSubtree(summary.element);
@@ -112,7 +114,7 @@ export function mountSetSheet({
   };
 }
 
-function summaryCard({ id, editKey, onEdit, artwork = false }) {
+function summaryCard({ id, editKey, editIcon = null, onEdit, artwork = false }) {
   const element = document.createElement("div");
   element.className = "set-summary";
   const sprite = document.createElement("span");
@@ -131,10 +133,16 @@ function summaryCard({ id, editKey, onEdit, artwork = false }) {
   button.setAttribute("aria-controls", id);
   const label = document.createElement("span");
   label.dataset.i18n = editKey;
-  const chevron = document.createElement("span");
-  chevron.className = "set-summary-chevron";
-  chevron.setAttribute("aria-hidden", "true");
-  button.append(label, chevron);
+  if (editIcon) {
+    button.dataset.icon = editIcon;
+    label.className = "visually-hidden";
+    button.append(label);
+  } else {
+    const chevron = document.createElement("span");
+    chevron.className = "set-summary-chevron";
+    chevron.setAttribute("aria-hidden", "true");
+    button.append(label, chevron);
+  }
   button.addEventListener("click", () => onEdit(button));
   element.append(sprite, text, button);
   let spriteKey = null;
@@ -155,6 +163,7 @@ function summaryCard({ id, editKey, onEdit, artwork = false }) {
       meta.textContent = metaText;
       // The visible label says "Edit set"; the accessible name says whose set it opens.
       button.setAttribute("aria-label", `${t(editKey)}: ${[eyebrowText, name.textContent].filter(Boolean).join(" ")}`);
+      if (editIcon) button.setAttribute("title", t(editKey));
     },
   };
 }
