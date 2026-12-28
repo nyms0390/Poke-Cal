@@ -1,4 +1,5 @@
 import { normalizeId } from "../identifiers.js";
+import { ITEM_TAG_DESCRIPTIONS, itemTags } from "./effect-tags.js";
 
 export { normalizeId };
 
@@ -250,19 +251,14 @@ export function sortMoves(moves, { key = "", direction = "ascending" } = {}) {
     .map(({ move }) => move);
 }
 
-// The kinds the Items page filters by: a Mega Stone, a Berry, or any other held item.
-export const ITEM_KINDS = Object.freeze(["mega-stone", "berry", "other"]);
+// The Items page groups items by the effect tags the MCP tools use (src/data/effect-tags.js), in
+// that table's order. An item can carry several tags.
+export const ITEM_TAG_ORDER = Object.freeze(Object.keys(ITEM_TAG_DESCRIPTIONS));
 
-export function itemKind(item) {
-  if (item?.megaStone) return "mega-stone";
-  if (item?.isBerry) return "berry";
-  return "other";
-}
-
-export function filterItems(items, { query = "", kind = "" } = {}) {
+export function filterItems(items, { query = "", tag = "" } = {}) {
   const normalizedQuery = normalizeSearchValue(query);
   return items.filter((item) => {
-    if (kind && itemKind(item) !== kind) return false;
+    if (tag && !itemTags(item).includes(tag)) return false;
     if (!normalizedQuery) return true;
     return [
       item.id,
@@ -300,7 +296,7 @@ export function sortItemsByUsage(items) {
   });
 }
 
-const ITEM_SORT_KEYS = new Set(["name", "kind", "usage", "effect"]);
+const ITEM_SORT_KEYS = new Set(["name", "tags", "usage", "effect"]);
 
 // Sorts by one column; items without usage stay last in either direction, and ties keep the
 // incoming order. `nameOf` and `effectOf` give the text the page shows, so zh-TW sorts by the
@@ -315,7 +311,8 @@ export function sortItems(items, {
   const sign = direction === "descending" ? -1 : 1;
   const value = {
     name: nameOf,
-    kind: (item) => ITEM_KINDS.indexOf(itemKind(item)),
+    // By the item's first tag in table order, so each group sorts together.
+    tags: (item) => Math.min(...itemTags(item).map((tag) => ITEM_TAG_ORDER.indexOf(tag))),
     usage: itemUsagePercent,
     effect: effectOf,
   }[key];

@@ -5,8 +5,7 @@ import { readFileSync } from "node:fs";
 import {
   filterItems,
   formatItemUsage,
-  ITEM_KINDS,
-  itemKind,
+  ITEM_TAG_ORDER,
   itemUsagePercent,
   sortItems,
   sortItemsByUsage,
@@ -21,18 +20,22 @@ const items = [
 ];
 const ids = (list) => list.map(({ id }) => id);
 
-test("item kinds split Mega Stones, Berries and every other item", () => {
-  assert.deepEqual(ITEM_KINDS, ["mega-stone", "berry", "other"]);
-  assert.deepEqual(items.map(itemKind), ["berry", "mega-stone", "other", "other", "other"]);
+test("the Items page groups items by the MCP's item effect tags, in their table order", () => {
+  assert.deepEqual(ITEM_TAG_ORDER.slice(0, 3), ["mega-stone", "berry", "resist-berry"]);
+  assert.equal(ITEM_TAG_ORDER.at(-1), "other");
 });
 
-test("item search matches English, zh-TW names and effect text, and combines with the kind", () => {
+test("item search matches English, zh-TW names and effect text, and combines with the category", () => {
   assert.deepEqual(ids(filterItems(items, { query: "sitrus" })), ["sitrusberry"]);
   assert.deepEqual(ids(filterItems(items, { query: "文柚" })), ["sitrusberry"]);
   assert.deepEqual(ids(filterItems(items, { query: "1HP" })), ["focussash"]);
   assert.deepEqual(ids(filterItems(items, { query: "full hp" })), ["focussash"]);
-  assert.deepEqual(ids(filterItems(items, { kind: "mega-stone" })), ["charizarditex"]);
-  assert.deepEqual(ids(filterItems(items, { kind: "berry", query: "sash" })), []);
+  assert.deepEqual(ids(filterItems(items, { tag: "mega-stone" })), ["charizarditex"]);
+  assert.deepEqual(ids(filterItems(items, { tag: "berry", query: "sash" })), []);
+  // An item is in every group it is tagged with: Focus Sash and Air Balloon are defensive and activate when hit.
+  assert.deepEqual(ids(filterItems(items, { tag: "defensive" })), ["focussash", "airballoon"]);
+  assert.deepEqual(ids(filterItems(items, { tag: "on-hit" })), ["focussash", "airballoon"]);
+  assert.deepEqual(ids(filterItems(items, { tag: "speed" })), ["ironball"]);
 });
 
 test("items without tournament usage have no usage share", () => {
@@ -57,7 +60,8 @@ test("item columns sort both ways, and unused items stay last for usage", () => 
   assert.deepEqual(ids(sortItems(resting, { key: "usage", direction: "ascending" })), ["charizarditex", "sitrusberry", "focussash", "airballoon", "ironball"]);
   assert.deepEqual(ids(sortItems(resting, { key: "usage", direction: "descending" })), ["focussash", "sitrusberry", "charizarditex", "airballoon", "ironball"]);
   assert.deepEqual(ids(sortItems(resting, { key: "name", direction: "descending" })), ["sitrusberry", "ironball", "focussash", "charizarditex", "airballoon"]);
-  assert.deepEqual(ids(sortItems(resting, { key: "kind", direction: "ascending" })), ["charizarditex", "sitrusberry", "focussash", "airballoon", "ironball"]);
+  // By first tag in table order: Mega Stone, Berry, then defensive (Sash, Balloon), then Speed (Iron Ball).
+  assert.deepEqual(ids(sortItems(resting, { key: "tags", direction: "ascending" })), ["charizarditex", "sitrusberry", "focussash", "airballoon", "ironball"]);
   assert.deepEqual(
     ids(sortItems(resting, { key: "name", direction: "ascending", nameOf: (item) => (item.id === "ironball" ? "A" : item.name) })),
     ["ironball", "airballoon", "charizarditex", "focussash", "sitrusberry"],
@@ -71,15 +75,15 @@ test("item columns sort both ways, and unused items stay last for usage", () => 
   );
 });
 
-test("the Items page lists the Champions catalog with search, kind filter and four sortable columns", () => {
+test("the Items page lists the Champions catalog with search, category filter and four sortable columns", () => {
   const html = readFileSync(new URL("../items.html", import.meta.url), "utf8");
   const source = readFileSync(new URL("../src/ui/items-page.js", import.meta.url), "utf8");
-  for (const id of ["item-search", "item-kind", "item-count", "item-list", "items-source"]) {
+  for (const id of ["item-search", "item-tag", "item-count", "item-list", "items-source"]) {
     assert.match(html, new RegExp(`id="${id}"`));
   }
   const table = html.match(/<table class="move-table sortable-move-table item-table">([\s\S]*?)<\/table>/)?.[1] ?? "";
   const keys = [...table.matchAll(/<th scope="col" data-sort-key="([a-z]+)" aria-sort="none">/g)].map(([, key]) => key);
-  assert.deepEqual(keys, ["name", "kind", "usage", "effect"]);
+  assert.deepEqual(keys, ["name", "tags", "usage", "effect"]);
   assert.match(source, /cell\.colSpan = COLUMN_COUNT;/);
   assert.match(source, /const COLUMN_COUNT = 4;/);
   assert.match(source, /effectOf: \(item\) => localizedEffectText\(item, getLocale\(\)\)\.text/);
@@ -94,7 +98,7 @@ test("every Items page string has an en and a zh-TW message", async () => {
   const keys = new Set([
     ...[...html.matchAll(/data-i18n(?:-aria-label)?="([^"]+)"/g)].map(([, key]) => key),
     ...[...source.matchAll(/\bt\("([^"]+)"/g)].map(([, key]) => key),
-    ...ITEM_KINDS.map((kind) => `items.kind.${kind}`),
+    ...ITEM_TAG_ORDER.map((tag) => `itemTag.${tag}`),
   ]);
   for (const key of keys) {
     assert.ok(key in en, `en ${key}`);

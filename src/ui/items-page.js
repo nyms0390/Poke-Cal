@@ -1,8 +1,7 @@
 import {
   filterItems,
   formatItemUsage,
-  ITEM_KINDS,
-  itemKind,
+  ITEM_TAG_ORDER,
   localizedEffectText,
   sortItems,
   sortItemsByUsage,
@@ -15,6 +14,7 @@ import {
   translateSubtree,
   t,
 } from "../i18n.js";
+import { itemTags } from "../data/effect-tags.js";
 import { catalogLoadedStatus, loadCatalogs, showStatus } from "./bootstrap.js";
 import { itemLabel, optionElement, textCell } from "./components.js";
 
@@ -22,7 +22,7 @@ const COLUMN_COUNT = 4;
 
 const elements = {
   search: document.querySelector("#item-search"),
-  kind: document.querySelector("#item-kind"),
+  tag: document.querySelector("#item-tag"),
   count: document.querySelector("#item-count"),
   list: document.querySelector("#item-list"),
   source: document.querySelector("#items-source"),
@@ -37,7 +37,7 @@ let itemSort = { key: "", direction: "" };
 initI18n();
 initialize();
 
-for (const control of [elements.search, elements.kind]) {
+for (const control of [elements.search, elements.tag]) {
   control.addEventListener("input", renderItemList);
 }
 
@@ -72,20 +72,21 @@ async function initialize() {
 
 function renderPage() {
   elements.source.textContent = t("items.source");
-  // Same order as the Kind column sorts (Mega Stone, Berry, Other), not alphabetical.
-  const selected = elements.kind.value;
-  elements.kind.replaceChildren(
-    optionElement("", t("items.allKinds")),
-    ...ITEM_KINDS.filter((kind) => items.some((item) => itemKind(item) === kind))
-      .map((kind) => optionElement(kind, t(`items.kind.${kind}`))),
+  // The effect tags in their table order (the order the Category column sorts in); tags no listed
+  // item carries are left out.
+  const selected = elements.tag.value;
+  const present = new Set(items.flatMap((item) => itemTags(item)));
+  elements.tag.replaceChildren(
+    optionElement("", t("items.allTags")),
+    ...ITEM_TAG_ORDER.filter((tag) => present.has(tag)).map((tag) => optionElement(tag, t(`itemTag.${tag}`))),
   );
-  elements.kind.value = selected;
+  elements.tag.value = selected;
   renderItemList();
-  translateSubtree(elements.kind, elements.list);
+  translateSubtree(elements.tag, elements.list);
 }
 
 function renderItemList() {
-  const filtered = filterItems(items, { query: elements.search.value, kind: elements.kind.value });
+  const filtered = filterItems(items, { query: elements.search.value, tag: elements.tag.value });
   elements.count.textContent = t("items.count", { filtered: filtered.length, total: items.length });
   updateSortButtons();
 
@@ -127,19 +128,36 @@ function renderItemRow(item) {
   nameCell.append(itemLabel(item));
   row.append(
     nameCell,
-    kindCell(item),
+    tagsCell(item),
     textCell(formatItemUsage(item), "numeric-cell item-usage-cell", t("items.usage")),
     effectCell(item),
   );
   return row;
 }
 
-// Only Mega Stones and Berries name their kind; "Other" on most rows would say nothing.
-function kindCell(item) {
-  const kind = itemKind(item);
-  return kind === "other"
-    ? textCell("", "item-kind-cell is-empty", t("items.kind"))
-    : textCell(t(`items.kind.${kind}`), "item-kind-cell", t("items.kind"));
+// The item's effect tags as chips, in table order. "Stat stages" only groups the stage tags
+// for the filter, and "Other" says nothing, so neither is shown on a row.
+const HIDDEN_ROW_TAGS = new Set(["stat-stage", "other"]);
+
+function tagsCell(item) {
+  const shown = itemTags(item)
+    .filter((tag) => !HIDDEN_ROW_TAGS.has(tag))
+    .sort((a, b) => ITEM_TAG_ORDER.indexOf(a) - ITEM_TAG_ORDER.indexOf(b));
+  const cell = textCell("", shown.length ? "move-property-cell item-tags-cell" : "move-property-cell item-tags-cell is-empty", t("items.tags"));
+  if (!shown.length) {
+    cell.textContent = "—";
+    return cell;
+  }
+  const chips = document.createElement("div");
+  chips.className = "move-property-tags";
+  chips.append(...shown.map((tag) => {
+    const chip = document.createElement("span");
+    chip.className = "move-property-tag";
+    chip.textContent = t(`itemTag.${tag}`);
+    return chip;
+  }));
+  cell.append(chips);
+  return cell;
 }
 
 // The item's effect text in the page language (localizedEffectText), marked with its language.

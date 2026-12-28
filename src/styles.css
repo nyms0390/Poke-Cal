@@ -1666,11 +1666,6 @@ button:disabled {
   line-height: 1.45;
 }
 
-.item-table .item-kind-cell {
-  color: var(--muted);
-  white-space: nowrap;
-}
-
 .item-table .item-usage-cell {
   white-space: nowrap;
 }
@@ -5659,15 +5654,7 @@ textarea:focus-visible {
     flex: 1;
   }
 
-  /* An item card keeps name, kind and usage on its first line and the effect under them. */
-  .item-table .item-kind-cell {
-    order: 2;
-    color: var(--muted);
-  }
-
-  .item-table .item-kind-cell.is-empty {
-    display: none;
-  }
+  /* An item card keeps name and usage on its first line, its tags and the effect under them. */
 
   .item-table .item-usage-cell {
     order: 3;
