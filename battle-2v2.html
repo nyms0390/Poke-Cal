@@ -53,21 +53,29 @@
           </div>
         </div>
         <div class="turn-body">
-          <section class="battle-team-strip" aria-labelledby="turn-team-title">
-            <div class="battle-team-controls">
-              <label class="battle-team-pick" for="turn-team-select">
-                <span id="turn-team-title" data-i18n="myTeams.stripTitle">My team</span>
-                <select id="turn-team-select" data-i18n-skip></select>
-              </label>
-              <fieldset class="battle-team-target">
-                <legend data-i18n="myTeams.loadInto">Tap loads into</legend>
-                <label><input type="radio" name="turn-team-target" value="own" checked /><span data-i18n="side.attacker">Your side</span></label>
-                <label><input type="radio" name="turn-team-target" value="foe" /><span data-i18n="side.defender">Their side</span></label>
-              </fieldset>
-              <button id="turn-team-save" class="team-action" type="button">Save your side to team</button>
-              <a class="battle-team-manage" href="./my-teams.html" data-i18n="myTeams.manage">Manage teams</a>
+          <section class="battle-team-strip" aria-label="Teams" data-i18n-aria-label="myTeams.stripLabel">
+            <div class="battle-team-row" data-side="own">
+              <div class="battle-team-controls">
+                <label class="battle-team-pick" for="turn-team-select">
+                  <span data-i18n="myTeams.stripOwn">Your team</span>
+                  <select id="turn-team-select" data-i18n-skip></select>
+                </label>
+                <button id="turn-team-save" class="team-action" type="button">Save</button>
+                <a class="battle-team-manage" href="./my-teams.html" data-i18n="myTeams.manageShort">Manage</a>
+              </div>
+              <div id="turn-team-members" class="battle-team-members" data-i18n-skip></div>
             </div>
-            <div id="turn-team-members" class="battle-team-members" data-i18n-skip></div>
+            <div class="battle-team-row" data-side="foe">
+              <div class="battle-team-controls">
+                <label class="battle-team-pick" for="turn-foe-team-select">
+                  <span data-i18n="myTeams.stripFoe">Their team</span>
+                  <select id="turn-foe-team-select" data-i18n-skip></select>
+                </label>
+                <button id="turn-foe-team-save" class="team-action" type="button">Save</button>
+                <a class="battle-team-manage" href="./saved-teams.html" data-i18n="myTeams.manageShort">Manage</a>
+              </div>
+              <div id="turn-foe-team-members" class="battle-team-members" data-i18n-skip></div>
+            </div>
             <p id="turn-team-status" class="battle-team-status" role="status" aria-live="polite" aria-atomic="true"></p>
           </section>
           <div class="turn-sides">

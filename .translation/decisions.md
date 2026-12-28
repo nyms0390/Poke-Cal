@@ -52,3 +52,8 @@
 - Context: New Items page in the four-destination navigation regroup; follows 招式 / 招式圖鑑 on the Moves page.
 - Locale: zh-TW
 - Status: approved (owner, 2026-12-28)
+
+- Decision: Battle's team strip rows = 我方隊伍 (Your team) and 對手隊伍 (Their team); their short buttons = 儲存 (Save) and 管理 (Manage).
+- Context: One team row per side in Battle's strip (Saved teams for Their side). Claude's wording, not yet seen by the owner.
+- Locale: zh-TW
+- Status: proposed

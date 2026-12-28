@@ -30,7 +30,6 @@ async function page({ list = "saved", storage }) {
   const document = {
     querySelector(selector) {
       if (selector === ".my-teams-tool") return tool;
-      if (selector === "#my-teams-open" && list === "saved") return null;
       if (selector === "#my-teams-copy-mine" && list !== "saved") return null;
       if (!nodes.has(selector)) nodes.set(selector, node());
       return nodes.get(selector);
