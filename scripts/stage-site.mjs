@@ -1,6 +1,6 @@
 // Stages the browser site for GitHub Pages into _site/ (or --out <dir>): the HTML pages,
 // src/, the slim catalogs in public/web/, public/icons/, public/images/, the screenshot
-// reader's name font in public/fonts/, and the offline app: manifest.webmanifest, its icons in
+// reader's name font in public/fonts/, THIRD_PARTY_NOTICES.md, and the offline app: manifest.webmanifest, its icons in
 // public/app/, and sw.js, the service worker built from src/service-worker.js with this deploy's
 // version and the list of every staged file to precache. Tests, docs, MCP, scripts, agent skills, and the full public/*.json catalogs are
 // deliberately not published.
@@ -114,6 +114,8 @@ export async function stageSite({ root = repositoryRoot, out = join(root, "_site
       join(outDirectory, "public", "web", `${name}.json`),
     );
   }
+  // The notices that go with the catalogs' third-party data.
+  await cp(join(root, "THIRD_PARTY_NOTICES.md"), join(outDirectory, "THIRD_PARTY_NOTICES.md"));
   // The offline app's manifest and icons.
   await cp(join(root, "manifest.webmanifest"), join(outDirectory, "manifest.webmanifest"));
   await cp(join(root, "public", "app"), join(outDirectory, "public", "app"), {

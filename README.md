@@ -49,5 +49,5 @@ PokéCal's own code and documents are under the [PolyForm Noncommercial License 
 It does not cover what others made:
 
 - **Pokémon names, icons and game pictures or text.** Pokémon and its characters are trademarks of Nintendo, Creatures and GAME FREAK; PokéCal is not affiliated with or endorsed by them.
-- **Data in the catalogs** from Pokémon Showdown (MIT), PokeAPI (BSD 3-Clause), the NCP calculator (MIT), Smogon, Limitless and Victory Road: [docs/data-pipeline.md](docs/data-pipeline.md) says what comes from where.
+- **Data in the catalogs** from Pokémon Showdown (MIT), PokeAPI (BSD 3-Clause), the NCP calculator (MIT), Smogon, Limitless and Victory Road: [docs/data-pipeline.md](docs/data-pipeline.md) says what comes from where, and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) holds the notices that go with copies.
 - **Third-party parts**: npm packages, the font in `public/fonts/` (SIL Open Font License) and the skills listed in [.agents/skills/VENDORED_SOURCES.md](.agents/skills/VENDORED_SOURCES.md).
