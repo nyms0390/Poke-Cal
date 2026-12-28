@@ -47,7 +47,7 @@ export const ZH_TW_MESSAGES = {
   "itemTag.damage-boost": "提升傷害",
   "itemTag.type-boost": "屬性強化",
   "itemTag.defensive": "防禦",
-  "itemTag.on-hit": "受到攻擊時",
+  "itemTag.on-hit": "受擊發動",
   "itemTag.recovery": "回復",
   "itemTag.speed": "速度",
   "itemTag.stat-stage": "能力變化",
