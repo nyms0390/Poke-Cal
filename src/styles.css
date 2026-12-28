@@ -11115,6 +11115,18 @@ main > .turn-editor {
   --icon: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M10.6 5.1L10.7 2.9L13.3 2.9L13.4 5.1L15.8 6.1L17.5 4.6L19.4 6.5L17.9 8.2L18.9 10.6L21.1 10.7L21.1 13.3L18.9 13.4L17.9 15.8L19.4 17.5L17.5 19.4L15.8 17.9L13.4 18.9L13.3 21.1L10.7 21.1L10.6 18.9L8.2 17.9L6.5 19.4L4.6 17.5L6.1 15.8L5.1 13.4L2.9 13.3L2.9 10.7L5.1 10.6L6.1 8.2L4.6 6.5L6.5 4.6L8.2 6.1z%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%222.8%22/%3E%3C/svg%3E');
 }
 
+[data-icon="save"] {
+  --icon: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M5 4h11l3 3v13H5z%22/%3E%3Cpath d=%22M8 4v5h7V4M8 20v-6h8v6%22/%3E%3C/svg%3E');
+}
+
+[data-icon="plus"] {
+  --icon: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 5v14M5 12h14%22/%3E%3C/svg%3E');
+}
+
+[data-icon="calc"] {
+  --icon: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%225%22 y=%223%22 width=%2214%22 height=%2218%22 rx=%222%22/%3E%3Cpath d=%22M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2%22/%3E%3C/svg%3E');
+}
+
 /* A button or link that shows only its icon. Its words are its aria-label and its tooltip. */
 :is(button, a).icon-button[data-icon] {
   display: inline-flex;

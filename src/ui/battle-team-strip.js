@@ -10,7 +10,7 @@ import { memberSlotFor, parseTeamMembers } from "../data/my-teams.js";
 import { createStorageStore } from "../data/storage-store.js";
 import { sameBuild, teamMemberSets } from "../data/team-sets.js";
 import { localizedName, t } from "../i18n.js";
-import { optionElement } from "./components.js";
+import { optionElement, setIconButton } from "./components.js";
 import { teamMemberSprite } from "./my-teams-ui.js";
 
 const SIDE_LABEL_KEYS = ["myTeams.sideOwn", "myTeams.sideFoe"];
@@ -144,13 +144,12 @@ function mountRow(row, { side, lists, startList, picks, sideLabel, getCatalogs, 
         return group;
       });
     // With nothing in the row's own list and nothing picked, the select says so above the groups.
-    select.replaceChildren(...(team ? [] : [optionElement("", t("myTeams.emptyList"))]), ...groups);
+    select.replaceChildren(...(team ? [] : [optionElement("", t("myTeams.stripNone"))]), ...groups);
     select.value = team ? `${list}:${team.id}` : "";
     select.disabled = groups.length === 0;
     row.classList.toggle("is-empty", groups.length === 0);
     if (manage) manage.href = LISTS.find((entry) => entry.list === list).href;
-    save.textContent = t(team ? "myTeams.saveShort" : "myTeams.saveSideNew", { side: sideLabel() });
-    save.setAttribute("aria-label", t(team ? "myTeams.saveSide" : "myTeams.saveSideNew", { side: sideLabel() }));
+    setIconButton(save, "save", t(team ? "myTeams.saveSide" : "myTeams.saveSideNew", { side: sideLabel() }));
 
     if (!team) {
       members.replaceChildren();

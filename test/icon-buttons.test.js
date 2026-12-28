@@ -26,6 +26,14 @@ const STATIC_ICON_BUTTONS = [
   ["battle.html", "defender-delete-set", "trash", "battle.deleteSavedSet"],
   ["battle-2v2.html", "turn-share-link", "link", "battle.shareLink"],
   ["battle-2v2.html", "turn-reset-all", "reset", "battle.resetAll"],
+  ["my-teams.html", "my-teams-open", "calc", "myTeams.openBattle"],
+  ["my-teams.html", "my-teams-add", "plus", "myTeams.addMember"],
+  ["my-teams.html", "my-teams-edit", "pencil", "myTeams.editPaste"],
+  ["my-teams.html", "my-teams-copy", "copy", "myTeams.copyPaste"],
+  ["saved-teams.html", "my-teams-open", "calc", "myTeams.openBattle"],
+  ["saved-teams.html", "my-teams-add", "plus", "myTeams.addMember"],
+  ["saved-teams.html", "my-teams-edit", "pencil", "myTeams.editPaste"],
+  ["saved-teams.html", "my-teams-copy", "copy", "myTeams.copyPaste"],
   ["my-teams.html", "my-teams-share", "link", "myTeams.shareLink"],
   ["my-teams.html", "my-teams-delete", "trash", "myTeams.delete"],
   ["saved-teams.html", "my-teams-share", "link", "myTeams.shareLink"],
@@ -70,6 +78,17 @@ test("Battle's Manage links are gear icons named Manage teams", () => {
   }
 });
 
+test("Battle's team Save buttons start as save icons with no text", () => {
+  for (const [page, prefix] of [["battle.html", "battle"], ["battle-2v2.html", "turn"]]) {
+    for (const id of [`${prefix}-team-save`, `${prefix}-foe-team-save`]) {
+      const [tag, , inner] = tagById(read(page), id) ?? [];
+      assert.match(tag ?? "", /class="team-action icon-button"[^>]*data-icon="save"[^>]*aria-label="Save"/, `${page} #${id}`);
+      assert.equal(inner?.trim(), "", `${page} #${id}`);
+    }
+  }
+  assert.match(read("src/ui/battle-team-strip.js"), /setIconButton\(save, "save", t\(team \? "myTeams\.saveSide" : "myTeams\.saveSideNew", \{ side: sideLabel\(\) \}\)\)/);
+});
+
 test("the header language control shows a globe in place of the word, and keeps its name", () => {
   for (const page of pages) {
     const html = read(page);
@@ -86,7 +105,7 @@ test("every icon a page or controller names is drawn in the stylesheet", () => {
     for (const [, name] of text.matchAll(/data-icon="([a-z-]+)"/g)) used.add(name);
     for (const [, name] of text.matchAll(/(?:setIconButton\([^,]+,|editIcon:|dataset\.icon =) "([a-z-]+)"/g)) used.add(name);
   }
-  for (const name of ["swap", "link", "reset", "trash", "search", "close", "gear", "globe", "pencil", "copy"]) {
+  for (const name of ["swap", "link", "reset", "trash", "search", "close", "gear", "globe", "pencil", "copy", "save", "plus", "calc"]) {
     assert.ok(used.has(name), `${name} is used`);
   }
   for (const name of used) {
