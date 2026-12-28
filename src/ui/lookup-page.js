@@ -14,6 +14,7 @@ import { abilityTypeImmunity } from "../data/ability-immunities.js";
 import { activeSetFromState, createActiveSetStore } from "../data/active-set.js";
 import { commonTeammates, megaFamily } from "../data/pokemon.js";
 import { championsDefaultsForPokemon, parseUsageSpread, topUsageEntry } from "../data/usage-defaults.js";
+import { ncpActiveSet } from "../data/ncp-data.js";
 import { totalBaseStats } from "../engine/stats.js";
 import { defensiveMatchups } from "../engine/type-chart.js";
 import {
@@ -619,7 +620,7 @@ function renderNcpSetCard(set) {
   // The same build sheet as Battle's set cards: Item | Ability, then Nature and the six SP.
   const row = setRow({
     className: "ncp-set-row",
-    title: set.name,
+    title: ncpCalculatorLink(set),
     moves: set.moves.map((move) => {
       const entry = moveLookup.get(normalizeId(move));
       return moveChip(entry, { label: localizedCatalogValue(move, moveLookup) });
@@ -634,6 +635,32 @@ function renderNcpSetCard(set) {
     },
   ));
   return row;
+}
+
+// The set's name opens Battle with this set on Your side. The click hands the set over through the shared
+// active set (as Lookup already does with the usage defaults), so Builder and Speed Tiers get
+// it too; a blank setdex field keeps the Champions default.
+function ncpCalculatorLink(set) {
+  const entry = selectedPokemon;
+  const link = document.createElement("a");
+  link.className = "ncp-set-calculator";
+  link.href = `./battle.html?left=${encodeURIComponent(entry.id)}`;
+  const name = document.createElement("span");
+  name.className = "ncp-set-calculator-name";
+  name.textContent = set.name;
+  const arrow = document.createElement("span");
+  arrow.setAttribute("aria-hidden", "true");
+  arrow.textContent = "→";
+  link.append(name, arrow);
+  link.setAttribute("aria-label", t("lookup.openSetInCalculator", { name: set.name }));
+  const handOff = () => {
+    const defaults = activeSetFromState(championsDefaultsForPokemon(entry, { abilityLookup, moveLookup, items }));
+    activeSetStore.writeSet(ncpActiveSet(entry, set, defaults));
+  };
+  // A middle click opens the link in a new tab without a click event.
+  link.addEventListener("click", handOff);
+  link.addEventListener("auxclick", handOff);
+  return link;
 }
 
 function renderAbilities(abilities) {

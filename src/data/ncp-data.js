@@ -121,6 +121,24 @@ export function ncpSetPaste(pokemon, set) {
   ].filter(Boolean).join("\n");
 }
 
+// An NCP set as the shared active set (src/data/active-set.js), so Lookup can hand it to Battle,
+// Builder and Speed Tiers the way it hands over the usage defaults. A field the setdex leaves
+// blank (often the ability) keeps the fallback's value, usually the Champions default.
+export function ncpActiveSet(pokemon, set, fallback = null) {
+  const pokemonId = normalizeId(pokemon?.id);
+  if (!pokemonId || !set) return null;
+  const sameFallback = normalizeId(fallback?.pokemonId) === pokemonId ? fallback : null;
+  const moveIds = (set.moves ?? []).map(normalizeId).filter(Boolean);
+  return {
+    pokemonId,
+    nature: set.nature || sameFallback?.nature || "",
+    sp: Object.fromEntries(SP_KEYS.map((stat) => [stat, Number(set.sps?.[stat] ?? 0)])),
+    abilityId: normalizeId(set.ability) || normalizeId(sameFallback?.abilityId),
+    itemId: normalizeId(set.item) || normalizeId(sameFallback?.itemId),
+    moveIds: moveIds.length > 0 ? moveIds : (sameFallback?.moveIds ?? []),
+  };
+}
+
 function toNcpSet(setName, set) {
   if (!set || typeof set !== "object") return null;
 
