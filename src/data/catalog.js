@@ -1,4 +1,5 @@
 import { normalizeId } from "../identifiers.js";
+import { ITEM_TAG_DESCRIPTIONS, itemTags } from "./effect-tags.js";
 
 export { normalizeId };
 
@@ -248,6 +249,86 @@ export function sortMoves(moves, { key = "", direction = "ascending" } = {}) {
       return comparison * directionMultiplier || a.index - b.index;
     })
     .map(({ move }) => move);
+}
+
+// The Items page groups items by the effect tags the MCP tools use (src/data/effect-tags.js), in
+// that table's order. An item can carry several tags.
+export const ITEM_TAG_ORDER = Object.freeze(Object.keys(ITEM_TAG_DESCRIPTIONS));
+
+export function filterItems(items, { query = "", tag = "" } = {}) {
+  const normalizedQuery = normalizeSearchValue(query);
+  return items.filter((item) => {
+    if (tag && !itemTags(item).includes(tag)) return false;
+    if (!normalizedQuery) return true;
+    return [
+      item.id,
+      item.name,
+      ...(item.aliases ?? []),
+      entryShortText(item),
+      entryLongText(item),
+      item.zhTwDesc,
+    ]
+      .map(normalizeSearchValue)
+      .some((candidate) => candidate.includes(normalizedQuery));
+  });
+}
+
+// Limitless usage share of an item, or null when it has none (an item no tournament team held).
+export function itemUsagePercent(item) {
+  const percent = item?.champions?.usagePercent;
+  return Number.isFinite(percent) && percent > 0 ? percent : null;
+}
+
+// An item's usage share as the Items page shows it: a share that rounds to 0.0% reads "<0.1%",
+// so a rarely held item does not look unused; no usage is an em dash.
+export function formatItemUsage(item) {
+  const percent = itemUsagePercent(item);
+  if (percent === null) return "—";
+  return percent < 0.05 ? "<0.1%" : formatUsagePercent(percent);
+}
+
+// The Items page's resting order: most used first, then items without usage, each by name.
+export function sortItemsByUsage(items) {
+  return [...items].sort((a, b) => {
+    const aUsage = itemUsagePercent(a) ?? -1;
+    const bUsage = itemUsagePercent(b) ?? -1;
+    return bUsage - aUsage || a.name.localeCompare(b.name);
+  });
+}
+
+const ITEM_SORT_KEYS = new Set(["name", "tags", "usage", "effect"]);
+
+// Sorts by one column; items without usage stay last in either direction, and ties keep the
+// incoming order. `nameOf` and `effectOf` give the text the page shows, so zh-TW sorts by the
+// Chinese name and effect text.
+export function sortItems(items, {
+  key = "",
+  direction = "ascending",
+  nameOf = (item) => item.name,
+  effectOf = entryShortText,
+} = {}) {
+  if (!ITEM_SORT_KEYS.has(key)) return [...items];
+  const sign = direction === "descending" ? -1 : 1;
+  const value = {
+    name: nameOf,
+    // By the item's first tag in table order, so each group sorts together.
+    tags: (item) => Math.min(...itemTags(item).map((tag) => ITEM_TAG_ORDER.indexOf(tag))),
+    usage: itemUsagePercent,
+    effect: effectOf,
+  }[key];
+  return items
+    .map((item, index) => ({ item, index, value: value(item) }))
+    .sort((a, b) => {
+      if (key === "usage" && (a.value === null || b.value === null)) {
+        if ((a.value === null) !== (b.value === null)) return a.value === null ? 1 : -1;
+        return a.index - b.index;
+      }
+      const comparison = typeof a.value === "number"
+        ? a.value - b.value
+        : String(a.value ?? "").localeCompare(String(b.value ?? ""));
+      return comparison * sign || a.index - b.index;
+    })
+    .map(({ item }) => item);
 }
 
 export function formatMovePower(power) {

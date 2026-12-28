@@ -1156,7 +1156,7 @@ const NAV_DESTINATIONS = [
       ["./compare.html", "Compare sets"],
     ],
   },
-  { id: "dex", href: "./index.html", label: "Dex", views: [["./index.html", "Pokémon"], ["./moves.html", "Moves"]] },
+  { id: "dex", href: "./index.html", label: "Dex", views: [["./index.html", "Pokémon"], ["./moves.html", "Moves"], ["./items.html", "Items"]] },
   { id: "meta", href: "./teams.html", label: "Meta", views: [] },
 ];
 const NAV_PAGES = {
@@ -1170,6 +1170,7 @@ const NAV_PAGES = {
   "compare.html": "team",
   "index.html": "dex",
   "moves.html": "dex",
+  "items.html": "dex",
   "teams.html": "meta",
 };
 

@@ -1666,6 +1666,14 @@ button:disabled {
   line-height: 1.45;
 }
 
+.item-table .item-usage-cell {
+  white-space: nowrap;
+}
+
+.item-table .effect-cell {
+  width: 55%;
+}
+
 .empty-moves {
   color: var(--muted);
   text-align: center !important;
@@ -5673,6 +5681,12 @@ textarea:focus-visible {
 
   .move-table .empty-moves {
     flex: 1;
+  }
+
+  /* An item card keeps name and usage on its first line, its tags and the effect under them. */
+
+  .item-table .item-usage-cell {
+    order: 3;
   }
 }
 
