@@ -97,8 +97,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 9,
-      "usagePercent": 0.0164446637066272
+      "usageCount": 1,
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "迅速撞向對手進行攻擊。必定能夠發動先制攻擊。"
   },
@@ -178,8 +178,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.003654369712583822
+      "usageCount": 1,
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "藉由細胞的變化讓身體液化，大幅提高自己的防禦。"
   },
@@ -241,7 +241,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
-      "usagePercent": 0.001827184856291911
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "噴出能溶化對手的液體進行攻擊。可大幅降低對手的特防。"
   },
@@ -272,8 +272,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 144,
-      "usagePercent": 0.2631146193060352
+      "usageCount": 64,
+      "usagePercent": 0.27157769668166004
     },
     "zhTwDesc": "輕巧地攻擊對手。自己沒有攜帶道具時，能給予對手較大的傷害。"
   },
@@ -304,11 +304,7 @@
       "點穴"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.001827184856291911
+      "legal": true
     },
     "zhTwDesc": "利用點穴激發身體的活力，大幅提高某一項能力。"
   },
@@ -337,11 +333,7 @@
       "燕返"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 10,
-      "usagePercent": 0.01827184856291911
+      "legal": true
     },
     "zhTwDesc": "以敏捷的動作戲弄對手後進行切斬。攻擊必定會命中。"
   },
@@ -407,8 +399,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 10,
-      "usagePercent": 0.01827184856291911
+      "usageCount": 1,
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "支援對手，讓對手緊接在自己之後行動。"
   },
@@ -440,7 +432,11 @@
       "高速移動"
     ],
     "champions": {
-      "legal": true
+      "legal": true,
+      "source": "Limitless",
+      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
+      "usageCount": 1,
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "放鬆身體，讓自己變得輕盈以進行高速移動。可大幅提高自己的速度。"
   },
@@ -470,11 +466,7 @@
       "空氣利刃"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.001827184856291911
+      "legal": true
     },
     "zhTwDesc": "用鋒利的風刃斬切對手進行攻擊。容易擊中要害。"
   },
@@ -510,8 +502,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 7,
-      "usagePercent": 0.012790293994043378
+      "usageCount": 3,
+      "usagePercent": 0.012730204531952814
     },
     "zhTwDesc": "用連天空也能劈開的空氣之刃進行攻擊。有時會使對手畏縮。"
   },
@@ -569,8 +561,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.001827184856291911
+      "usageCount": 3,
+      "usagePercent": 0.012730204531952814
     },
     "zhTwDesc": "用天使般的歌聲攻擊對手。讓此回合內能力提高的寶可夢陷入混亂狀態。"
   },
@@ -615,8 +607,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 19,
-      "usagePercent": 0.03471651226954631
+      "usageCount": 6,
+      "usagePercent": 0.025460409063905627
     },
     "zhTwDesc": "用神奇的力量瞬間移動，讓自己和同伴的所在位置互換。連續使用時容易失敗。"
   },
@@ -652,11 +644,7 @@
       "瞬間失憶"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.001827184856291911
+      "legal": true
     },
     "zhTwDesc": "將頭腦清空，藉由在一瞬間遺忘某些事大幅提高自己的特防。"
   },
@@ -733,8 +721,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 165,
-      "usagePercent": 0.3014855012881653
+      "usageCount": 49,
+      "usagePercent": 0.20792667402189596
     },
     "zhTwDesc": "用原始之力進行攻擊。有時會提高自己的所有能力。"
   },
@@ -765,7 +753,11 @@
       "蘋果酸"
     ],
     "champions": {
-      "legal": true
+      "legal": true,
+      "source": "Limitless",
+      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
+      "usageCount": 1,
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "使用從酸蘋果提煉出的酸性液體進行攻擊。可降低對手的特防。"
   },
@@ -794,11 +786,7 @@
       "水波刀"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 4,
-      "usagePercent": 0.007308739425167644
+      "legal": true
     },
     "zhTwDesc": "噴射出經過加壓的水，如刀刃似地劈開對手。容易擊中要害。"
   },
@@ -829,8 +817,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 495,
-      "usagePercent": 0.9044565038644959
+      "usageCount": 297,
+      "usagePercent": 1.2602902486633285
     },
     "zhTwDesc": "以迅雷不及掩耳之勢撲向對手。必定能夠發動先制攻擊。"
   },
@@ -907,8 +895,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.001827184856291911
+      "usageCount": 2,
+      "usagePercent": 0.008486803021301876
     },
     "zhTwDesc": "以盈盈欲滴的輕巧步伐戲弄對手，給予傷害。會提高自己的速度。"
   },
@@ -1011,8 +999,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 34,
-      "usagePercent": 0.062124285113924975
+      "usageCount": 15,
+      "usagePercent": 0.06365102265976406
     },
     "zhTwDesc": "將自身的鎧甲做成熊熊燃燒的砲彈擊發進行攻擊。自己的防禦和特防會降低。"
   },
@@ -1081,11 +1069,7 @@
       "芳香薄霧"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.001827184856291911
+      "legal": true
     },
     "zhTwDesc": "利用神奇的芳香，提高我方寶可夢的特防。"
   },
@@ -1169,8 +1153,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 7,
-      "usagePercent": 0.012790293994043378
+      "usageCount": 5,
+      "usagePercent": 0.02121700755325469
     },
     "zhTwDesc": "如果此回合內對手已受到傷害，招式威力會變成２倍。"
   },
@@ -1310,7 +1294,11 @@
       "迷人"
     ],
     "champions": {
-      "legal": true
+      "legal": true,
+      "source": "Limitless",
+      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
+      "usageCount": 1,
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "♂誘惑♀而♀誘惑♂，讓對手著迷。對手將難以使用招式。"
   },
@@ -1342,8 +1330,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 134,
-      "usagePercent": 0.24484277074311608
+      "usageCount": 57,
+      "usagePercent": 0.24187388610710345
     },
     "zhTwDesc": "將來自體內深處的波導之力擊向對手。攻擊必定會命中。"
   },
@@ -1380,7 +1368,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
-      "usagePercent": 0.001827184856291911
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "用儲存在頰囊中的能量進行攻擊，並提高自己的速度。招式屬性會隨著莫魯貝可的樣子而改變。"
   },
@@ -1464,8 +1452,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 441,
-      "usagePercent": 0.8057885216247328
+      "usageCount": 135,
+      "usagePercent": 0.5728592039378766
     },
     "zhTwDesc": "在５回合內減弱物理和特殊的傷害。只有下雪時才能使出。"
   },
@@ -1530,11 +1518,7 @@
       "雪崩"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 4,
-      "usagePercent": 0.007308739425167644
+      "legal": true
     },
     "zhTwDesc": "如果受到對手的招式攻擊，給予該對手的招式威力就會變成２倍。"
   },
@@ -1604,11 +1588,7 @@
       "圓瞳"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.001827184856291911
+      "legal": true
     },
     "zhTwDesc": "用圓圓的眼睛凝視對手，降低對手的攻擊。必定能夠發動先制攻擊。"
   },
@@ -1684,8 +1664,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 19,
-      "usagePercent": 0.03471651226954631
+      "usageCount": 7,
+      "usagePercent": 0.029703810574556563
     },
     "zhTwDesc": "防住對手攻擊的同時，讓碰觸到自己的對手中毒。"
   },
@@ -1715,11 +1695,7 @@
       "毒千針"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.003654369712583822
+      "legal": true
     },
     "zhTwDesc": "用無數的毒針進行攻擊。有時還會讓對手陷入中毒狀態。攻擊處於中毒狀態的對手時，威力會變成２倍。"
   },
@@ -1845,8 +1821,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 17,
-      "usagePercent": 0.031062142556962487
+      "usageCount": 9,
+      "usagePercent": 0.03819061359585844
     },
     "zhTwDesc": "與後備寶可夢進行替換。替換上場的寶可夢，將承接目前寶可夢的能力變化。"
   },
@@ -1884,8 +1860,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 3,
-      "usagePercent": 0.0054815545688757334
+      "usageCount": 1,
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "先加熱鳥嘴後再進行攻擊。若對手在加熱時觸碰的話，就會灼傷。"
   },
@@ -1926,8 +1902,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 45,
-      "usagePercent": 0.082223318533136
+      "usageCount": 11,
+      "usagePercent": 0.046677416617160315
     },
     "zhTwDesc": "讓我方所有寶可夢進行攻擊。同行的寶可夢越多，招式的攻擊次數越多。"
   },
@@ -2059,8 +2035,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 5,
-      "usagePercent": 0.009135924281459555
+      "usageCount": 2,
+      "usagePercent": 0.008486803021301876
     },
     "zhTwDesc": "將現有的ＨＰ減去最大ＨＰ的一半，讓自己的攻擊提高至最大值。"
   },
@@ -2246,8 +2222,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 4,
-      "usagePercent": 0.007308739425167644
+      "usageCount": 2,
+      "usagePercent": 0.008486803021301876
     },
     "zhTwDesc": "用尖銳的牙齒咬住對手進行攻擊。有時會使對手畏縮。"
   },
@@ -2283,8 +2259,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 8,
-      "usagePercent": 0.014617478850335288
+      "usageCount": 4,
+      "usagePercent": 0.016973606042603753
     },
     "zhTwDesc": "將對這個世界的牽掛注入劍尖進行劈斬。可以回復給予對手傷害的一半ＨＰ。"
   },
@@ -2319,8 +2295,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 8,
-      "usagePercent": 0.014617478850335288
+      "usageCount": 5,
+      "usagePercent": 0.02121700755325469
     },
     "zhTwDesc": "用令人毛骨悚然的怨念進行攻擊，降低對手的攻擊。"
   },
@@ -2411,8 +2387,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 5,
-      "usagePercent": 0.009135924281459555
+      "usageCount": 1,
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "有時會讓受到攻擊的對手陷入灼傷狀態。且容易擊中要害。"
   },
@@ -2528,8 +2504,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 523,
-      "usagePercent": 0.9556176798406695
+      "usageCount": 154,
+      "usagePercent": 0.6534838326402445
     },
     "zhTwDesc": "將猛烈的暴風雪吹向對手進行攻擊。有時會讓對手陷入冰凍狀態。"
   },
@@ -2686,8 +2662,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 146,
-      "usagePercent": 0.266768989018619
+      "usageCount": 43,
+      "usagePercent": 0.18246626495799032
     },
     "zhTwDesc": "用身體撞向對手進行攻擊。自己的防禦越高，給予對手的傷害越大。"
   },
@@ -2727,8 +2703,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 8,
-      "usagePercent": 0.014617478850335288
+      "usageCount": 4,
+      "usagePercent": 0.016973606042603753
     },
     "zhTwDesc": "用整個身體壓住對手進行攻擊。有時會讓對手陷入麻痺狀態。"
   },
@@ -2937,11 +2913,7 @@
       "爆音波"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 5,
-      "usagePercent": 0.009135924281459555
+      "legal": true
     },
     "zhTwDesc": "利用震耳欲聾的爆炸聲所產生的破壞力，攻擊自己周圍所有的寶可夢。"
   },
@@ -3091,8 +3063,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 297,
-      "usagePercent": 0.5426739023186976
+      "usageCount": 134,
+      "usagePercent": 0.5686158024272256
     },
     "zhTwDesc": "收起翅膀，低空飛行突擊對手。自己也會受到不小的傷害。"
   },
@@ -3127,8 +3099,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 9,
-      "usagePercent": 0.0164446637066272
+      "usageCount": 1,
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "激烈地甩動強韌的尾巴攻擊對手，降低對手的攻擊。"
   },
@@ -3194,8 +3166,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 15,
-      "usagePercent": 0.027407772844378665
+      "usageCount": 13,
+      "usagePercent": 0.055164219638462186
     },
     "zhTwDesc": "猛烈地揮下手刀攻擊對手。還可以破壞光牆和反射壁等。"
   },
@@ -3365,8 +3337,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 12,
-      "usagePercent": 0.021926218275502934
+      "usageCount": 3,
+      "usagePercent": 0.012730204531952814
     },
     "zhTwDesc": "叮咬對手進行攻擊。可以吃下對手攜帶的樹果，並獲得樹果的效果。"
   },
@@ -3401,11 +3373,7 @@
       "蟲鳴"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 7,
-      "usagePercent": 0.012790293994043378
+      "legal": true
     },
     "zhTwDesc": "利用振動產生出的音波進行攻擊。有時會降低對手的特防。"
   },
@@ -3443,8 +3411,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 55,
-      "usagePercent": 0.1004951670960551
+      "usageCount": 11,
+      "usagePercent": 0.046677416617160315
     },
     "zhTwDesc": "將力量集中於體內，增厚肌肉，提高自己的攻擊和防禦。"
   },
@@ -3478,11 +3446,7 @@
       "重踏"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 3,
-      "usagePercent": 0.0054815545688757334
+      "legal": true
     },
     "zhTwDesc": "用力踩踏地面，攻擊自己周圍所有的寶可夢。可降低對手的速度。"
   },
@@ -3514,8 +3478,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 27,
-      "usagePercent": 0.049333991119881605
+      "usageCount": 15,
+      "usagePercent": 0.06365102265976406
     },
     "zhTwDesc": "向對手連續揮出如子彈般快速且堅硬的拳頭。必定能夠發動先制攻擊。"
   },
@@ -3565,8 +3529,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 7,
-      "usagePercent": 0.012790293994043378
+      "usageCount": 1,
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "向對手猛烈地發射種子進行攻擊。連續攻擊２～５次。"
   },
@@ -3600,11 +3564,7 @@
       "燃盡"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 3,
-      "usagePercent": 0.0054815545688757334
+      "legal": true
     },
     "zhTwDesc": "燃盡全身的火焰，給予對手巨大的傷害。自己的火屬性將會消失。"
   },
@@ -3667,11 +3627,7 @@
       "妒火"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.001827184856291911
+      "legal": true
     },
     "zhTwDesc": "用嫉妒的能量攻擊對手。讓此回合內能力提高的寶可夢陷入灼傷狀態。"
   },
@@ -3738,8 +3694,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 636,
-      "usagePercent": 1.1620895686016552
+      "usageCount": 307,
+      "usagePercent": 1.302724263769838
     },
     "zhTwDesc": "屏氣凝神，提高自己的特攻和特防。"
   },
@@ -3880,8 +3836,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.003654369712583822
+      "usageCount": 1,
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "用貝殼之劍進行攻擊。碎裂開的貝殼碎片會變成撒菱散落在對手腳下。"
   },
@@ -4005,8 +3961,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 4,
-      "usagePercent": 0.007308739425167644
+      "usageCount": 1,
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "向對手發射電擊光束。有時會因電流蓄積，提高自己的特攻。"
   },
@@ -4046,8 +4002,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 35,
-      "usagePercent": 0.06395146997021689
+      "usageCount": 28,
+      "usagePercent": 0.11881524229822625
     },
     "zhTwDesc": "用撒嬌的眼神誘使對手疏忽大意，大幅降低對手的攻擊。"
   },
@@ -4126,11 +4082,7 @@
       "潑冷水"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 7,
-      "usagePercent": 0.012790293994043378
+      "legal": true
     },
     "zhTwDesc": "潑灑冰冷到足以讓對手失去活力的水進行攻擊。可降低對手的攻擊。"
   },
@@ -4159,7 +4111,11 @@
       "冷笑話"
     ],
     "champions": {
-      "legal": true
+      "legal": true,
+      "source": "Limitless",
+      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
+      "usageCount": 1,
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "留下使場面凍結的笑話後，和後備寶可夢進行替換。在５回合內會下雪。"
   },
@@ -4249,11 +4205,7 @@
       "巴投"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.001827184856291911
+      "legal": true
     },
     "zhTwDesc": "摔飛對手，強制讓後備寶可夢上場。對手為野生寶可夢時，戰鬥將直接結束。"
   },
@@ -4342,8 +4294,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 24,
-      "usagePercent": 0.04385243655100587
+      "usageCount": 11,
+      "usagePercent": 0.046677416617160315
     },
     "zhTwDesc": "摩擦全身鱗片，發出響亮的聲音並進行攻擊。攻擊後自己的防禦會降低。"
   },
@@ -4379,8 +4331,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 23,
-      "usagePercent": 0.04202525169471395
+      "usageCount": 11,
+      "usagePercent": 0.046677416617160315
     },
     "zhTwDesc": "消耗一些自己的ＨＰ，提高自己的所有能力。"
   },
@@ -4447,8 +4399,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 4,
-      "usagePercent": 0.007308739425167644
+      "usageCount": 3,
+      "usagePercent": 0.012730204531952814
     },
     "zhTwDesc": "向對手投擲特殊的泥塊進行攻擊。能讓對手的能力變化回復到初始狀態。"
   },
@@ -4485,8 +4437,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1400,
-      "usagePercent": 2.558058798808675
+      "usageCount": 681,
+      "usagePercent": 2.8897564287532886
     },
     "zhTwDesc": "反守為攻，近身突擊對手。自己的防禦和特防會降低。"
   },
@@ -4519,8 +4471,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 56,
-      "usagePercent": 0.10232235195234703
+      "usageCount": 23,
+      "usagePercent": 0.09759823474497158
     },
     "zhTwDesc": "透過適切的指導，提高我方全體的攻擊和防禦。"
   },
@@ -4557,8 +4509,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 21,
-      "usagePercent": 0.03837088198213013
+      "usageCount": 16,
+      "usagePercent": 0.06789442417041501
     },
     "zhTwDesc": "盤蜷身體集中精神。可提高自己的攻擊、防禦和命中率。"
   },
@@ -4913,7 +4865,11 @@
       "紋理"
     ],
     "champions": {
-      "legal": true
+      "legal": true,
+      "source": "Limitless",
+      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
+      "usageCount": 3,
+      "usagePercent": 0.012730204531952814
     },
     "zhTwDesc": "將自己的屬性轉換成與已學會的招式中第１個招式相同的屬性。"
   },
@@ -5004,11 +4960,7 @@
       "仿效"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.001827184856291911
+      "legal": true
     },
     "zhTwDesc": "模仿對手最近一次使用的招式，若對手沒有成功出招則會失敗。"
   },
@@ -5138,11 +5090,7 @@
       "宇宙力量"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.003654369712583822
+      "legal": true
     },
     "zhTwDesc": "吸取來自宇宙的神秘力量，提高自己的防禦和特防。"
   },
@@ -5174,11 +5122,7 @@
       "棉花防守"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.001827184856291911
+      "legal": true
     },
     "zhTwDesc": "用軟綿綿的絨毛保護自己的身體。極大幅提高自己的防禦。"
   },
@@ -5292,11 +5236,7 @@
       "換場"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 4,
-      "usagePercent": 0.007308739425167644
+      "legal": true
     },
     "zhTwDesc": "用神奇的力量與對手交換場地效果。"
   },
@@ -5439,11 +5379,7 @@
       "十字劈"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.001827184856291911
+      "legal": true
     },
     "zhTwDesc": "用左右手刀劈打對手進行攻擊。容易擊中要害。"
   },
@@ -5477,11 +5413,7 @@
       "十字毒刃"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 3,
-      "usagePercent": 0.0054815545688757334
+      "legal": true
     },
     "zhTwDesc": "用毒刃劈開對手。有時會讓對手陷入中毒狀態，也容易擊中要害。"
   },
@@ -5523,8 +5455,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 16,
-      "usagePercent": 0.029234957700670576
+      "usageCount": 7,
+      "usagePercent": 0.029703810574556563
     },
     "zhTwDesc": "用尖銳的牙齒咬碎對手進行攻擊。有時會降低對手的防禦。"
   },
@@ -5596,11 +5528,7 @@
       "捏碎"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 7,
-      "usagePercent": 0.012790293994043378
+      "legal": true
     },
     "zhTwDesc": "用驚人的力量捏碎對手。對手現有的ＨＰ越多，招式的威力越大。"
   },
@@ -5643,8 +5571,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 6,
-      "usagePercent": 0.010963109137751467
+      "usageCount": 1,
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "使用詛咒時，幽靈屬性的寶可夢和其他屬性的寶可夢，會獲得不同的招式效果。"
   },
@@ -5709,8 +5637,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 64,
-      "usagePercent": 0.1169398308026823
+      "usageCount": 9,
+      "usagePercent": 0.03819061359585844
     },
     "zhTwDesc": "從身體散發出充滿惡意的恐怖氣場。有時會使對手畏縮。"
   },
@@ -5783,8 +5711,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 204,
-      "usagePercent": 0.37274571068354984
+      "usageCount": 85,
+      "usagePercent": 0.3606891284053297
     },
     "zhTwDesc": "旋轉雙臂並打向對手。可不顧對手的能力變化給予傷害。"
   },
@@ -5814,8 +5742,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 395,
-      "usagePercent": 0.7217380182353048
+      "usageCount": 212,
+      "usagePercent": 0.8996011202579988
     },
     "zhTwDesc": "發出強烈的閃光，給予對手傷害。"
   },
@@ -5843,11 +5771,7 @@
       "裝飾"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 4,
-      "usagePercent": 0.007308739425167644
+      "legal": true
     },
     "zhTwDesc": "透過裝飾，大幅提高對手的攻擊和特攻。"
   },
@@ -5973,11 +5897,7 @@
       "清除濃霧"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.001827184856291911
+      "legal": true
     },
     "zhTwDesc": "用強風吹開對手的反射壁或光牆等。也會降低對手的閃避率。"
   },
@@ -6023,8 +5943,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 7,
-      "usagePercent": 0.012790293994043378
+      "usageCount": 1,
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "使出招式後，當受到對手攻擊，陷入瀕死時，對手也會一同陷入瀕死。連續使用時會失敗。"
   },
@@ -6081,8 +6001,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 146,
-      "usagePercent": 0.266768989018619
+      "usageCount": 62,
+      "usagePercent": 0.26309089366035815
     },
     "zhTwDesc": "完全防住對手的所有攻擊。連續使用時容易失敗。"
   },
@@ -6197,7 +6117,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
-      "usagePercent": 0.001827184856291911
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "使用後的第１回合潛入地底，並於第２回合攻擊對手。"
   },
@@ -6230,8 +6150,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 611,
-      "usagePercent": 1.1164099471943576
+      "usageCount": 236,
+      "usagePercent": 1.0014427565136212
     },
     "aliases": [
       "剋命爪"
@@ -6298,8 +6218,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 42,
-      "usagePercent": 0.07674176396426026
+      "usageCount": 9,
+      "usagePercent": 0.03819061359585844
     },
     "zhTwDesc": "阻止對手出招，最近一次使用的招式在４回合內無法使用。"
   },
@@ -6363,8 +6283,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 22,
-      "usagePercent": 0.040198066838422045
+      "usageCount": 9,
+      "usagePercent": 0.03819061359585844
     },
     "zhTwDesc": "用耀眼的電流攻擊自己周圍所有的寶可夢。有時會讓對手陷入麻痺狀態。"
   },
@@ -6408,7 +6328,11 @@
       "潛水"
     ],
     "champions": {
-      "legal": true
+      "legal": true,
+      "source": "Limitless",
+      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
+      "usageCount": 2,
+      "usagePercent": 0.008486803021301876
     },
     "zhTwDesc": "使用後的第１回合潛入水中，並於第２回合浮上來進行攻擊。"
   },
@@ -6468,11 +6392,7 @@
       "描繪"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.003654369712583822
+      "legal": true
     },
     "zhTwDesc": "掌握對手的本質，予以描繪，使自己和同伴的特性變得和對手相同。"
   },
@@ -6542,11 +6462,7 @@
       "二連擊"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.001827184856291911
+      "legal": true
     },
     "zhTwDesc": "用尾巴等向對手進行攻擊。連續２次給予傷害。"
   },
@@ -6661,8 +6577,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 15,
-      "usagePercent": 0.027407772844378665
+      "usageCount": 3,
+      "usagePercent": 0.012730204531952814
     },
     "zhTwDesc": "施放全身的所有電力給予對手巨大的傷害。自己的電屬性將會消失。"
   },
@@ -6782,8 +6698,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 36,
-      "usagePercent": 0.0657786548265088
+      "usageCount": 23,
+      "usagePercent": 0.09759823474497158
     },
     "zhTwDesc": "捨身衝撞對手進行攻擊。自己也會受到不小的傷害。"
   },
@@ -6818,8 +6734,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1097,
-      "usagePercent": 2.0044217873522263
+      "usageCount": 433,
+      "usagePercent": 1.837392854111856
     },
     "zhTwDesc": "讓隕石從空中落下以攻擊對手。使用後因為反作用力，自己的特攻會大幅降低。"
   },
@@ -6920,8 +6836,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 6,
-      "usagePercent": 0.010963109137751467
+      "usageCount": 1,
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "以龍之鼓舞提高士氣。我方的招式會變得容易擊中要害。對龍屬性的鼓舞效果更強。"
   },
@@ -6952,8 +6868,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 256,
-      "usagePercent": 0.4677593232107292
+      "usageCount": 111,
+      "usagePercent": 0.4710175676822541
     },
     "zhTwDesc": "用尖銳的巨爪撕裂對手進行攻擊。"
   },
@@ -6990,8 +6906,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 118,
-      "usagePercent": 0.21560781304244553
+      "usageCount": 55,
+      "usagePercent": 0.23338708308580156
     },
     "zhTwDesc": "激烈地跳起神秘又強而有力的舞蹈。提高自己的攻擊和速度。"
   },
@@ -7027,7 +6943,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 21,
-      "usagePercent": 0.03837088198213013
+      "usagePercent": 0.08911143172366968
     },
     "zhTwDesc": "讓多龍梅西亞進行２次攻擊。當對手場上有２隻寶可夢時，則向牠們各進行１次攻擊。"
   },
@@ -7055,8 +6971,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 430,
-      "usagePercent": 0.7856894882055216
+      "usageCount": 137,
+      "usagePercent": 0.5813460069591785
     },
     "zhTwDesc": "將生命力化為力量攻擊對手。自己的ＨＰ越少，招式的威力越小。"
   },
@@ -7115,8 +7031,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 500,
-      "usagePercent": 0.9135924281459555
+      "usageCount": 216,
+      "usagePercent": 0.9165747263006025
     },
     "zhTwDesc": "從張大的口中發射衝擊波攻擊對手。"
   },
@@ -7180,11 +7096,7 @@
       "龍之俯衝"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.001827184856291911
+      "legal": true
     },
     "zhTwDesc": "釋放出駭人的殺氣，威嚇並撞擊對手。有時會使對手畏縮。"
   },
@@ -7218,8 +7130,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 4,
-      "usagePercent": 0.007308739425167644
+      "usageCount": 2,
+      "usagePercent": 0.008486803021301876
     },
     "zhTwDesc": "彈飛對手，強制讓後備寶可夢上場。對手為野生寶可夢時，戰鬥將直接結束。"
   },
@@ -7259,8 +7171,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 96,
-      "usagePercent": 0.17540974620402347
+      "usageCount": 25,
+      "usagePercent": 0.10608503776627345
     },
     "zhTwDesc": "從拳頭吸取對手的力量。可以回復給予對手傷害的一半ＨＰ。"
   },
@@ -7296,8 +7208,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 132,
-      "usagePercent": 0.24118840103053227
+      "usageCount": 84,
+      "usagePercent": 0.35644572689467874
     },
     "zhTwDesc": "親吻對手來吸取對手的ＨＰ。可以回復給予對手傷害的一半以上的ＨＰ。"
   },
@@ -7399,8 +7311,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 29,
-      "usagePercent": 0.05298836083246542
+      "usageCount": 14,
+      "usagePercent": 0.059407621149113125
     },
     "zhTwDesc": "像鑽頭一樣旋轉身體，猛烈地撞擊對手。容易擊中要害。"
   },
@@ -7434,8 +7346,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 9,
-      "usagePercent": 0.0164446637066272
+      "usageCount": 1,
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "用打鼓來控制鼓的根部進行攻擊，進而降低對手的速度。"
   },
@@ -7502,8 +7414,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 82,
-      "usagePercent": 0.1498291582159367
+      "usageCount": 32,
+      "usagePercent": 0.13578884834083002
     },
     "zhTwDesc": "用翅膀撞向對手進行攻擊。連續２次給予傷害。"
   },
@@ -7606,8 +7518,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1553,
-      "usagePercent": 2.837618081821338
+      "usageCount": 504,
+      "usagePercent": 2.1386743613680728
     },
     "zhTwDesc": "向對手腳下釋放出大地之力。有時會降低對手的特防。"
   },
@@ -7649,8 +7561,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 236,
-      "usagePercent": 0.43121562608489106
+      "usageCount": 101,
+      "usagePercent": 0.4285835525757447
     },
     "zhTwDesc": "用地震的衝擊，攻擊自己周圍所有的寶可夢。"
   },
@@ -7719,11 +7631,7 @@
       "怪異電波"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.001827184856291911
+      "legal": true
     },
     "zhTwDesc": "從身體發出怪異電波影響對手，大幅降低對手的特攻。"
   },
@@ -7825,11 +7733,7 @@
       "電氣場地"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.001827184856291911
+      "legal": true
     },
     "zhTwDesc": "在５回合內將腳下變成電氣場地。地面上的寶可夢將不會陷入睡眠狀態。電屬性招式的威力會提高。"
   },
@@ -7869,11 +7773,7 @@
       "輸電"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.001827184856291911
+      "legal": true
     },
     "zhTwDesc": "如果在對手使用招式前輸電，該回合對手的招式會變成電屬性。"
   },
@@ -7913,8 +7813,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 21,
-      "usagePercent": 0.03837088198213013
+      "usageCount": 7,
+      "usagePercent": 0.029703810574556563
     },
     "zhTwDesc": "用電球攻擊對手。速度比對手快越多，威力越大。"
   },
@@ -7974,8 +7874,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 171,
-      "usagePercent": 0.31244861042591676
+      "usageCount": 93,
+      "usagePercent": 0.3946363404905372
     },
     "zhTwDesc": "使用後的第１回合會收集電力來提高特攻，並於第２回合發射出高壓電。天氣為下雨時可立即發射。"
   },
@@ -8011,8 +7911,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 326,
-      "usagePercent": 0.595662263151163
+      "usageCount": 105,
+      "usagePercent": 0.4455571586183485
     },
     "zhTwDesc": "用電網捉住對手進行攻擊。可降低對手的速度。"
   },
@@ -8149,8 +8049,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 552,
-      "usagePercent": 1.008606040673135
+      "usageCount": 195,
+      "usagePercent": 0.8274632945769328
     },
     "zhTwDesc": "要求對手再來一次，讓對手連續３次使出最近一次使用的招式。"
   },
@@ -8188,8 +8088,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 12,
-      "usagePercent": 0.021926218275502934
+      "usageCount": 3,
+      "usagePercent": 0.012730204531952814
     },
     "zhTwDesc": "給予傷害，使對手的ＨＰ變得和自己的ＨＰ一樣。"
   },
@@ -8250,8 +8150,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 13,
-      "usagePercent": 0.023753403131794845
+      "usageCount": 10,
+      "usagePercent": 0.04243401510650938
     },
     "zhTwDesc": "即使受到再強烈的攻擊，也一定會剩下１ＨＰ。連續使用時容易失敗。"
   },
@@ -8288,8 +8188,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 44,
-      "usagePercent": 0.08039613367684409
+      "usageCount": 18,
+      "usagePercent": 0.07638122719171687
     },
     "zhTwDesc": "發射從大自然匯聚而來的生命力量。有時會降低對手的特防。"
   },
@@ -8338,8 +8238,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 9,
-      "usagePercent": 0.0164446637066272
+      "usageCount": 1,
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "用神奇的節奏跳舞。讓對手模仿自己的動作，變成和自己一樣的特性。"
   },
@@ -8369,8 +8269,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 80,
-      "usagePercent": 0.1461747885033529
+      "usageCount": 24,
+      "usagePercent": 0.10184163625562251
     },
     "zhTwDesc": "爆發怒火攻擊對手。自己的ＨＰ越少，招式的威力越小。"
   },
@@ -8465,8 +8365,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 190,
-      "usagePercent": 0.34716512269546307
+      "usageCount": 85,
+      "usagePercent": 0.3606891284053297
     },
     "zhTwDesc": "用精神力量攻擊對手。在精神場地時，威力會提高，能給予所有對手傷害。"
   },
@@ -8511,8 +8411,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 4,
-      "usagePercent": 0.007308739425167644
+      "usageCount": 3,
+      "usagePercent": 0.012730204531952814
     },
     "zhTwDesc": "引起大爆炸，攻擊自己周圍所有的寶可夢。使用後自己會陷入瀕死。"
   },
@@ -8549,8 +8449,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 5,
-      "usagePercent": 0.009135924281459555
+      "usageCount": 2,
+      "usagePercent": 0.008486803021301876
     },
     "zhTwDesc": "發送看不見的神奇力量進行攻擊。有時會使對手畏縮。"
   },
@@ -8616,8 +8516,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 84,
-      "usagePercent": 0.15348352792852052
+      "usageCount": 38,
+      "usagePercent": 0.16124925740473564
     },
     "zhTwDesc": "以迅雷不及掩耳之勢猛撞向對手進行攻擊。必定能夠發動先制攻擊。"
   },
@@ -8651,8 +8551,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 35,
-      "usagePercent": 0.06395146997021689
+      "usageCount": 7,
+      "usagePercent": 0.029703810574556563
     },
     "zhTwDesc": "當自己陷入中毒、麻痺、灼傷等狀態時，向對手使用此招式，威力會變成２倍。"
   },
@@ -8753,8 +8653,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2843,
-      "usagePercent": 5.194686546437903
+      "usageCount": 1244,
+      "usagePercent": 5.278791479249766
     },
     "aliases": [
       "擊掌奇襲"
@@ -8797,8 +8697,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 29,
-      "usagePercent": 0.05298836083246542
+      "usageCount": 3,
+      "usagePercent": 0.012730204531952814
     },
     "zhTwDesc": "裝哭掉眼淚。讓對手不知所措，大幅降低對手的特防。"
   },
@@ -8892,7 +8792,11 @@
       "羽毛舞"
     ],
     "champions": {
-      "legal": true
+      "legal": true,
+      "source": "Limitless",
+      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
+      "usageCount": 1,
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "撒出羽毛，纏住對手的身體。大幅降低對手的攻擊。"
   },
@@ -8934,8 +8838,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 50,
-      "usagePercent": 0.09135924281459555
+      "usageCount": 22,
+      "usagePercent": 0.09335483323432063
     },
     "zhTwDesc": "能夠攻擊使用了守住或看穿的對手。並解除對手的防守效果。"
   },
@@ -9024,8 +8928,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.001827184856291911
+      "usageCount": 3,
+      "usagePercent": 0.012730204531952814
     },
     "zhTwDesc": "發射光線進行攻擊。有時會和其他的頭合力發射雷射，讓招式威力變成２倍。"
   },
@@ -9064,8 +8968,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 12,
-      "usagePercent": 0.021926218275502934
+      "usageCount": 7,
+      "usagePercent": 0.029703810574556563
     },
     "zhTwDesc": "讓火焰圍繞全身後，振翅攻擊對手。有時會提高自己的特攻。"
   },
@@ -9159,8 +9063,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 4,
-      "usagePercent": 0.007308739425167644
+      "usageCount": 2,
+      "usagePercent": 0.008486803021301876
     },
     "zhTwDesc": "捨身攻擊對手。雖然自己會陷入瀕死，但能夠給予對手和自己現有ＨＰ相同的傷害。"
   },
@@ -9198,8 +9102,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 12,
-      "usagePercent": 0.021926218275502934
+      "usageCount": 14,
+      "usagePercent": 0.059407621149113125
     },
     "zhTwDesc": "用大字形狀的火焰燒盡對手。有時會讓對手陷入灼傷狀態。"
   },
@@ -9241,11 +9145,7 @@
       "火焰牙"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.003654369712583822
+      "legal": true
     },
     "zhTwDesc": "用纏繞火焰的牙齒咬住對手。有時會讓對手畏縮或陷入灼傷狀態。"
   },
@@ -9356,8 +9256,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 8,
-      "usagePercent": 0.014617478850335288
+      "usageCount": 5,
+      "usagePercent": 0.02121700755325469
     },
     "zhTwDesc": "用帶有火焰的拳頭攻擊對手。有時會讓對手陷入灼傷狀態。"
   },
@@ -9437,7 +9337,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 2,
-      "usagePercent": 0.003654369712583822
+      "usagePercent": 0.008486803021301876
     },
     "aliases": [
       "迎頭一擊"
@@ -9514,8 +9414,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 10,
-      "usagePercent": 0.01827184856291911
+      "usageCount": 4,
+      "usagePercent": 0.016973606042603753
     },
     "zhTwDesc": "讓對手掉進地面的裂縫中進行攻擊。只要命中就會一擊瀕死。"
   },
@@ -9626,7 +9526,11 @@
       "蓄能焰襲"
     ],
     "champions": {
-      "legal": true
+      "legal": true,
+      "source": "Limitless",
+      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
+      "usageCount": 1,
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "讓火焰圍繞全身後攻擊對手。同時蓄積力量來提高自己的速度。"
   },
@@ -9694,8 +9598,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 86,
-      "usagePercent": 0.15713789764110436
+      "usageCount": 40,
+      "usagePercent": 0.16973606042603753
     },
     "zhTwDesc": "向對手發射強烈火焰進行攻擊。有時會讓對手陷入灼傷狀態。"
   },
@@ -9739,8 +9643,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 609,
-      "usagePercent": 1.112755577481774
+      "usageCount": 312,
+      "usagePercent": 1.3239412713230927
     },
     "zhTwDesc": "將火焰圍繞全身後猛撞對手。自己也會受到不小的傷害。有時會讓對手陷入灼傷狀態。"
   },
@@ -9813,8 +9717,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 593,
-      "usagePercent": 1.0835206197811034
+      "usageCount": 160,
+      "usagePercent": 0.6789442417041501
     },
     "zhTwDesc": "將身體的光芒聚集在一個點後釋放出去。有時會降低對手的特防。"
   },
@@ -9921,8 +9825,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 7,
-      "usagePercent": 0.012790293994043378
+      "usageCount": 3,
+      "usagePercent": 0.012730204531952814
     },
     "zhTwDesc": "快速投擲攜帶的道具進行攻擊。招式威力和效果會隨著道具不同而改變。"
   },
@@ -9954,8 +9858,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 341,
-      "usagePercent": 0.6230700359955417
+      "usageCount": 214,
+      "usagePercent": 0.9080879232793007
     },
     "zhTwDesc": "攻擊後迅速返回，和後備寶可夢進行替換。"
   },
@@ -10083,8 +9987,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 24,
-      "usagePercent": 0.04385243655100587
+      "usageCount": 1,
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "將動過手腳的花束投向對手進行攻擊。必定會命中並擊中要害。"
   },
@@ -10137,7 +10041,11 @@
       "飛翔"
     ],
     "champions": {
-      "legal": true
+      "legal": true,
+      "source": "Limitless",
+      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
+      "usageCount": 1,
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "使用後的第１回合飛上天空，並於第２回合攻擊對手。"
   },
@@ -10172,11 +10080,7 @@
       "飛身重壓"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.001827184856291911
+      "legal": true
     },
     "zhTwDesc": "從空中俯衝向對手進行攻擊。此招式同時具有格鬥屬性和飛行屬性。"
   },
@@ -10213,8 +10117,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 479,
-      "usagePercent": 0.8752215461638254
+      "usageCount": 202,
+      "usagePercent": 0.8571671051514894
     },
     "zhTwDesc": "提高氣勢，釋放全身所有力量。有時會降低對手的特防。"
   },
@@ -10261,8 +10165,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.001827184856291911
+      "usageCount": 2,
+      "usagePercent": 0.008486803021301876
     },
     "zhTwDesc": "深呼吸後集中精神。讓自己的攻擊變得容易擊中要害。"
   },
@@ -10350,8 +10254,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 258,
-      "usagePercent": 0.47141369292331303
+      "usageCount": 121,
+      "usagePercent": 0.5134515827887635
     },
     "zhTwDesc": "吸引對手的注意，將對手的攻擊全部轉移到自己身上。"
   },
@@ -10501,8 +10405,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 31,
-      "usagePercent": 0.056642730545049244
+      "usageCount": 5,
+      "usagePercent": 0.02121700755325469
     },
     "zhTwDesc": "利用對手的力量進行攻擊。對手的攻擊越高，給予對手的傷害越大。"
   },
@@ -10566,8 +10470,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 68,
-      "usagePercent": 0.12424857022784995
+      "usageCount": 19,
+      "usagePercent": 0.08062462870236782
     },
     "aliases": [
       "冷凍乾燥"
@@ -10659,7 +10563,11 @@
       "瘋狂植物"
     ],
     "champions": {
-      "legal": true
+      "legal": true,
+      "source": "Limitless",
+      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
+      "usageCount": 1,
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "將大大的樹木甩向對手進行攻擊。下一回合自己將無法動彈。"
   },
@@ -10690,8 +10598,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 3,
-      "usagePercent": 0.0054815545688757334
+      "usageCount": 2,
+      "usagePercent": 0.008486803021301876
     },
     "zhTwDesc": "將冰冷的氣息吹向對手進行攻擊。必定會擊中要害。"
   },
@@ -11947,8 +11855,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 61,
-      "usagePercent": 0.11145827623380658
+      "usageCount": 34,
+      "usagePercent": 0.14427565136213188
     },
     "zhTwDesc": "吸取對手的養分進行攻擊。可以回復給予對手傷害的一半ＨＰ。"
   },
@@ -11983,8 +11891,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.001827184856291911
+      "usageCount": 6,
+      "usagePercent": 0.025460409063905627
     },
     "zhTwDesc": "使出全身上下所有力量突擊對手。下一回合自己將無法動彈。"
   },
@@ -12013,8 +11921,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 13,
-      "usagePercent": 0.023753403131794845
+      "usageCount": 2,
+      "usagePercent": 0.008486803021301876
     },
     "zhTwDesc": "將大錘連同身體一起揮舞進行攻擊。這個招式無法連續２次使用。"
   },
@@ -12135,8 +12043,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 20,
-      "usagePercent": 0.03654369712583822
+      "usageCount": 2,
+      "usagePercent": 0.008486803021301876
     },
     "zhTwDesc": "豁出己身的魯莽突擊。使出招式後對手的攻擊必定會命中，且傷害會變成２倍。"
   },
@@ -12176,11 +12084,7 @@
       "大蛇瞪眼"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 3,
-      "usagePercent": 0.0054815545688757334
+      "legal": true
     },
     "zhTwDesc": "用腹部的花紋使對手心生恐懼，讓對手陷入麻痺狀態。"
   },
@@ -12245,11 +12149,7 @@
       "打草結"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.001827184856291911
+      "legal": true
     },
     "zhTwDesc": "用打結的草絆倒對手。對手越重，威力越大。"
   },
@@ -12354,8 +12254,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1262,
-      "usagePercent": 2.305907288640392
+      "usageCount": 490,
+      "usagePercent": 2.0792667402189595
     },
     "zhTwDesc": "在地面上滑行般地攻擊對手。在青草場地時，必定能夠發動先制攻擊。"
   },
@@ -12399,7 +12299,11 @@
       "青草場地"
     ],
     "champions": {
-      "legal": true
+      "legal": true,
+      "source": "Limitless",
+      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
+      "usageCount": 1,
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "在５回合內將腳下變成青草場地。地面上的寶可夢每回合都會回復ＨＰ。草屬性招式的威力會提高。"
   },
@@ -12483,8 +12387,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.003654369712583822
+      "usageCount": 3,
+      "usagePercent": 0.012730204531952814
     },
     "zhTwDesc": "在５回合內，飄浮特性和飛行屬性的寶可夢會被地面屬性的招式擊中。且無法使用飛向空中的招式。"
   },
@@ -12745,11 +12649,7 @@
       "斷頭鉗"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.003654369712583822
+      "legal": true
     },
     "zhTwDesc": "用巨大的鉗子或剪刀等撕裂對手進行攻擊。只要命中就會一擊瀕死。"
   },
@@ -12783,8 +12683,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 262,
-      "usagePercent": 0.4787224323484807
+      "usageCount": 212,
+      "usagePercent": 0.8996011202579988
     },
     "zhTwDesc": "將骯髒的垃圾丟向對手進行攻擊。有時會讓對手陷入中毒狀態。"
   },
@@ -12939,8 +12839,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 8,
-      "usagePercent": 0.014617478850335288
+      "usageCount": 5,
+      "usagePercent": 0.02121700755325469
     },
     "zhTwDesc": "揮出強力而沉重的拳頭，給予對手傷害。自己的速度會降低。"
   },
@@ -13002,11 +12902,7 @@
       "硬壓"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.001827184856291911
+      "legal": true
     },
     "zhTwDesc": "用手臂或鉗子壓迫對手。對手現有的ＨＰ越多，招式的威力越大。"
   },
@@ -13078,8 +12974,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 151,
-      "usagePercent": 0.27590491330007855
+      "usageCount": 71,
+      "usagePercent": 0.30128150725621655
     },
     "zhTwDesc": "放出黑霧，讓場上全體寶可夢的能力變化回到初始狀態。"
   },
@@ -13150,8 +13046,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 54,
-      "usagePercent": 0.09866798223976321
+      "usageCount": 25,
+      "usagePercent": 0.10608503776627345
     },
     "zhTwDesc": "使出渾身力量，捨身向對手進行頭錘攻擊。自己也會受到非常大的傷害。"
   },
@@ -13221,8 +13117,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 14,
-      "usagePercent": 0.025580587988086757
+      "usageCount": 7,
+      "usagePercent": 0.029703810574556563
     },
     "zhTwDesc": "向對手使出灌注了全心全力的撞擊。自己的防禦和特防會降低。"
   },
@@ -13402,8 +13298,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 18,
-      "usagePercent": 0.0328893274132544
+      "usageCount": 8,
+      "usagePercent": 0.033947212085207505
     },
     "zhTwDesc": "釋放出治癒波動，讓對手回復最大ＨＰ的一半。"
   },
@@ -13444,8 +13340,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.003654369712583822
+      "usageCount": 1,
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "雖然自己會陷入瀕死，但可以治癒接替上場的寶可夢的異常狀態並回復ＨＰ。"
   },
@@ -13550,11 +13446,7 @@
       "高溫重壓"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.003654369712583822
+      "legal": true
     },
     "zhTwDesc": "用燃燒的身體重壓對手進行攻擊。體重比對手重越多，威力越大。"
   },
@@ -13589,8 +13481,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1230,
-      "usagePercent": 2.2474373732390505
+      "usageCount": 451,
+      "usagePercent": 1.9137740813035728
     },
     "zhTwDesc": "將炎熱的氣息吹向對手進行攻擊。有時會讓對手陷入灼傷狀態。"
   },
@@ -13632,8 +13524,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 78,
-      "usagePercent": 0.14252041879076907
+      "usageCount": 22,
+      "usagePercent": 0.09335483323432063
     },
     "zhTwDesc": "用沉重的身體衝撞對手進行攻擊。體重比對手重越多，威力越大。"
   },
@@ -13672,8 +13564,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 677,
-      "usagePercent": 1.2370041477096239
+      "usageCount": 261,
+      "usagePercent": 1.107527794279895
     },
     "zhTwDesc": "幫助夥伴。被幫助的寶可夢，招式的威力會比原來更大。"
   },
@@ -13706,8 +13598,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 6,
-      "usagePercent": 0.010963109137751467
+      "usageCount": 2,
+      "usagePercent": 0.008486803021301876
     },
     "zhTwDesc": "接二連三地向對手進行攻擊。攻擊陷入異常狀態的對手時，能給予較大的傷害。"
   },
@@ -14185,8 +14077,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1169,
-      "usagePercent": 2.135979097005244
+      "usageCount": 480,
+      "usagePercent": 2.03683272511245
     },
     "zhTwDesc": "使出全身力量，猛攻對手。"
   },
@@ -14236,8 +14128,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 11,
-      "usagePercent": 0.020099033419211022
+      "usageCount": 7,
+      "usagePercent": 0.029703810574556563
     },
     "zhTwDesc": "跳起後用膝蓋踢擊對手。沒踢中對手時自己會受到傷害。"
   },
@@ -14413,7 +14305,11 @@
       "角鑽"
     ],
     "champions": {
-      "legal": true
+      "legal": true,
+      "source": "Limitless",
+      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
+      "usageCount": 1,
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "用旋轉的角刺進對手進行攻擊。只要命中就會一擊瀕死。"
   },
@@ -14446,11 +14342,7 @@
       "木角"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 3,
-      "usagePercent": 0.0054815545688757334
+      "legal": true
     },
     "zhTwDesc": "將角刺進對手，吸取養分。可以回復給予對手傷害的一半ＨＰ。"
   },
@@ -14494,7 +14386,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 2,
-      "usagePercent": 0.003654369712583822
+      "usagePercent": 0.008486803021301876
     },
     "zhTwDesc": "大聲地吼叫提升氣勢，提高自己和同伴的攻擊。"
   },
@@ -14536,8 +14428,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 201,
-      "usagePercent": 0.36726415611467417
+      "usageCount": 94,
+      "usagePercent": 0.39887974200118814
     },
     "zhTwDesc": "用強烈的風席捲對手進行攻擊。有時會使對手混亂。"
   },
@@ -14571,8 +14463,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 19,
-      "usagePercent": 0.03471651226954631
+      "usageCount": 9,
+      "usagePercent": 0.03819061359585844
     },
     "zhTwDesc": "向對手發射水炮進行攻擊。下一回合自己將無法動彈。"
   },
@@ -14601,8 +14493,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 60,
-      "usagePercent": 0.10963109137751466
+      "usageCount": 24,
+      "usagePercent": 0.10184163625562251
     },
     "zhTwDesc": "向對手猛烈地噴射大量水流進行攻擊。"
   },
@@ -14693,8 +14585,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 71,
-      "usagePercent": 0.1297301247967257
+      "usageCount": 23,
+      "usagePercent": 0.09759823474497158
     },
     "zhTwDesc": "向對手發射強烈的光線進行攻擊。下一回合自己將無法動彈。"
   },
@@ -14786,8 +14678,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 915,
-      "usagePercent": 1.6718741435070985
+      "usageCount": 433,
+      "usagePercent": 1.837392854111856
     },
     "zhTwDesc": "製造出震耳欲聾的巨大聲波攻擊對手。"
   },
@@ -14894,8 +14786,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 36,
-      "usagePercent": 0.0657786548265088
+      "usageCount": 21,
+      "usagePercent": 0.08911143172366968
     },
     "zhTwDesc": "施加引發睡意的暗示，讓對手陷入睡眠狀態。"
   },
@@ -14971,8 +14863,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 206,
-      "usagePercent": 0.37640008039613365
+      "usageCount": 90,
+      "usagePercent": 0.3819061359585844
     },
     "zhTwDesc": "向對手發射冰凍光束進行攻擊。有時會讓對手陷入冰凍狀態。"
   },
@@ -15049,8 +14941,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 12,
-      "usagePercent": 0.021926218275502934
+      "usageCount": 5,
+      "usagePercent": 0.02121700755325469
     },
     "zhTwDesc": "用帶有寒氣的牙齒咬住對手。有時會讓對手畏縮或陷入冰凍狀態。"
   },
@@ -15087,8 +14979,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 4,
-      "usagePercent": 0.007308739425167644
+      "usageCount": 1,
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "揮出強力而沉重的拳頭，給予對手傷害。自己的速度會降低。"
   },
@@ -15124,8 +15016,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 96,
-      "usagePercent": 0.17540974620402347
+      "usageCount": 29,
+      "usagePercent": 0.1230586438088772
     },
     "zhTwDesc": "用帶有寒氣的拳頭攻擊對手。有時會讓對手陷入冰凍狀態。"
   },
@@ -15155,8 +15047,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 50,
-      "usagePercent": 0.09135924281459555
+      "usageCount": 8,
+      "usagePercent": 0.033947212085207505
     },
     "zhTwDesc": "將瞬間製造出的冰塊快速地扔向對手。必定能夠發動先制攻擊。"
   },
@@ -15186,8 +15078,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 9,
-      "usagePercent": 0.0164446637066272
+      "usageCount": 3,
+      "usagePercent": 0.012730204531952814
     },
     "zhTwDesc": "在腳上包覆薄冰，骨碌碌地旋轉並進行撞擊。以旋轉的動作破壞場地。"
   },
@@ -15221,8 +15113,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 32,
-      "usagePercent": 0.05846991540134115
+      "usageCount": 10,
+      "usagePercent": 0.04243401510650938
     },
     "zhTwDesc": "將巨大冰柱猛烈地砸向對手進行攻擊。有時會使對手畏縮。"
   },
@@ -15308,8 +15200,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 256,
-      "usagePercent": 0.4677593232107292
+      "usageCount": 89,
+      "usagePercent": 0.37766273444793347
     },
     "zhTwDesc": "將冰冷的寒氣吹向對手進行攻擊。可降低對手的速度。"
   },
@@ -15361,8 +15253,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 44,
-      "usagePercent": 0.08039613367684409
+      "usageCount": 16,
+      "usagePercent": 0.06789442417041501
     },
     "zhTwDesc": "如果對手也學會了和自己相同的招式，則對手將不能使用該招式。"
   },
@@ -15425,11 +15317,7 @@
       "群魔亂舞"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 4,
-      "usagePercent": 0.007308739425167644
+      "legal": true
     },
     "zhTwDesc": "用無數的火球進行攻擊，有時會讓對手陷入灼傷狀態。攻擊處於異常狀態的對手時，威力會變成２倍。"
   },
@@ -15523,8 +15411,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 23,
-      "usagePercent": 0.04202525169471395
+      "usageCount": 8,
+      "usagePercent": 0.033947212085207505
     },
     "zhTwDesc": "在４～５回合內死纏爛打地進行攻擊。在此期間對手將無法逃走。"
   },
@@ -15619,8 +15507,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 3,
-      "usagePercent": 0.0054815545688757334
+      "usageCount": 1,
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "對手使出招式之後，能夠透過指令讓對手再次使出相同招式。"
   },
@@ -15692,8 +15580,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 74,
-      "usagePercent": 0.1352116793656014
+      "usageCount": 17,
+      "usagePercent": 0.07213782568106594
     },
     "zhTwDesc": "將皮膚變得堅硬如鐵，大幅提高自己的防禦。"
   },
@@ -15727,8 +15615,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 639,
-      "usagePercent": 1.167571123170531
+      "usageCount": 310,
+      "usagePercent": 1.3154544683017906
     },
     "aliases": [
       "鐵頭"
@@ -15765,11 +15653,7 @@
       "鐵尾"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.001827184856291911
+      "legal": true
     },
     "zhTwDesc": "將堅硬的尾巴甩向對手進行攻擊。有時會降低對手的防禦。"
   },
@@ -15856,8 +15740,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 16,
-      "usagePercent": 0.029234957700670576
+      "usageCount": 4,
+      "usagePercent": 0.016973606042603753
     },
     "zhTwDesc": "讓激流圍繞在拳頭上，以迅雷不及掩耳之勢出拳。必定能夠發動先制攻擊。"
   },
@@ -16077,8 +15961,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 9,
-      "usagePercent": 0.0164446637066272
+      "usageCount": 3,
+      "usagePercent": 0.012730204531952814
     },
     "zhTwDesc": "防住對手攻擊的同時，使自己變為防禦姿態。降低接觸到的對手的攻擊。"
   },
@@ -16107,8 +15991,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 272,
-      "usagePercent": 0.4969942809113998
+      "usageCount": 94,
+      "usagePercent": 0.39887974200118814
     },
     "gen8": {
       "desc": "This move's power is multiplied by 1.5 if the target is holding an item, and the target loses its held item if the user has not fainted. A target with the Sticky Hold Ability does not lose its held item if it has not fainted. This move does not increase in power or remove the target's item if it is a Blue Orb, Red Orb, Griseous Orb, Plate, Drive, Memory, Rusted Sword, or Rusted Shield held by a Kyogre, Groudon, Giratina, Arceus, Genesect, Silvally, Zacian, or Zamazenta, respectively, or if the user is one of those species and the target is holding the respective item. Items lost to this move cannot be regained with Recycle or the Harvest Ability."
@@ -16162,8 +16046,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 370,
-      "usagePercent": 0.6760583968280072
+      "usageCount": 263,
+      "usagePercent": 1.1160145973011966
     },
     "zhTwDesc": "向對手下跪使其大意，接著對其劈斬。攻擊必定會命中。"
   },
@@ -16259,11 +16143,7 @@
       "洩憤"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 8,
-      "usagePercent": 0.014617478850335288
+      "legal": true
     },
     "zhTwDesc": "將惱怒砸向對手進行攻擊。如果此回合已被降低能力，招式威力就會變成２倍。"
   },
@@ -16291,11 +16171,7 @@
       "珍藏"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 4,
-      "usagePercent": 0.007308739425167644
+      "legal": true
     },
     "zhTwDesc": "在戰鬥中將其他已學會的招式全部使用過後，才能夠使出的珍藏招式。"
   },
@@ -16324,8 +16200,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 487,
-      "usagePercent": 0.8898390250141606
+      "usageCount": 293,
+      "usagePercent": 1.2433166426207247
     },
     "zhTwDesc": "為了替夥伴雪恨而攻擊。被打倒的我方寶可夢越多，招式威力就會越強。"
   },
@@ -16359,8 +16235,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.003654369712583822
+      "usageCount": 3,
+      "usagePercent": 0.012730204531952814
     },
     "zhTwDesc": "用熊熊烈火攻擊自己周圍所有的寶可夢。有時會讓對手陷入灼傷狀態。"
   },
@@ -16393,8 +16269,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 18,
-      "usagePercent": 0.0328893274132544
+      "usageCount": 1,
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "如用劍般操控葉子切斬對手進行攻擊。容易擊中要害。"
   },
@@ -16429,8 +16305,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 51,
-      "usagePercent": 0.09318642767088746
+      "usageCount": 23,
+      "usagePercent": 0.09759823474497158
     },
     "zhTwDesc": "用尖銳的葉子捲起風暴向對手進行攻擊。使用後因為反作用力，自己的特攻會大幅降低。"
   },
@@ -16533,8 +16409,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 103,
-      "usagePercent": 0.18820004019806683
+      "usageCount": 65,
+      "usagePercent": 0.275821098192311
     },
     "zhTwDesc": "吸取對手的血液進行攻擊。可以回復給予對手傷害的一半ＨＰ。"
   },
@@ -16585,8 +16461,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 26,
-      "usagePercent": 0.04750680626358969
+      "usageCount": 15,
+      "usagePercent": 0.06365102265976406
     },
     "zhTwDesc": "在對手身上植入種子，每回合吸取對手少許的ＨＰ，用來回復自己的ＨＰ。"
   },
@@ -16718,8 +16594,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 60,
-      "usagePercent": 0.10963109137751466
+      "usageCount": 27,
+      "usagePercent": 0.11457184078757532
     },
     "zhTwDesc": "灑出神奇之水，回復自己和場上同伴的ＨＰ。"
   },
@@ -16756,8 +16632,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 64,
-      "usagePercent": 0.1169398308026823
+      "usageCount": 28,
+      "usagePercent": 0.11881524229822625
     },
     "zhTwDesc": "借用永恆之花的力量，發射出強力光線。自己也會受到不小的傷害。"
   },
@@ -16817,8 +16693,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 137,
-      "usagePercent": 0.25032432531199184
+      "usageCount": 76,
+      "usagePercent": 0.3224985148094713
     },
     "zhTwDesc": "利用神奇的屏障，在５回合內減輕來自對手的特殊攻擊傷害。"
   },
@@ -16881,8 +16757,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 104,
-      "usagePercent": 0.19002722505435876
+      "usageCount": 55,
+      "usagePercent": 0.23338708308580156
     },
     "zhTwDesc": "用水之力量撞向對手進行攻擊。有時會降低對手的防禦。"
   },
@@ -16999,8 +16875,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 220,
-      "usagePercent": 0.4019806683842204
+      "usageCount": 109,
+      "usagePercent": 0.4625307646609522
     },
     "zhTwDesc": "用力踢對手的腳，讓對手摔倒進行攻擊。對手越重，威力越大。"
   },
@@ -17037,8 +16913,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.001827184856291911
+      "usageCount": 3,
+      "usagePercent": 0.012730204531952814
     },
     "zhTwDesc": "瞄準對手的腳，以敏捷的動作進行攻擊。可降低對手的速度。"
   },
@@ -17114,8 +16990,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 5,
-      "usagePercent": 0.009135924281459555
+      "usageCount": 2,
+      "usagePercent": 0.008486803021301876
     },
     "zhTwDesc": "發出對精神也會起作用的奇異光線進行攻擊。大幅降低對手的特防。"
   },
@@ -17216,11 +17092,7 @@
       "猛撲"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 3,
-      "usagePercent": 0.0054815545688757334
+      "legal": true
     },
     "zhTwDesc": "全力猛撲對手進行攻擊。進而降低對手的攻擊。"
   },
@@ -17256,8 +17128,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 74,
-      "usagePercent": 0.1352116793656014
+      "usageCount": 15,
+      "usagePercent": 0.06365102265976406
     },
     "zhTwDesc": "放出耀眼的光芒進行攻擊。有時會降低對手的特防。"
   },
@@ -17286,11 +17158,7 @@
       "音速拳"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 12,
-      "usagePercent": 0.021926218275502934
+      "legal": true
     },
     "zhTwDesc": "以迅雷不及掩耳之勢出拳。必定能夠發動先制攻擊。"
   },
@@ -17373,7 +17241,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
-      "usagePercent": 0.001827184856291911
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "撒出魔法粉末，使對手變為超能力屬性。"
   },
@@ -17518,8 +17386,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 118,
-      "usagePercent": 0.21560781304244553
+      "usageCount": 35,
+      "usagePercent": 0.14851905287278283
     },
     "zhTwDesc": "將對手困在熊熊燃燒的火焰中，在４～５回合內進行攻擊。"
   },
@@ -17697,8 +17565,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 246,
-      "usagePercent": 0.4494874746478101
+      "usageCount": 98,
+      "usagePercent": 0.4158533480437919
     },
     "activate": "#payday",
     "aliases": [
@@ -17843,8 +17711,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 133,
-      "usagePercent": 0.24301558588682415
+      "usageCount": 85,
+      "usagePercent": 0.3606891284053297
     },
     "zhTwDesc": "像大炮般發射攪拌過的茶。可以回復給予對手傷害的一半ＨＰ，有時還會讓對手陷入灼傷狀態。"
   },
@@ -18611,7 +18479,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
-      "usagePercent": 0.001827184856291911
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "用堅硬且華麗的角狠狠地刺進對手進行攻擊。"
   },
@@ -18656,8 +18524,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.003654369712583822
+      "usageCount": 3,
+      "usagePercent": 0.012730204531952814
     },
     "zhTwDesc": "雖然自己會陷入瀕死，但可以大幅降低對手的攻擊和特攻。"
   },
@@ -18717,11 +18585,7 @@
       "金屬爆炸"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.001827184856291911
+      "legal": true
     },
     "zhTwDesc": "將發動攻擊前最後受到的招式傷害放大，向對手進行反擊。"
   },
@@ -18802,7 +18666,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
-      "usagePercent": 0.001827184856291911
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "讓對手聽如同金屬摩擦般的刺耳聲。大幅降低對手的特防。"
   },
@@ -18902,7 +18766,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 6,
-      "usagePercent": 0.010963109137751467
+      "usagePercent": 0.025460409063905627
     },
     "zhTwDesc": "使出如同彗星般的拳頭攻擊對手。有時會提高自己的攻擊。"
   },
@@ -19220,11 +19084,7 @@
       "變小"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.001827184856291911
+      "legal": true
     },
     "zhTwDesc": "蜷縮身體使自己顯得很小，大幅提高自己的閃避率。"
   },
@@ -19314,8 +19174,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 5,
-      "usagePercent": 0.009135924281459555
+      "usageCount": 2,
+      "usagePercent": 0.008486803021301876
     },
     "zhTwDesc": "將來自對手的特殊攻擊傷害加倍後，返還給該對手。"
   },
@@ -19485,8 +19345,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 116,
-      "usagePercent": 0.21195344332986168
+      "usageCount": 27,
+      "usagePercent": 0.11457184078757532
     },
     "zhTwDesc": "將霧狀的羽毛聚集成團進行攻擊。有時會降低對手的特攻。"
   },
@@ -19558,8 +19418,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 3,
-      "usagePercent": 0.0054815545688757334
+      "usageCount": 1,
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "在５回合內，地面上的寶可夢不會陷入異常狀態。龍屬性招式的傷害也會減半。"
   },
@@ -19594,8 +19454,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1242,
-      "usagePercent": 2.2693635915145536
+      "usageCount": 517,
+      "usagePercent": 2.193838581006535
     },
     "aliases": [
       "月亮之力"
@@ -19674,8 +19534,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 3,
-      "usagePercent": 0.0054815545688757334
+      "usageCount": 1,
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "回復自己的ＨＰ。回復量會隨著天氣的不同而有所變化。"
   },
@@ -19754,8 +19614,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 8,
-      "usagePercent": 0.014617478850335288
+      "usageCount": 4,
+      "usagePercent": 0.016973606042603753
     },
     "zhTwDesc": "藉由旋轉來攻擊對手。也可以擺脫綁緊、緊束、寄生種子等招式。讓對手陷入中毒狀態。"
   },
@@ -19857,7 +19717,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
-      "usagePercent": 0.001827184856291911
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "向對手投擲泥塊進行攻擊。同時降低對手的速度。"
   },
@@ -19937,7 +19797,11 @@
       "擲泥"
     ],
     "champions": {
-      "legal": true
+      "legal": true,
+      "source": "Limitless",
+      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
+      "usageCount": 1,
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "向對手的臉等處投擲泥巴進行攻擊。可降低對手的命中率。"
   },
@@ -19974,8 +19838,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 234,
-      "usagePercent": 0.42756125637230713
+      "usageCount": 101,
+      "usagePercent": 0.4285835525757447
     },
     "zhTwDesc": "用渾濁的污水攻擊對手。有時會降低對手的命中率。"
   },
@@ -20046,8 +19910,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 35,
-      "usagePercent": 0.06395146997021689
+      "usageCount": 16,
+      "usagePercent": 0.06789442417041501
     },
     "zhTwDesc": "從口中吐出特別灼熱的火焰進行攻擊。可降低對手的特攻。"
   },
@@ -20117,8 +19981,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 228,
-      "usagePercent": 0.4165981472345557
+      "usageCount": 122,
+      "usagePercent": 0.5176949842994144
     },
     "zhTwDesc": "動歪腦筋，活化大腦。大幅提高自己的特攻。"
   },
@@ -20323,7 +20187,11 @@
       "暗黑爆破"
     ],
     "champions": {
-      "legal": true
+      "legal": true,
+      "source": "Limitless",
+      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
+      "usageCount": 1,
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "放出黑暗的衝擊波攻擊對手。有時會降低對手的命中率。"
   },
@@ -20355,11 +20223,7 @@
       "黑夜魔影"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.003654369712583822
+      "legal": true
     },
     "zhTwDesc": "讓對手看見恐怖幻影，給予對手和自己等級相同的傷害。"
   },
@@ -20392,8 +20256,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 19,
-      "usagePercent": 0.03471651226954631
+      "usageCount": 7,
+      "usagePercent": 0.029703810574556563
     },
     "zhTwDesc": "抓住瞬間的空隙斬切對手。容易擊中要害。"
   },
@@ -20608,8 +20472,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 3,
-      "usagePercent": 0.0054815545688757334
+      "usageCount": 2,
+      "usagePercent": 0.008486803021301876
     },
     "zhTwDesc": "用帶電的臉頰磨蹭對手進行攻擊。能讓對手陷入麻痺狀態。"
   },
@@ -20768,7 +20632,11 @@
       "蛸固"
     ],
     "champions": {
-      "legal": true
+      "legal": true,
+      "source": "Limitless",
+      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
+      "usageCount": 1,
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "讓對手無法逃走。對手被纏住後，防禦和特防每回合都會降低。"
   },
@@ -20877,8 +20745,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 102,
-      "usagePercent": 0.18637285534177492
+      "usageCount": 44,
+      "usagePercent": 0.18670966646864126
     },
     "aliases": [
       "上菜"
@@ -20956,8 +20824,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 13,
-      "usagePercent": 0.023753403131794845
+      "usageCount": 2,
+      "usagePercent": 0.008486803021301876
     },
     "zhTwDesc": "在２～３回合內瘋狂亂打對手進行攻擊。大鬧一番後自己會陷入混亂。"
   },
@@ -20987,8 +20855,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 4,
-      "usagePercent": 0.007308739425167644
+      "usageCount": 1,
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "彈奏吉他和貝斯，用發出巨響的激烈震動攻擊對手。"
   },
@@ -21023,8 +20891,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 95,
-      "usagePercent": 0.17358256134773153
+      "usageCount": 44,
+      "usagePercent": 0.18670966646864126
     },
     "zhTwDesc": "釋放全部能量攻擊對手。使用後因為反作用力，自己的特攻會大幅降低。"
   },
@@ -21061,8 +20929,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.003654369712583822
+      "usageCount": 1,
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "將自己的ＨＰ和對手的ＨＰ相加，然後雙方友好地平分。"
   },
@@ -21126,8 +20994,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 4,
-      "usagePercent": 0.007308739425167644
+      "usageCount": 3,
+      "usagePercent": 0.012730204531952814
     },
     "zhTwDesc": "攻擊自己周圍所有的寶可夢。可以回復給予傷害的一半ＨＰ。"
   },
@@ -21169,8 +21037,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 536,
-      "usagePercent": 0.9793710829724643
+      "usageCount": 278,
+      "usagePercent": 1.1796656199609608
     },
     "zhTwDesc": "拋下狠話恐嚇對手，降低對手的攻擊和特攻後，和後備寶可夢進行替換。"
   },
@@ -21236,8 +21104,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.003654369712583822
+      "usageCount": 1,
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "累積力量進行攻擊。若在對手之後進行攻擊，招式的威力會變成２倍。"
   },
@@ -21306,8 +21174,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 104,
-      "usagePercent": 0.19002722505435876
+      "usageCount": 38,
+      "usagePercent": 0.16124925740473564
     },
     "zhTwDesc": "聽了歌聲的寶可夢３回合後將陷入瀕死。替換寶可夢後效果就會消失。"
   },
@@ -21335,11 +21203,7 @@
       "落英繽紛"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.001827184856291911
+      "legal": true
     },
     "zhTwDesc": "猛烈地刮起飛雪般的落花，攻擊自己周圍所有的寶可夢。"
   },
@@ -21432,8 +21296,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 36,
-      "usagePercent": 0.0657786548265088
+      "usageCount": 32,
+      "usagePercent": 0.13578884834083002
     },
     "zhTwDesc": "使用後的第１回合消失到某處，並於第２回合攻擊對手。可不顧對手的守護進行攻擊。"
   },
@@ -21641,8 +21505,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 62,
-      "usagePercent": 0.11328546109009849
+      "usageCount": 28,
+      "usagePercent": 0.11881524229822625
     },
     "zhTwDesc": "在和對手嬉鬧的同時進行攻擊。有時會降低對手的攻擊。"
   },
@@ -21785,8 +21649,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 116,
-      "usagePercent": 0.21195344332986168
+      "usageCount": 38,
+      "usagePercent": 0.16124925740473564
     },
     "zhTwDesc": "以帶有毒性的觸手或手臂刺進對手。有時會讓對手陷入中毒狀態。"
   },
@@ -21952,8 +21816,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 7,
-      "usagePercent": 0.012790293994043378
+      "usageCount": 2,
+      "usagePercent": 0.008486803021301876
     },
     "zhTwDesc": "對敵人使用時，用會爆炸的花粉團來攻擊。對我方同伴使用時，則給予有回復效果的花粉團。"
   },
@@ -21982,8 +21846,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 29,
-      "usagePercent": 0.05298836083246542
+      "usageCount": 8,
+      "usagePercent": 0.033947212085207505
     },
     "zhTwDesc": "操控對手的持有物進行攻擊。對手沒有攜帶道具時，則會失敗。"
   },
@@ -22015,8 +21879,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 19,
-      "usagePercent": 0.03471651226954631
+      "usageCount": 9,
+      "usagePercent": 0.03819061359585844
     },
     "zhTwDesc": "夥伴們紛紛聚集而來，以群體形式逐一給予攻擊。連續命中１～１０次。"
   },
@@ -22049,11 +21913,7 @@
       "蟲撲"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.001827184856291911
+      "legal": true
     },
     "zhTwDesc": "撲向對手進行攻擊。可降低對手的速度。"
   },
@@ -22190,8 +22050,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 388,
-      "usagePercent": 0.7089477242412614
+      "usageCount": 161,
+      "usagePercent": 0.683187643214801
     },
     "zhTwDesc": "發射如寶石般閃耀的光芒攻擊對手。"
   },
@@ -22291,7 +22151,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
-      "usagePercent": 0.001827184856291911
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "用超能力將自己和對手的攻擊與特攻的能力變化互相交換。"
   },
@@ -22360,11 +22220,7 @@
       "囂張"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 3,
-      "usagePercent": 0.0054815545688757334
+      "legal": true
     },
     "zhTwDesc": "耀武揚威地攻擊對手，自己的能力提高得越多，威力就越大。"
   },
@@ -22394,8 +22250,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 23,
-      "usagePercent": 0.04202525169471395
+      "usageCount": 14,
+      "usagePercent": 0.059407621149113125
     },
     "zhTwDesc": "激烈地揮舞藤蔓或觸手向對手進行攻擊。"
   },
@@ -22585,8 +22441,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 9161,
-      "usagePercent": 16.738840468490196
+      "usageCount": 3934,
+      "usagePercent": 16.69354154290079
     },
     "zhTwDesc": "完全防住對手的所有攻擊。連續使用時容易失敗。"
   },
@@ -22683,8 +22539,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 13,
-      "usagePercent": 0.023753403131794845
+      "usageCount": 3,
+      "usagePercent": 0.012730204531952814
     },
     "zhTwDesc": "向自己施加自我暗示，讓能力變化的狀態變得與對手相同。"
   },
@@ -22724,8 +22580,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 533,
-      "usagePercent": 0.9738895284035886
+      "usageCount": 231,
+      "usagePercent": 0.9802257489603666
     },
     "zhTwDesc": "向對手發送強大的念力進行攻擊。有時會降低對手的特防。"
   },
@@ -22757,8 +22613,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 139,
-      "usagePercent": 0.25397869502457565
+      "usageCount": 64,
+      "usagePercent": 0.27157769668166004
     },
     "zhTwDesc": "利用精神力量咬住對手進行攻擊。並可破壞光牆和反射壁等。"
   },
@@ -22793,8 +22649,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 29,
-      "usagePercent": 0.05298836083246542
+      "usageCount": 6,
+      "usagePercent": 0.025460409063905627
     },
     "zhTwDesc": "用令人不快的音波攻擊對手，使對手在２回合內變得無法透過招式、特性或攜帶的道具回復ＨＰ。"
   },
@@ -22902,8 +22758,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 20,
-      "usagePercent": 0.03654369712583822
+      "usageCount": 7,
+      "usagePercent": 0.029703810574556563
     },
     "zhTwDesc": "用實體化的精神利刃斬向對手。容易擊中要害。"
   },
@@ -23003,8 +22859,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 28,
-      "usagePercent": 0.05116117597617351
+      "usageCount": 24,
+      "usagePercent": 0.10184163625562251
     },
     "zhTwDesc": "將神奇的念力波實體化後攻擊對手。給予對手物理傷害。"
   },
@@ -23251,8 +23107,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 10,
-      "usagePercent": 0.01827184856291911
+      "usageCount": 2,
+      "usagePercent": 0.008486803021301876
     },
     "zhTwDesc": "燃燒小石子，形成火球攻擊對手。有時會讓對手陷入灼傷狀態。"
   },
@@ -23287,8 +23143,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 10,
-      "usagePercent": 0.01827184856291911
+      "usageCount": 4,
+      "usagePercent": 0.016973606042603753
     },
     "zhTwDesc": "壓制對手，讓對手在回合的最後才能行動。"
   },
@@ -23319,8 +23175,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 52,
-      "usagePercent": 0.09501361252717938
+      "usageCount": 25,
+      "usagePercent": 0.10608503776627345
     },
     "zhTwDesc": "以迅雷不及掩耳之勢撲向對手。必定能夠發動先制攻擊。"
   },
@@ -23372,8 +23228,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 32,
-      "usagePercent": 0.05846991540134115
+      "usageCount": 27,
+      "usagePercent": 0.11457184078757532
     },
     "zhTwDesc": "保護自己和同伴，防禦來自對手的先制攻擊。"
   },
@@ -23411,8 +23267,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 52,
-      "usagePercent": 0.09501361252717938
+      "usageCount": 41,
+      "usagePercent": 0.17397946193668845
     },
     "zhTwDesc": "輕巧地跳起神秘又美麗的舞蹈。提高自己的特攻、特防和速度。"
   },
@@ -23487,8 +23343,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 47,
-      "usagePercent": 0.08587768824571981
+      "usageCount": 10,
+      "usagePercent": 0.04243401510650938
     },
     "aliases": [
       "憤怒之拳"
@@ -23534,8 +23390,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 226,
-      "usagePercent": 0.41294377752197187
+      "usageCount": 130,
+      "usagePercent": 0.551642196384622
     },
     "zhTwDesc": "將令人煩躁的粉末撒在自己身上，吸引對手的注意。進而將對手的攻擊全部轉移到自己身上。"
   },
@@ -23562,11 +23418,7 @@
       "怒牛"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.003654369712583822
+      "legal": true
     },
     "zhTwDesc": "憤怒狂亂的暴牛發動之猛烈衝撞。招式的屬性會依形態而改變，並可破壞光牆和反射壁等。"
   },
@@ -23634,8 +23486,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 36,
-      "usagePercent": 0.0657786548265088
+      "usageCount": 13,
+      "usagePercent": 0.055164219638462186
     },
     "zhTwDesc": "降下大雨，在５回合內提高水屬性招式的威力。火屬性招式的威力會降低。"
   },
@@ -23685,7 +23537,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
-      "usagePercent": 0.001827184856291911
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "藉由旋轉來攻擊對手。也可以擺脫綁緊、緊束、寄生種子等招式。自己的速度也會提高。"
   },
@@ -23757,7 +23609,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
-      "usagePercent": 0.001827184856291911
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "用鋒利的貝殼斬切對手進行攻擊。有時會降低對手的防禦。"
   },
@@ -23848,8 +23700,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 55,
-      "usagePercent": 0.1004951670960551
+      "usageCount": 15,
+      "usagePercent": 0.06365102265976406
     },
     "zhTwDesc": "讓細胞再生，回復自己最大ＨＰ的一半。"
   },
@@ -23947,8 +23799,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 113,
-      "usagePercent": 0.20647188876098593
+      "usageCount": 64,
+      "usagePercent": 0.27157769668166004
     },
     "zhTwDesc": "利用神奇的屏障，在５回合內減輕來自對手的物理攻擊傷害。"
   },
@@ -24087,11 +23939,7 @@
       "睡覺"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.003654369712583822
+      "legal": true
     },
     "zhTwDesc": "連續睡２回合。回復自己的全部ＨＰ以及治癒所有異常狀態。"
   },
@@ -24295,8 +24143,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 4,
-      "usagePercent": 0.007308739425167644
+      "usageCount": 3,
+      "usagePercent": 0.012730204531952814
     },
     "zhTwDesc": "懷著慈愛之心祈禱，使後備中瀕死的寶可夢以一半的ＨＰ復活。"
   },
@@ -24328,8 +24176,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 25,
-      "usagePercent": 0.045679621407297775
+      "usageCount": 7,
+      "usagePercent": 0.029703810574556563
     },
     "zhTwDesc": "用從地面升騰的電擊攻擊。當對手在電氣場地時，招式威力會變成２倍。"
   },
@@ -24380,8 +24228,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 17,
-      "usagePercent": 0.031062142556962487
+      "usageCount": 8,
+      "usagePercent": 0.033947212085207505
     },
     "zhTwDesc": "趕走對手，強制讓後備寶可夢上場。對手為野生寶可夢時，戰鬥將直接結束。"
   },
@@ -24463,8 +24311,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 3,
-      "usagePercent": 0.0054815545688757334
+      "usageCount": 1,
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "向對手發射堅硬的岩石進行攻擊。連續攻擊２～５次。"
   },
@@ -24569,8 +24417,12 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 848,
-      "usagePercent": 1.5494527581355406
+      "usageCount": 319,
+      "usagePercent": 1.353645081897649
+    },
+    "championsregmb": {
+      "desc": "Has a 30% chance to make the target flinch.",
+      "shortDesc": "30% chance to make the foe(s) flinch."
     },
     "aliases": [
       "岩崩"
@@ -24671,8 +24523,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 207,
-      "usagePercent": 0.37822726525242556
+      "usageCount": 76,
+      "usagePercent": 0.3224985148094713
     },
     "zhTwDesc": "投擲岩石進行攻擊。封住對手的行動，進而降低其速度。"
   },
@@ -24704,11 +24556,7 @@
       "岩石炮"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 5,
-      "usagePercent": 0.009135924281459555
+      "legal": true
     },
     "zhTwDesc": "向對手發射巨大的岩石進行攻擊。下一回合自己將無法動彈。"
   },
@@ -24885,8 +24733,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 83,
-      "usagePercent": 0.15165634307222864
+      "usageCount": 44,
+      "usagePercent": 0.18670966646864126
     },
     "zhTwDesc": "降落到地面，讓身體休息。回復自己最大ＨＰ的一半。"
   },
@@ -24951,8 +24799,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 14,
-      "usagePercent": 0.025580587988086757
+      "usageCount": 8,
+      "usagePercent": 0.033947212085207505
     },
     "zhTwDesc": "用歌聲攻擊對手。大家一起輪唱便可以接連使出，威力也會提高。"
   },
@@ -25046,8 +24894,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 43,
-      "usagePercent": 0.07856894882055218
+      "usageCount": 10,
+      "usagePercent": 0.04243401510650938
     },
     "zhTwDesc": "用劍斬切對手進行攻擊。可不顧對手的能力變化給予傷害。"
   },
@@ -25211,7 +25059,11 @@
       "流沙地獄"
     ],
     "champions": {
-      "legal": true
+      "legal": true,
+      "source": "Limitless",
+      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
+      "usageCount": 1,
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "將對手困在鋪天蓋地的沙暴中，在４～５回合內進行攻擊。"
   },
@@ -25377,8 +25229,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 104,
-      "usagePercent": 0.19002722505435876
+      "usageCount": 44,
+      "usagePercent": 0.18670966646864126
     },
     "zhTwDesc": "向對手噴射滾燙的熱水進行攻擊。有時會讓對手陷入灼傷狀態。"
   },
@@ -25423,8 +25275,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 9,
-      "usagePercent": 0.0164446637066272
+      "usageCount": 6,
+      "usagePercent": 0.025460409063905627
     },
     "zhTwDesc": "射出鱗片進行攻擊。可連續攻擊２～５次。速度會提高但防禦會降低。"
   },
@@ -25461,11 +25313,7 @@
       "鬼面"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.003654369712583822
+      "legal": true
     },
     "zhTwDesc": "用恐怖的表情瞪著對手，讓對手害怕，大幅降低對手的速度。"
   },
@@ -25500,8 +25348,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 162,
-      "usagePercent": 0.2960039467192896
+      "usageCount": 72,
+      "usagePercent": 0.3055249087668675
     },
     "zhTwDesc": "向對手投灑熾熱的沙子進行攻擊。有時會讓對手陷入灼傷狀態。"
   },
@@ -25571,8 +25419,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 13,
-      "usagePercent": 0.023753403131794845
+      "usageCount": 8,
+      "usagePercent": 0.033947212085207505
     },
     "zhTwDesc": "發出令人不由自主想要摀起耳朵的刺耳聲，大幅降低對手的防禦。"
   },
@@ -25735,8 +25583,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.003654369712583822
+      "usageCount": 1,
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "從上方砸下外殼堅硬的大種子，攻擊對手。"
   },
@@ -25849,11 +25697,7 @@
       "自爆"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.003654369712583822
+      "legal": true
     },
     "zhTwDesc": "引起爆炸，攻擊自己周圍所有的寶可夢。使用後自己會陷入瀕死。"
   },
@@ -25890,8 +25734,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 843,
-      "usagePercent": 1.540316833854081
+      "usageCount": 334,
+      "usagePercent": 1.4172961045574133
     },
     "zhTwDesc": "投擲一團黑影進行攻擊。有時會降低對手的特防。"
   },
@@ -25958,8 +25802,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 17,
-      "usagePercent": 0.031062142556962487
+      "usageCount": 6,
+      "usagePercent": 0.025460409063905627
     },
     "zhTwDesc": "用黑影化成的銳利爪子撕裂對手。容易擊中要害。"
   },
@@ -26063,8 +25907,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 18,
-      "usagePercent": 0.0328893274132544
+      "usageCount": 13,
+      "usagePercent": 0.055164219638462186
     },
     "zhTwDesc": "伸長自己的影子，從對手的背後進行攻擊。必定能夠發動先制攻擊。"
   },
@@ -26225,8 +26069,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 4,
-      "usagePercent": 0.007308739425167644
+      "usageCount": 1,
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "一擊讓對手陷入瀕死。冰屬性以外的寶可夢使用時，會比較不易命中對手。"
   },
@@ -26256,11 +26100,7 @@
       "臂貝武器"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.003654369712583822
+      "legal": true
     },
     "zhTwDesc": "用物理攻擊和特殊攻擊中能夠給予更大傷害的能力進行攻擊。有時會讓對手陷入中毒狀態。"
   },
@@ -26299,8 +26139,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 19,
-      "usagePercent": 0.03471651226954631
+      "usageCount": 2,
+      "usagePercent": 0.008486803021301876
     },
     "zhTwDesc": "破殼而出。自己的防禦和特防會降低，但能大幅提高攻擊、特攻和速度。"
   },
@@ -26368,8 +26208,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 5,
-      "usagePercent": 0.009135924281459555
+      "usageCount": 1,
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "讓皮膚變得像鐵盾般堅硬，大幅提高自己的防禦。"
   },
@@ -26607,11 +26447,7 @@
       "單純光束"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 5,
-      "usagePercent": 0.009135924281459555
+      "legal": true
     },
     "zhTwDesc": "向對手發射謎樣的念力波。接收了念力波的對手，特性會變成單純。"
   },
@@ -26649,8 +26485,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.003654369712583822
+      "usageCount": 8,
+      "usagePercent": 0.033947212085207505
     },
     "zhTwDesc": "唱出舒服美妙的歌聲，讓對手陷入睡眠狀態。"
   },
@@ -26818,8 +26654,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 14,
-      "usagePercent": 0.025580587988086757
+      "usageCount": 1,
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "用超能力將自己和對手的特性互相交換。"
   },
@@ -27056,11 +26892,7 @@
       "偷懶"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 10,
-      "usagePercent": 0.01827184856291911
+      "legal": true
     },
     "zhTwDesc": "偷懶休息。回復自己最大ＨＰ的一半。"
   },
@@ -27119,11 +26951,7 @@
       "劈開"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.003654369712583822
+      "legal": true
     },
     "zhTwDesc": "用爪子或鐮刀等劈開對手進行攻擊。容易擊中要害。"
   },
@@ -27160,8 +26988,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 79,
-      "usagePercent": 0.14434760364706098
+      "usageCount": 25,
+      "usagePercent": 0.10608503776627345
     },
     "zhTwDesc": "撒出大量令人想睡的粉末，讓對手陷入睡眠狀態。"
   },
@@ -27220,8 +27048,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.003654369712583822
+      "usageCount": 1,
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "從自己已學會的招式中隨機選出１個使出。只有在睡眠狀態時可以使用。"
   },
@@ -27292,8 +27120,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 292,
-      "usagePercent": 0.533537978037238
+      "usageCount": 133,
+      "usagePercent": 0.5643724009165747
     },
     "zhTwDesc": "向對手投擲污泥進行攻擊。有時會讓對手陷入中毒狀態。"
   },
@@ -27327,8 +27155,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 5,
-      "usagePercent": 0.009135924281459555
+      "usageCount": 1,
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "用污泥波攻擊自己周圍所有的寶可夢。有時會讓對手陷入中毒狀態。"
   },
@@ -27361,11 +27189,7 @@
       "擊落"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 5,
-      "usagePercent": 0.009135924281459555
+      "legal": true
     },
     "zhTwDesc": "向空中的對手投擲石頭或炮彈等物體進行攻擊。對手會被擊落，掉到地面。"
   },
@@ -27566,8 +27390,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 184,
-      "usagePercent": 0.3362020135577116
+      "usageCount": 93,
+      "usagePercent": 0.3946363404905372
     },
     "zhTwDesc": "沒完沒了地向對手大聲咆哮，降低對手的特攻。"
   },
@@ -27642,8 +27466,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 4,
-      "usagePercent": 0.007308739425167644
+      "usageCount": 1,
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "能不受具有吸引對手招式效果的特性或招式影響，向選定的對手進行攻擊。"
   },
@@ -27703,7 +27527,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
-      "usagePercent": 0.001827184856291911
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "在５回合內會下雪。冰屬性寶可夢的防禦會提高。"
   },
@@ -27749,8 +27573,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 16,
-      "usagePercent": 0.029234957700670576
+      "usageCount": 5,
+      "usagePercent": 0.02121700755325469
     },
     "zhTwDesc": "朝對手灑下大量的水，讓對手變成水屬性。"
   },
@@ -27846,8 +27670,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 208,
-      "usagePercent": 0.3800544501087175
+      "usageCount": 99,
+      "usagePercent": 0.4200967495544428
     },
     "zhTwDesc": "使用後的第１回合吸收大量日光，並於第２回合發射光束進行攻擊。"
   },
@@ -27886,11 +27710,7 @@
       "日光刃"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 4,
-      "usagePercent": 0.007308739425167644
+      "legal": true
     },
     "zhTwDesc": "使用後的第１回合吸收大量日光，並於第２回合把力量注入劍裡進行攻擊。"
   },
@@ -28043,11 +27863,7 @@
       "泡影的詠歎調"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.001827184856291911
+      "legal": true
     },
     "zhTwDesc": "隨著歌聲放出許多水球。受此招式攻擊時，灼傷會被治癒。"
   },
@@ -28141,11 +27957,7 @@
       "速度互換"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.003654369712583822
+      "legal": true
     },
     "zhTwDesc": "將對手和自己的速度進行互換。"
   },
@@ -28366,8 +28178,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 93,
-      "usagePercent": 0.16992819163514772
+      "usageCount": 41,
+      "usagePercent": 0.17397946193668845
     },
     "zhTwDesc": "防禦來自對手的攻擊，同時削減接觸到自己的對手的ＨＰ。"
   },
@@ -28435,8 +28247,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 63,
-      "usagePercent": 0.1151126459463904
+      "usageCount": 45,
+      "usagePercent": 0.1909530679792922
     },
     "zhTwDesc": "用足以讓對手一蹶不振的氣勢進行攻擊。可降低對手的特攻。"
   },
@@ -28780,11 +28592,7 @@
       "隱形岩"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.001827184856291911
+      "legal": true
     },
     "zhTwDesc": "在對手周圍撒下無數飄浮的岩石，讓對手替換出場的寶可夢受到傷害。"
   },
@@ -28881,11 +28689,7 @@
       "鐵蹄光線"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 9,
-      "usagePercent": 0.0164446637066272
+      "legal": true
     },
     "zhTwDesc": "將從全身匯聚起來的鋼鐵化為光束激烈地發射出去。自己也會受到傷害。"
   },
@@ -28915,8 +28719,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 39,
-      "usagePercent": 0.07126020939538454
+      "usageCount": 23,
+      "usagePercent": 0.09759823474497158
     },
     "zhTwDesc": "一邊破壞場地，一邊進行攻擊。在不是特殊狀態的場地上使用，招式就會失敗。"
   },
@@ -28955,8 +28759,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 3,
-      "usagePercent": 0.0054815545688757334
+      "usageCount": 5,
+      "usagePercent": 0.02121700755325469
     },
     "zhTwDesc": "用堅硬的翅膀撞擊對手進行攻擊。有時會提高自己的防禦。"
   },
@@ -28995,11 +28799,7 @@
       "黏黏網"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.001827184856291911
+      "legal": true
     },
     "zhTwDesc": "在對手周圍撒下黏黏的網，降低替換出場的對手的速度。"
   },
@@ -29038,11 +28838,7 @@
       "蓄力"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 12,
-      "usagePercent": 0.021926218275502934
+      "legal": true
     },
     "zhTwDesc": "蓄積力量，提高自己的防禦和特防。最多蓄積３次。"
   },
@@ -29152,8 +28948,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 332,
-      "usagePercent": 0.6066253722889146
+      "usageCount": 147,
+      "usagePercent": 0.6237800220656878
     },
     "zhTwDesc": "化悔恨為力量進行攻擊。如果上一回合的招式沒有命中，威力就會加倍。"
   },
@@ -29185,8 +28981,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 3,
-      "usagePercent": 0.0054815545688757334
+      "usageCount": 2,
+      "usagePercent": 0.008486803021301876
     },
     "zhTwDesc": "用岩石之斧進行攻擊。散落的岩石碎片會在對手周圍飄浮。"
   },
@@ -29217,8 +29013,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 27,
-      "usagePercent": 0.049333991119881605
+      "usageCount": 10,
+      "usagePercent": 0.04243401510650938
     },
     "zhTwDesc": "用尖銳的岩石刺進對手進行攻擊。容易擊中要害。"
   },
@@ -29254,8 +29050,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 17,
-      "usagePercent": 0.031062142556962487
+      "usageCount": 12,
+      "usagePercent": 0.050920818127811254
     },
     "zhTwDesc": "用蓄積的力量攻擊對手。自己的能力提高越多，招式的威力越大。"
   },
@@ -29288,8 +29084,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 8,
-      "usagePercent": 0.014617478850335288
+      "usageCount": 1,
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "向對手發動強烈的一擊。一定會擊中要害。"
   },
@@ -29384,8 +29180,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 57,
-      "usagePercent": 0.10414953680863892
+      "usageCount": 49,
+      "usagePercent": 0.20792667402189596
     },
     "zhTwDesc": "將自己的ＨＰ回復到和對手的攻擊力相同。然後降低對手的攻擊。"
   },
@@ -29517,8 +29313,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 68,
-      "usagePercent": 0.12424857022784995
+      "usageCount": 52,
+      "usagePercent": 0.22065687855384875
     },
     "zhTwDesc": "抵抗對手進行攻擊。可降低對手的特攻。"
   },
@@ -29680,8 +29476,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 154,
-      "usagePercent": 0.2813864678689543
+      "usageCount": 53,
+      "usagePercent": 0.2249002800644997
     },
     "zhTwDesc": "消耗一些自己的ＨＰ，製造分身。分身將成為自己的替身。"
   },
@@ -29739,8 +29535,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 485,
-      "usagePercent": 0.8861846553015769
+      "usageCount": 336,
+      "usagePercent": 1.425782907578715
     },
     "zhTwDesc": "可以搶先對手一步進行攻擊。若對手使用的不是攻擊招式則會失敗。"
   },
@@ -29780,8 +29576,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 40,
-      "usagePercent": 0.07308739425167644
+      "usageCount": 14,
+      "usagePercent": 0.059407621149113125
     },
     "zhTwDesc": "讓日照增強，在５回合內提高火屬性招式的威力。水屬性招式的威力會降低。"
   },
@@ -29845,8 +29641,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 17,
-      "usagePercent": 0.031062142556962487
+      "usageCount": 4,
+      "usagePercent": 0.016973606042603753
     },
     "zhTwDesc": "用銳利的門牙猛烈地咬住對手進行攻擊。對手的ＨＰ將會減半。"
   },
@@ -29880,7 +29676,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
-      "usagePercent": 0.001827184856291911
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "讓身體帶電然後壓向對手。沒命中對手時自己會受到傷害。"
   },
@@ -29917,8 +29713,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 10,
-      "usagePercent": 0.01827184856291911
+      "usageCount": 5,
+      "usagePercent": 0.02121700755325469
     },
     "zhTwDesc": "發揮驚人的力量攻擊對手。自己的攻擊和防禦會降低。"
   },
@@ -30020,8 +29816,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 20,
-      "usagePercent": 0.03654369712583822
+      "usageCount": 10,
+      "usagePercent": 0.04243401510650938
     },
     "zhTwDesc": "使用大浪攻擊自己周圍所有的寶可夢。"
   },
@@ -30100,7 +29896,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
-      "usagePercent": 0.001827184856291911
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "讓對手火大並陷入混亂。但對手的攻擊會因憤怒而大幅提高。"
   },
@@ -30334,8 +30130,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 220,
-      "usagePercent": 0.4019806683842204
+      "usageCount": 162,
+      "usagePercent": 0.6874310447254519
     },
     "zhTwDesc": "激烈地跳起戰舞提升氣勢，大幅提高自己的攻擊。"
   },
@@ -30408,11 +30204,7 @@
       "光合作用"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.003654369712583822
+      "legal": true
     },
     "zhTwDesc": "回復自己的ＨＰ。回復量會隨著天氣的不同而有所變化。"
   },
@@ -30676,8 +30468,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1292,
-      "usagePercent": 2.360722834329149
+      "usageCount": 543,
+      "usagePercent": 2.3041670202834594
     },
     "zhTwDesc": "刮起猛烈的強風，在４回合內提高我方全體的速度。"
   },
@@ -30844,8 +30636,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 112,
-      "usagePercent": 0.20464470390469405
+      "usageCount": 22,
+      "usagePercent": 0.09335483323432063
     },
     "zhTwDesc": "激怒對手。在３回合內讓對手只能使出給予傷害的招式。"
   },
@@ -30881,11 +30673,7 @@
       "淚眼汪汪"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.001827184856291911
+      "legal": true
     },
     "zhTwDesc": "變得淚眼汪汪，令對手喪失鬥志。進而降低對手的攻擊和特攻。"
   },
@@ -31115,8 +30903,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.003654369712583822
+      "usageCount": 1,
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "用自暴自棄的狠勁攻擊對手。如果上一回合的招式沒有命中，威力就會加倍。"
   },
@@ -31207,11 +30995,7 @@
       "大地波動"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 16,
-      "usagePercent": 0.029234957700670576
+      "legal": true
     },
     "zhTwDesc": "藉助場地的力量進行攻擊。視使出招式時場地狀態不同，招式的屬性和威力會有所變化。"
   },
@@ -31239,7 +31023,11 @@
     "shortDesc": "If the user has no item, it steals the target's.",
     "champions": {
       "desc": "If this attack was successful and the user is not holding an item, it steals the target's held item. A target with the Sticky Hold Ability does not lose its held item if it has not fainted. The target's item is not stolen if it is a Mega Stone and either the user or the target is the species that can Mega Evolve with it. Items lost to this move cannot be regained with Recycle or the Harvest Ability.",
-      "legal": true
+      "legal": true,
+      "source": "Limitless",
+      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
+      "usageCount": 2,
+      "usagePercent": 0.008486803021301876
     },
     "gen8": {
       "desc": "If this attack was successful and the user has not fainted, it steals the target's held item if the user is not holding one. A target with the Sticky Hold Ability does not lose its held item if it has not fainted. The target's item is not stolen if it is a Blue Orb, Red Orb, Griseous Orb, Plate, Drive, Memory, Rusted Sword, or Rusted Shield held by a Kyogre, Groudon, Giratina, Arceus, Genesect, Silvally, Zacian, or Zamazenta, respectively, or if the user is one of those species and the target is holding the respective item. Items lost to this move cannot be regained with Recycle or the Harvest Ability."
@@ -31420,8 +31208,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 223,
-      "usagePercent": 0.4074622229530962
+      "usageCount": 128,
+      "usagePercent": 0.5431553933633201
     },
     "zhTwDesc": "受到此招式攻擊的對手，會因為地獄般的痛苦，在２回合內無法使用會發出聲音的招式。"
   },
@@ -31471,8 +31259,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 16,
-      "usagePercent": 0.029234957700670576
+      "usageCount": 7,
+      "usagePercent": 0.029703810574556563
     },
     "zhTwDesc": "向對手劈下暴雷進行攻擊。有時會讓對手陷入麻痺狀態。"
   },
@@ -31505,8 +31293,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 24,
-      "usagePercent": 0.04385243655100587
+      "usageCount": 8,
+      "usagePercent": 0.033947212085207505
     },
     "zhTwDesc": "將對手困在電流奔竄的電牢中，在４～５回合內進行攻擊。"
   },
@@ -31545,11 +31333,7 @@
       "雷電牙"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.003654369712583822
+      "legal": true
     },
     "zhTwDesc": "用蓄滿電流的牙齒咬住對手。有時會讓對手畏縮或陷入麻痺狀態。"
   },
@@ -31585,8 +31369,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 13,
-      "usagePercent": 0.023753403131794845
+      "usageCount": 7,
+      "usagePercent": 0.029703810574556563
     },
     "zhTwDesc": "用帶有電流的拳頭攻擊對手。有時會讓對手陷入麻痺狀態。"
   },
@@ -31656,8 +31440,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 16,
-      "usagePercent": 0.029234957700670576
+      "usageCount": 3,
+      "usagePercent": 0.012730204531952814
     },
     "zhTwDesc": "放出微弱的電流。讓對手陷入麻痺狀態。"
   },
@@ -31691,8 +31475,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 459,
-      "usagePercent": 0.8386778490379871
+      "usageCount": 150,
+      "usagePercent": 0.6365102265976407
     },
     "zhTwDesc": "向對手放出強力電流進行攻擊。有時會讓對手陷入麻痺狀態。"
   },
@@ -31794,8 +31578,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.003654369712583822
+      "usageCount": 1,
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "搔癢對手的身體，讓對手發笑，降低對手的攻擊和防禦。"
   },
@@ -31821,8 +31605,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.001827184856291911
+      "usageCount": 4,
+      "usagePercent": 0.016973606042603753
     },
     "zhTwDesc": "將撒菱、隱形岩、黏黏網、毒菱、替身全部清理乾淨。自己的攻擊和速度會提高。"
   },
@@ -31856,7 +31640,11 @@
       "顛倒"
     ],
     "champions": {
-      "legal": true
+      "legal": true,
+      "source": "Limitless",
+      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
+      "usageCount": 1,
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "讓對手身上所有的能力變化顛倒過來，變成和原來相反的狀態。"
   },
@@ -31893,11 +31681,7 @@
       "閃焰高歌"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 5,
-      "usagePercent": 0.009135924281459555
+      "legal": true
     },
     "zhTwDesc": "將熊熊燃燒的火焰如唱歌般地吹向對手將其燒焦。會提高自己的特攻。"
   },
@@ -31978,8 +31762,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 30,
-      "usagePercent": 0.05481554568875733
+      "usageCount": 9,
+      "usagePercent": 0.03819061359585844
     },
     "zhTwDesc": "讓對手陷入劇毒狀態。中毒傷害會隨著回合的進行而增加。"
   },
@@ -32028,8 +31812,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.003654369712583822
+      "usageCount": 1,
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "在對手腳下散布毒菱。讓對手替換出場的寶可夢陷入中毒狀態。"
   },
@@ -32069,7 +31853,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
-      "usagePercent": 0.001827184856291911
+      "usagePercent": 0.004243401510650938
     },
     "aliases": [
       "毒絲"
@@ -32111,7 +31895,7 @@
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
       "usageCount": 1,
-      "usagePercent": 0.001827184856291911
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "從草叢裡跳出來進行攻擊。輕快的腳步會使得自己的速度提高。"
   },
@@ -32158,8 +31942,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.001827184856291911
+      "usageCount": 2,
+      "usagePercent": 0.008486803021301876
     },
     "zhTwDesc": "變身成對手寶可夢的樣子，能夠使用和對手完全相同的招式。"
   },
@@ -32199,8 +31983,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 7,
-      "usagePercent": 0.012790293994043378
+      "usageCount": 4,
+      "usagePercent": 0.016973606042603753
     },
     "zhTwDesc": "用３種光線進行攻擊。有時會讓對手陷入麻痺、灼傷或冰凍的狀態。"
   },
@@ -32235,8 +32019,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 113,
-      "usagePercent": 0.20647188876098593
+      "usageCount": 27,
+      "usagePercent": 0.11457184078757532
     },
     "gen8": {
       "desc": "The user swaps its held item with the target's held item. Fails if both the user and the target have no held item, or if the user is trying to give or take a Blue Orb, Red Orb, Griseous Orb, Plate, Drive, Memory, Rusted Sword, or Rusted Shield to or from a Kyogre, Groudon, Giratina, Arceus, Genesect, Silvally, Zacian, or Zamazenta, respectively. The target is immune to this move if it has the Sticky Hold Ability."
@@ -32301,8 +32085,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 626,
-      "usagePercent": 1.1438177200387363
+      "usageCount": 253,
+      "usagePercent": 1.0735805821946873
     },
     "zhTwDesc": "創造出非常不可思議的空間。在５回合內，速度慢的寶可夢可以先行動。"
   },
@@ -32380,11 +32164,7 @@
       "三連箭"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 6,
-      "usagePercent": 0.010963109137751467
+      "legal": true
     },
     "zhTwDesc": "使出腿技後同時發射３箭。有時會降低對手的防禦或讓對手畏縮。容易擊中要害。"
   },
@@ -32422,8 +32202,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 48,
-      "usagePercent": 0.08770487310201174
+      "usageCount": 16,
+      "usagePercent": 0.06789442417041501
     },
     "zhTwDesc": "連續踢對手３次進行攻擊。每踢中一次，威力就會提高。"
   },
@@ -32536,8 +32316,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 11,
-      "usagePercent": 0.020099033419211022
+      "usageCount": 1,
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "向對手使出來自南國的火熱腳踢。進而降低對手的攻擊。"
   },
@@ -32602,8 +32382,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 23,
-      "usagePercent": 0.04202525169471395
+      "usageCount": 12,
+      "usagePercent": 0.050920818127811254
     },
     "zhTwDesc": "從雙眼發射不可思議的光線進行攻擊。連續２次給予傷害。"
   },
@@ -32755,8 +32535,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 488,
-      "usagePercent": 0.8916662098704526
+      "usageCount": 174,
+      "usagePercent": 0.7383518628532632
     },
     "zhTwDesc": "攻擊後迅速返回，和後備寶可夢進行替換。"
   },
@@ -32790,8 +32570,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 20,
-      "usagePercent": 0.03654369712583822
+      "usageCount": 5,
+      "usagePercent": 0.02121700755325469
     },
     "zhTwDesc": "察覺對手動作並以掌底攻擊來反應，讓對手畏縮。若對手使用的招式不是先制攻擊則會失敗。"
   },
@@ -32847,11 +32627,7 @@
       "吵鬧"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.001827184856291911
+      "legal": true
     },
     "zhTwDesc": "在３回合內大吵大鬧攻擊對手。在此期間誰都無法入眠。"
   },
@@ -32916,11 +32692,7 @@
       "真空波"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 4,
-      "usagePercent": 0.007308739425167644
+      "legal": true
     },
     "zhTwDesc": "揮動拳頭，捲起真空波。必定能夠發動先制攻擊。"
   },
@@ -33009,11 +32781,7 @@
       "毒液衝擊"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.001827184856291911
+      "legal": true
     },
     "zhTwDesc": "將特殊的毒液潑向對手。攻擊陷入中毒狀態的對手時，威力會變成２倍。"
   },
@@ -33165,8 +32933,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 356,
-      "usagePercent": 0.6504778088399203
+      "usageCount": 116,
+      "usagePercent": 0.4922345752355088
     },
     "zhTwDesc": "攻擊後迅速返回，和後備寶可夢進行替換。"
   },
@@ -33213,8 +32981,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 51,
-      "usagePercent": 0.09318642767088746
+      "usageCount": 20,
+      "usagePercent": 0.08486803021301877
     },
     "zhTwDesc": "用電流圍繞全身後猛撞對手。自己也會受到不小的傷害。有時會讓對手陷入麻痺狀態。"
   },
@@ -33344,11 +33112,7 @@
       "水之波動"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 6,
-      "usagePercent": 0.010963109137751467
+      "legal": true
     },
     "zhTwDesc": "用水的震動攻擊對手。有時會使對手混亂。"
   },
@@ -33388,8 +33152,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 11,
-      "usagePercent": 0.020099033419211022
+      "usageCount": 3,
+      "usagePercent": 0.012730204531952814
     },
     "zhTwDesc": "射出用黏液製成的手裡劍，連續攻擊２～５次。必定能夠發動先制攻擊。"
   },
@@ -33466,8 +33230,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 26,
-      "usagePercent": 0.04750680626358969
+      "usageCount": 2,
+      "usagePercent": 0.008486803021301876
     },
     "zhTwDesc": "噴起潮水進行攻擊。自己的ＨＰ越少，招式的威力越小。"
   },
@@ -33506,8 +33270,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 22,
-      "usagePercent": 0.040198066838422045
+      "usageCount": 5,
+      "usagePercent": 0.02121700755325469
     },
     "zhTwDesc": "以驚人的氣勢撲向對手。有時會讓對手畏縮。"
   },
@@ -33541,8 +33305,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 575,
-      "usagePercent": 1.050631292367849
+      "usageCount": 310,
+      "usagePercent": 1.3154544683017906
     },
     "zhTwDesc": "用水圍繞全身並撞向對手，但自己也會受到不小的傷害。"
   },
@@ -33590,8 +33354,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 595,
-      "usagePercent": 1.087174989493687
+      "usageCount": 263,
+      "usagePercent": 1.1160145973011966
     },
     "zhTwDesc": "招式屬性和威力會隨著使用時天氣的不同而改變。"
   },
@@ -33636,11 +33400,7 @@
       "潮旋"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 4,
-      "usagePercent": 0.007308739425167644
+      "legal": true
     },
     "zhTwDesc": "將對手困在激烈的水流漩渦中，在４～５回合內進行攻擊。"
   },
@@ -33688,11 +33448,7 @@
       "吹飛"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1,
-      "usagePercent": 0.001827184856291911
+      "legal": true
     },
     "zhTwDesc": "吹飛對手，強制讓後備寶可夢上場。對手為野生寶可夢時，戰鬥將直接結束。"
   },
@@ -33810,8 +33566,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 208,
-      "usagePercent": 0.3800544501087175
+      "usageCount": 98,
+      "usagePercent": 0.4158533480437919
     },
     "zhTwDesc": "在１回合內，防禦住攻擊我方全體的攻擊招式。"
   },
@@ -33846,8 +33602,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 8,
-      "usagePercent": 0.014617478850335288
+      "usageCount": 7,
+      "usagePercent": 0.029703810574556563
     },
     "zhTwDesc": "讓電流圍繞全身，衝撞對手進行攻擊。自己也會受到少許傷害。"
   },
@@ -33916,8 +33672,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 89,
-      "usagePercent": 0.1626194522099801
+      "usageCount": 48,
+      "usagePercent": 0.20368327251124502
     },
     "zhTwDesc": "放出詭異的火焰，讓對手陷入灼傷狀態。"
   },
@@ -33987,11 +33743,7 @@
       "祈願"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.003654369712583822
+      "legal": true
     },
     "zhTwDesc": "在下一回合回復自己或是替換上場的寶可夢最大ＨＰ的一半。"
   },
@@ -34102,8 +33854,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 1214,
-      "usagePercent": 2.21820241553838
+      "usageCount": 476,
+      "usagePercent": 2.0198591190698463
     },
     "zhTwDesc": "用堅硬的軀體撞擊對手進行攻擊。自己也會受到不小的傷害。"
   },
@@ -34191,8 +33943,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.003654369712583822
+      "usageCount": 1,
+      "usagePercent": 0.004243401510650938
     },
     "zhTwDesc": "埋下令人心煩意亂的種子，讓對手睡不著，將對手的特性變成不眠。"
   },
@@ -34243,11 +33995,7 @@
       "緊束"
     ],
     "champions": {
-      "legal": true,
-      "source": "Limitless",
-      "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 2,
-      "usagePercent": 0.003654369712583822
+      "legal": true
     },
     "zhTwDesc": "使用長長的身體或藤蔓等，在４～５回合內緊束對手進行攻擊。"
   },
@@ -34316,8 +34064,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 5,
-      "usagePercent": 0.009135924281459555
+      "usageCount": 2,
+      "usagePercent": 0.008486803021301876
     },
     "zhTwDesc": "將鐮刀或爪子像剪刀般地交叉，順勢劈開對手。"
   },
@@ -34360,8 +34108,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 41,
-      "usagePercent": 0.07491457910796835
+      "usageCount": 26,
+      "usagePercent": 0.11032843927692437
     },
     "zhTwDesc": "打個大哈欠引起睡意。在下一回合讓對手陷入睡眠狀態。"
   },
@@ -34396,8 +34144,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 453,
-      "usagePercent": 0.8277147399002358
+      "usageCount": 191,
+      "usagePercent": 0.810489688534329
     },
     "zhTwDesc": "發射如大炮般的電流進行攻擊。能讓對手陷入麻痺狀態。"
   },
@@ -34432,8 +34180,8 @@
       "legal": true,
       "source": "Limitless",
       "sourceUrl": "https://play.limitlesstcg.com/tournaments",
-      "usageCount": 9,
-      "usagePercent": 0.0164446637066272
+      "usageCount": 3,
+      "usagePercent": 0.012730204531952814
     },
     "zhTwDesc": "將意念的力量集中在前額進行攻擊。有時會讓對手畏縮。"
   },
