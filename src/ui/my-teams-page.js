@@ -1,5 +1,6 @@
 import { attachShareLinkField, copyLinkToClipboard, hideShareLink, showShareLink } from "./share-link-field.js";
 import {
+  SAVED_TEAMS_STORAGE_KEY,
   TEAM_MEMBER_LIMIT,
   applyParsedMember,
   createMyTeamStore,
@@ -35,6 +36,7 @@ const elements = {
   add: document.querySelector("#my-teams-add"),
   edit: document.querySelector("#my-teams-edit"),
   copy: document.querySelector("#my-teams-copy"),
+  copyMine: document.querySelector("#my-teams-copy-mine"),
   share: document.querySelector("#my-teams-share"),
   remove: document.querySelector("#my-teams-delete"),
   teamStatus: document.querySelector("#my-teams-status"),
@@ -55,7 +57,19 @@ const elements = {
   screensFiles: document.querySelector("#my-teams-screens-files"),
 };
 
-const store = createMyTeamStore(browserStorage(), { defaultName: defaultTeamName });
+// One controller for both lists: my-teams.html (your own teams) and saved-teams.html (other
+// players' teams, docs/DECISIONS.md "Saved teams"), which marks its workspace
+// data-team-list="saved". Saved teams has no Open in Battle and adds Copy to My teams.
+const savedList = document.querySelector(".my-teams-tool")?.dataset.teamList === "saved";
+const store = createMyTeamStore(browserStorage(), {
+  ...(savedList ? { key: SAVED_TEAMS_STORAGE_KEY } : {}),
+  defaultName: defaultTeamName,
+});
+const myTeamStore = savedList ? createMyTeamStore(browserStorage(), { defaultName: defaultTeamName }) : store;
+// The empty-state hints name each list's own ways to add a team.
+const emptyKeys = savedList
+  ? { detail: "savedTeams.emptyDetail", team: "savedTeams.emptyTeam" }
+  : { detail: "myTeams.emptyDetail", team: "myTeams.emptyTeam" };
 let catalogs = null;
 // The team the dialog edits, or null while it creates a new team.
 let editingId = null;
@@ -112,10 +126,11 @@ elements.add.addEventListener("click", () => {
   if (team) openMemberEditor(team, team.members.length);
 });
 elements.copy.addEventListener("click", copySelectedTeam);
+elements.copyMine?.addEventListener("click", copyToMyTeams);
 elements.share.addEventListener("click", copyTeamLink);
 attachShareLinkField(elements.shareUrl);
 elements.remove.addEventListener("click", deleteSelectedTeam);
-elements.open.addEventListener("click", () => {
+elements.open?.addEventListener("click", () => {
   const team = store.selectedTeam();
   if (team) store.selectTeam(team.id);
 });
@@ -219,12 +234,13 @@ function teamListButton(team, selected) {
 function renderDetail(team) {
   for (const control of [elements.edit, elements.copy, elements.share, elements.remove]) control.disabled = !team;
   elements.add.disabled = !team || team.members.length >= TEAM_MEMBER_LIMIT;
-  elements.open.hidden = !team || team.members.length === 0;
+  if (elements.open) elements.open.hidden = !team || team.members.length === 0;
+  if (elements.copyMine) elements.copyMine.disabled = !team || team.members.length === 0;
   if (!team) {
     elements.name.textContent = t("myTeams.noTeams");
     elements.meta.textContent = "";
     elements.actions.hidden = true;
-    elements.members.replaceChildren(emptyMessage(t("myTeams.emptyDetail")));
+    elements.members.replaceChildren(emptyMessage(t(emptyKeys.detail)));
     return;
   }
   elements.actions.hidden = false;
@@ -236,7 +252,7 @@ function renderDetail(team) {
   const members = parseTeamMembers(team, catalogs);
   elements.members.replaceChildren(...(members.length > 0
     ? members.map((member, index) => memberRow(team, member, index))
-    : [emptyMessage(t("myTeams.emptyTeam"))]));
+    : [emptyMessage(t(emptyKeys.team))]));
   translateSubtree(elements.members);
 }
 
@@ -434,6 +450,21 @@ async function copySelectedTeam() {
     openDialog(team);
     elements.paste.select();
   }
+}
+
+// Saved teams only: a copy of the team in My teams, to play it yourself. The saved team stays.
+function copyToMyTeams() {
+  const team = store.selectedTeam();
+  if (!team || team.members.length === 0) return;
+  // A second press finds the copy already there and points to it instead of adding another.
+  const existing = myTeamStore.listTeams()
+    .find((entry) => entry.name === team.name && entry.members.join("\n\n") === team.members.join("\n\n"));
+  if (existing) myTeamStore.selectTeam(existing.id);
+  const copy = existing ?? myTeamStore.createTeam({ name: team.name, members: team.members });
+  const link = document.createElement("a");
+  link.href = "./my-teams.html";
+  link.textContent = t(existing ? "savedTeams.alreadyInMine" : "savedTeams.copiedToMine", { name: copy.name });
+  elements.teamStatus.replaceChildren(link);
 }
 
 async function deleteSelectedTeam() {

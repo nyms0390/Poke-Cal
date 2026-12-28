@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f8f5" />
+    <meta
+      name="description"
+      content="Keep other players' Pokémon Champions teams as Showdown pastes, saved in this browser."
+    />
+    <title>PokéCal — Saved Teams</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./public/app/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="./public/app/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="PokéCal" />
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <main id="main-content">
+      <header class="lookup-header">
+        <a class="lookup-brand" href="./index.html" aria-label="PokéCal home" translate="no">Poké<span>Cal</span></a>
+        <nav class="page-nav" aria-label="PokéCal pages">
+          <a class="nav-dest" data-dest="calc" href="./battle.html" data-i18n="nav.calc">Calc</a>
+          <a class="nav-dest" data-dest="team" href="./my-teams.html" data-i18n="nav.myTeam">My team</a>
+          <a class="nav-dest" data-dest="dex" href="./index.html" data-i18n="nav.dex">Dex</a>
+          <span class="nav-group">
+            <a class="nav-dest active" data-dest="meta" href="./teams.html" aria-current="true" data-i18n="nav.meta">Meta</a>
+            <span class="nav-views">
+              <a href="./teams.html" data-i18n="nav.viewTournament">Tournament teams</a>
+              <a href="./saved-teams.html" aria-current="page" data-i18n="nav.viewSaved">Saved teams</a>
+            </span>
+          </span>
+          <label class="language-switch">
+            <span>Language</span>
+            <select data-language-switch aria-label="Language">
+              <option value="en">English</option>
+              <option value="zh-TW">繁體中文</option>
+            </select>
+          </label>
+        </nav>
+      </header>
+      <div class="workspace teams-tool my-teams-tool" data-team-list="saved">
+        <div class="workspace-intro">
+          <h1 data-i18n="savedTeams.title">Saved teams</h1>
+        </div>
+        <aside class="workspace-sidebar my-teams-sidebar" aria-labelledby="my-teams-list-title">
+          <h2 id="my-teams-list-title" class="workspace-sidebar-title visually-hidden" data-i18n="savedTeams.title">Saved teams</h2>
+          <button id="my-teams-new" class="team-action primary" type="button" data-i18n="myTeams.newTeam">New team</button>
+          <div id="my-teams-list" class="my-teams-list" data-i18n-skip></div>
+        </aside>
+        <div class="workspace-content">
+          <section id="my-teams-detail" class="catalog-panel my-teams-detail" aria-labelledby="my-teams-name">
+            <div class="my-teams-head">
+              <div class="my-teams-heading" data-i18n-skip>
+                <h2 id="my-teams-name">—</h2>
+                <p id="my-teams-meta" class="my-teams-meta"></p>
+              </div>
+              <div id="my-teams-actions" class="my-teams-actions">
+                <button id="my-teams-copy-mine" class="team-action primary" type="button" data-i18n="savedTeams.copyToMine">Copy to My teams</button>
+                <button id="my-teams-add" class="team-action" type="button" data-i18n="myTeams.addMember">Add Pokémon</button>
+                <button id="my-teams-edit" class="team-action" type="button" data-i18n="myTeams.editPaste">Edit paste</button>
+                <button id="my-teams-copy" class="team-action" type="button" data-i18n="myTeams.copyPaste">Copy paste</button>
+                <button id="my-teams-share" class="team-action" type="button" data-i18n="myTeams.shareLink">Copy link</button>
+                <button id="my-teams-delete" class="team-action danger" type="button" data-i18n="myTeams.delete">Delete</button>
+              </div>
+            </div>
+            <p id="my-teams-status" class="my-teams-status" role="status" aria-live="polite" aria-atomic="true"></p>
+            <input id="my-teams-share-url" class="share-link-field" type="url" readonly hidden aria-label="Share link" data-i18n-aria-label="share.linkLabel" />
+            <div id="my-teams-members" class="my-teams-members" data-i18n-skip></div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Moved into the team-member dialog by src/ui/set-sheet.js. -->
+      <section id="my-teams-editor" class="my-teams-editor" aria-label="Team member" data-i18n-aria-label="myTeams.editorTitle">
+        <div id="my-teams-set-editor"></div>
+      </section>
+
+      <dialog id="my-teams-dialog" class="my-teams-dialog" aria-labelledby="my-teams-dialog-title">
+        <form id="my-teams-form" method="dialog" class="my-teams-form">
+          <div class="my-teams-dialog-head">
+            <h2 id="my-teams-dialog-title">New team</h2>
+            <button id="my-teams-dialog-close" class="team-action" type="button" data-i18n="myTeams.close">Close</button>
+          </div>
+          <label for="my-teams-name-input" data-i18n="myTeams.nameLabel">Team name</label>
+          <input id="my-teams-name-input" name="name" type="text" autocomplete="off" maxlength="60" />
+          <label for="my-teams-paste" data-i18n="myTeams.pasteLabel">Showdown paste</label>
+          <textarea id="my-teams-paste" name="paste" rows="12" spellcheck="false" aria-describedby="my-teams-paste-help my-teams-parse"></textarea>
+          <p id="my-teams-paste-help" class="teams-search-help" data-i18n="myTeams.pasteHelp">Paste up to 6 Pokémon from Showdown or PokePaste.</p>
+          <div class="my-teams-screens">
+            <button id="my-teams-screens-button" class="team-action" type="button" aria-describedby="my-teams-screens-help" data-i18n="myTeams.screensButton">Read from screenshots</button>
+            <input id="my-teams-screens-input" class="visually-hidden" type="file" accept="image/png,image/jpeg" multiple tabindex="-1" aria-hidden="true" />
+            <p id="my-teams-screens-help" class="teams-search-help" data-i18n="myTeams.screensHelp">Choose the Abilities (能力) and Stats (狀態) screenshots of a team from Pokémon Champions on iPad (PNG or JPEG, 2360 × 1640). The paste above is replaced; check it before saving.</p>
+            <details class="my-teams-screens-example">
+              <summary data-i18n="myTeams.screensExample">See example screenshots</summary>
+              <div class="my-teams-screens-example-body">
+                <figure>
+                  <img src="./public/images/team-screens-example-abilities.webp" width="960" height="667" loading="lazy" alt="Abilities (能力) screen: six Pokémon with ability, item and four moves each" data-i18n-alt="myTeams.screensExampleAbilities" />
+                  <figcaption data-i18n="myTeams.screensExampleAbilitiesCaption">Abilities (能力)</figcaption>
+                </figure>
+                <figure>
+                  <img src="./public/images/team-screens-example-stats.webp" width="960" height="667" loading="lazy" alt="Stats (狀態) screen: six Pokémon with their stats and SP" data-i18n-alt="myTeams.screensExampleStats" />
+                  <figcaption data-i18n="myTeams.screensExampleStatsCaption">Stats (狀態)</figcaption>
+                </figure>
+              </div>
+            </details>
+            <p id="my-teams-screens-files" class="my-teams-screens-status" data-i18n-skip></p>
+            <p id="my-teams-screens-status" class="my-teams-screens-status" role="status" aria-live="polite" aria-atomic="true" data-i18n-skip></p>
+          </div>
+          <div id="my-teams-parse" class="my-teams-parse" role="status" aria-live="polite" aria-atomic="true" data-i18n-skip></div>
+          <div class="my-teams-dialog-actions">
+            <button id="my-teams-cancel" class="team-action" type="button" data-i18n="myTeams.cancel">Cancel</button>
+            <button id="my-teams-save" class="team-action primary" type="submit" data-i18n="myTeams.save">Save team</button>
+          </div>
+        </form>
+      </dialog>
+
+      <footer>
+        <span id="status" role="status" aria-live="polite" aria-atomic="true">Loading Pokémon data…</span>
+        <span data-i18n="savedTeams.footer">Other players' teams · saved in this browser · Showdown paste format</span>
+      </footer>
+    </main>
+    <script type="module" src="./src/ui/my-teams-page.js"></script>
+    <script type="module" src="./src/ui/offline-app.js"></script>
+  </body>
+</html>

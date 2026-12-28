@@ -6,6 +6,9 @@ import { parseSetPaste } from "./set-paste.js";
 // stored as Showdown paste text so a team round-trips through Showdown, PokePaste and Battle's
 // set paste without loss.
 export const MY_TEAMS_STORAGE_KEY = "pokecal.my-teams.v1";
+// Other players' whole teams (docs/DECISIONS.md "Saved teams"): the same shape as My teams under
+// its own key, so the two lists never mix.
+export const SAVED_TEAMS_STORAGE_KEY = "pokecal.saved-teams.v1";
 export const TEAM_MEMBER_LIMIT = 6;
 
 const STAT_ORDER = ["hp", "atk", "def", "spa", "spd", "spe"];
@@ -163,14 +166,16 @@ export function memberSlotFor(memberPokemonIds, pokemonId) {
 }
 
 // `defaultName(number)` names a team saved without a name; pages pass the translated
-// "Team N" so the store itself stays free of UI text.
+// "Team N" so the store itself stays free of UI text. `key` picks the list: My teams by
+// default, SAVED_TEAMS_STORAGE_KEY for Saved teams.
 export function createMyTeamStore(storage = null, {
+  key = MY_TEAMS_STORAGE_KEY,
   now = () => new Date().toISOString(),
   createId = defaultCreateId,
   defaultName = defaultTeamName,
 } = {}) {
   const storageStore = createStorageStore(storage, {
-    key: MY_TEAMS_STORAGE_KEY,
+    key,
     createEmpty: emptyBlob,
     isValid: (value) => value?.version === 1 && value.teams && typeof value.teams === "object",
   });

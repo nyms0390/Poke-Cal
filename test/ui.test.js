@@ -1157,7 +1157,7 @@ const NAV_DESTINATIONS = [
     ],
   },
   { id: "dex", href: "./index.html", label: "Dex", views: [["./index.html", "Pokémon"], ["./moves.html", "Moves"], ["./items.html", "Items"]] },
-  { id: "meta", href: "./teams.html", label: "Meta", views: [] },
+  { id: "meta", href: "./teams.html", label: "Meta", views: [["./teams.html", "Tournament teams"], ["./saved-teams.html", "Saved teams"]] },
 ];
 const NAV_PAGES = {
   "battle.html": "calc",
@@ -1172,6 +1172,7 @@ const NAV_PAGES = {
   "moves.html": "dex",
   "items.html": "dex",
   "teams.html": "meta",
+  "saved-teams.html": "meta",
 };
 
 function readPageNav(page) {
@@ -1289,6 +1290,24 @@ test("Battle and the 2v2 calculator are the two views of Calc, and share the fie
     assert.match(turn, new RegExp(`class="battle-set-card turn-slot" data-slot="${slot}"`), slot);
     assert.match(turn, new RegExp(`id="turn-${slot}-set-editor"`), slot);
   }
+});
+
+test("Saved teams runs the My teams controller on its own list, with Copy to My teams", () => {
+  const mine = readFileSync(new URL("../my-teams.html", import.meta.url), "utf8");
+  const saved = readFileSync(new URL("../saved-teams.html", import.meta.url), "utf8");
+  assert.match(saved, /<div class="workspace teams-tool my-teams-tool" data-team-list="saved">/);
+  assert.match(saved, /<script type="module" src="\.\/src\/ui\/my-teams-page\.js"><\/script>/);
+  assert.match(saved, /<button id="my-teams-copy-mine" class="team-action primary" type="button" data-i18n="savedTeams\.copyToMine">/);
+  // Loading a saved team into Battle waits for the team strip change, so there is no Open in Battle.
+  assert.doesNotMatch(saved, /id="my-teams-open"/);
+  const ids = (html) => [...html.matchAll(/id="(my-teams-[^"]+)"/g)].map(([, id]) => id);
+  assert.deepEqual(
+    ids(saved).filter((id) => id !== "my-teams-copy-mine"),
+    ids(mine).filter((id) => id !== "my-teams-open"),
+  );
+  const controller = readFileSync(new URL("../src/ui/my-teams-page.js", import.meta.url), "utf8");
+  assert.match(controller, /dataset\.teamList === "saved"/);
+  // What each list reads and what Copy to My teams writes: test/my-teams-page.test.js.
 });
 
 test("My teams is the Team view of My team, and Battle shows the saved-team strip", () => {

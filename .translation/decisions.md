@@ -43,6 +43,11 @@
 - Locale: zh-TW
 - Status: proposed
 
+- Decision: Saved teams (other players' teams, Meta's second view) = 已儲存隊伍; a tournament team's "Save team" = 儲存隊伍; "Copy to My teams" = 複製到我的隊伍; the Meta views are 賽事隊伍 (Tournament teams) and 已儲存隊伍 (Saved teams).
+- Context: New Saved teams view from the four-destination nav. First guess by Claude, not yet seen by the owner.
+- Locale: zh-TW
+- Status: proposed
+
 - Decision: Items page (Dex > Items) = 道具 (also the Dex capsule view `nav.viewItems`), catalog title 道具圖鑑; category filter and column 分類 (all: 所有道具) using the MCP item effect tags: 超級石, 樹果, 減傷樹果 (resist Berry), 講究道具 (Choice), 提升傷害, 屬性強化 (type boost), 防禦, 受擊發動 (on hit; was 受到攻擊時, owner found it awkward), 回復, 速度, 能力變化 (stat stages), 提升能力, 復原能力 (restores lowered stats), 異常狀態, 延長場地 (field extender), 天氣, 場地, 替換, 命中, 擊中要害, 其他; usage column 使用率.
 - Context: New Items page in the four-destination navigation regroup; follows 招式 / 招式圖鑑 on the Moves page.
 - Locale: zh-TW

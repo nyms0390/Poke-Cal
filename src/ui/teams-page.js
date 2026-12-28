@@ -1,6 +1,6 @@
 import { loadLimitlessTeamArchive } from "../data/limitless-teams.js";
 import { loadVictoryRoadTeamArchive, mergeTeamArchives } from "../data/victory-road-teams.js";
-import { createMyTeamStore, tournamentMemberPaste } from "../data/my-teams.js";
+import { SAVED_TEAMS_STORAGE_KEY, createMyTeamStore, tournamentMemberPaste } from "../data/my-teams.js";
 import { archiveRegulations, completeTeamQuery, searchTeamArchive, teamPokemonSuggestions } from "../data/team-search.js";
 import { normalizeId } from "../identifiers.js";
 import { catalogLoadedStatus, loadCatalogs, loadWithRecovery, showStatus } from "./bootstrap.js";
@@ -31,7 +31,11 @@ const elements = {
   reset: document.querySelector("#teams-reset"),
 };
 
-const myTeamStore = createMyTeamStore(browserStorage(), { defaultName: (number) => t("myTeams.defaultName", { number }) });
+// Other players' teams save to Saved teams, not My teams (docs/DECISIONS.md "Saved teams").
+const savedTeamStore = createMyTeamStore(browserStorage(), {
+  key: SAVED_TEAMS_STORAGE_KEY,
+  defaultName: (number) => t("myTeams.defaultName", { number }),
+});
 let catalogs = null;
 let archive = null;
 let selectedFormat = null;
@@ -397,7 +401,7 @@ function renderPokemon(submitted) {
   });
 }
 
-// A submitted team's actions: copy it as Showdown text, or save it into My teams. Limitless
+// A submitted team's actions: copy it as Showdown text, or save it into Saved teams. Limitless
 // publishes no spreads, so the pastes carry none (no SPs line is made up) and each member keeps
 // its usage-based default spread when loaded.
 function tournamentTeamActions(team, tournament) {
@@ -426,16 +430,16 @@ function tournamentTeamActions(team, tournament) {
   const button = document.createElement("button");
   button.type = "button";
   button.className = "team-action";
-  button.textContent = t("myTeams.saveTournamentTeam");
+  button.textContent = t("savedTeams.saveTournamentTeam");
   button.addEventListener("click", () => {
-    const saved = myTeamStore.createTeam({
+    const saved = savedTeamStore.createTeam({
       name: [team.playerName, tournament?.name].map((part) => String(part ?? "").trim()).filter(Boolean).join(" · "),
       members: team.pokemon.map((submitted) => submittedMemberPaste(submitted)).filter(Boolean),
     });
     status.replaceChildren();
     const link = document.createElement("a");
-    link.href = "./my-teams.html";
-    link.textContent = t("myTeams.savedTournamentTeam", { name: saved.name });
+    link.href = "./saved-teams.html";
+    link.textContent = t("savedTeams.savedTournamentTeam", { name: saved.name });
     status.append(link);
   });
   wrap.append(copy, button, status);
